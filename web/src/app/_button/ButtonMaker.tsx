@@ -164,7 +164,7 @@ export function ButtonMaker({ apiKey, initialLabel }: { apiKey?: string | undefi
         <p className={s.hint}>Live preview of the real Button. Tap it to try the whole save, or play just the scribble-to-tick.</p>
 
         <div className={s.codeWrap}>
-          <pre className={s.code}><code>{snippet}</code></pre>
+          <pre className={s.code} tabIndex={0} role="region" aria-label="Website embed code"><code>{snippet}</code></pre>
           <button type="button" className={s.copy} onClick={() => void copy()}>{copied ? "Copied ✓" : "Copy code"}</button>
         </div>
         {!apiKey && <p className={s.hint}>Swap <code>YOUR_API_KEY</code> for your key: <a href="/signin?next=/dashboard">get one here</a>.</p>}
