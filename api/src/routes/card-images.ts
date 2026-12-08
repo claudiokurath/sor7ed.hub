@@ -12,7 +12,7 @@ export async function cardImageRoutes(app: FastifyInstance) {
       return reply.code(403).send({ error: 'This image is not available.' });
     }
     let image: Buffer;
-    if (shortId === 'brand') image = await brandCardImage();
+    if (shortId === 'brand' || shortId === 'welcome-logo') image = await brandCardImage();
     else {
       let source: string | null = null;
       try {

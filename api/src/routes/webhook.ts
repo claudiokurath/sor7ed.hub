@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import crypto from "node:crypto";
-import { accountMessage } from "./account-message.js";
+import { accountMessage, ACCOUNT_WELCOME_MESSAGE } from "./account-message.js";
 import { eq, desc } from "drizzle-orm";
 import { waitUntil } from "@vercel/functions";
 import {
@@ -12,6 +12,7 @@ import {
   getRecentSaves,
   searchSavedItems,
   sendText,
+  sendWelcomeCard,
   setWhatsAppOptOut,
   resolveItemFromQuotedMessage,
   isLeanMode,
@@ -228,7 +229,8 @@ async function handleInboundMessage(app: FastifyInstance, message: InboundMessag
 
   const accountReply = accountMessage(command);
   if (accountReply) {
-    await sendText(from, accountReply, { previewUrl: false });
+    if (accountReply === ACCOUNT_WELCOME_MESSAGE) await sendWelcomeCard(from, accountReply);
+    else await sendText(from, accountReply, { previewUrl: false });
     return;
   }
 

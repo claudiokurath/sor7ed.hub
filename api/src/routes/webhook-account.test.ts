@@ -2,12 +2,12 @@ import Fastify from 'fastify';
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
 const relaySignature = (secret: string, purpose: string, time: string, id: string, body: string) => createHmac('sha256', secret).update(`${purpose}\n${time}\n${id}\n${body}`).digest('hex');
-const f = vi.hoisted(() => ({ sendText: vi.fn(), updateLastInbound: vi.fn(), insert: vi.fn(), select: vi.fn(), optOut: vi.fn(), claims: new Set<string>() }));
+const f = vi.hoisted(() => ({ sendWelcomeCard: vi.fn(), sendText: vi.fn(), updateLastInbound: vi.fn(), insert: vi.fn(), select: vi.fn(), optOut: vi.fn(), claims: new Set<string>() }));
 vi.mock('@sor7ed/core', async () => {
   const { verifyRelay } = await vi.importActual<{ verifyRelay: (...args: unknown[]) => boolean }>('@sor7ed/core/src/relay-auth.js');
   return ({
   db: { insert: f.insert, select: f.select }, users: {}, savedItems: {}, buttonRateLimits: { table: 'receipts' },
-  updateLastInbound: f.updateLastInbound, sendText: f.sendText, setWhatsAppOptOut: f.optOut,
+  updateLastInbound: f.updateLastInbound, sendText: f.sendText, sendWelcomeCard: f.sendWelcomeCard, setWhatsAppOptOut: f.optOut,
   verifyRelay,
   verifyConnectionRequest: vi.fn(), getRecentSaves: vi.fn(), searchSavedItems: vi.fn(),
   resolveItemFromQuotedMessage: vi.fn(), isLeanMode: () => true, prepareSigninCode: vi.fn(),
@@ -42,21 +42,21 @@ it('signed greeting replies only with the Button account, once, without creating
   const { app, send } = await fixture();
   try {
     expect((await send()).statusCode).toBe(200);
-    await vi.waitFor(() => expect(f.sendText).toHaveBeenCalledOnce());
-    expect(f.sendText.mock.calls[0]![1]).toContain('https://www.sor7ed.com/account');
-    expect(f.sendText.mock.calls[0]![1]).not.toMatch(/planet/i);
-    expect(f.sendText.mock.calls[0]![2]).toEqual({ previewUrl: false });
+    await vi.waitFor(() => expect(f.sendWelcomeCard).toHaveBeenCalledOnce());
+    expect(f.sendWelcomeCard.mock.calls[0]![1]).toContain('https://www.sor7ed.com/account');
+    expect(f.sendWelcomeCard.mock.calls[0]![1]).not.toMatch(/planet/i);
+    expect(f.sendText).not.toHaveBeenCalled();
     expect(f.select).not.toHaveBeenCalled();
     expect(f.insert.mock.calls[0]![0]).toEqual({ table: 'receipts' });
     expect((await send()).json().duplicate).toBe(true);
-    expect(f.sendText).toHaveBeenCalledOnce();
+    expect(f.sendWelcomeCard).toHaveBeenCalledOnce();
   } finally { await app.close(); }
 });
 it('invalid relay signature cannot trigger a greeting or update the session', async () => {
   const { app, send } = await fixture();
   try {
     expect((await send('Hello', false)).statusCode).toBe(401);
-    expect(f.sendText).not.toHaveBeenCalled(); expect(f.updateLastInbound).not.toHaveBeenCalled();
+    expect(f.sendText).not.toHaveBeenCalled(); expect(f.sendWelcomeCard).not.toHaveBeenCalled(); expect(f.updateLastInbound).not.toHaveBeenCalled();
   } finally { await app.close(); }
 });
 it('consent session events still update opt-outs without a second acknowledgement', async () => {
@@ -65,5 +65,15 @@ it('consent session events still update opt-outs without a second acknowledgemen
     await send('STOP', true, 'fixture_consent_12345678', 'session');
     await vi.waitFor(() => expect(f.optOut).toHaveBeenCalledWith('447000000000', true));
     expect(f.sendText).not.toHaveBeenCalled();
+  } finally { await app.close(); }
+});
+
+it('sign-out instructions stay text only and do not authenticate or revoke a browser', async () => {
+  const { app, send } = await fixture();
+  try {
+    expect((await send('LOG OUT')).statusCode).toBe(200);
+    await vi.waitFor(() => expect(f.sendText).toHaveBeenCalledOnce());
+    expect(f.sendWelcomeCard).not.toHaveBeenCalled();
+    expect(f.sendText.mock.calls[0]![1]).toContain('choose Sign out');
   } finally { await app.close(); }
 });

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { sendText, WhatsAppSendError } from './client.js';
+import { sendText, sendWelcomeCard, WhatsAppSendError } from './client.js';
 import { verifyRelay } from '../relay-auth.js';
 
 describe('WhatsApp provider request outcome', () => {
@@ -22,6 +22,29 @@ describe('WhatsApp provider request outcome', () => {
     request.mockResolvedValue(Response.json({ messages: [{ id: 'wamid.account' }] }));
     await sendText('440000000000', 'Your account: https://www.sor7ed.com/account', { previewUrl: false });
     expect(JSON.parse(request.mock.calls[0]![1].body).text.preview_url).toBe(false);
+  });
+
+  it('sends one signed branded welcome through the existing relay, preserving the message layout', async () => {
+    vi.stubEnv('WHATSAPP_TRANSPORT', 'relay');
+    vi.stubEnv('WHATSAPP_RELAY_URL', 'https://www.planetsorted.com/api/button/whatsapp');
+    vi.stubEnv('WHATSAPP_RELAY_SECRET', 'fixture-secret');
+    vi.stubEnv('API_BASE_URL', 'https://api.sor7ed.com');
+    vi.stubEnv('JWT_SECRET', 'fixture-image-secret');
+    request.mockResolvedValue(Response.json({ messages: [{ id: 'wamid.welcome' }] }));
+    const body = 'Welcome to SOR7ED.\n\nYour account\n\nReply STOP to pause messages.';
+    expect(await sendWelcomeCard('447000000000', body)).toBe('wamid.welcome');
+    expect(request).toHaveBeenCalledOnce();
+    const payload = JSON.parse(request.mock.calls[0]![1].body);
+    expect(payload).toMatchObject({ type: 'interactive', interactive: {
+      type: 'cta_url', body: { text: body },
+      action: { name: 'cta_url', parameters: { display_text: 'Open', url: 'https://www.sor7ed.com/account' } },
+    } });
+    const image = new URL(payload.interactive.header.image.link);
+    expect(image.origin + image.pathname).toBe('https://api.sor7ed.com/api/card-images/welcome-logo');
+    const { validCardImageSignature } = await import('./card-images.js');
+    expect(validCardImageSignature('welcome-logo', image.searchParams.get('signature')!, 'fixture-image-secret')).toBe(true);
+    // The deployed relay reconstructs this exact narrow card shape.
+    expect(payload.text).toBeUndefined();
   });
 
   it('missing configuration cannot be mistaken for an attempted send', async () => {
