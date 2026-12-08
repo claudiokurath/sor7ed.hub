@@ -3,6 +3,7 @@
 // Meta expects the "to" field as E.164 without a leading "+" (e.g.
 // "447700900123", not "+447700900123") — this is a common gotcha.
 import { randomUUID } from 'node:crypto';
+import { savedCardImageUrl } from './card-images.js';
 import { relaySignature } from '../relay-auth.js';
 
 const META_API_VERSION = "v21.0"; // check Meta's changelog periodically; this drifts over time
@@ -108,6 +109,20 @@ export async function sendLinkCard(to: string, card: { title: string; url: strin
       type: 'cta_url', header: { type: 'image', image: { link: card.imageUrl } },
       body: { text: `${title}\n\n${hostname}` },
       action: { name: 'cta_url', parameters: { display_text: 'Open', url: card.url } },
+    },
+  });
+  return res.messages?.[0]?.id;
+}
+
+/** One branded welcome, with the account action; never send an extra image message. */
+export async function sendWelcomeCard(to: string, body: string): Promise<string | undefined> {
+  const res = await callMetaApi({
+    messaging_product: 'whatsapp', recipient_type: 'individual', to, type: 'interactive',
+    interactive: {
+      type: 'cta_url',
+      header: { type: 'image', image: { link: savedCardImageUrl('welcome-logo') } },
+      body: { text: body },
+      action: { name: 'cta_url', parameters: { display_text: 'Open', url: 'https://www.sor7ed.com/account' } },
     },
   });
   return res.messages?.[0]?.id;
