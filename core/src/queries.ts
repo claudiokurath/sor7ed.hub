@@ -311,7 +311,7 @@ export async function revokePartnerInvite(partnerId: string, inviteId: string): 
 export async function acceptPartnerInvite(
   token: string,
   userId: string
-): Promise<{ partnerId: string; partnerName: string } | { error: "not_found" | "expired" }> {
+): Promise<{ partnerId: string; partnerName: string } | { error: "not_found" | "expired" | "identity_mismatch" | "other_partner" }> {
   return db.transaction(async (tx) => {
     const [invite] = await tx
       .select({
@@ -319,13 +319,28 @@ export async function acceptPartnerInvite(
         partnerId: partnerInvites.partnerId,
         status: partnerInvites.status,
         expiresAt: partnerInvites.expiresAt,
+        email: partnerInvites.email,
       })
       .from(partnerInvites)
       .where(eq(partnerInvites.token, token))
-      .limit(1);
+      .limit(1)
+      .for("update");
 
     if (!invite) return { error: "not_found" };
     if (invite.status !== "pending" || invite.expiresAt.getTime() <= Date.now()) return { error: "expired" };
+
+    // Only Google-verified identities can accept an email invitation. A
+    // forwarded link must not grant another signed-in user access.
+    const [user] = await tx.select({ email: users.email, googleId: users.googleId })
+      .from(users).where(eq(users.id, userId)).limit(1).for("update");
+    if (!user?.googleId || user.email?.trim().toLowerCase() !== invite.email.trim().toLowerCase()) {
+      return { error: "identity_mismatch" };
+    }
+    // Serialize membership changes for this partner with removals below.
+    await tx.select({ id: partners.id }).from(partners).where(eq(partners.id, invite.partnerId)).for("update");
+    const [membership] = await tx.select({ partnerId: partnerMembers.partnerId })
+      .from(partnerMembers).where(eq(partnerMembers.userId, userId)).limit(1);
+    if (membership && membership.partnerId !== invite.partnerId) return { error: "other_partner" };
 
     await tx
       .update(partnerInvites)
@@ -347,10 +362,20 @@ export async function acceptPartnerInvite(
   });
 }
 
-export async function removePartnerMember(partnerId: string, memberId: string): Promise<void> {
-  await db
-    .delete(partnerMembers)
-    .where(and(eq(partnerMembers.id, memberId), eq(partnerMembers.partnerId, partnerId)));
+export async function removePartnerMember(
+  partnerId: string, memberId: string, actorUserId: string
+): Promise<{ error: "forbidden" | "last_admin" } | { removed: true }> {
+  return db.transaction(async tx => {
+    // One stable row lock serializes all removals even when each caller
+    // deletes a different member. Recheck the caller after acquiring it.
+    await tx.select({ id: partners.id }).from(partners).where(eq(partners.id, partnerId)).for("update");
+    const members = await tx.select().from(partnerMembers).where(eq(partnerMembers.partnerId, partnerId));
+    if (!members.some(member => member.userId === actorUserId && member.role === "admin")) return { error: "forbidden" };
+    const target = members.find(member => member.id === memberId);
+    if (target?.role === "admin" && members.filter(member => member.role === "admin").length <= 1) return { error: "last_admin" };
+    await tx.delete(partnerMembers).where(and(eq(partnerMembers.id, memberId), eq(partnerMembers.partnerId, partnerId)));
+    return { removed: true };
+  });
 }
 
 // count()/countDistinct() apply .mapWith(Number) internally, converting
@@ -407,14 +432,13 @@ export async function getPartnerAnalytics(partnerId: string) {
     uniqueSavers: totals?.uniqueSavers ?? 0,
     savesToday: todayRow?.savesToday ?? 0,
     topPages,
-    // Return-visit signal: how many distinct saved items were ever
-    // reopened, how many times in total (repeat opens count), and the
-    // resulting conversion rate. Rounded to 1dp for display; 0 when
-    // there's nothing saved yet rather than NaN from a 0/0 division.
+    // Direct destination links are not observable here. Historical tracked
+    // confirmations have no reliable eligible-save denominator.
     returnVisits: {
       itemsClicked,
       totalClicks: clickTotals?.totalClicks ?? 0,
-      conversionRate: totalSaves > 0 ? Math.round((itemsClicked / totalSaves) * 1000) / 10 : 0,
+      conversionRate: null,
+      measurementScope: "tracked-link-confirmations" as const,
     },
   };
 }

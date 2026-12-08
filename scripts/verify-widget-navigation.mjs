@@ -19,7 +19,7 @@ function fixture(options = {}) {
   }
   const target = new Element();
   const second = new Element(); const reports = [];
-  const script = new Element(); script.src = "https://www.sor7ed.com/widget.js"; script.nonce = "fixture-nonce"; script.attrs["data-api-key"] = "public-partner-key";
+  const script = new Element(); script.src = options.scriptUrl ?? "https://www.sor7ed.com/widget.js"; script.nonce = "fixture-nonce"; script.attrs["data-api-key"] = "public-partner-key";
   if(options.label)script.attrs["data-label"]=options.label;
   Object.assign(script.attrs, options.attrs || {});
   const intervals = new Map(), timeouts = new Map(), events = new Map(); let id = 0;
@@ -92,3 +92,25 @@ const hostile=fixture({attrs:{'data-style':'<b>','data-size':'xxl','data-color':
 assert.equal(hostile.root.getAttribute('data-style'),'pill'); assert.equal(hostile.root.style['--s7-h'],'56px');
 assert.equal(hostile.root.style['--s7-accent'],'#FFBA2E'); assert.equal(hostile.root.style['--s7-bg'],undefined);
 console.log('PASS publisher styles: pill default, mark prompt, custom size/shape/colours/sub-line, unsafe values ignored');
+
+// A third-party publisher may still load the documented historical apex URL.
+// The save popup and its completion message use the canonical www origin.
+for (const scriptUrl of ["https://sor7ed.com/widget.js", "https://www.sor7ed.com/widget.js"]) {
+  const f = fixture({ scriptUrl, attrs: { "data-demo": "true", "data-sub": "to WhatsApp" } });
+  assert.equal(f.button.getAttribute("aria-label"), null, "native accessible name includes both visible labels");
+  f.click();
+  const popupUrl = new URL(f.opened[0][0]);
+  assert.equal(popupUrl.origin, "https://www.sor7ed.com");
+  assert.equal(popupUrl.searchParams.get("openerOrigin"), "https://publisher.test");
+  const data = { source: "sor7ed-widget", type: "saved", demo: true, deliveryStatus: "accepted", flowId: popupUrl.searchParams.get("flowId") };
+  const handler = f.events.get("message");
+  for (const event of [
+    { origin: "https://attacker.test", source: f.popup, data },
+    { origin: "https://www.sor7ed.com", source: {}, data },
+    { origin: "https://www.sor7ed.com", source: f.popup, data: { ...data, flowId: "wrong-flow" } },
+    { origin: "https://www.sor7ed.com", source: f.popup, data: { ...data, demo: false } },
+  ]) { handler(event); assert.equal(f.root.getAttribute("data-status"), "open"); }
+  handler({ origin: "https://www.sor7ed.com", source: f.popup, data });
+  assert.equal(f.root.getAttribute("data-status"), "accepted");
+}
+console.log("PASS apex/canonical third-party embeds accept only matching popup, origin, flow and demo completion");

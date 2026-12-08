@@ -101,9 +101,8 @@ export async function partnerRoutes(app: FastifyInstance) {
   // account. There's no outbound email sending anywhere in this product
   // (auth is Google OAuth only) — inviting works the same way the
   // WhatsApp CONNECT flow does: mint a token, return a shareable link,
-  // and the admin sends it themselves. Whoever opens the link while
-  // signed in with a Google account can accept it, mirroring the
-  // WhatsApp connect-link trust model.
+  // and the admin sends it themselves. Acceptance is restricted to the
+  // Google-verified email named on the invitation.
 
   app.get("/api/partner/members", { preHandler: app.requirePartnerAuth }, async (req, reply) => {
     const [members, invites] = await Promise.all([
@@ -133,10 +132,8 @@ export async function partnerRoutes(app: FastifyInstance) {
       const body = parseBody(createInviteBodySchema, req.body, reply);
       if (!body) return;
 
-      // 8 random bytes = 16 hex chars = 64 bits of entropy — same sizing
-      // as the WhatsApp CONNECT token, appropriate for a link with a
-      // 7-day expiry (set by the schema default) rather than 15 minutes.
-      const token = crypto.randomBytes(8).toString("hex");
+      // Seven-day invitations use 256-bit random tokens.
+      const token = crypto.randomBytes(32).toString("hex");
       await createPartnerInvite(req.partnerId!, body.email, req.userId!, token);
 
       const webOrigin = process.env["WEB_ORIGIN"] ?? "http://localhost:3000";
@@ -157,14 +154,10 @@ export async function partnerRoutes(app: FastifyInstance) {
     "/api/partner/members/:memberId",
     { preHandler: app.requirePartnerAuth },
     async (req, reply) => {
-      // Prevents a partner account from ever being left with zero
-      // dashboard admins — a locked-out partner with no way back in
-      // would need manual DB intervention to recover.
-      const members = await listPartnerMembers(req.partnerId!);
-      if (members.length <= 1) {
-        return reply.code(400).send({ error: "Can't remove the last admin on a partner account" });
-      }
-      await removePartnerMember(req.partnerId!, req.params.memberId);
+      const result = await removePartnerMember(req.partnerId!, req.params.memberId, req.userId!);
+      if ("error" in result) return reply.code(result.error === "forbidden" ? 403 : 400).send({
+        error: result.error === "forbidden" ? "Partner admin access is required" : "Can't remove the last admin on a partner account",
+      });
       return reply.code(204).send();
     }
   );
@@ -179,9 +172,14 @@ export async function partnerRoutes(app: FastifyInstance) {
     async (req, reply) => {
       const result = await acceptPartnerInvite(req.params.token, req.userId!);
       if ("error" in result) {
-        return reply
-          .code(result.error === "not_found" ? 404 : 410)
-          .send({ error: result.error === "not_found" ? "Invite not found" : "This invite has expired or was already used" });
+        const errors = {
+          not_found: [404, "Invite not found"],
+          expired: [410, "This invite has expired or was already used"],
+          identity_mismatch: [403, "Sign in with the Google account matching the invited email."],
+          other_partner: [409, "This account already belongs to another partner."],
+        } as const;
+        const [status, error] = errors[result.error];
+        return reply.code(status).send({ error });
       }
       return reply.send(result);
     }

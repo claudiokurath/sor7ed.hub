@@ -120,7 +120,7 @@ export default function Signin() {
     const target = new URL(next, location.origin);
     location.assign(
       target.origin === location.origin &&
-        (["/resource", "/account", "/save", "/save/extension", "/dashboard", "/dashboard/setup"].includes(target.pathname) || /^\/dashboard\/invite\/[a-f0-9]{16}$/.test(target.pathname))
+        (["/resource", "/account", "/save", "/save/extension", "/dashboard", "/dashboard/setup"].includes(target.pathname) || /^\/dashboard\/invite\/(?:[a-f0-9]{16}|[a-f0-9]{64})$/.test(target.pathname))
         ? target.pathname + target.search
         : "/account",
     );

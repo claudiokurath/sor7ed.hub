@@ -24,7 +24,7 @@ interface Analytics {
   uniqueSavers: number;
   savesToday: number;
   topPages: Array<{ url: string; title: string; saves: number }>;
-  returnVisits: { itemsClicked: number; totalClicks: number; conversionRate: number };
+  returnVisits: { itemsClicked: number; totalClicks: number; conversionRate: null };
 }
 interface Member {
   id: string;
@@ -127,11 +127,6 @@ export default async function DashboardPage() {
       </div>
 
       {analytics && analytics.totalSaves > 0 && (
-        // The actual ROI signal, surfaced prominently rather than buried in
-        // a table: of everything saved, how many came back? A save that's
-        // never reopened is just a bookmark; the conversion rate below is
-        // proof the WhatsApp nudge is working, not just that the button
-        // gets clicked.
         <div
           style={{
             display: "flex",
@@ -144,13 +139,11 @@ export default async function DashboardPage() {
             marginBottom: 32,
           }}
         >
-          <div style={{ fontSize: 32, fontWeight: 700, color: "#1a7a3d" }}>{analytics.returnVisits.conversionRate}%</div>
           <div style={{ fontSize: 13, color: "#356b48", lineHeight: 1.5 }}>
-            <strong>return-visit rate</strong> — {analytics.returnVisits.itemsClicked} of {analytics.totalSaves} saved
-            items were reopened via WhatsApp{" "}
-            {analytics.returnVisits.totalClicks > analytics.returnVisits.itemsClicked
-              ? `(${analytics.returnVisits.totalClicks} total reopens)`
-              : ""}
+            <strong>Historical tracked-link opens</strong> — {analytics.returnVisits.itemsClicked} saved
+            items with {analytics.returnVisits.totalClicks} confirmed opens through SOR7ED tracked links.
+            <p style={{ margin: "6px 0 0" }}>Links opened directly from WhatsApp or your account are not measured.
+              These counts do not represent an overall return-visit rate or identify where a visit started.</p>
           </div>
         </div>
       )}

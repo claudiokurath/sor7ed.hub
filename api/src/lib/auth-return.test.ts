@@ -20,3 +20,11 @@ describe("post-login return destination", () => {
       expect(safeAuthReturn(raw, origin)).toBe("/account");
   });
 });
+
+it("preserves current and legacy invite tokens through Google sign-in", () => {
+  for (const length of [16,64]) {
+    const path = `/dashboard/invite/${"a".repeat(length)}`;
+    expect(safeAuthReturn(path,"https://www.sor7ed.com")).toBe(path);
+  }
+  expect(safeAuthReturn(`/dashboard/invite/${"a".repeat(63)}`,"https://www.sor7ed.com")).toBe("/account");
+});

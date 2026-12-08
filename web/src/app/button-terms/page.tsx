@@ -1,6 +1,7 @@
 import Shell from "../_consumer/Shell";
 export const metadata = {
   title: "Button terms | SOR7ED",
+  alternates: { canonical: "https://www.sor7ed.com/button-terms" },
   description:
     "Terms for saving links with SOR7ED and using its website widget.",
 };

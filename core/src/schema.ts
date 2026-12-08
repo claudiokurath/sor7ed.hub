@@ -175,13 +175,10 @@ export const whatsappConnectionRequests = pgTable(
   (t) => [uniqueIndex("wa_conn_token_idx").on(t.token)]
 );
 
-// One row per time a saved item's /s/[shortId] link is actually opened by
-// a person (not a crawler fetching OG tags for a link preview) and they
-// get redirected back to the partner's original page. This is the
-// concrete "return visit" signal partners need to see ROI from the
-// product — a save that's never re-opened is just a bookmark; a save
-// that IS re-opened is a person coming back to the partner's site days
-// (or weeks) later because SORTED reminded them via WhatsApp.
+// Historical tracked-link confirmations: an explicit Continue POST from
+// /s/[shortId], not passive page loads or crawler previews. Direct original
+// destinations in WhatsApp and account history do not write to this table.
+// These counts have no reliable eligible-save denominator or source attribution.
 export const savedItemClicks = pgTable(
   "saved_item_clicks",
   {
@@ -240,12 +237,7 @@ export const partnerInvites = pgTable(
     partnerId: uuid("partner_id")
       .notNull()
       .references(() => partners.id, { onDelete: "cascade" }),
-    // Recorded for display ("invited alice@x.com") but NOT enforced as a
-    // gate on acceptance — whoever holds the link and is signed in with
-    // any Google account can accept it, same trust model as the
-    // WhatsApp CONNECT-<token> link. A stricter version could require
-    // the accepting user's email match this field; not worth the
-    // complexity for an MVP team feature.
+    // Acceptance requires the invited email on a Google-verified identity.
     email: text("email").notNull(),
     token: text("token").unique().notNull(),
     invitedByUserId: uuid("invited_by_user_id").references(() => users.id, { onDelete: "set null" }),

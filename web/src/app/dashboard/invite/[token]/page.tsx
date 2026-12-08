@@ -9,8 +9,7 @@ type Stage = "CHECKING" | "ACCEPTING" | "SUCCESS" | "ERROR";
 
 // Mirrors the WhatsApp CONNECT-link pattern used elsewhere in this
 // product: an admin gets a shareable URL (no outbound email exists
-// anywhere in the stack), and whoever opens it while signed in with
-// Google accepts the invite for themselves. Client component because it
+// anywhere in the stack), and only the invited Google-verified email can accept it. Client component because it
 // needs to check auth state and call the accept endpoint on mount, then
 // route to /dashboard on success.
 export default function AcceptInvitePage({ params }: { params: Promise<{ token: string }> }) {
