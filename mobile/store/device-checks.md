@@ -3,7 +3,7 @@
 These checks require the installed native build. A JavaScript export or generated manifest cannot confirm them.
 
 - Android: share one public test page from Chrome and another app, with SOR7ED closed and already open.
-- iPhone: enable SOR7ED Links under Share → More if necessary; test Safari and another app.
+- iPhone: enable Links by SOR7ED under Share → More if necessary; test Safari and another app.
 - Complete WhatsApp sign-in inside the app, return, and confirm the same share continues.
 - Confirm one account save and one WhatsApp message for the selected link, with the real delivery receipt.
 - Close and reopen the app; confirm the account session and saved item persist.

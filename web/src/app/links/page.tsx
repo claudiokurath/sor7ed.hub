@@ -9,14 +9,14 @@ const storeUrl =
   "https://chromewebstore.google.com/detail/plljajhlkagokdjdmajiichjcjhmnhef";
 
 export const metadata: Metadata = {
-  title: "SOR7ED Links — Save to WhatsApp",
+  title: "Links by SOR7ED",
   description:
-    "That article you meant to read. That video worth another look. Keep useful links in WhatsApp with SOR7ED Links.",
+    "That article you meant to read. That video worth another look. Keep useful links in WhatsApp with Links by SOR7ED.",
   alternates: { canonical: "https://www.sor7ed.com/links" },
   openGraph: {
     type: "website",
     url: "https://www.sor7ed.com/links",
-    title: "SOR7ED Links — See it. Send it. SOR7ED.",
+    title: "Links by SOR7ED — See it. Send it. SOR7ED.",
     description:
       "Give useful links a place you'll remember to check: your WhatsApp thread.",
     images: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SOR7ED Links — Save to WhatsApp",
+    title: "Links by SOR7ED",
     images: ["/links-preview.png"],
   },
 };
@@ -45,7 +45,7 @@ export default function LinksPage() {
       <main id="links-main">
         <section className={`${styles.hero} ${styles.videoHero}`} aria-labelledby="links-heading">
           <LinksHeroVideo />
-          <h1 className={styles.heading} id="links-heading">SOR7ED <em>Links</em></h1>
+          <h1 className={styles.heading} id="links-heading"><em>Links</em> by SOR7ED</h1>
           <p className={styles.tagline}>Live your life the SOR7ED way.</p>
           <p className={styles.intro}>Keep the good stuff. In your WhatsApp.</p>
           <p className={styles.videoNote} id="links-video-note">28 seconds · Sound optional</p>

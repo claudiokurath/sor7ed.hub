@@ -21,9 +21,9 @@ export default function LinksHeroVideo() {
   return (
     <video ref={ref} className={styles.heroVideo} controls muted playsInline preload="metadata"
       width={1920} height={1080} poster="/media/sor7ed-links-explainer-poster.jpg"
-      aria-label="How SOR7ED Links saves useful links to WhatsApp" aria-describedby="links-video-note">
+      aria-label="How Links by SOR7ED saves useful links to WhatsApp" aria-describedby="links-video-note">
       <source src="/media/sor7ed-links-explainer.mp4" type="video/mp4" />
-      <a href="/media/sor7ed-links-explainer.mp4">Watch the SOR7ED Links explainer</a>
+      <a href="/media/sor7ed-links-explainer.mp4">Watch the Links by SOR7ED explainer</a>
     </video>
   );
 }

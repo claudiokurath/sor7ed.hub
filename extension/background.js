@@ -97,7 +97,7 @@ export async function saveTab(tab, linkUrl) {
 extensionApi.runtime.onInstalled.addListener(() => {
   extensionApi.contextMenus.create({
     id: "sorted-save",
-    title: "Keep with SOR7ED Links",
+    title: "Keep with Links by SOR7ED",
     contexts: ["page", "link"],
   });
 });
