@@ -6,7 +6,7 @@ dashboard with their real key). Every option there is a `data-*` attribute on th
 
 ```html
 <div data-sor7ed></div>
-<script src="https://sor7ed.com/widget.js"
+<script src="https://www.sor7ed.com/widget.js"
   data-api-key="YOUR_API_KEY"
   data-style="pill"
   data-label="Save it"

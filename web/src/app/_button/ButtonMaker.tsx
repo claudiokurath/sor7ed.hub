@@ -8,7 +8,7 @@ import s from "./button-maker.module.css";
 // so what they see here is exactly what lands on their site. Every option
 // maps 1:1 to a data-* attribute documented in docs/button-styles.md.
 
-const WEB_BASE = process.env.NEXT_PUBLIC_WEB_BASE_URL ?? "https://sor7ed.com";
+const WEB_BASE = process.env.NEXT_PUBLIC_WEB_BASE_URL ?? "https://www.sor7ed.com";
 
 type Style = "pill" | "outline" | "mark";
 type Size = "sm" | "md" | "lg";
@@ -164,10 +164,10 @@ export function ButtonMaker({ apiKey, initialLabel }: { apiKey?: string | undefi
         <p className={s.hint}>Live preview of the real Button. Tap it to try the whole save, or play just the scribble-to-tick.</p>
 
         <div className={s.codeWrap}>
-          <pre className={s.code}><code>{snippet}</code></pre>
+          <pre className={s.code} tabIndex={0} role="region" aria-label="Website embed code"><code>{snippet}</code></pre>
           <button type="button" className={s.copy} onClick={() => void copy()}>{copied ? "Copied ✓" : "Copy code"}</button>
         </div>
-        {!apiKey && <p className={s.hint}>Swap <code>YOUR_API_KEY</code> for your key: <a href="/signin">get one here</a>.</p>}
+        {!apiKey && <p className={s.hint}>Swap <code>YOUR_API_KEY</code> for your key: <a href="/signin?next=/dashboard">get one here</a>.</p>}
       </div>
     </div>
   );

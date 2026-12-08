@@ -56,7 +56,7 @@
 .balanceBar::after { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #fff; content: ""; }
 .balanceBar span { position: absolute; inset: 0; transform-origin: left center; background: var(--yellow); transition: transform .35s ease; }
 .barLabels { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; color: #c5c5c5; font-size: 11px; }
-.taskForm { display: grid; grid-template-columns: 2fr 1fr 1fr auto; align-items: end; gap: 12px; }
+.taskForm { display: grid; grid-template-columns: 2fr 1fr 1fr auto; align-items: flex-end; gap: 12px; }
 .field { min-width: 0; }
 .field label { display: block; margin-bottom: 5px; font-size: 14px; }
 .field input,
@@ -78,7 +78,7 @@
 .alert { color: #ffb9b9; }
 .notice { color: #fff; }
 .responsibilities { margin: 40px 0 0; }
-.listHeading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.listHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .listHeading h2 { margin-bottom: 0 !important; font-size: 32px !important; }
 .listHeading h2 span { color: #fff; }
 .confirmActions { color: #c5c5c5; font-size: 14px; }

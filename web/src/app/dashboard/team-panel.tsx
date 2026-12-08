@@ -177,7 +177,7 @@ export function TeamPanel({
         <div style={{ marginTop: 12, padding: 12, background: "#eefcf3", border: "1px solid #b8ecc9", borderRadius: 6 }}>
           <p style={{ margin: "0 0 8px", fontSize: 13 }}>
             Invite created — send this link to your teammate (there&apos;s no automatic email yet, so copy and share it
-            yourself):
+            yourself). Your teammate must sign in with the invited Google email:
           </p>
           <div style={{ display: "flex", gap: 8 }}>
             <input

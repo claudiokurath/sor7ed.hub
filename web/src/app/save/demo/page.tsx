@@ -30,7 +30,12 @@ function DemoFlow() {
   const title = params.get("title") ?? "Untitled";
   const description = params.get("description") ?? "";
   const image = params.get("image") ?? "";
-  const url = params.get("url") ?? "";
+  const url = (() => {
+    try {
+      const candidate = new URL(params.get("url") ?? "");
+      return ["https:", "http:"].includes(candidate.protocol) && !candidate.username && !candidate.password ? candidate.href : "";
+    } catch { return ""; }
+  })();
   const host = fmtHost(url);
   const flowId = params.get("flowId");
   const openerOrigin = params.get("openerOrigin");
@@ -111,8 +116,8 @@ function DemoFlow() {
 
       {stage === "SAVED" && (
         <div>
-          <p style={{ color: "#25D366", fontWeight: 700, fontSize: 15, textAlign: "center", marginBottom: 16 }}>
-            ✓ This is what lands in your WhatsApp
+          <p style={{ color: "#176b3a", fontWeight: 700, fontSize: 15, textAlign: "center", marginBottom: 16 }}>
+            ✓ Example WhatsApp card — simulation
           </p>
 
           {/* WhatsApp message mockup — the actual value-prop moment for a
@@ -127,14 +132,14 @@ function DemoFlow() {
                 <div style={{ fontSize: 12, color: "#555", marginBottom: 6, lineHeight: 1.4 }}>
                   Saved from {host}. This card is a simulation, not a delivered message.
                 </div>
-                <div style={{ fontSize: 11, color: "#25D366", wordBreak: "break-all" }}>sor7ed.com/s/abc123def456</div>
-                <div style={{ fontSize: 10, color: "#999", textAlign: "right", marginTop: 6 }}>12:34 PM ✓✓</div>
+                <div style={{ fontSize: 11, color: "#176b3a", wordBreak: "break-all" }}>{url || "Original website link"}</div>
+                <div style={{ marginTop: 10, borderTop: "1px solid #ddd", paddingTop: 8, color: "#176b3a", textAlign: "center" }}>↗ Open</div>
               </div>
             </div>
           </div>
 
           <p style={{ color: "#666", fontSize: 13, marginTop: 16, textAlign: "center", lineHeight: 1.6 }}>
-            In the live service, your saved links arrive in your WhatsApp thread. This demo sends nothing.
+            In the live service, your card opens the original website directly. Its preview depends on the source page and WhatsApp. This demo sends nothing.
           </p>
 
           <a

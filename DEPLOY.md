@@ -197,7 +197,7 @@ Because `web` only depends on `@sor7ed/types` (plain TS, no build), Root Directo
 
 4. Deploy. Then add domain `sor7ed.com` + `www` in Vercel → Domains.
 
-`widget.js` is served from `web/public/widget.js` → `https://sor7ed.com/widget.js`.
+`widget.js` is served from `web/public/widget.js` → `https://www.sor7ed.com/widget.js`.
 
 ---
 
@@ -232,23 +232,9 @@ Client secret → `GOOGLE_CLIENT_SECRET` (Fly api secrets)
 | Verify token | same as `META_WEBHOOK_VERIFY_TOKEN` |
 | Subscribe | `messages` |
 
-5. **Message templates** (Business Manager, language `en_GB`):
+5. **Current delivery behaviour:** saves use an interactive direct-link card inside the customer-service window. The Open action uses the original destination, not a `/s/` link. When the window is closed, the user must reopen the conversation; there is no paid saved-card template fallback.
 
-### `sor7ed_saved_card`
-
-- Header: **IMAGE**
-- Body: something like  
-  `Saved from {{1}}\n\n*{{2}}*`  
-  ({{1}} = partner name, {{2}} = title — match `core/src/whatsapp/service.ts`)
-- Button: **Visit website** → dynamic URL path `s/{{1}}`  
-  Base URL in template config must be `https://sor7ed.com/`  
-  (full link becomes `https://sor7ed.com/s/<shortId>`)
-
-### `sor7ed_reminder`
-
-- Body: title + url placeholders matching `service.ts` reminder send
-
-After approval, test outside the 24h window (or use a fresh number).
+The optional full-stack reminder worker uses the approved `sor7ed_reminder` template (`en_GB`) with the original title and URL as body parameters. Lean mode never schedules or sends these reminders. Do not configure a legacy `sor7ed_saved_card` redirect template as if it were the active save flow.
 
 ---
 
@@ -263,7 +249,7 @@ Wait for TLS on both. Then:
 
 ```bash
 curl -sS https://api.sor7ed.com/health
-curl -sSI https://sor7ed.com/widget.js | head -5
+curl -sSI https://www.sor7ed.com/widget.js | head -5
 ```
 
 ---
@@ -332,7 +318,7 @@ API_INTERNAL_URL=https://api.sor7ed.com
 2. Create partner → copy embed snippet.
 3. Paste on a test HTML page (or use dashboard setup).
 4. Click **Save to WhatsApp** → CONNECT flow → message arrives.
-5. Confirm `https://sor7ed.com/s/<shortId>` shows OG for WhatsApp crawler (`curl -A WhatsApp …`).
+5. Confirm the delivered card opens the original destination. Separately check a historical `https://www.sor7ed.com/s/<shortId>`: passive GET/crawler requests show the destination without incrementing opens; only Continue records a tracked open.
 6. Text reply: text `LIBRARY` to the business number.
 7. Fly logs: `fly logs -a sor7ed-button-api` / `…-worker` — no boot crashes on missing env.
 

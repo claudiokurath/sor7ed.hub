@@ -24,12 +24,15 @@
     var script = WIDGET_SCRIPT;
     if (script && script.src) {
       try {
-        return new URL(script.src).origin;
+        var origin = new URL(script.src).origin;
+        // Historical apex embeds redirect to www. Normalize only this known
+        // production alias; completion still requires exact origin/source/flow.
+        return origin === "https://sor7ed.com" ? "https://www.sor7ed.com" : origin;
       } catch (e) {
         // fall through
       }
     }
-    return "https://sor7ed.com";
+    return "https://www.sor7ed.com";
   })();
 
   var TANGLE_URL = BASE + "/static/tangle.png";
@@ -421,7 +424,6 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "s7-widget__btn";
-    btn.setAttribute("aria-label", partnerMeta.leadLabel + " — SOR7ED");
 
     var mark = document.createElement("span");
     mark.className = "s7-widget__mark";

@@ -16,20 +16,12 @@ See it. Send it. Sorted.
 
 1. Partner pastes an embed snippet from the dashboard  
 2. Visitor clicks **Save to WhatsApp** → popup `/save`  
-3. Google sign-in → one-time WhatsApp `CONNECT-<token>` → save lands in chat  
-4. Worker enriches the card (1200×630 image, AI summary/tags, embeddings) — skipped in lean mode  
-5. Visitor can text `LIBRARY`, `LIBRARY <word>`, `REMIND tomorrow`, `HELP`
-   - `REMIND` resolves to the exact card if it's sent as a WhatsApp
-     swipe-reply to that card's save message; otherwise falls back to
-     "most recently saved."
-6. `/s/[shortId]` records a return-visit click (crawlers excluded) before
-   redirecting back to the partner's page — this is the real ROI signal.
+3. Sign in to the existing SOR7ED account and connect or reopen WhatsApp when prompted.
+4. An active WhatsApp conversation receives a card opening the original website directly. Provider acceptance is distinct from delivery.
+5. Lean mode has no enrichment worker, scheduled reminders or paid template fallback. The optional full stack can enrich cards and schedule reminders; commands depend on that deployment.
+6. Historical `/s/[shortId]` links display the destination. Only an explicit Continue POST records a tracked open; passive loads and crawlers do not count. Direct destination opens from WhatsApp and account history are not tracked.
 
-Partner dashboard: analytics (incl. return-visit/conversion rate),
-monthly save limits, API key + rotate, allowed-domains lock (with a
-top-of-page warning when unrestricted), embed snippet, team management
-(invite/remove dashboard admins via shareable link — see
-`/dashboard/invite/[token]`).
+Partner dashboard: saves, unique savers, limited historical tracked-link open counts (no overall return-visit percentage), monthly save limits, API key rotation, verified allowed domains, embed snippets and team management. Invitations require the named Google-verified email, expire after seven days, and must be shared by the inviting admin. Concurrent removals cannot remove the last admin.
 
 **No-signup demo**: `/demo` embeds the real widget with
 `data-demo="true"` — routes to `/save/demo`, a fully client-side
@@ -53,7 +45,7 @@ types/    Shared DTOs
 
 ```
 Partner site
-   │  <script src="https://sor7ed.com/widget.js" data-api-key="…">
+   │  <script src="https://www.sor7ed.com/widget.js" data-api-key="…">
    ▼
 web /save  ──JWT cookie──►  api  ──►  Postgres
                               │
@@ -65,7 +57,7 @@ web /save  ──JWT cookie──►  api  ──►  Postgres
 
 ## Quick start (local)
 
-**Requirements:** Node 20+, Docker (Postgres + Redis)
+**Requirements:** Node 22.13+, Docker (Postgres + Redis)
 
 ```bash
 cp .env.example .env
@@ -150,7 +142,7 @@ Authorized redirect URI: `{API_BASE_URL}/api/auth/google/callback`
 
 ```html
 <script
-  src="https://sor7ed.com/widget.js"
+  src="https://www.sor7ed.com/widget.js"
   data-api-key="PARTNER_KEY"
   data-style="pill"
   data-label="Save it"
