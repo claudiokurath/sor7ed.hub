@@ -1,4 +1,4 @@
-# SOR7ED mobile
+# Links by SOR7ED mobile
 
 The Account tab opens the **existing https://www.sor7ed.com/account** inside the native app. It uses the same account, history, settings and delivery system as the website and extension. No second member database, API keys or Replit service is needed.
 
@@ -33,7 +33,7 @@ Web preview (`npm run web`) links to the real account in the browser, because th
 
 ## Share a link to SOR7ED
 
-The native configuration registers **SOR7ED** for Android text/link shares and **SOR7ED Links** as an iPhone Share Extension. After installing the updated binary, open a web page in another app, tap Share and choose SOR7ED. On iPhone, the extension may first need enabling under More in the Share menu; the OS controls its position.
+The native configuration registers **Links by SOR7ED** for Android text/link shares and **Links by SOR7ED** as an iPhone Share Extension. After installing the updated binary, open a web page in another app, tap Share and choose Links by SOR7ED. On iPhone, the extension may first need enabling under More in the Share menu; the OS controls its position.
 
 The app receives one HTTP(S) URL, opens the existing first-party save flow, and approves only that exact OS-selected capture. Its content travels in a URL fragment, not server query parameters. Sign in inside the app and connect/reopen WhatsApp if prompted. The existing save endpoint, idempotency and WhatsApp session rules remain authoritative; the app shows the real receipt and does not claim confirmed delivery just because WhatsApp accepted it. No second account or local library is created for incoming shares. Shared files/photos and text without one web link show an explanatory error.
 

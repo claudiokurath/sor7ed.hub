@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "SOR7ED",
+    "name": "Links by SOR7ED",
     "slug": "sor7ed",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "sor7ed",
@@ -33,7 +33,7 @@
       [
         "expo-share-intent",
         {
-          "iosShareExtensionName": "SOR7ED Links",
+          "iosShareExtensionName": "Links by SOR7ED",
           "iosActivationRules": {
             "NSExtensionActivationSupportsWebURLWithMaxCount": 1,
             "NSExtensionActivationSupportsWebPageWithMaxCount": 1,

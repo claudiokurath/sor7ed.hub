@@ -10,7 +10,7 @@ Owner decision, 6 December 2026: SOR7ED.com is the main entrance. The Planet hom
 ## Brand
 Use **SOR7ED** in visible product names, controls, taglines and brand references. Display headings in capitals using Anton. Use black backgrounds, #141414 charcoal panels, white/light-grey text and #FFBA2E yellow accents. Leave ordinary uses of “sorted” in prose and registered legal names unchanged. Technical identifiers (repo name, package scopes, cookie names, domain `sor7ed.com`, Meta template names) remain unchanged.
 
-The extension's customer-facing name is **SOR7ED Links**, pronounced **Sorted Links**. Its /links page and store package use the stylized spelling; the normal spelling may remain as a search alias in store copy. The hub uses SOR7ED in visible prose and the original SOR7ED logo. See docs/sorted-hub.md for the current public/member boundary.
+The extension and phone sharing app's customer-facing name is **Links by SOR7ED**, with **Links** as the extension short name (owner decision, 8 December 2026). Put Links first in product titles and OS share entries. Keep the existing extension IDs, mobile bundle/package IDs, URLs and central SOR7ED account. The hub uses SOR7ED in company prose and the original logo. See docs/sorted-hub.md for the current public/member boundary.
 
 ## Layout
 - `planet/` Planet Sorted website (planetsorted.com) — its own Next.js app, npm install and Vercel project; NOT an npm workspace of this root

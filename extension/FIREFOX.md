@@ -1,4 +1,4 @@
-# SOR7ED Links for Firefox
+# Links by SOR7ED for Firefox
 
 Live your life the SOR7ED way.
 
@@ -8,7 +8,7 @@ Build the desktop Firefox package from the repository root:
 npm run extension:package:firefox
 ```
 
-The output is `dist/SOR7ED-Links-Firefox-v0.2.9.zip`. It contains
+The output is `dist/SOR7ED-Links-Firefox-v0.2.10.zip`. It contains
 `manifest.json` at its root, the shared background module and the existing
 approved extension icons. Requires Firefox 140 or later. Firefox for Android
 is not included: the existing desktop popup flow needs separate mobile testing.
@@ -16,7 +16,7 @@ is not included: the existing desktop popup flow needs separate mobile testing.
 For a temporary local test, extract the ZIP, open `about:debugging#/runtime/this-firefox`,
 choose **Load Temporary Add-on**, and select its `manifest.json`. Temporary
 installations disappear when Firefox restarts. Pin the extension and click it
-on a normal page, or choose **Keep with SOR7ED Links** from the right-click menu.
+on a normal page, or choose **Keep with Links by SOR7ED** from the right-click menu.
 Sign into the existing SOR7ED account and connect WhatsApp when prompted.
 
 ## Mozilla publication

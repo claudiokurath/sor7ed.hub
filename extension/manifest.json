@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "SOR7ED Links \u2014 Save to WhatsApp",
-  "version": "0.2.9",
+  "name": "Links by SOR7ED",
+  "version": "0.2.10",
   "host_permissions": [
     "https://www.sor7ed.com/*"
   ],
@@ -11,7 +11,7 @@
     "48": "icons/scribble-48.png",
     "128": "icons/scribble-128.png"
   },
-  "description": "Meet Sorted Links: keep articles, videos and useful pages in WhatsApp. See it. Send it. SOR7ED.",
+  "description": "Save useful articles, videos and web pages to WhatsApp with Links by SOR7ED.",
   "permissions": [
     "activeTab",
     "scripting",
@@ -28,7 +28,7 @@
       "48": "icons/scribble-48.png",
       "128": "icons/scribble-128.png"
     },
-    "default_title": "Keep this page with SOR7ED Links"
+    "default_title": "Keep this page with Links by SOR7ED"
   },
-  "short_name": "SOR7ED Links"
+  "short_name": "Links"
 }

@@ -1,7 +1,7 @@
 # Sorted hub — 22 November 2026
 
 - `sor7ed.com` is the main hub for the company, products and central membership.
-- `/links` is the customer page for SOR7ED Links, pronounced Sorted Links. Use
+- `/links` is the customer page for Links by SOR7ED. Use
   the original white scribble, yellow `#FFBA2E` Anton LINKS, and
   “See it. Send it. SOR7ED.” The customer installation path is Chrome Web Store,
   not a developer ZIP. Its public sharing image is `/links-preview.png`.
@@ -48,7 +48,7 @@ configuration changed. The monorepo migration is a separate, later approval.
 - **Hero:** “Worry less. Live more.” eyebrow; “Practical support for brains that
   work differently.” No product names.
 - **Three entrances:** Find help → Planet SOR7ED (public reading, no account);
-  Keep something useful → `/links` (SOR7ED Links for desktop Chrome or the
+  Keep something useful → `/links` (Links by SOR7ED for desktop Chrome or the
   button on supported websites; account and connected WhatsApp required);
   Return to my resources → `/account` (saved links and supported resources
   only — no saved interactive results or progress tracking is claimed).
@@ -71,7 +71,7 @@ configuration changed. The monorepo migration is a separate, later approval.
 
 Read-only HTTP checks returned 200 for www.sor7ed.com, `/links`, `/signin`,
 `/widget.js`, api.sor7ed.com/health (`database: ok`, `redis: disabled`, the lean
-signature), www.planetsorted.com and the SOR7ED Links Chrome Web Store listing.
+signature), www.planetsorted.com and the Links by SOR7ED Chrome Web Store listing.
 These confirm **availability only**. Sign-in, WhatsApp connection, saving,
 resource requests and delivery were not exercised end to end, and nothing on
 the homepage should be read as evidence that they work.
@@ -144,7 +144,7 @@ Lead the black hero with “Make life a little easier”, the existing positioni
 
 Primary navigation uses the owner’s exact labels and order: SOR7ED WORKSHOP, SOR7ED LINK, SOR7ED ACCOUNT and SOR7ED HOME across the shared header. Quizzes are discovered on the homepage, Tools/Guides inside Workshop, and the demo inside Links. Keep About secondary rather than expanding the primary menu. The visible account shortcut is labelled SOR7ED ACCOUNT.
 
-Links now leads with the existing explainer video, enlarged in a viewport-height black hero, followed by the SOR7ED Links title and official tagline. Attempt muted inline autoplay with native controls; reduced-motion preference disables autoplay and pauses playback. Chrome installation follows the three-step explanation rather than leading the page. Links content is centered too; its separate demo remains further down.
+Links now leads with the existing explainer video, enlarged in a viewport-height black hero, followed by the Links by SOR7ED title and official tagline. Attempt muted inline autoplay with native controls; reduced-motion preference disables autoplay and pauses playback. Chrome installation follows the three-step explanation rather than leading the page. Links content is centered too; its separate demo remains further down.
 
 Above each hub navigation card, show a short centered explanation: Workshop offers free tools and plain-language everyday guides; Links keeps articles, videos and pages in WhatsApp for later. Each description stays with its matching card when stacked on phones.
 
