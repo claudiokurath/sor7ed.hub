@@ -95,16 +95,7 @@ if (isUsingLocalDiskUploads) {
 // a prior version of this returned {status:"ok"} unconditionally, which
 // would report healthy while the DB or Redis were both down. Fly/any
 // orchestrator polling this for restart decisions needs the real signal.
-let saveDiagnosticsDone = false;
 app.get("/health", async (_req, reply) => {
-  if (process.env["PERSONAL_SAVE_SCHEMA_DIAGNOSTICS"] === "1" && !saveDiagnosticsDone) {
-    saveDiagnosticsDone = true;
-    try {
-      const columns = await db.execute(sql`SELECT column_name, is_nullable, column_default FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'saved_items' ORDER BY ordinal_position`);
-      const constraints = await db.execute(sql`SELECT conname, pg_get_constraintdef(oid) AS definition FROM pg_constraint WHERE conrelid = 'public.saved_items'::regclass`);
-      app.log.info({ columns: columns.rows, constraints: constraints.rows }, "Personal save schema diagnostics");
-    } catch { app.log.warn("Personal save schema diagnostics unavailable"); }
-  }
   const checks = await Promise.allSettled([db.execute(sql`SELECT 1`), redisClient ? redisClient.ping() : Promise.resolve()]);
   const [dbCheck, redisCheck] = checks;
   const healthy = dbCheck.status === "fulfilled" && redisCheck.status === "fulfilled";
