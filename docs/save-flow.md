@@ -99,3 +99,9 @@ The setup script recreates only those three named local test databases.
 Stop other fixture tests before running it. Tests cover concurrent saves,
 quota exhaustion and rollback, owner-only status reads, exclusive CONNECT
 verification, refresh/expiry, legacy duplicate tokens and uncertain sends.
+
+## Operational save schema compatibility
+
+Personal and partner saves and explicit resends use `saveActionInsertTable` and `saveActionItemFields`. Drizzle otherwise includes every modeled column in INSERT, SELECT and RETURNING, including optional analytics columns. Production can still be on the pre-analytics schema; missing `opened_at`, `reopen_delay_ms` or `reopened_within_7d` must not prevent a save. The narrow write contract addresses the existing `saved_items` table; it creates no new table and is not part of migration generation. Account/action ownership, transaction locks, request hashes and atomic partner quotas remain authoritative.
+
+The lean integration regression removes those three columns only from its disposable test database, then checks one mock-provider message for a new save, the same receipt without an extra send on retry, and a separately confirmed resend. Unexpected database failures log SQLSTATE/constraint metadata without query text, parameters or saved content.

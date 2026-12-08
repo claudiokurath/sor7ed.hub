@@ -244,6 +244,23 @@ try {
   await sharedConsent('START');
   await eventually(async () => !(await pool.query('select whatsapp_opted_out_at from users where whatsapp_number=$1', [relayPhone])).rows[0].whatsapp_opted_out_at);
   assert.equal(outbound.length, noExtraReplies);
+  // Reproduce production's pre-analytics schema. Saving and retrying do
+  // not require the optional tracked-open columns added by migration 0009.
+  await pool.query('ALTER TABLE saved_items DROP COLUMN opened_at, DROP COLUMN reopen_delay_ms, DROP COLUMN reopened_within_7d');
+  const compatibilityDraft = { url: 'https://example.org/schema-compatibility', title: 'Older schema fixture', idempotencyKey: randomUUID() };
+  const compatibilityHeaders = { ...relayHeaders, cookie: relayCookie };
+  const beforeCompatibility = outbound.length;
+  const compatibilitySave = await api(relayBase, '/api/personal-saves', { method: 'POST', headers: compatibilityHeaders, body: JSON.stringify(compatibilityDraft) });
+  assert.equal(compatibilitySave.status, 201, 'personal save must not read optional analytics columns');
+  assert.equal(compatibilitySave.body.deliveryStatus, 'accepted');
+  const compatibilityRetry = await api(relayBase, '/api/personal-saves', { method: 'POST', headers: compatibilityHeaders, body: JSON.stringify(compatibilityDraft) });
+  assert.equal(compatibilityRetry.status, 200);assert.equal(compatibilityRetry.body.shortId, compatibilitySave.body.shortId);
+  assert.equal(outbound.length, beforeCompatibility + 1, 'retry must not send a second message');
+  await pool.query("UPDATE saved_items SET delivery_status='failed' WHERE short_id=$1", [compatibilitySave.body.shortId]);
+  const compatibilityResend = await api(relayBase, `/api/account/items/${compatibilitySave.body.shortId}/resend`, { method: 'POST', headers: compatibilityHeaders, body: JSON.stringify({ actionKey: randomUUID(), confirmed: true }) });
+  assert.equal(compatibilityResend.status, 200);assert.equal(compatibilityResend.body.deliveryStatus, 'accepted');
+  assert.equal(outbound.length, beforeCompatibility + 2);
+  console.log('PASS: save, stable retry and explicit resend on pre-analytics schema with mock transport only');
   console.log('PASS: relay production boot without Meta secrets; signed sign-in and personal save; duplicate rejection and silent shared STOP/START');
   }
 } catch (error) {
