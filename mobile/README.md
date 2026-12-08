@@ -8,9 +8,9 @@ The original local prototype is preserved under **On device**, Backups and Setti
 
 Install Node.js 22 LTS and Git, then:
 
-    git clone https://github.com/claudiokurath/sor7ed-button.git
-    cd sor7ed-button
-    git checkout mobile/local-library-prototype
+    git clone https://github.com/claudiokurath/sor7ed.hub.git
+    cd sor7ed.hub
+    git checkout main
     cd mobile
     npm ci
     npx expo start --dev-client

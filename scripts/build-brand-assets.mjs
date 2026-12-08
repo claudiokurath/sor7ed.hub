@@ -25,7 +25,7 @@ const animatedWordmark = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="h
 await save('web/public/static/sor7ed-logo-animated.svg', animatedWordmark);
 await save('planet/public/images/sor7ed-logo-animated.svg', animatedWordmark);
 await save('brand/sor7ed-icon.png', icon);
-await save('mobile/assets/images/icon.png', icon);
+await save('mobile/assets/images/icon.png', await sharp(icon).flatten({ background: '#000' }).removeAlpha().png({ compressionLevel: 9 }).toBuffer());
 await save('web/src/app/icon.png', await sharp(icon).resize(512).png().toBuffer());
 await save('web/src/app/apple-icon.png', await sharp(icon).resize(180).png().toBuffer());
 await save('planet/app/icon.png', await sharp(icon).resize(512).png().toBuffer());
