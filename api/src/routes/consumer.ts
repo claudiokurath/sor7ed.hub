@@ -1,3 +1,4 @@
+import { databaseErrorMetadata } from "../lib/database-error.js";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
 import net from "node:net";
@@ -391,7 +392,7 @@ export async function consumerRoutes(app: FastifyInstance) {
       } catch (e) {
         if (e instanceof SaveActionError)
           return reply.code(e.statusCode).send({ error: e.message });
-        app.log.error("Personal save failed");
+        app.log.error(databaseErrorMetadata(e), "Personal save failed");
         return reply.code(503).send({
           error: "Could not save this page. Retry to check the same action.",
         });
