@@ -12,6 +12,7 @@ type Item = {
   createdAt: string;
 };
 type Account = {
+  reviewMode?: boolean;
   profile: {
     displayName: string | null;
     email: string | null;
@@ -162,6 +163,7 @@ export default function AccountPage() {
   return (
     <Shell>
       <p className={s.accent}>Your SOR7ED account</p>
+      {data?.reviewMode ? <p role="status">App review account. You can test sharing, history, profile changes and deletion. No WhatsApp messages are sent. Sign in again with the supplied review credentials after testing deletion.</p> : null}
       <h1>{name ? `Welcome back, ${name}.` : "All your useful things."}</h1>
       <p>
         Your WhatsApp thread is the main home for your saves. This history is

@@ -134,7 +134,7 @@ export async function authRoutes(app: FastifyInstance) {
       .where(eq(users.id, req.userId!))
       .limit(1);
     if (!user) return reply.code(401).send({ error: "User not found" });
-    return reply.send({ ...user, requiresActiveSession: true, whatsappSessionOpen: await isWhatsAppSessionOpen(user.id) });
+    return reply.send({ ...user, ...(req.reviewMode ? { reviewMode: true } : {}), requiresActiveSession: true, whatsappSessionOpen: await isWhatsAppSessionOpen(user.id) });
   });
 
   app.post("/api/auth/signout", async (_req, reply) => {

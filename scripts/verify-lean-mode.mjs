@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createHmac, randomUUID } from 'node:crypto';
+import { createHash, createHmac, randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { createServer as createNetServer } from 'node:net';
 import { spawn } from 'node:child_process';
@@ -20,6 +20,8 @@ const processes = [];
 const outbound = [];
 const logs = [];
 let omitMessageId = false;
+const reviewUserId = randomUUID();
+const reviewPassword = 'isolated-review-fixture-password';
 const testSecret = 'isolated-test-secret-never-use-in-production';
 const mock = createServer(async (req, res) => {
   const chunks = [];
@@ -66,6 +68,8 @@ async function start(metaUrl, google = true, relay = false) {
   for (const key of Object.keys(env)) if (key.startsWith('R2_') || key === 'REDIS_URL' || key === 'OPENAI_API_KEY' || key === 'VERCEL') delete env[key];
   if (!google) { delete env.GOOGLE_CLIENT_ID; delete env.GOOGLE_CLIENT_SECRET; }
   if (relay) {
+    env.REVIEW_ACCESS_USER_ID = reviewUserId; env.REVIEW_ACCESS_USERNAME = 'app-review';
+    env.REVIEW_ACCESS_PASSWORD_HASH = createHash('sha256').update(reviewPassword).digest('hex');
     env.WHATSAPP_TRANSPORT = 'relay'; env.WHATSAPP_RELAY_SECRET = testSecret;
     env.WHATSAPP_RELAY_URL = 'https://www.planetsorted.com/api/button/whatsapp';
     delete env.META_WHATSAPP_TOKEN; delete env.META_WHATSAPP_PHONE_ID; delete env.META_APP_SECRET;
@@ -261,6 +265,36 @@ try {
   assert.equal(compatibilityResend.status, 200);assert.equal(compatibilityResend.body.deliveryStatus, 'accepted');
   assert.equal(outbound.length, beforeCompatibility + 2);
   console.log('PASS: save, stable retry and explicit resend on pre-analytics schema with mock transport only');
+  // Reusable reviewer access exercises real account storage without a phone or outbound messages.
+  const reviewCredentials = JSON.stringify({ username: 'app-review', password: reviewPassword });
+  const reviewSignIn = () => api(relayBase, '/api/review/signin', { method: 'POST', headers: relayHeaders, body: reviewCredentials });
+  const beforeReviewMessages = outbound.length;
+  assert.equal((await api(relayBase, '/api/review/signin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: reviewCredentials })).status, 403);
+  assert.equal((await api(relayBase, '/api/review/signin', { method: 'POST', headers: relayHeaders, body: JSON.stringify({ username: 'app-review', password: 'wrong' }) })).status, 401);
+  const reviewed = await reviewSignIn(); assert.equal(reviewed.status, 200); assert(reviewed.cookie.includes('HttpOnly')); assert(reviewed.cookie.includes('Secure'));
+  assert.deepEqual(reviewed.body, { ok: true, reviewMode: true });
+  const reviewHeaders = { ...relayHeaders, cookie: reviewed.cookie.split(';')[0] };
+  const reviewMe = await api(relayBase, '/api/auth/me', { headers: reviewHeaders });
+  assert.equal(reviewMe.body.reviewMode, true); assert.equal(reviewMe.body.whatsappVerified, false);
+  assert.equal((await api(relayBase, '/api/account', { headers: reviewHeaders })).body.items.length, 0);
+  assert.equal((await api(relayBase, '/api/whatsapp/connect', { method: 'POST', headers: reviewHeaders, body: '{}' })).status, 403);
+  assert.equal((await api(relayBase, '/api/partner', { headers: reviewHeaders })).status, 403);
+  const reviewDraft = { url: 'https://example.com/review', title: 'Reviewer fixture', idempotencyKey: randomUUID() };
+  const reviewSave = await api(relayBase, '/api/personal-saves', { method: 'POST', headers: reviewHeaders, body: JSON.stringify(reviewDraft) });
+  assert.equal(reviewSave.status, 201); assert.equal(reviewSave.body.deliveryStatus, 'skipped');
+  const reviewRetry = await api(relayBase, '/api/personal-saves', { method: 'POST', headers: reviewHeaders, body: JSON.stringify(reviewDraft) });
+  assert.equal(reviewRetry.body.shortId, reviewSave.body.shortId);
+  assert.equal((await api(relayBase, '/api/account', { headers: reviewHeaders })).body.items.length, 1);
+  assert.equal((await api(relayBase, `/api/account/items/${compatibilitySave.body.shortId}`, { method: 'DELETE', headers: reviewHeaders })).status, 404);
+  assert.equal((await api(relayBase, `/api/saves/status/${compatibilitySave.body.shortId}`, { headers: reviewHeaders })).status, 404);
+  assert.equal((await api(relayBase, '/api/account/profile', { method: 'POST', headers: reviewHeaders, body: JSON.stringify({ displayName: 'Review profile', paused: true }) })).status, 200);
+  assert.equal((await api(relayBase, '/api/account', { method: 'DELETE', headers: reviewHeaders })).status, 200);
+  assert.equal((await api(relayBase, '/api/account', { headers: reviewHeaders })).status, 401);
+  const reviewAgain = await reviewSignIn(); assert.equal(reviewAgain.status, 200);
+  const freshReviewHeaders = { ...relayHeaders, cookie: reviewAgain.cookie.split(';')[0] };
+  assert.equal((await api(relayBase, '/api/account', { headers: freshReviewHeaders })).body.items.length, 0);
+  assert.equal(outbound.length, beforeReviewMessages);
+  console.log('PASS: reviewer sign-in, CSRF boundary, isolation, saves/retries/profile/delete/re-login and zero outbound WhatsApp messages');
   console.log('PASS: relay production boot without Meta secrets; signed sign-in and personal save; duplicate rejection and silent shared STOP/START');
   }
 } catch (error) {

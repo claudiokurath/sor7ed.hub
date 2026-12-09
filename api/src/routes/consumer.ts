@@ -152,6 +152,7 @@ export async function consumerRoutes(app: FastifyInstance) {
         .orderBy(desc(savedItems.createdAt))
         .limit(100);
       return {
+        ...(req.reviewMode ? { reviewMode: true } : {}),
         profile: {
           ...user,
           number: user.number ? `•••• ${user.number.slice(-4)}` : null,
@@ -298,7 +299,7 @@ export async function consumerRoutes(app: FastifyInstance) {
         let status: "accepted" | "skipped" | "unknown" | "failed" = "skipped",
           reason: string | null = "not_connected",
           messageId: string | undefined;
-        if (user?.whatsappVerified && user.whatsappNumber) {
+        if (!req.reviewMode && user?.whatsappVerified && user.whatsappNumber) {
           try {
             const outcome = await sendSaveCard(
               user.id,
@@ -350,7 +351,7 @@ export async function consumerRoutes(app: FastifyInstance) {
           let status: "accepted" | "skipped" | "unknown" | "failed" = "skipped";
           let reason: string | null = "not_connected";
           let messageId: string | undefined;
-          if (action.user.whatsappVerified && action.user.whatsappNumber) {
+          if (!req.reviewMode && action.user.whatsappVerified && action.user.whatsappNumber) {
             try {
               const outcome = await sendSaveCard(
                 req.userId!,
