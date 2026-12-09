@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 };
 
 /*
- * Hub order (owner update, 6 December 2026):
- * full-screen mission and values → quizzes on white → Workshop/Links on yellow → footer.
+ * Hub order (owner update, 9 December 2026):
+ * mission and values → Workshop/Links on yellow → quizzes on white → footer.
  * Copy describes only what is live. Availability is not end-to-end delivery:
  * never imply that signing in or requesting confirms arrival in WhatsApp.
  */
@@ -40,11 +40,11 @@ export default function HomePage() {
         <main id="main">
           <section className="s7-wrap s7-hero" aria-labelledby="hero-title">
             <div className="s7-hero-copy">
-              <p className="s7-eyebrow">Live your life the SOR7ED way.</p>
               <h1 id="hero-title" className="s7-h1">
-                Make life
-                <em>a little easier.</em>
+                Live your life{" "}
+                <em>the SOR7ED way.</em>
               </h1>
+              <p className="s7-hero-tagline">Make life a little easier.</p>
               <p className="s7-lede">
                 Practical support for brains that work differently. Clear tools, useful information and less pressure in everyday life.
               </p>
@@ -58,16 +58,15 @@ export default function HomePage() {
             </div>
           </section>
 
-          <div className="s7-band--white s7-quiz-band">
-            <FeaturedQuizzes />
-          </div>
-
           <section className="s7-hub-band s7-band--yellow" aria-label="Workshop and Links">
             <div className="s7-wrap">
               <HubNavigationCards />
             </div>
           </section>
 
+          <div className="s7-band--white s7-quiz-band">
+            <FeaturedQuizzes />
+          </div>
 
         </main>
 

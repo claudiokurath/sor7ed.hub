@@ -149,3 +149,7 @@ Links now leads with the existing explainer video, enlarged in a viewport-height
 Above each hub navigation card, show a short centered explanation: Workshop offers free tools and plain-language everyday guides; Links keeps articles, videos and pages in WhatsApp for later. Each description stays with its matching card when stacked on phones.
 
 Owner update: Workshop and Links navigation cards use landscape layouts, with artwork beside centered labels, headings and supporting copy. Keep the explanations above each card. Show two wide cards on large screens and stack them at narrower widths; retain their destinations and animations. Quiz and Workshop Tools/Guides card proportions are unchanged.
+
+## 9 December 2026 — bring Workshop and Links up
+
+The homepage now follows: centered mission/values hero → black landscape Workshop and Links cards on yellow → four quizzes on white → footer. Each product entrance has a prominent Anton h2 above its short explanation and card. Card question headings remain Anton. The hero uses “Live your life the SOR7ED way.” as the actual h1, with “Make life a little easier.” below it. Cap the desktop hero's viewport-based minimum height and let phone content determine its height, avoiding large empty gaps at wide/zoomed-out sizes. Preserve card animations, destinations, quiz sizes and mobile stacking.
