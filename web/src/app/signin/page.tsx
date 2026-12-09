@@ -41,6 +41,7 @@ function useSecondsLeft(expiresAt: string | undefined): number | null {
 }
 
 export default function Signin() {
+  const [reviewHref, setReviewHref] = useState('/review');
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -55,6 +56,7 @@ export default function Signin() {
 
   // Resume a sign-in already in progress, otherwise start one straight away.
   useEffect(() => {
+    setReviewHref('/review' + location.search);
     if (started.current) return;
     started.current = true;
     try {
@@ -166,7 +168,8 @@ export default function Signin() {
           <p className={styles.small}>
             We use it when we message you. You can change it any time in your account.
           </p>
-          {error ? (
+          <p className={styles.small}><a href={reviewHref}>App review access</a></p>
+        {error ? (
             <p className={styles.error} role="alert">
               {error}
             </p>
@@ -300,6 +303,7 @@ export default function Signin() {
           </p>
         ) : null}
 
+        <p className={styles.small}><a href={reviewHref}>App review access</a></p>
         {error ? (
           <p className={styles.error} role="alert">
             {error}

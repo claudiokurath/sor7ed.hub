@@ -12,6 +12,7 @@ import { saveRoutes } from "./routes/saves.js";
 import { itemLookupRoutes } from "./routes/item-lookup.js";
 import { cardImageRoutes } from "./routes/card-images.js";
 import { planetSortedRoutes } from "./routes/planet-sorted.js";
+import { reviewRoutes } from "./routes/review.js";
 import { consumerRoutes } from "./routes/consumer.js";
 import { memberImportRoutes } from "./routes/member-import.js";
 import { partnerRoutes } from "./routes/partner.js";
@@ -116,6 +117,7 @@ await app.register(itemLookupRoutes);
 await app.register(cardImageRoutes);
 await app.register(partnerRoutes);
 await app.register(consumerRoutes);
+await app.register(reviewRoutes);
 await app.register(planetSortedRoutes);
 await app.register(memberImportRoutes);
 

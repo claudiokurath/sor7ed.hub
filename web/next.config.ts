@@ -52,7 +52,7 @@ const nextConfig: NextConfig = {
       { source: '/widget-font.css', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] },
       // The widget draws its tangle as a CSS mask, which publisher pages fetch in CORS mode.
       { source: '/static/tangle.png', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] },
-      ...['/resource','/account/:path*','/dashboard/:path*','/signin','/save/:path*','/s/:path*'].map(source=>({source,headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'}]})),
+      ...['/review','/resource','/account/:path*','/dashboard/:path*','/signin','/save/:path*','/s/:path*'].map(source=>({source,headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'}]})),
     ];
   },
   // The widget remains a public script; its save flow opens a top-level popup.
