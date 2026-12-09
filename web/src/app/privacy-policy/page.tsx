@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import "../_home/home.css";
 
 export const metadata: Metadata = {
-  title: "Button privacy policy — SOR7ED",
-  description: "How the SOR7ED Button handles account details, saved pages, WhatsApp messages and your data rights.",
+  title: "Privacy policy — SOR7ED and Links by SOR7ED",
+  description: "How SOR7ED and the Links by SOR7ED app and extension handle account details, saved pages, WhatsApp messages and your data rights.",
   alternates: { canonical: "https://www.sor7ed.com/privacy-policy" },
 };
 
@@ -14,9 +14,9 @@ export default function PrivacyPolicy() {
       <a className="s7-skip" href="#main">Skip to privacy policy</a>
       <header className="s7-nav"><div className="s7-wrap s7-nav-inner"><a className="s7-brand" href="/" aria-label="SOR7ED home"><BrandLogo /></a></div></header>
       <main className="s7-wrap s7-policy" id="main">
-        <p className="s7-eyebrow">Updated 4 November 2026</p>
-        <h1 className="s7-h1">Button privacy policy</h1>
-        <p className="s7-prose">SORTED LIMITED operates the SOR7ED Button at sor7ed.com. This notice covers the Button, its partner widget, account and browser extension. PlanetSorted is a separate content website with its own privacy notice. Account saving and WhatsApp delivery use the service described below. The homepage demonstration is a simulation that runs locally in your browser and does not send or save a message.</p>
+        <p className="s7-eyebrow">Updated 9 December 2026</p>
+        <h1 className="s7-h1">SOR7ED privacy policy</h1>
+        <p className="s7-prose">SORTED LIMITED operates the SOR7ED Button at sor7ed.com. This notice covers the Button, its partner widget, the central account, and the Links by SOR7ED browser extension and mobile app. PlanetSorted is a separate content website with its own privacy notice. Account saving and WhatsApp delivery use the service described below. The public Button demonstration is a simulation that runs locally in your browser and does not send or save a message.</p>
 
         <h2 className="s7-h2">What we collect and why</h2>
         <ul className="s7-facts">
@@ -30,6 +30,9 @@ export default function PrivacyPolicy() {
 
         <h2 className="s7-h2">Browser extension and public previews</h2>
         <p className="s7-prose">The extension reads the selected page&apos;s address, title, description and preview-image link only when you choose its toolbar or context-menu save action. This selected-page information is sent to SOR7ED to save the link to your account and request WhatsApp delivery. It does not continuously collect your browsing history or read other websites&apos; login cookies. When you are signed in and your WhatsApp conversation is active, the save action authorises sending automatically. Otherwise, you complete sign-in or reconnect WhatsApp before the same selected save resumes. Temporary capture details and short-lived approval may be held in the SOR7ED tab&apos;s session storage. The extension does not receive your SOR7ED session token. New saved messages link directly to the original website. Older SOR7ED card links are shareable: anyone with one may see its preview and choose to open the original address. They are not a private document vault. SOR7ED may fetch public preview images without your website login cookies, fit suitable images into a consistent card, and use SOR7ED artwork when an image is unavailable or unsuitable. The image host can receive a request during this processing.</p>
+
+        <h2 className="s7-h2">Links by SOR7ED mobile app</h2>
+        <p className="s7-prose">The app accepts the web links you explicitly share to it. Choosing to save a shared link to your SOR7ED account sends its address and supplied page details to our account service and requests WhatsApp delivery under the connection rules described above. The Account tab displays the same hosted account and uses its protected browser session. The separate On device library stays on your device; signing in does not silently upload it. You can remove its local links within the app. App review access uses an isolated test account: its history is stored in the same account service, but WhatsApp delivery is disabled and shown as not sent.</p>
 
         <h2 className="s7-h2">Providers and sharing</h2>
         <p className="s7-prose">Meta's WhatsApp Cloud API processes the recipient number and message content to connect your thread and deliver requested messages. Your use of WhatsApp is also subject to Meta's own terms and privacy notices. Vercel hosts the web service and Neon provides the Button's Postgres database. Google processes sign-in where that option is enabled. The widget and marketing page use fonts hosted by SOR7ED; loading the widget does not request a font from Google. To limit false open counts, the service uses a keyed digest of the visitor network address to count at most one continuation of a saved link per address per day. These counts are estimates, not verified unique people.</p>
@@ -45,8 +48,9 @@ export default function PrivacyPolicy() {
         <p className="s7-prose">Account and saved-item records are kept while needed to provide your account and history. Verification records expire according to their purpose; security, opt-out and legally required records may need to be retained separately. We limit access and use protected server-side credentials and session cookies. No online service can guarantee absolute security. Removing an item or account from SOR7ED does not remove messages already delivered to WhatsApp or copies held by recipients.</p>
 
         <h2 className="s7-h2">Your choices and rights</h2>
+        <p className="s7-prose"><a href="/delete-account">Delete your account or individual saved links: step-by-step instructions</a>. These public instructions explain the account controls, the active data removed, and copies that remain in WhatsApp or on your device.</p>
         <p className="s7-prose">Your account controls let you remove saved history, edit supported profile details, pause messages and request account deletion. You can also request access, correction, erasure, restriction or portability of your personal data, object to processing based on legitimate interests and withdraw consent where it applies. We may need to verify your identity before acting. Contact SORTED LIMITED through the <a href="https://www.planetsorted.com/contact">contact page</a>, stating that your request concerns the Button. You can complain to the UK's <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
-        <p className="s7-prose">We use essential session cookies to maintain sign-in. The demo does not require an account. This service is intended for adults. Changes to this notice will be published here with an updated date.</p>
+        <p className="s7-prose">We use essential session cookies to maintain sign-in. The public Button demo does not require an account. This service is intended for adults. Changes to this notice will be published here with an updated date.</p>
         <p className="s7-prose"><a href="/">← Back to SOR7ED</a></p>
       </main>
     </div>
