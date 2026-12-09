@@ -7,6 +7,19 @@ import "../_home/home.css";
 export const metadata: Metadata = {
   title: "SOR7ED Workshop — practical tools and guides",
   description: "Practical tools and guides for brains that work differently. Explore at your own pace.",
+  openGraph: {
+    type: "website",
+    url: "https://www.sor7ed.com/workshop",
+    siteName: "SOR7ED",
+    title: "SOR7ED Workshop — tools and guides",
+    description: "Free tools and plain-language guides to make everyday life a little easier. Explore at your own pace.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SOR7ED Workshop — tools and guides",
+    description: "Free tools and plain-language guides to make everyday life a little easier. Explore at your own pace.",
+    images: ["/workshop/opengraph-image"],
+  },
   alternates: { canonical: "https://www.sor7ed.com/workshop" },
 };
 
