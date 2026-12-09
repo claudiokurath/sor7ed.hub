@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   siteName: "SOR7ED",
   title: "SOR7ED — Live your life the SOR7ED way.",
   description: "Find help. Keep something useful. Return to your saved resources.",
-  images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SOR7ED — your links, tools and member hub." }],
+  images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SOR7ED — Live your life the SOR7ED way." }],
  },
  twitter: {
   card: "summary_large_image",

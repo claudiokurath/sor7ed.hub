@@ -23,7 +23,8 @@ const nextConfig: NextConfig = {
     '/links-preview.png': ['./public/static/sor7ed-icon.png', './public/static/sor7ed-logo-white.png', './public/fonts/Anton-Regular.ttf'],
     '/whatsapp-card-v2.png': ['./public/static/sor7ed-logo-white.png'],
     '/whatsapp-thumbnail-v3.png': ['./public/static/sor7ed-icon.png'],
-    '/opengraph-image': ['./public/static/sor7ed-logo-white.png'],
+    '/opengraph-image': ['./public/static/sor7ed-logo-white.png', './public/fonts/Anton-Regular.ttf', './public/fonts/Jost-Latin.ttf'],
+    '/workshop/opengraph-image': ['./public/static/sor7ed-logo-white.png', './public/fonts/Anton-Regular.ttf', './public/fonts/Jost-Latin.ttf'],
   },
   async redirects() {
     return ["sor7ed.com", "www.sor7ed.com"].flatMap((host) =>
