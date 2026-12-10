@@ -12,6 +12,7 @@ vi.mock("./client.js", () => ({ db: new Proxy({}, { get(_target, property) {
 } }) }));
 import { acceptPartnerInvite, removePartnerMember, getPartnerAnalytics, createPartnerForUser } from "./queries.js";
 import { partnerReturnUrl, reportPartnerReturn, partnerReturnMetrics, prunePartnerReturns } from './partner-returns.js';
+import { WhatsAppSendError } from './whatsapp/client.js';
 import { processWebhookEvent } from './webhook-inbox.js';
 const raw = process.env["SOR7ED_PARTNER_TEST_DATABASE_URL"];
 if (raw) {
@@ -91,10 +92,18 @@ describe.skipIf(!raw)("partner access and analytics with real PostgreSQL", () =>
     expect(calls).toBe(1);
     row=(await pool!.query('SELECT * FROM webhook_inbox')).rows[0];expect(row.attempts).toBe(2);expect(row.payload).toBeNull();expect(row.status).toBe('processed');
   });
+  it("does not retry a reply whose provider acceptance is uncertain", async () => {
+    let calls=0;
+    expect(await processWebhookEvent('wamid.uncertain',{text:'STOP'},async()=>{calls++;throw new WhatsAppSendError('Unconfirmed','unknown');})).toEqual({duplicate:false,replyUnconfirmed:true});
+    expect(await processWebhookEvent('wamid.uncertain',{text:'STOP'},async()=>{calls++;})).toEqual({duplicate:true});
+    expect(calls).toBe(1);
+    expect((await pool!.query('SELECT status,payload FROM webhook_inbox')).rows[0]).toEqual({status:'reply_unconfirmed',payload:null});
+  });
   it("serializes simultaneous Meta deliveries across database connections", async () => {
     let calls=0;
-    const results=await Promise.allSettled(Array.from({length:8},()=>processWebhookEvent('wamid.concurrent',{text:'Hello'},async()=>{
-      calls++;await new Promise(resolve=>setTimeout(resolve,80));
+    const results=await Promise.allSettled(Array.from({length:20},()=>processWebhookEvent('wamid.concurrent',{text:'Hello'},async()=>{
+      calls++;await pool!.query('UPDATE users SET display_name=$1 WHERE id=$2',['Inbound handler',owner]);
+      await new Promise(resolve=>setTimeout(resolve,80));
     })));
     expect(calls).toBe(1);expect(results.some(r=>r.status==='fulfilled')).toBe(true);
     expect((await pool!.query('SELECT status,attempts FROM webhook_inbox')).rows[0]).toMatchObject({status:'processed',attempts:1});

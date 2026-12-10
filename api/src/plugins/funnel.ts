@@ -163,9 +163,9 @@ export default fp(async (app) => {
       !timingSafeEqual(Buffer.from(actual), Buffer.from(expected))
     )
       return reply.code(401).send({ error: "Not authorised." });
-    await pruneFunnelEvents();
     await pruneWebhookInbox();
     await prunePartnerReturns();
+    await pruneFunnelEvents();
     return { ok: true };
   });
   app.addHook("onSend", async (req, reply, payload) => {

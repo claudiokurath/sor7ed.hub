@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
-import { eq, lt, sql } from 'drizzle-orm';
+import { eq, lt, sql, and, isNotNull } from 'drizzle-orm';
 import { db } from './client.js';
 import { webhookInbox } from './schema.js';
+import { WhatsAppSendError } from './whatsapp/client.js';
 import { withInboundReplyIdentity } from './whatsapp/inbound-context.js';
 
 function canonical(value: unknown): unknown {
@@ -19,16 +20,25 @@ export class WebhookConflictError extends Error {}
 export async function processWebhookEvent(providerId: string, payload: unknown, process: () => Promise<void>): Promise<{ duplicate: boolean }> {
   const eventKey = createHash('sha256').update(`whatsapp:${providerId}`).digest('hex');
   const payloadHash = createHash('sha256').update(JSON.stringify(canonical(payload))).digest('hex');
-  await db.insert(webhookInbox).values({ eventKey, payloadHash, payload }).onConflictDoNothing();
+  // Probe without a lock first. Duplicates must not occupy pool connections
+  // waiting on INSERT conflict checks while the active handler needs the pool.
+  const [known] = await db.select({ key: webhookInbox.eventKey }).from(webhookInbox).where(eq(webhookInbox.eventKey, eventKey)).limit(1);
+  if (!known) await db.insert(webhookInbox).values({ eventKey, payloadHash, payload }).onConflictDoNothing();
   try {
     const result = await db.transaction(async tx => {
       const [event] = await tx.select().from(webhookInbox).where(eq(webhookInbox.eventKey, eventKey)).for('update', { noWait: true });
       if (!event || event.payloadHash !== payloadHash) throw new WebhookConflictError('Webhook identity mismatch');
-      if (event.status === 'processed') return { duplicate: true };
+      if (event.status === 'processed' || event.status === 'reply_unconfirmed') return { duplicate: true };
       await tx.update(webhookInbox).set({ attempts: sql`${webhookInbox.attempts} + 1`, lastAttemptAt: new Date() }).where(eq(webhookInbox.eventKey, eventKey));
       try {
         await withInboundReplyIdentity(providerId, process);
-      } catch {
+      } catch (error) {
+        if (error instanceof WhatsAppSendError && error.outcome === 'unknown') {
+          // Primary command/consent writes have completed before the reply.
+          // Never automatically repeat a send that Meta may have accepted.
+          await tx.update(webhookInbox).set({ status: 'reply_unconfirmed', processedAt: new Date(), payload: null }).where(eq(webhookInbox.eventKey, eventKey));
+          return { duplicate: false, replyUnconfirmed: true };
+        }
         // Commit the failed attempt rather than rolling away its retry record.
         // Keep content out of logs and retain pending payload for investigation.
         await tx.update(webhookInbox).set({ status: 'failed' }).where(eq(webhookInbox.eventKey, eventKey));
@@ -51,6 +61,6 @@ export async function processWebhookEvent(providerId: string, payload: unknown, 
 /** Keep deduplication beyond Meta's retry window, but minimise retained text.
  * Runs under the existing authenticated daily retention job. */
 export async function pruneWebhookInbox() {
-  await db.update(webhookInbox).set({ payload: null }).where(lt(webhookInbox.createdAt, new Date(Date.now() - 24 * 60 * 60_000)));
+  await db.update(webhookInbox).set({ payload: null }).where(and(lt(webhookInbox.createdAt, new Date(Date.now() - 24 * 60 * 60_000)), isNotNull(webhookInbox.payload)));
   await db.delete(webhookInbox).where(lt(webhookInbox.createdAt, new Date(Date.now() - 8 * 24 * 60 * 60_000)));
 }

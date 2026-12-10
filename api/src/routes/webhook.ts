@@ -126,6 +126,7 @@ export async function webhookRoutes(app: FastifyInstance) {
             ? { ...message, text: { body: normalized.slice(7) } } : message);
         }
       });
+      if ('replyUnconfirmed' in result) app.log.warn('Inbound command persisted; reply send is unconfirmed');
       return reply.send({ accepted: true, ...result });
     } catch {
       app.log.error('Button relay event not acknowledged; retry required');
@@ -162,7 +163,8 @@ export async function webhookRoutes(app: FastifyInstance) {
             if (typeof message.id !== 'string' || !message.id || message.id.length > 512 ||
                 !/^\d{7,15}$/.test(message.from) || typeof message.text?.body !== 'string' || message.text.body.length > 4096)
               return reply.code(400).send({ error: 'Invalid inbound message' });
-            await processWebhookEvent(message.id, message, () => handleInboundMessage(app, message));
+            const result = await processWebhookEvent(message.id, message, () => handleInboundMessage(app, message));
+            if ('replyUnconfirmed' in result) app.log.warn('Inbound command persisted; reply send is unconfirmed');
           }
         }
       }
