@@ -47,7 +47,7 @@ const nextConfig: NextConfig = {
   // Keep messaging on the existing credentialed WhatsApp gateway.
   async rewrites() {
     return {
-      beforeFiles: process.env.VERCEL_ENV === "production" ? [
+      beforeFiles: process.env.VERCEL_ENV === "production" && process.env.SOR7ED_WHATSAPP_GATEWAY !== "1" ? [
         { source: "/api/whatsapp/webhook", destination: "https://planetsorted.vercel.app/api/whatsapp/webhook" },
         { source: "/api/button/whatsapp", destination: "https://planetsorted.vercel.app/api/button/whatsapp" },
       ] : [],
