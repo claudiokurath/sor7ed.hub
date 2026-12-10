@@ -13,6 +13,7 @@ import { router } from 'expo-router';
 import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollViewCompat';
 import { screenStyles } from '@/components/Screen';
 import { useLibrary } from '@/context/LibraryContext';
+import { webAddress } from '@/lib/library-store';
 import { useColors } from '@/hooks/useColors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Platform } from 'react-native';
@@ -25,10 +26,12 @@ export default function AddLinkScreen() {
   const [title, setTitle] = useState('');
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
   const topInset = Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top;
   const bottomInset = Platform.OS === 'web' ? 34 : insets.bottom;
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    if (busy) return;
     setError('');
     const trimmedUrl = url.trim();
     if (!trimmedUrl) {
@@ -36,26 +39,19 @@ export default function AddLinkScreen() {
       return;
     }
     let parsed: URL;
-    try {
-      parsed = new URL(
-        /^https?:\/\//i.test(trimmedUrl) ? trimmedUrl : `https://${trimmedUrl}`,
-      );
-    } catch {
-      setError('Enter a valid website address.');
-      return;
-    }
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-      setError('Only web links can be saved.');
-      return;
-    }
+    try { parsed = webAddress(trimmedUrl); }
+    catch { setError('Enter a valid website address.'); return; }
     const normalizedUrl = parsed.toString();
-    addLink({
+    setBusy(true);
+    const saved = await addLink({
       url: normalizedUrl,
       title: title.trim() || parsed.hostname.replace(/^www\./, ''),
       note: note.trim(),
     });
+    setBusy(false);
+    if (!saved) { setError('This link was not saved. Please try again.'); return; }
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    router.replace('/(tabs)');
+    router.replace('/(tabs)/local');
   };
 
   return (
@@ -179,7 +175,7 @@ export default function AddLinkScreen() {
           accessibilityRole="button"
           testID="save-link-submit"
           onPress={handleSave}
-          disabled={!isLoaded}
+          disabled={!isLoaded || busy}
           style={({ pressed }) => [
             styles.saveButton,
              { backgroundColor: colors.primary, borderColor: colors.primary },

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ACCOUNT_URL } from '@/lib/account-navigation';
 
 // The website prevents framing. Use its real first-party account, not an iframe
@@ -11,7 +11,7 @@ export default function AccountScreen(_props: { shareCapture?: import('@/lib/sha
     <Text style={styles.body}>Your links, WhatsApp connection and account settings, together in one place.</Text>
     <Pressable accessibilityRole="link" style={styles.button} onPress={() => {
       setError('');
-      void Linking.openURL(ACCOUNT_URL).catch(() => setError('Could not open your account. Please try again.'));
+      try { window.location.assign(ACCOUNT_URL); } catch { setError('Could not open your account. Please try again.'); }
     }}><Text style={styles.buttonText}>OPEN MY ACCOUNT</Text></Pressable>
     <Text style={styles.body}>Sign in with WhatsApp. Your existing saves are already there.</Text>
     {error ? <Text accessibilityRole="alert" style={styles.body}>{error}</Text> : null}

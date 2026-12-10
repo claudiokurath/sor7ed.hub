@@ -54,7 +54,7 @@ export default function LinkDetailScreen() {
       <Screen>
         <Pressable
           accessibilityRole="button"
-          onPress={() => router.replace('/(tabs)')}
+          onPress={() => router.replace('/(tabs)/local')}
           style={({ pressed }) => [
             styles.backButton,
             { backgroundColor: colors.background, borderColor: colors.input },
@@ -76,9 +76,9 @@ export default function LinkDetailScreen() {
     );
   }
 
-  const saveEdits = () => {
+  const saveEdits = async () => {
     const safeTitle = title.trim() || domainFromUrl(item.url);
-    updateLink({ ...item, title: safeTitle, note: note.trim() });
+    if (!await updateLink({ ...item, title: safeTitle, note: note.trim() })) { setFeedback("Changes were not saved. Please try again."); return; }
     setFeedback('Changes saved');
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   };
@@ -92,10 +92,10 @@ export default function LinkDetailScreen() {
     }
   };
 
-  const deleteItem = () => {
-    removeLink(item.id);
+  const deleteItem = async () => {
+    if (!await removeLink(item.id)) { setFeedback("This link was not deleted. Please try again."); return; }
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
-    router.replace('/(tabs)');
+    router.replace('/(tabs)/local');
   };
 
   const isEdited = title.trim() !== item.title || note.trim() !== item.note;

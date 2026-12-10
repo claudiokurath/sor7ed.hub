@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Links by SOR7ED",
-  "version": "0.2.10",
+  "version": "0.2.11",
   "host_permissions": [
     "https://www.sor7ed.com/*"
   ],

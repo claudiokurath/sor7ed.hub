@@ -66,5 +66,9 @@ export async function POST(
       /* Opening a saved resource must not depend on analytics. */
     }
   }
-  return NextResponse.redirect(item.url, 303);
+  const target = JSON.stringify(item.url).replace(/</g, "\\u003c");
+  const href = item.url.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return new NextResponse(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Opening your saved link</title></head><body><p>Opening your saved link…</p><a rel="noreferrer" href="${href}">Continue to your saved website</a><script>window.location.replace(${target})</script></body></html>`, {
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" },
+  });
 }

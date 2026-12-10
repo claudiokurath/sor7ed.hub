@@ -194,6 +194,7 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
 
   // ── Journal State ──
   const [journal, setJournal] = useState<JournalEntry[]>([])
+  const [historyError, setHistoryError] = useState<string | null>(null)
   const [journalLoading, setJournalLoading] = useState(false)
 
   useEffect(() => {
@@ -207,30 +208,35 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
   const fetchJournal = useCallback(async () => {
     if (!userId) return
     setJournalLoading(true)
-    const { data } = await supabase
+    setHistoryError(null)
+    try {
+    const { data, error } = await supabase
       .from('tool_runs')
       .select('id, created_at, output_text')
       .eq('tool_slug', 'decision-paralysis-solver')
       .order('created_at', { ascending: false })
       .limit(30)
+    if (error) throw error
     setJournal((data as JournalEntry[]) ?? [])
-    setJournalLoading(false)
+    } catch { setHistoryError('Could not load your saved history. Your existing entries are unchanged. Please try Refresh.') }
+    finally { setJournalLoading(false) }
   }, [supabase, userId])
 
   useEffect(() => {
     if (!userId) return
     let ignore = false
-    supabase
+    Promise.resolve(supabase
       .from('tool_runs')
       .select('id, created_at, output_text')
       .eq('tool_slug', 'decision-paralysis-solver')
       .order('created_at', { ascending: false })
-      .limit(30)
-      .then(({ data }) => {
+      .limit(30))
+      .then(({ data, error }) => {
         if (!ignore) {
-          setJournal((data as JournalEntry[]) ?? [])
+          if (error) setHistoryError('Could not load your saved history. Please try Refresh.')
+          else setJournal((data as JournalEntry[]) ?? [])
         }
-      })
+      }).catch(() => { if (!ignore) setHistoryError('Could not load your saved history. Please try Refresh.') })
     return () => {
       ignore = true
     }
@@ -817,9 +823,11 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                 <button onClick={fetchJournal} className="text-xs text-slate-500 hover:text-white transition">↻ Refresh</button>
               </div>
 
+              {historyError && <p role="alert" className="text-sm text-[#FFBA2E]">{historyError}</p>}
+              {saveError && <p role="alert" className="text-sm text-[#FFBA2E]">{saveError}</p>}
               {journalLoading ? (
                 <p className="text-sm text-slate-500">Loading…</p>
-              ) : journal.length === 0 ? (
+              ) : historyError && journal.length === 0 ? (<p className="text-sm text-slate-400">Saved history is temporarily unavailable.</p>) : journal.length === 0 ? (
                 <p className="glass rounded-none p-6 text-sm text-slate-500">No decisions saved yet — calculate an assessment and tap &quot;Save to Journal&quot;.</p>
               ) : (
                 <div className="space-y-3">

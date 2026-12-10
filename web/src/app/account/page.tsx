@@ -41,6 +41,7 @@ export default function AccountPage() {
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false);
   async function load() {
+    setError("");
     try {
       const d = await request<Account>("/api/account");
       setData(d);
@@ -176,7 +177,7 @@ export default function AccountPage() {
       ) : null}
       {notice ? <p role="status">{notice}</p> : null}
       {!data ? (
-        <p>Loading your account…</p>
+        error ? <button onClick={() => void load()}>Retry loading account</button> : <p>Loading your account…</p>
       ) : (
         <>
           <section className={s.panel}>

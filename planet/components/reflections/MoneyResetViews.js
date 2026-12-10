@@ -1487,16 +1487,20 @@ function RulesList({ rules, isPaid, onUpgrade }) {
 function ScriptsPack({ scripts, isPaid, onUpgrade }) {
   const [openIdx, setOpenIdx] = React.useState(0);
   const [copied, setCopied] = React.useState(null);
+  const [copyError, setCopyError] = React.useState('');
 
-  const copy = (idx) => {
-    navigator.clipboard.writeText(scripts[idx].body).then(() => {
+  const copy = async (idx) => {
+    setCopyError('');
+    try {
+      await navigator.clipboard.writeText(scripts[idx].body);
       setCopied(idx);
       setTimeout(() => setCopied(null), 2000);
-    });
+    } catch { setCopyError('Could not copy. Select the script text and copy it manually.'); }
   };
 
   const content = (
     <div>
+      {copyError && <p role="alert">{copyError}</p>}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
         {scripts.map((s, i) => (
           <button key={i} onClick={() => setOpenIdx(i)} style={{

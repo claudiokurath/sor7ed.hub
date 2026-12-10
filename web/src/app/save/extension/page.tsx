@@ -113,6 +113,7 @@ export default function ExtensionSave() {
 
   async function check() {
     if (!receipt) return;
+    setError('');
     setBusy(true);
     try { setReceipt(await request<Receipt>(`/api/saves/status/${receipt.shortId}`)); }
     catch (e) { setError((e as Error).message); }
