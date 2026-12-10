@@ -1,0 +1,13 @@
+# HubSpot CRM handoff — 10 December 2026
+
+Owner decision: use HubSpot for SOR7ED contact/member CRM. The existing central member database remains authoritative for authentication, saved links, verification and WhatsApp opt-outs. Notion remains the public tools/guides CMS. No second identity database, automatic account matching/merging, or bidirectional consent update is introduced.
+
+The HubSpot connector is available, Contacts/Companies have read/write access, and the portal's initial goal is organizing/tracking contacts. No team invitation, email, campaign, prospecting automation or paid upgrade was initiated.
+
+Initial read-only reconciliation covered all 22 existing HubSpot contacts and all 14 current Notion CRM rows, with complete pagination. Eleven active rows have canonical SOR7ED account links: seven match an existing HubSpot email uniquely; four are new phone-only candidates. Three other source rows are held for review. Existing HubSpot records without a current source match are preserved. This is preparation from the existing CRM projection, not a fresh export of every central account.
+
+Proposed non-sensitive operational fields: SOR7ED member status (Active/Closed), WhatsApp connection (Verified/Unverified), WhatsApp messages (Paused/Not paused), member since (date/time), and data source (SOR7ED account). Names/email/phone use built-in contact properties. Exact property creation is awaiting the owner's schema confirmation required by the HubSpot tool. No custom field, contact or association has yet been changed by this setup.
+
+Private session artifacts provide a linked review of every existing HubSpot contact, separate CSVs for seven update candidates and four new-contact candidates, and the held-source list. Customer rows, email addresses, phone numbers, UUIDs and credentials are not committed to the repository. Existing-contact proposals use HubSpot Record ID and preserve existing names, email and phone. New-contact proposals preserve the supplied display name verbatim rather than guessing/splitting it. Review those candidates before any import. Use a non-marketing import; service status is not marketing permission.
+
+After the schema and import are approved and verified, continuous server-side syncing requires a separately configured, narrowly scoped HubSpot integration credential and durable canonical-account-to-HubSpot-ID mapping. The chat connector does not automatically configure a backend runtime token. Preserve deletion/tombstone and opt-out behavior; exclude synthetic app review accounts. Do not disable the current CRM projection until the replacement is verified. Public content sync remains independent.

@@ -1,11 +1,13 @@
-# Agent notes — SORTED
+# Agent notes — SOR7ED
 
 ## Product boundary
-Owner decision, 28 November 2026: keep the button's existing member database as the account authority. Move legacy website member records into it; Planet Sorted remains a separate public project with no signup. One SOR7ED account includes the button, extension and app. Notion is its CRM projection. Do not migrate the button database to Supabase. See `docs/member-database-consolidation.md` for transfer and verification.
-Sorted's main hub is sor7ed.com: central member account, Button and SOR7ED Links extension. PlanetSorted remains a separate public tools/guidebooks website, with no separate member sign-in.
+Owner decision, 28 November 2026: keep the button's existing member database as the account authority. Move legacy website member records into it; Planet Sorted remains a separate public project with no signup. One SOR7ED account includes the button, extension and app. The existing Notion CRM projection remains in place until the HubSpot handoff is verified. Do not migrate the button database to Supabase. See `docs/member-database-consolidation.md` for transfer and verification.
+SOR7ED's main hub is sor7ed.com: central member account, Button and SOR7ED Links extension. PlanetSorted remains a separate public tools/guidebooks website, with no separate member sign-in.
 Owner decision, 4 December 2026: one repository. Planet Sorted's code now lives in `planet/` (imported with full history). Deployments, domains, databases and auth stay separate. `planet/AGENTS.md` holds Planet Sorted's own rules and applies to everything under `planet/`. See `docs/monorepo.md`.
 
 Owner decision, 6 December 2026: SOR7ED.com is the main entrance. The Planet homepage redirects to it, while existing public content routes continue working. Quiz previews appear only on the hub homepage at `#quizzes`; tools and guidebooks have their own links.
+
+Owner decision, 10 December 2026: HubSpot is the chosen member/contact CRM. The central SOR7ED database remains the authority for identity, saved history and WhatsApp consent. Notion continues supplying public tools/guides content. Prepare and verify the HubSpot contact mapping/import before changing the existing CRM synchronization; no automatic HubSpot sync is configured yet. CRM edits must not authenticate a person, merge accounts or silently change WhatsApp consent. See `docs/hubspot-crm-setup.md`.
 
 ## Brand
 Use **SOR7ED** in visible product names, controls, taglines and brand references. Display headings in capitals using Anton. Use black backgrounds, #141414 charcoal panels, white/light-grey text and #FFBA2E yellow accents. Leave ordinary uses of “sorted” in prose and registered legal names unchanged. Technical identifiers (repo name, package scopes, cookie names, domain `sor7ed.com`, Meta template names) remain unchanged.
