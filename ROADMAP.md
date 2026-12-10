@@ -5,7 +5,9 @@ Prioritized next work for the SOR7ED Save-to-WhatsApp product . Lean mode is the
 ## Now (high value, low risk)
 
 - **Widget observability & UX** — clearer delivery statuses, data-status attributes, better timeout/failed messaging, and live-region announcements (in progress on this branch).
-- **Audit fixes prepared, pending production migration** — durable inbound receipts and synchronous gateway forwarding, retryable STOP handling, duplicate suppression, single-partner membership enforcement and optional publisher return references. See `docs/webhook-reliability-2026-12-10.md` and `docs/optional-partner-returns.md`. Existing production behavior must not be described as fixed until the migrations and both API/gateway deployments are verified.
+- **Release validation** — the 10 December audit fixes are deployed: durable inbound receipts, synchronous gateway forwarding, retryable STOP handling, duplicate suppression, one-partner membership enforcement and default-off publisher return references. Remaining manual checks are actual WhatsApp delivery and physical-device/browser UI flows. See `docs/webhook-reliability-2026-12-10.md`.
+- **HubSpot CRM handoff** — contact schema and import preparation are under way; retain the current account authority and CRM synchronization until the handoff is verified. See `docs/hubspot-crm-setup.md`.
+- **Branch protection** — require the Save flow check through a repository administrator. The connected integration returns GitHub 403 for branch-protection administration.
 
 - **Extension store readiness** — finish Chrome Web Store listing, privacy-policy alignment, and the real-device verification checklist already noted in the docs.
 - **Brand consistency** — follow `AGENTS.md`: SOR7ED for the company and Links by SOR7ED for the extension and mobile app. Technical identifiers, domains and Meta template names remain unchanged.

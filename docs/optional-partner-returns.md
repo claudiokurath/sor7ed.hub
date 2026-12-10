@@ -14,6 +14,6 @@ Publishers must disclose measurement and obtain consent where required. Enabling
 
 ## Deployment and validation
 
-Apply `0011_webhook_inbox_partner_members.sql` and `0012_optional_partner_returns.sql` before deploying this API/web source. The latter adds one default-false publisher column and the reference table. Existing publishers are not opted in automatically. Use the transactional release process in `webhook-reliability-2026-12-10.md`; production credential access is currently blocked pending explicit approval.
+Apply `0011_webhook_inbox_partner_members.sql` and `0012_optional_partner_returns.sql` before deploying this API/web source. The latter adds one default-false publisher column and the reference table. Existing publishers are not opted in automatically. Use the transactional release process in `webhook-reliability-2026-12-10.md`; the owner approved and completed the production release on 10 December 2026, with existing publishers left opted out.
 
 Tests cover default-off and personal-save exclusion; preservation of query bytes/fragment; publisher/domain binding; one reference and one return under concurrency; malformed, expired, disabled, cross-origin, wrong-page and wrong-key reports; retention; and widget passive/synthetic/hidden-event and privacy-preference suppression. No real WhatsApp message or customer reference is created by these tests.
