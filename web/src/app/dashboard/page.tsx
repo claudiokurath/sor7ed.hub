@@ -75,7 +75,7 @@ export default async function DashboardPage() {
   if (!partnerResult.ok) redirect("/dashboard/setup");
   const partner = partnerResult.data;
 
-  const analyticsResult = await serverFetch<Analytics>("/api/partner/analytics");
+  const analyticsResult = await serverFetch<Analytics>("/api/partner/analytics").catch(() => ({ ok: false as const }));
   const analytics = analyticsResult.ok ? analyticsResult.data : null;
 
   const membersResult = await serverFetch<{ members: Member[]; invites: Invite[] }>("/api/partner/members");
@@ -116,9 +116,9 @@ export default async function DashboardPage() {
       )}
 
       <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 32 }}>
-        <StatCard label="Total saves" value={analytics?.totalSaves ?? 0} />
-        <StatCard label="Saves today" value={analytics?.savesToday ?? 0} />
-        <StatCard label="Unique savers" value={analytics?.uniqueSavers ?? 0} />
+        <StatCard label="Total saves" value={analytics?.totalSaves ?? "Unavailable"} />
+        <StatCard label="Saves today" value={analytics?.savesToday ?? "Unavailable"} />
+        <StatCard label="Unique savers" value={analytics?.uniqueSavers ?? "Unavailable"} />
         <StatCard label="Monthly usage" value={`${partner.savesThisMonth} / ${partner.monthlySaveLimit}`} />
       </div>
 

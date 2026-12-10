@@ -55,7 +55,9 @@ export function TeamPanel({
       const body = (await res.json().catch(() => ({}))) as { inviteUrl?: string; error?: string };
       if (!res.ok) throw new Error(body.error ?? `HTTP ${res.status}`);
       setInviteUrl(body.inviteUrl ?? "");
-      setInvites((prev) => [{ id: crypto.randomUUID(), email: email.trim(), createdAt: new Date().toISOString() }, ...prev]);
+      const team = await fetch(`${API_BASE}/api/partner/members`, { credentials: "include", signal: AbortSignal.timeout(15000) });
+      if (!team.ok) throw new Error("Invite created. Reload this page to refresh the pending invites.");
+      setInvites((await team.json()).invites);
       setEmail("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create invite");
@@ -65,30 +67,34 @@ export function TeamPanel({
   }
 
   async function copyInvite() {
-    await navigator.clipboard.writeText(inviteUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    setError("");
+    try {
+      await navigator.clipboard.writeText(inviteUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch { setError("Could not copy. Select the invite link and copy it manually."); }
   }
 
-  async function revokeInvite(id: string) {
-    setInvites((prev) => prev.filter((i) => i.id !== id));
-    await fetch(`${API_BASE}/api/partner/invites/${id}`, { method: "DELETE", credentials: "include" }).catch(() => {});
+  async function removeAccess(kind: "invites" | "members", id: string) {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      const res = await fetch(`${API_BASE}/api/partner/${kind}/${id}`, { method: "DELETE", credentials: "include", signal: AbortSignal.timeout(15000) });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.error ?? "Could not remove access. Please try again.");
+      }
+      if (kind === "invites") setInvites(prev => prev.filter(i => i.id !== id));
+      else setMembers(prev => prev.filter(m => m.id !== id));
+    } catch (err) { setError(err instanceof Error ? err.message : "Could not remove access. Please try again."); }
+    finally { setBusy(false); }
   }
 
+  async function revokeInvite(id: string) { await removeAccess("invites", id); }
   async function removeMember(id: string) {
-    if (members.length <= 1) {
-      setError("Can't remove the last admin on this account.");
-      return;
-    }
-    if (!confirm("Remove this teammate's dashboard access?")) return;
-    const prev = members;
-    setMembers((m) => m.filter((x) => x.id !== id));
-    const res = await fetch(`${API_BASE}/api/partner/members/${id}`, { method: "DELETE", credentials: "include" });
-    if (!res.ok) {
-      setMembers(prev);
-      const body = (await res.json().catch(() => ({}))) as { error?: string };
-      setError(body.error ?? "Failed to remove member");
-    }
+    if (members.length <= 1) { setError("Can't remove the last admin on this account."); return; }
+    if (confirm("Remove this teammate's dashboard access?")) await removeAccess("members", id);
   }
 
   return (
@@ -114,7 +120,7 @@ export function TeamPanel({
             </span>
             {m.userId !== currentUserId && (
               <button
-                onClick={() => void removeMember(m.id)}
+                disabled={busy} onClick={() => void removeMember(m.id)}
                 style={{ background: "none", border: "none", color: "#c00", cursor: "pointer", fontSize: 13 }}
               >
                 Remove
@@ -145,7 +151,7 @@ export function TeamPanel({
               >
                 <span>{i.email}</span>
                 <button
-                  onClick={() => void revokeInvite(i.id)}
+                  disabled={busy} onClick={() => void revokeInvite(i.id)}
                   style={{ background: "none", border: "none", color: "#c00", cursor: "pointer", fontSize: 13 }}
                 >
                   Revoke

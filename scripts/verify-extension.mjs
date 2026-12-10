@@ -74,10 +74,11 @@ for (const namespace of ["chrome", "browser"]) {
 const opened = [];
 let toolbar, menu, updated;
 const closed = [];
+const badges = [];
 const chrome = {
   action: {
     onClicked: { addListener: (fn) => (toolbar = fn) },
-    setBadgeText: async () => {},
+    setBadgeText: async ({ text }) => { badges.push(text); },
   },
   contextMenus: {
     onClicked: { addListener: (fn) => (menu = fn) },
@@ -128,6 +129,12 @@ assert.equal(
 toolbar({ id: 1, url: "chrome://settings" });
 await new Promise((r) => setTimeout(r, 30));
 assert.equal(opened.length, 2);
+assert.equal(badges.at(-1), '!');
+toolbar({ id: 1, url: 'https://example.org/retry' });
+await new Promise(r => setTimeout(r, 30));
+const retryFlow = JSON.parse(decodeURIComponent(new URL(opened.at(-1).url).hash.slice(1))).flowId;
+updated(100 + opened.length, { url: `https://www.sor7ed.com/save/extension?flow=${retryFlow}&delivery=accepted` });
+assert.equal(badges.at(-1), '');
 console.log(
   "PASS extension capture, toolbar/context handler, fixed production origin, draft restoration, expiry and stable action identity (browser toolbar UI not exercised)",
 );

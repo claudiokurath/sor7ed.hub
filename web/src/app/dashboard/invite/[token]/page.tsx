@@ -15,6 +15,7 @@ type Stage = "CHECKING" | "ACCEPTING" | "SUCCESS" | "ERROR";
 export default function AcceptInvitePage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = usePromise(params);
   const router = useRouter();
+  const [retry, setRetry] = useState(0);
   const [stage, setStage] = useState<Stage>("CHECKING");
   const [errorMsg, setErrorMsg] = useState("");
   const [partnerName, setPartnerName] = useState("");
@@ -23,10 +24,12 @@ export default function AcceptInvitePage({ params }: { params: Promise<{ token: 
     let cancelled = false;
 
     async function run() {
-      const me = await fetch(`${API_BASE}/api/auth/me`, { credentials: "include" });
+      setStage("CHECKING");
+      try {
+      const me = await fetch(`${API_BASE}/api/auth/me`, { credentials: "include", signal: AbortSignal.timeout(15000) });
       if (cancelled) return;
 
-      if (!me.ok) {
+      if (me.status === 401) {
         // Not signed in — send through Google, then land right back on
         // this exact invite URL to finish accepting it.
         const returnTo = encodeURIComponent(`${WEB_ORIGIN}/dashboard/invite/${token}`);
@@ -34,8 +37,10 @@ export default function AcceptInvitePage({ params }: { params: Promise<{ token: 
         return;
       }
 
+      if (!me.ok) throw new Error("Could not check your sign-in. Please try again.");
       setStage("ACCEPTING");
       const res = await fetch(`${API_BASE}/api/partner/invites/${token}/accept`, {
+        signal: AbortSignal.timeout(15000),
         method: "POST",
         credentials: "include",
       });
@@ -51,14 +56,17 @@ export default function AcceptInvitePage({ params }: { params: Promise<{ token: 
       const body = (await res.json()) as { partnerName: string };
       setPartnerName(body.partnerName);
       setStage("SUCCESS");
-      setTimeout(() => router.push("/dashboard"), 1500);
+      setTimeout(() => { if (!cancelled) router.push("/dashboard"); }, 1500);
+      } catch {
+        if (!cancelled) { setErrorMsg("Could not connect. Your invite is still here. Please try again."); setStage("ERROR"); }
+      }
     }
 
     void run();
     return () => {
       cancelled = true;
     };
-  }, [token, router]);
+  }, [token, router, retry]);
 
   return (
     <main style={{ fontFamily: "system-ui,sans-serif", maxWidth: 420, margin: "120px auto", padding: "0 24px", textAlign: "center" }}>
@@ -75,6 +83,7 @@ export default function AcceptInvitePage({ params }: { params: Promise<{ token: 
         <>
           <p style={{ fontSize: 18, fontWeight: 700, marginBottom: 8, color: "#c00" }}>Couldn&apos;t accept invite</p>
           <p style={{ color: "#666", marginBottom: 16 }}>{errorMsg}</p>
+          <button onClick={() => setRetry(value => value + 1)}>Try again</button>
           <a href="/dashboard" style={{ color: "#25D366", fontWeight: 600 }}>
             Go to dashboard
           </a>

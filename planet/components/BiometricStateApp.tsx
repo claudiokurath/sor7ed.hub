@@ -256,6 +256,7 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
   const [history, setHistory] = useState<HistoryEntry[]>([])
+  const [historyError, setHistoryError] = useState<string | null>(null)
   const [historyLoading, setHistoryLoading] = useState(false)
   const resultsRef = useRef<HTMLDivElement>(null)
 
@@ -274,30 +275,35 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
   const fetchHistory = useCallback(async () => {
     if (!userId) return
     setHistoryLoading(true)
-    const { data } = await supabase
+    setHistoryError(null)
+    try {
+    const { data, error } = await supabase
       .from('tool_runs')
       .select('id, created_at, output_text')
       .eq('tool_slug', 'biometric-state-tracker')
       .order('created_at', { ascending: false })
       .limit(30)
+    if (error) throw error
     setHistory((data as HistoryEntry[]) ?? [])
-    setHistoryLoading(false)
+    } catch { setHistoryError('Could not load your saved history. Your existing entries are unchanged. Please try Refresh.') }
+    finally { setHistoryLoading(false) }
   }, [supabase, userId])
 
   useEffect(() => {
     if (!userId) return
     let ignore = false
-    supabase
+    Promise.resolve(supabase
       .from('tool_runs')
       .select('id, created_at, output_text')
       .eq('tool_slug', 'biometric-state-tracker')
       .order('created_at', { ascending: false })
-      .limit(30)
-      .then(({ data }) => {
+      .limit(30))
+      .then(({ data, error }) => {
         if (!ignore) {
-          setHistory((data as HistoryEntry[]) ?? [])
+          if (error) setHistoryError('Could not load your saved history. Please try Refresh.')
+          else setHistory((data as HistoryEntry[]) ?? [])
         }
-      })
+      }).catch(() => { if (!ignore) setHistoryError('Could not load your saved history. Please try Refresh.') })
     return () => {
       ignore = true
     }
@@ -604,9 +610,11 @@ export function BiometricStateApp({ legacyHistory = false }: { legacyHistory?: b
                 <button onClick={fetchHistory} className="text-xs text-slate-500 hover:text-white transition">↻ Refresh</button>
               </div>
 
+              {historyError && <p role="alert" className="text-sm text-[#FFBA2E]">{historyError}</p>}
+              {saveError && <p role="alert" className="text-sm text-[#FFBA2E]">{saveError}</p>}
               {historyLoading ? (
                 <p className="text-sm text-slate-500">Loading…</p>
-              ) : history.length === 0 ? (
+              ) : historyError && history.length === 0 ? (<p className="text-sm text-slate-400">Saved history is temporarily unavailable.</p>) : history.length === 0 ? (
                 <p className="glass rounded-none p-6 text-sm text-slate-500">No check-ins yet — log your first one above.</p>
               ) : (
                 <div className="space-y-3">

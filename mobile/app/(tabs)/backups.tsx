@@ -13,6 +13,7 @@ import { Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Screen, screenStyles } from '@/components/Screen';
 import { useLibrary } from '@/context/LibraryContext';
+import { parseBackup } from '@/lib/library-store';
 import { useColors } from '@/hooks/useColors';
 
 function formatBackupDate(value: string | null) {
@@ -40,7 +41,7 @@ export default function BackupsScreen() {
     setError('');
     setMessage('');
     try {
-      const json = createBackup();
+      const json = await createBackup();
       setExportedText(json);
       if (Platform.OS === 'web') {
         if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -66,20 +67,7 @@ export default function BackupsScreen() {
     setMessage('');
     setRestoreCount(null);
     try {
-      const parsed: unknown = JSON.parse(backupText);
-      if (
-        !parsed ||
-        typeof parsed !== 'object' ||
-        (parsed as { version?: number }).version !== 1
-      ) {
-        throw new Error('Paste a valid SOR7ED backup to continue.');
-      }
-      const items = (parsed as { links?: unknown }).links;
-      if (!Array.isArray(items)) {
-        throw new Error('This backup does not contain a saved-link list.');
-      }
-      // Validate completely without changing the current library.
-      JSON.parse(backupText);
+      const { links: items } = parseBackup(backupText);
       setRestoreCount(items.length);
     } catch (caught) {
       setError(
@@ -90,9 +78,10 @@ export default function BackupsScreen() {
     }
   };
 
-  const handleRestore = () => {
+  const handleRestore = async () => {
     try {
-      const count = restoreBackup(backupText);
+      const count = await restoreBackup(backupText);
+      if (count === null) throw new Error("Could not restore. Your previous library is unchanged.");
       setRestoreCount(null);
       setBackupText('');
       setError('');

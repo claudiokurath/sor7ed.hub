@@ -12,6 +12,7 @@ extensionApi.tabs.onUpdated.addListener((tabId, change) => {
     if (url.origin !== SAVE_ORIGIN || url.pathname !== '/save/extension' ||
         url.searchParams.get('flow') !== save.flowId || url.searchParams.get('delivery') !== 'accepted') return;
     saveWindows.delete(tabId);
+    void extensionApi.action.setBadgeText({ text: "" }).catch(() => {});
     void extensionApi.windows.remove(save.windowId).catch(() => {});
   } catch { /* Ignore unrelated navigation. */ }
 });

@@ -28,6 +28,7 @@ export function BrainDumpSorterApp({ legacyHistory = false }: { legacyHistory?: 
   const [saveError, setSaveError] = useState<string | null>(null)
 
   const [history, setHistory] = useState<JournalEntry[]>([])
+  const [historyError, setHistoryError] = useState<string | null>(null)
   const [historyLoading, setHistoryLoading] = useState(false)
 
   useEffect(() => {
@@ -40,30 +41,35 @@ export function BrainDumpSorterApp({ legacyHistory = false }: { legacyHistory?: 
   const fetchHistory = useCallback(async () => {
     if (!userId) return
     setHistoryLoading(true)
-    const { data } = await supabase
+    setHistoryError(null)
+    try {
+    const { data, error } = await supabase
       .from('tool_runs')
       .select('id, created_at, output_text')
       .eq('tool_slug', 'brain-dump-sorter')
       .order('created_at', { ascending: false })
       .limit(30)
+    if (error) throw error
     setHistory((data as JournalEntry[]) ?? [])
-    setHistoryLoading(false)
+    } catch { setHistoryError('Could not load your saved history. Your existing entries are unchanged. Please try Refresh.') }
+    finally { setHistoryLoading(false) }
   }, [supabase, userId])
 
   useEffect(() => {
     if (!userId) return
     let ignore = false
-    supabase
+    Promise.resolve(supabase
       .from('tool_runs')
       .select('id, created_at, output_text')
       .eq('tool_slug', 'brain-dump-sorter')
       .order('created_at', { ascending: false })
-      .limit(30)
-      .then(({ data }) => {
+      .limit(30))
+      .then(({ data, error }) => {
         if (!ignore) {
-          setHistory((data as JournalEntry[]) ?? [])
+          if (error) setHistoryError('Could not load your saved history. Please try Refresh.')
+          else setHistory((data as JournalEntry[]) ?? [])
         }
-      })
+      }).catch(() => { if (!ignore) setHistoryError('Could not load your saved history. Please try Refresh.') })
     return () => {
       ignore = true
     }
@@ -332,9 +338,11 @@ export function BrainDumpSorterApp({ legacyHistory = false }: { legacyHistory?: 
                 <button onClick={fetchHistory} className="text-xs text-slate-500 hover:text-white transition">↻ Refresh</button>
               </div>
 
+              {historyError && <p role="alert" className="text-sm text-[#FFBA2E]">{historyError}</p>}
+              {saveError && <p role="alert" className="text-sm text-[#FFBA2E]">{saveError}</p>}
               {historyLoading ? (
                 <p className="text-sm text-slate-500">Loading…</p>
-              ) : history.length === 0 ? (
+              ) : historyError && history.length === 0 ? (<p className="text-sm text-slate-400">Saved history is temporarily unavailable.</p>) : history.length === 0 ? (
                 <p className="glass rounded-none p-6 text-sm text-slate-500">No brain dumps saved yet — sort a dump above.</p>
               ) : (
                 <div className="space-y-3">

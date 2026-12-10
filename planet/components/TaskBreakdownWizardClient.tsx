@@ -23,6 +23,7 @@ export function TaskBreakdownWizardClient() {
   const [errorMsg, setErrorMsg] = useState('')
   const [showWhatsAppSettings, setShowWhatsAppSettings] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [copyError, setCopyError] = useState('')
   const resultRef = useRef<HTMLDivElement>(null)
 
   async function handleSubmit(e: React.FormEvent) {
@@ -94,19 +95,21 @@ export function TaskBreakdownWizardClient() {
   }
 
   async function handleCopy() {
+    setCopyError('')
     if (!data?.result) return
     try {
       await navigator.clipboard.writeText(data.result)
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {
-      // silent
+      setCopyError('Could not copy. Select your result and copy it manually.')
     }
   }
 
   return (
     <StandaloneToolShell title="Task Breakdown Wizard" category="Mind">
     <div className="mx-auto max-w-2xl">
+      {copyError && <p role="alert">{copyError}</p>}
       <header className="sorted-tool-task-heading"><h1>Task Breakdown Wizard</h1><p>Turn big ideas into clear, actionable plans.</p></header>
       {/* ── FORM ─────────────────────────────────────────────────────────── */}
       {(phase === 'form' || phase === 'error') && (

@@ -54,6 +54,10 @@ export function loadHousehold(): LoadResult {
   if (raw) {
     try {
       const parsed = JSON.parse(raw);
+      if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.items) ||
+          !parsed.names || typeof parsed.names.A !== "string" || typeof parsed.names.B !== "string" ||
+          parsed.items.some((item: any) => !item || typeof item.name !== "string" || !item.name.trim() ||
+            !isAssignee(item.assignee) || !isFrequency(item.frequency))) throw new Error("Invalid saved household");
       const items: Responsibility[] = Array.isArray(parsed.items)
         ? parsed.items
             .filter((item: any) => item && typeof item.name === "string" && item.name.trim())
@@ -77,7 +81,7 @@ export function loadHousehold(): LoadResult {
     } catch {
       return {
         data: emptyHousehold(),
-        error: "Saved data could not be read. Your previous data was left untouched.",
+        error: "Saved data could not be read. Your previous data was left untouched. Changes in this session will not be saved.",
         migrated: 0,
       };
     }

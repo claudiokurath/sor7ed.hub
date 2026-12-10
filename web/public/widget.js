@@ -317,7 +317,10 @@
       // on /save, with an explicit return link rather than an opener animation.
       function sameTab() {
         setStatus(root, "navigating", "Opening save page…");
-        window.location.assign(saveUrl + "&navigation=redirect");
+        var destination = saveUrl + "&navigation=redirect";
+        if (partnerMeta.isDemo && window.parent !== window) {
+          window.parent.postMessage({ type: "sor7ed:demo-navigation", url: destination }, BASE);
+        } else window.location.assign(destination);
       }
       if (window.matchMedia && (window.matchMedia("(max-width: 767px)").matches || window.matchMedia("(max-width: 1024px) and (pointer: coarse)").matches)) {
         sameTab();
