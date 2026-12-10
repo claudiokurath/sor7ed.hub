@@ -65,7 +65,10 @@ test('failed writes do not publish success or change saved data, then retry succ
     true,
   );
   assert.equal(f.published().links.length, 1);
-  assert.equal(f.error(), '');
+  assert.equal(f.store.original(), f.disk());
+  f.fail(true);
+  assert.equal(await f.store.mutate(s => ({ ...s, links: [] })), false);
+  assert.equal(f.store.original(), f.disk());
 });
 test('edit, favourite, delete, sort, restore and clear failures all preserve the durable library', async () => {
   const state = { ...initialState(), links: [link('a')] };

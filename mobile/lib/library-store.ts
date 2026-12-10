@@ -156,7 +156,9 @@ export function createLibraryStore(
         }
         try {
           const next = transform(state);
-          await storage.setItem(STORAGE_KEY, JSON.stringify(next));
+          const serialized = JSON.stringify(next);
+          await storage.setItem(STORAGE_KEY, serialized);
+          original = serialized;
           state = next;
           blocked = false;
           changed(next);
