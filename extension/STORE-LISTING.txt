@@ -18,11 +18,11 @@ SEE IT. SEND IT. SOR7ED.
 • Sign in and connect WhatsApp when prompted.
 • Receive the link in your WhatsApp conversation.
 
-Your Sorted account also keeps a backup history, so you can revisit or remove saved links later.
+Your SOR7ED account also keeps a backup history, so you can revisit or remove saved links later.
 
 Made for the useful things that otherwise disappear into open tabs, screenshots and “I'll find it later”.
 
-A Sorted account and WhatsApp connection are required. You may occasionally need to reconnect WhatsApp before sending. Link previews and images depend on the original website and WhatsApp, so they are not always available.
+A SOR7ED account and WhatsApp connection are required. You may occasionally need to reconnect WhatsApp before sending. Link previews and images depend on the original website and WhatsApp, so they are not always available.
 
 The extension captures the page or link you choose when you click it. It does not continuously monitor your browsing history.
 
