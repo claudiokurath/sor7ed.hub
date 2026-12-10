@@ -234,6 +234,39 @@
     } catch (e) { /* Optional telemetry never prevents a save. */ }
   }
 
+  // Opt-in links carry an opaque, seven-day reference. A load alone never
+  // reports a return: require visible/focused page plus a trusted interaction.
+  function prepareReturnReport(partnerMeta) {
+    if (partnerMeta.isDemo || !partnerMeta.apiKey) return;
+    try {
+      var context = window.__sor7edReturn;
+      if (!context) {
+        var current = new URL(window.location.href);
+        var token = current.searchParams.get('__s7r');
+        if (!/^[a-f0-9]{48}$/.test(token || '') || current.searchParams.getAll('__s7r').length !== 1) return;
+        context = window.__sor7edReturn = { token: token, keys: Object.create(null) };
+        current.search = current.search.slice(1).split('&').filter(function (part) { return part !== '__s7r=' + token; }).join('&');
+        window.history.replaceState(window.history.state, '', current.href);
+      }
+      if (context.keys[partnerMeta.apiKey]) return;
+      context.keys[partnerMeta.apiKey] = true;
+      if ((typeof navigator !== 'undefined' && navigator.doNotTrack === '1') || window.doNotTrack === '1' || (typeof navigator !== 'undefined' && navigator.globalPrivacyControl)) return;
+      var sent = false;
+      var observe = function (event) {
+        if (sent || !event.isTrusted || document.visibilityState !== 'visible' || !document.hasFocus()) return;
+        if (event.type === 'keydown' && !['Enter', ' ', 'Tab', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'].includes(event.key)) return;
+        sent = true;
+        window.removeEventListener('pointerdown', observe);
+        window.removeEventListener('keydown', observe);
+        var page = new URL(window.location.href);
+        var body = JSON.stringify({ token: context.token, partnerApiKey: partnerMeta.apiKey, pageUrl: page.origin + page.pathname, interaction: event.type === 'keydown' ? 'key' : 'pointer' });
+        if (typeof fetch === 'function') fetch('https://api.sor7ed.com/api/partner-returns', { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'text/plain' }, body: body }).catch(function () {});
+      };
+      window.addEventListener('pointerdown', observe);
+      window.addEventListener('keydown', observe);
+    } catch (e) { /* Measurement never blocks navigation or saving. */ }
+  }
+
   // Only one save flow is ever in flight per widget instance at a time —
   // tracked per-button so multiple buttons on one page don't cross-wire
   // their popups or animations.
@@ -478,6 +511,7 @@
   function injectButton(target) {
     var partnerMeta = getPartnerMeta();
     if (!partnerMeta.apiKey && !partnerMeta.isDemo) return;
+    prepareReturnReport(partnerMeta);
     var widget = createWidget(partnerMeta, target);
     (target || document.body).appendChild(widget);
   }

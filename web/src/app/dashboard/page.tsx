@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { PartnerKeyPanel } from "./partner-key-panel";
 import { AllowedDomainsPanel } from "./allowed-domains-panel";
+import { ReturnTrackingPanel } from "./return-tracking-panel";
 import { TeamPanel } from "./team-panel";
 
 const API = process.env["API_INTERNAL_URL"] ?? "http://localhost:3001";
@@ -18,12 +19,14 @@ interface Partner {
   monthlySaveLimit: number;
   savesThisMonth: number;
   allowedDomains: string[];
+  returnTrackingEnabled: boolean;
 }
 interface Analytics {
   totalSaves: number;
   uniqueSavers: number;
   savesToday: number;
   topPages: Array<{ url: string; title: string; saves: number }>;
+  optInReturns: { instrumentedItems:number; observedReturns:number; windowDays:number; retentionDays:number };
   returnVisits: { itemsClicked: number; totalClicks: number; conversionRate: null };
 }
 interface Member {
@@ -142,11 +145,18 @@ export default async function DashboardPage() {
           <div style={{ fontSize: 13, color: "#356b48", lineHeight: 1.5 }}>
             <strong>Historical tracked-link opens</strong> — {analytics.returnVisits.itemsClicked} saved
             items with {analytics.returnVisits.totalClicks} confirmed opens through SOR7ED tracked links.
-            <p style={{ margin: "6px 0 0" }}>Links opened directly from WhatsApp or your account are not measured.
+            <p style={{ margin: "6px 0 0" }}>Uninstrumented direct links and account-history opens are not measured here.
               These counts do not represent an overall return-visit rate or identify where a visit started.</p>
           </div>
         </div>
       )}
+
+      {analytics?.optInReturns ? <section style={{marginBottom:32}}>
+        <h2>Observed returns from opt-in cards</h2>
+        <p>{analytics.optInReturns.observedReturns} saved pages with an observed interaction, from {analytics.optInReturns.instrumentedItems} instrumented pages issued in the last 30 days.</p>
+        <p>References last seven days. Missing widgets, blocked requests, privacy preferences, other direct links and visits without an interaction are not measured. Shared links can produce a return; these counts do not prove that the original saver returned.</p>
+      </section> : null}
+      <ReturnTrackingPanel initialEnabled={partner.returnTrackingEnabled ?? false} />
 
       {analytics && analytics.topPages.length > 0 && (
         <div style={{ marginBottom: 32 }}>

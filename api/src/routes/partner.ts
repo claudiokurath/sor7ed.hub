@@ -9,6 +9,7 @@ import {
   partners,
   partnerMembers,
   getPartnerForUser,
+  createPartnerForUser,
   getPartnerAnalytics,
   listPartnerMembers,
   listPendingInvites,
@@ -33,27 +34,26 @@ export async function partnerRoutes(app: FastifyInstance) {
     return reply.send(partner);
   });
 
-  // One partner per user for now — the unique index on partner_members
-  // enforces this at the database level too, so a genuine race between two
-  // duplicate requests fails with a clean constraint violation, not a
-  // silent double-insert.
+  // Creation and invitation acceptance serialize on the same account row.
   app.post("/api/partner", { preHandler: app.requireAuth }, async (req, reply) => {
-    const existing = await getPartnerForUser(req.userId!);
-    if (existing) return reply.code(409).send({ error: "You already have a partner account" });
-
     const body = parseBody(createPartnerBodySchema, req.body, reply);
     if (!body) return;
     const { name, brandName, allowedDomains } = body;
     if (allowedDomains?.length) return reply.code(400).send({ error: 'Create your account first, then verify your domain from the dashboard.' });
 
-    const partner = await db.transaction(async tx => {
-      const [created] = await tx.insert(partners)
-        .values({ name, brandName: brandName ?? null, allowedDomains: [] }).returning();
-      if (!created) throw new Error('Partner creation failed');
-      await tx.insert(partnerMembers).values({ userId: req.userId!, partnerId: created.id, role: 'admin' });
-      return created;
-    });
+    const partner = await createPartnerForUser(req.userId!, name, brandName);
+    if (!partner) return reply.code(409).send({ error: 'You already have a partner account' });
     return reply.code(201).send(partner);
+  });
+
+  app.put('/api/partner/return-tracking', { preHandler: app.requirePartnerAuth }, async (req, reply) => {
+    if (req.headers.origin !== (process.env['WEB_ORIGIN'] ?? 'http://localhost:3000')) return reply.code(403).send({error:'Open your publisher dashboard to continue.'});
+    const body = req.body as { enabled?: unknown } | null;
+    if (!body || typeof body.enabled !== 'boolean' || Object.keys(body).some(key=>key!=='enabled')) return reply.code(400).send({error:'Choose whether to enable return tracking.'});
+    const [partner] = await db.select({domains:partners.allowedDomains}).from(partners).where(eq(partners.id,req.partnerId!));
+    if (body.enabled && !partner?.domains.length) return reply.code(400).send({error:'Verify your website domain first.'});
+    await db.update(partners).set({returnTrackingEnabled:body.enabled}).where(eq(partners.id,req.partnerId!));
+    return {enabled:body.enabled};
   });
 
   app.get("/api/partner/analytics", { preHandler: app.requirePartnerAuth }, async (req, reply) => {

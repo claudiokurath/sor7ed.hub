@@ -9,6 +9,10 @@ vi.mock('@sor7ed/core', async () => {
   db: { insert: f.insert, select: f.select }, users: {}, savedItems: {}, buttonRateLimits: { table: 'receipts' },
   updateLastInbound: f.updateLastInbound, sendText: f.sendText, sendWelcomeCard: f.sendWelcomeCard, setWhatsAppOptOut: f.optOut,
   verifyRelay,
+  processWebhookEvent: async (id: string, _payload: unknown, process: () => Promise<void>) => {
+    if (f.claims.has(id)) return { duplicate: true };
+    await process(); f.claims.add(id); return { duplicate: false };
+  },
   verifyConnectionRequest: vi.fn(), getRecentSaves: vi.fn(), searchSavedItems: vi.fn(),
   resolveItemFromQuotedMessage: vi.fn(), isLeanMode: () => true, prepareSigninCode: vi.fn(),
 });
@@ -47,7 +51,7 @@ it('signed greeting replies only with the Button account, once, without creating
     expect(f.sendWelcomeCard.mock.calls[0]![1]).not.toMatch(/planet/i);
     expect(f.sendText).not.toHaveBeenCalled();
     expect(f.select).not.toHaveBeenCalled();
-    expect(f.insert.mock.calls[0]![0]).toEqual({ table: 'receipts' });
+    expect(f.insert).not.toHaveBeenCalled();
     expect((await send()).json().duplicate).toBe(true);
     expect(f.sendWelcomeCard).toHaveBeenCalledOnce();
   } finally { await app.close(); }
@@ -75,5 +79,37 @@ it('sign-out instructions stay text only and do not authenticate or revoke a bro
     await vi.waitFor(() => expect(f.sendText).toHaveBeenCalledOnce());
     expect(f.sendWelcomeCard).not.toHaveBeenCalled();
     expect(f.sendText.mock.calls[0]![1]).toContain('choose Sign out');
+  } finally { await app.close(); }
+});
+
+it('a failed STOP is not acknowledged or consumed; retry persists the opt-out', async () => {
+  const { app, send } = await fixture();
+  f.optOut.mockRejectedValueOnce(new Error('database unavailable'));
+  try {
+    expect((await send('STOP', true, 'retry-stop-event-1234', 'session')).statusCode).toBe(503);
+    expect(f.claims.size).toBe(0);
+    expect((await send('STOP', true, 'retry-stop-event-1234', 'session')).statusCode).toBe(200);
+    expect(f.optOut).toHaveBeenCalledTimes(2);
+    expect((await send('STOP', true, 'retry-stop-event-1234', 'session')).json().duplicate).toBe(true);
+    expect(f.optOut).toHaveBeenCalledTimes(2);
+  } finally { await app.close(); }
+});
+it('direct Meta duplicates reply once; failed STOP retries before acknowledging', async () => {
+  const { app } = await fixture();
+  vi.stubEnv('META_APP_SECRET', 'fixture-meta');
+  const direct = (text: string, id: string) => {
+    const body = JSON.stringify({ object: 'whatsapp_business_account', entry: [{ changes: [{ value: { messages: [{ id, from: '447000000000', type: 'text', text: { body: text } }] } }] }] });
+    return app.inject({ method:'POST', url:'/webhook/whatsapp', payload:body, headers:{'content-type':'application/json','x-hub-signature-256':'sha256='+createHmac('sha256','fixture-meta').update(body).digest('hex')} });
+  };
+  try {
+    f.optOut.mockRejectedValueOnce(new Error('temporary database failure'));
+    expect((await direct('STOP','wamid.stop')).statusCode).toBe(503);
+    expect(f.sendText).not.toHaveBeenCalled();
+    expect((await direct('STOP','wamid.stop')).statusCode).toBe(200);
+    expect((await direct('STOP','wamid.stop')).statusCode).toBe(200);
+    expect(f.sendText).toHaveBeenCalledOnce();
+    expect((await direct('Hello','wamid.hello')).statusCode).toBe(200);
+    expect((await direct('Hello','wamid.hello')).statusCode).toBe(200);
+    expect(f.sendWelcomeCard).toHaveBeenCalledOnce();
   } finally { await app.close(); }
 });

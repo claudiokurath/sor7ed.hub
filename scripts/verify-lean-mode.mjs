@@ -97,7 +97,7 @@ try {
   const connection = await api(base,'/api/whatsapp/connect',{method:'POST',headers,body:'{}'});
   assert.equal(connection.status,200);
   async function inbound(command, valid = true) {
-    const body = JSON.stringify({object:'whatsapp_business_account',entry:[{changes:[{value:{messages:[{from:'447700900123',type:'text',text:{body:command}}]}}]}]});
+    const body = JSON.stringify({object:'whatsapp_business_account',entry:[{changes:[{value:{messages:[{id:'wamid.fixture-'+randomUUID(),from:'447700900123',type:'text',text:{body:command}}]}}]}]});
     return fetch(base+'/webhook/whatsapp',{method:'POST',headers:{'content-type':'application/json','x-hub-signature-256':valid ? 'sha256='+createHmac('sha256',testSecret).update(body).digest('hex') : 'invalid'},body});
   }
   const connectCommand = new URL(connection.body.url).searchParams.get('text');
@@ -221,7 +221,7 @@ try {
   const challenge = await api(relayBase, '/api/signin/challenge', { method: 'POST', headers: relayHeaders, body: '{}' });
   assert.equal(challenge.status, 200);
   const relayPhone = '447700900124';
-  const event = JSON.stringify({ mode: 'command', message: { from: relayPhone, type: 'text', text: { body: `SIGNIN-${challenge.body.token}` } } });
+  const event = JSON.stringify({ mode: 'command', message: { id: 'wamid.signin-'+randomUUID(), from: relayPhone, type: 'text', text: { body: `SIGNIN-${challenge.body.token}` } } });
   const eventId = randomUUID(), timestamp = String(Date.now());
   const signedHeaders = { ...relayHeaders, 'x-sor7ed-id': eventId, 'x-sor7ed-ts': timestamp, 'x-sor7ed-signature': createHmac('sha256', testSecret).update(`inbound\n${timestamp}\n${eventId}\n${event}`).digest('hex') };
   assert.equal((await api(relayBase, '/webhook/relay', { method: 'POST', headers: relayHeaders, body: event })).status, 401);
@@ -237,7 +237,7 @@ try {
   const relaySave = await api(relayBase, '/api/personal-saves', { method: 'POST', headers: { ...relayHeaders, cookie: relayCookie }, body: JSON.stringify({ url: 'https://example.org/relay', title: 'Relay fixture', idempotencyKey: randomUUID() }) });
   assert.equal(relaySave.status, 201); assert.equal(relaySave.body.deliveryStatus, 'accepted');
   async function sharedConsent(command) {
-    const raw = JSON.stringify({ mode: 'session', message: { from: relayPhone, type: 'text', text: { body: command } } });
+    const raw = JSON.stringify({ mode: 'session', message: { id: 'wamid.consent-'+randomUUID(), from: relayPhone, type: 'text', text: { body: command } } });
     const time = String(Date.now()), key = randomUUID();
     return api(relayBase, '/webhook/relay', { method: 'POST', headers: { ...relayHeaders, 'x-sor7ed-ts': time, 'x-sor7ed-id': key, 'x-sor7ed-signature': createHmac('sha256', testSecret).update(`inbound\n${time}\n${key}\n${raw}`).digest('hex') }, body: raw });
   }
