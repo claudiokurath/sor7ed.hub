@@ -1,0 +1,9 @@
+# Dependency and repository triage — 10 December 2026
+
+The root production-only audit reports zero advisories. The full audit reports four moderate package paths in Drizzle Kit's older esbuild/ESM-loader development chain, with no compatible automatic fix. Drizzle Studio is not publicly exposed by this deployment. Do not force an unrelated major upgrade/downgrade to silence the audit.
+
+Mobile's audit initially reported 36 moderate affected-package paths, not 36 independent vulnerabilities. Three underlying advisories were in `css-what` below 8.1.0 (selector serialization/injection and recursive selector denial of service); two were in `minimatch` below 11.0.8 (glob amplification and escaping behavior). `react-native-svg` was unused by every app/component/hook in this source; removing that direct dependency and its selector-parser chain eliminates those three advisories from the lockfile without replacing the native SDK. The remaining affected paths arise from Expo tooling's minimatch 10 dependency. A major minimatch 11 override or forced Expo downgrade is not a controlled compatible patch, so it remains documented rather than forced. Native exploitability is not established by this audit alone.
+
+This source change does not alter the already uploaded Android 1.1.1 (5) bundle or submit another release. A future native bundle must be rebuilt/tested from the changed lockfile to reflect the dependency removal. Existing local modules may still contain the removed package; the lockfile and clean CI installation are authoritative.
+
+The main branch still needs branch protection requiring the existing Save flow checks. Earlier attempts returned GitHub 403: the connected integration lacks repository-administration scope. A repository owner can enable required status checks for `test` in repository Settings → Branches, with up-to-date branches and force-push/deletion disabled. No stale branch or customer data is deleted automatically by this work.

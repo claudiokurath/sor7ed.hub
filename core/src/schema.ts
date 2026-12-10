@@ -62,6 +62,7 @@ export const partners = pgTable("partners", {
   // a URL the partner actually owns, since apiKey itself is public
   // (printed in the embed snippet) and carries no secrecy on its own.
   // Empty array = disabled. DNS proof is rechecked by the save action.
+  returnTrackingEnabled: boolean("return_tracking_enabled").notNull().default(false),
   allowedDomains: text("allowed_domains").array().default(sql`'{}'`).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
@@ -217,10 +218,9 @@ export const partnerMembers = pgTable(
     role: text("role").default("admin").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
-  // Enforces one membership row per (user, partner) pair at the database
-  // level, so a duplicate creation attempt fails cleanly with a constraint
-  // violation rather than silently inserting a second row.
-  (t) => [uniqueIndex("partner_members_user_partner_idx").on(t.userId, t.partnerId)]
+  // One dashboard per user, including invited members.
+  (t) => [uniqueIndex("partner_members_user_partner_idx").on(t.userId, t.partnerId),
+    uniqueIndex("partner_members_user_idx").on(t.userId)]
 );
 
 // Lets an existing dashboard admin bring a teammate onto their partner
@@ -290,3 +290,25 @@ export const funnelDaily = pgTable('funnel_daily', {
   pageUrl: text('page_url').notNull().default(''),
   count: bigint('count',{mode:'number'}).notNull().default(0),
 }, t => [uniqueIndex('funnel_daily_group_idx').on(t.day,t.event,t.source,t.partnerKey,t.pageUrl)]);
+
+/** Durable inbound receipts. Pending text is cleared after successful handling. */
+export const webhookInbox = pgTable('webhook_inbox', {
+  eventKey: text('event_key').primaryKey(),
+  payloadHash: text('payload_hash').notNull(),
+  payload: jsonb('payload'),
+  status: text('status').notNull().default('pending'),
+  attempts: integer('attempts').notNull().default(0),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  lastAttemptAt: timestamp('last_attempt_at', { withTimezone: true }),
+  processedAt: timestamp('processed_at', { withTimezone: true }),
+}, t => [index('webhook_inbox_status_created_idx').on(t.status, t.createdAt)]);
+
+/** Optional publisher return measurement, never enabled for personal saves. */
+export const partnerReturnReferences = pgTable('partner_return_references', {
+  token: text('token').primaryKey(),
+  savedItemId: uuid('saved_item_id').notNull().references(() => savedItems.id, { onDelete: 'cascade' }),
+  partnerId: uuid('partner_id').notNull().references(() => partners.id, { onDelete: 'cascade' }),
+  issuedAt: timestamp('issued_at', { withTimezone: true }).defaultNow().notNull(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  returnedAt: timestamp('returned_at', { withTimezone: true }),
+}, t => [uniqueIndex('partner_return_item_idx').on(t.savedItemId), index('partner_return_partner_issued_idx').on(t.partnerId, t.issuedAt)]);

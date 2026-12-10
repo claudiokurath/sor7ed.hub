@@ -1,0 +1,19 @@
+# Optional publisher return references
+
+Owner decision, 10 December 2026: publisher opt-in is allowed, off by default. Direct destination navigation remains the default. No interstitial, redirect, account-history tracking, personal-save tracking or extension tracking is added.
+
+A publisher enables the option in their authenticated dashboard after verifying a domain. For a new partner WhatsApp card, the API checks the option and the item's publisher/domain, then appends `__s7r=<opaque random reference>` to the original destination. It preserves the other query bytes and fragment. The reference contains no phone number or account ID, lasts seven days, is reused for that saved item and is never renewed after expiration. If measurement is unavailable, the original link is sent. This is limited to new partner cards; old messages and account/history links are unchanged. Merely enabling the option cannot prove that the widget is installed on every destination.
+
+The current widget immediately removes its reference from the address bar, preserves other query parameters and the fragment, and waits for a trusted pointer or navigational keyboard event on a visible, focused page. Loading a page, crawlers, scripted events and hidden pages do not report a return. Do Not Track and Global Privacy Control suppress reporting. The report uses a cookieless, no-referrer, best-effort POST containing only the reference, public publisher key, origin/path and interaction category. It contains no query strings, raw account IDs or device fingerprint. No storage is used to follow the visitor later.
+
+The API checks the reference, expiry, current publisher opt-in, publisher key, verified domain, Origin/page agreement and original saved-page hostname/path, then atomically sets its first return time. Replays and concurrent reports do not increase the count. Disabling the option immediately stops issuing/accepting references, while every previously sent destination still opens normally. Delete cascades remove the reference when its save or publisher is removed. Daily cleanup removes reference records after 30 days, subject to one extra cleanup interval.
+
+The dashboard separately labels these as observed returns from opt-in cards, with instrumented saved pages issued over the last 30 days. It does not divide by all saves or present an overall return rate. No widget, lost query parameters, redirects to a different path, blocked requests, privacy preferences or lack of interaction cause undercounting. A shared or copied link can be used by someone other than the original saver. The server cannot cryptographically verify a browser's claim about a trusted interaction; possession of a reference plus forged HTTP headers could fabricate a report. These are limited product measurements, not identity, conversion, billing or fraud-proof evidence.
+
+Publishers must disclose measurement and obtain consent where required. Enabling a dashboard toggle is not a substitute for visitor consent. The main privacy notice describes this optional processing before rollout.
+
+## Deployment and validation
+
+Apply `0011_webhook_inbox_partner_members.sql` and `0012_optional_partner_returns.sql` before deploying this API/web source. The latter adds one default-false publisher column and the reference table. Existing publishers are not opted in automatically. Use the transactional release process in `webhook-reliability-2026-12-10.md`; production credential access is currently blocked pending explicit approval.
+
+Tests cover default-off and personal-save exclusion; preservation of query bytes/fragment; publisher/domain binding; one reference and one return under concurrency; malformed, expired, disabled, cross-origin, wrong-page and wrong-key reports; retention; and widget passive/synthetic/hidden-event and privacy-preference suppression. No real WhatsApp message or customer reference is created by these tests.

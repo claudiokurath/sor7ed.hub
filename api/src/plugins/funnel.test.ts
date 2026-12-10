@@ -20,6 +20,8 @@ vi.mock("@sor7ed/core", () => ({
   recordFunnelEvent: mock.record,
   recordFunnelSafely: mock.safe,
   pruneFunnelEvents: mock.prune,
+  pruneWebhookInbox: vi.fn(),
+  prunePartnerReturns: vi.fn(),
   isUrlAllowedForPartner: (url: string) =>
     url.startsWith("https://publisher.example/"),
 }));

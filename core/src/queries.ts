@@ -1,6 +1,7 @@
 // Keeping these here, rather than inline in route handlers, means the
 // compliance-critical session-window check lives in exactly one place —
 // this is what the WhatsApp service calls before every outbound send.
+import { partnerReturnMetrics } from "./partner-returns.js";
 import { db } from "./client.js";
 import { isLeanMode } from "./mode.js";
 import {
@@ -228,10 +229,21 @@ export async function verifyConnectionRequest(token: string, phoneNumber: string
   });
 }
 
-// If a user ever administers more than one partner account, .limit(1)
-// arbitrarily returns just one of them — a fine simplification for now,
-// since nothing in this phase needs multi-partner administration. First
-// thing to revisit if that ever becomes a real requirement.
+/** Membership creation and invitations lock the same user row. The unique
+ * user index is a second line of defence for every database writer. */
+export async function createPartnerForUser(userId: string, name: string, brandName?: string) {
+  return db.transaction(async tx => {
+    const [user] = await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('update');
+    if (!user) throw new Error('Account not found');
+    const [membership] = await tx.select({ id: partnerMembers.id }).from(partnerMembers).where(eq(partnerMembers.userId, userId)).limit(1);
+    if (membership) return null;
+    const [partner] = await tx.insert(partners).values({ name, brandName: brandName ?? null, allowedDomains: [] }).returning();
+    if (!partner) throw new Error('Partner creation failed');
+    await tx.insert(partnerMembers).values({ userId, partnerId: partner.id, role: 'admin' });
+    return partner;
+  });
+}
+
 export async function getPartnerForUser(userId: string) {
   const [row] = await db
     .select({
@@ -240,6 +252,7 @@ export async function getPartnerForUser(userId: string) {
       brandName: partners.brandName,
       brandColor: partners.brandColor,
       buttonLabel: partners.buttonLabel,
+      returnTrackingEnabled: partners.returnTrackingEnabled,
       apiKey: partners.apiKey,
       plan: partners.plan,
       monthlySaveLimit: partners.monthlySaveLimit,
@@ -400,11 +413,8 @@ export async function getPartnerAnalytics(partnerId: string) {
     .from(savedItems)
     .where(and(eq(savedItems.partnerId, partnerId), gte(savedItems.createdAt, todayStart)));
 
-  // The actual "does this thing work" number for a partner: of everything
-  // saved, how many were ever re-opened via the WhatsApp link later? A
-  // save with zero clicks is indistinguishable from a bookmark nobody
-  // returns to; a click is a person coming back to the partner's site
-  // days later specifically because SORTED nudged them.
+  // Historical explicit confirmations only. New opt-in card interactions
+  // are measured separately and neither is divided by all saves.
   const [clickTotals] = await db
     .select({
       totalClicks: count(savedItemClicks.id),
@@ -432,7 +442,8 @@ export async function getPartnerAnalytics(partnerId: string) {
     uniqueSavers: totals?.uniqueSavers ?? 0,
     savesToday: todayRow?.savesToday ?? 0,
     topPages,
-    // Direct destination links are not observable here. Historical tracked
+    optInReturns: await partnerReturnMetrics(partnerId),
+    // Direct destination links without opt-in are not observable here. Historical tracked
     // confirmations have no reliable eligible-save denominator.
     returnVisits: {
       itemsClicked,

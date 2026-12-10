@@ -2,7 +2,6 @@ import type { FastifyInstance } from "fastify";
 import crypto from "node:crypto";
 import { accountMessage, ACCOUNT_WELCOME_MESSAGE } from "./account-message.js";
 import { eq, desc } from "drizzle-orm";
-import { waitUntil } from "@vercel/functions";
 import {
   db,
   users,
@@ -18,10 +17,11 @@ import {
   isLeanMode,
   prepareSigninCode,
   verifyRelay,
-  buttonRateLimits,
+  processWebhookEvent,
 } from "@sor7ed/core";
 
 interface InboundMessage {
+  id: string;
   from: string;
   type: string;
   text?: { body: string };
@@ -112,23 +112,25 @@ export async function webhookRoutes(app: FastifyInstance) {
     const body = req.body as { mode?: string; message?: InboundMessage & { id?: string } };
     const message = body.message;
     if (!message || message.type !== 'text' || !/^\d{7,15}$/.test(message.from) || typeof message.text?.body !== 'string' || message.text.body.length > 4096 || !['command', 'session'].includes(body.mode ?? '')) return reply.code(400).send({ error: 'Invalid relay event' });
-    const keyHash = crypto.createHash('sha256').update(`relay-event:${id}`).digest('hex');
-    const claimed = await db.insert(buttonRateLimits).values({ keyHash, hits: 1, expiresAt: new Date(Date.now() + 86_400_000) }).onConflictDoNothing().returning({ keyHash: buttonRateLimits.keyHash });
-    if (!claimed.length) return reply.send({ accepted: true, duplicate: true });
-    const processing = (async () => {
-      if (body.mode === 'session') {
-        await updateLastInbound(message.from);
-        const command = message.text!.body.trim().toUpperCase();
-        if (['STOP', 'UNSUBSCRIBE', 'OPT OUT', 'OPTOUT'].includes(command)) await setWhatsAppOptOut(message.from, true);
-        if (['START', 'SUBSCRIBE'].includes(command)) await setWhatsAppOptOut(message.from, false);
-      } else {
-        if (message.text!.body.trim().toUpperCase().startsWith('BUTTON-CONNECT-')) message.text!.body = message.text!.body.trim().slice(7);
-        await handleInboundMessage(app, message);
-      }
-    })().catch(() => app.log.error('Button relay event processing failed'));
-    if (process.env['VERCEL']) waitUntil(processing);
-    reply.send({ accepted: true });
-    await processing;
+    if (typeof message.id !== 'string' || !message.id || message.id.length > 512) return reply.code(400).send({ error: 'Missing provider message identity' });
+    try {
+      const result = await processWebhookEvent(message.id, message, async () => {
+        if (body.mode === 'session') {
+          const command = message.text!.body.trim().toUpperCase();
+          if (['STOP', 'UNSUBSCRIBE', 'OPT OUT', 'OPTOUT'].includes(command)) await setWhatsAppOptOut(message.from, true);
+          if (['START', 'SUBSCRIBE'].includes(command)) await setWhatsAppOptOut(message.from, false);
+          await updateLastInbound(message.from);
+        } else {
+          const normalized = message.text!.body.trim();
+          await handleInboundMessage(app, normalized.toUpperCase().startsWith('BUTTON-CONNECT-')
+            ? { ...message, text: { body: normalized.slice(7) } } : message);
+        }
+      });
+      return reply.send({ accepted: true, ...result });
+    } catch {
+      app.log.error('Button relay event not acknowledged; retry required');
+      return reply.code(503).send({ error: 'Please retry this event.' });
+    }
   });
   // Meta sends application/json — Fastify parses this by default,
   // no extra body-parser plugin is needed (that's only for
@@ -150,33 +152,25 @@ export async function webhookRoutes(app: FastifyInstance) {
       return reply.code(401).send("Invalid signature");
     }
 
-    // Acknowledge within seconds regardless of internal outcome — Meta
-    // retries aggressively on anything else, causing duplicate processing.
     const body = req.body as WebhookPayload;
     if (body.object !== "whatsapp_business_account") return reply.code(200).send("OK");
-
-    const processing = (async () => {
-    for (const entry of body.entry ?? []) {
-      for (const change of entry.changes ?? []) {
-        for (const message of change.value?.messages ?? []) {
-          try {
-            await handleInboundMessage(app, message);
-          } catch (err) {
-            // Expected right now: sendText will throw because no real
-            // META_WHATSAPP_TOKEN exists yet. The DB writes above this
-            // (updateLastInbound, verifyConnectionRequest) still succeed —
-            // this is exactly the "fails gracefully" state to test for.
-            app.log.error({ err }, "Failed to process inbound WhatsApp message");
+    try {
+      for (const entry of body.entry ?? []) {
+        for (const change of entry.changes ?? []) {
+          for (const message of change.value?.messages ?? []) {
+            if (message.type !== 'text') continue;
+            if (typeof message.id !== 'string' || !message.id || message.id.length > 512 ||
+                !/^\d{7,15}$/.test(message.from) || typeof message.text?.body !== 'string' || message.text.body.length > 4096)
+              return reply.code(400).send({ error: 'Invalid inbound message' });
+            await processWebhookEvent(message.id, message, () => handleInboundMessage(app, message));
           }
         }
       }
+      return reply.code(200).send("OK");
+    } catch {
+      app.log.error('WhatsApp event not acknowledged; provider retry required');
+      return reply.code(503).send({ error: 'Please retry this event.' });
     }
-    })();
-    // Keep signed inbound processing alive after Fastify sends its response on
-    // Vercel. No daemon, fire-and-forget queue or separate worker is required.
-    if (process.env["VERCEL"]) waitUntil(processing);
-    reply.code(200).send("OK");
-    await processing;
   });
 }
 
@@ -186,7 +180,13 @@ async function handleInboundMessage(app: FastifyInstance, message: InboundMessag
   const from = message.from;
   const command = message.text.body.trim().toUpperCase();
 
-  // Keeps the 24h session window alive for every subsequent send.
+  // Consent is safety-critical and must precede unrelated session work.
+  if (['STOP', 'UNSUBSCRIBE', 'OPT OUT', 'OPTOUT'].includes(command)) {
+    await setWhatsAppOptOut(from, true);
+    await updateLastInbound(from);
+    await sendText(from, "You're unsubscribed — you won't receive save cards or reminders. Reply START to turn them back on.");
+    return;
+  }
   await updateLastInbound(from);
 
   if (command.startsWith("SIGNIN-")) {
@@ -206,18 +206,6 @@ async function handleInboundMessage(app: FastifyInstance, message: InboundMessag
     } else {
       await sendText(from, "That connection link has expired or was already used — go back to SOR7ED and tap 'Connect WhatsApp' again.");
     }
-    return;
-  }
-
-  // Required by Meta's WhatsApp Business Platform policy: opt-outs must
-  // be honored. This only stops *business-initiated* sends (sendSaveCard,
-  // sendReminder — both check isWhatsAppOptedOut before dispatching); it
-  // deliberately does NOT stop replying here, since this reply is itself
-  // user-initiated (a direct response to the command that triggered it),
-  // not a proactive message.
-  if (command === "STOP" || command === "UNSUBSCRIBE" || command === "OPT OUT" || command === "OPTOUT") {
-    await setWhatsAppOptOut(from, true);
-    await sendText(from, "You're unsubscribed — you won't receive save cards or reminders. Reply START to turn them back on.");
     return;
   }
 

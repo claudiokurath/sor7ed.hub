@@ -10,7 +10,9 @@ vi.mock("./client.js", () => ({ db: new Proxy({}, { get(_target, property) {
   const value = Reflect.get(fixture.db, property);
   return typeof value === "function" ? value.bind(fixture.db) : value;
 } }) }));
-import { acceptPartnerInvite, removePartnerMember, getPartnerAnalytics } from "./queries.js";
+import { acceptPartnerInvite, removePartnerMember, getPartnerAnalytics, createPartnerForUser } from "./queries.js";
+import { partnerReturnUrl, reportPartnerReturn, partnerReturnMetrics, prunePartnerReturns } from './partner-returns.js';
+import { processWebhookEvent } from './webhook-inbox.js';
 const raw = process.env["SOR7ED_PARTNER_TEST_DATABASE_URL"];
 if (raw) {
   const url = new URL(raw);
@@ -32,13 +34,72 @@ describe.skipIf(!raw)("partner access and analytics with real PostgreSQL", () =>
     fixture.db = drizzle(pool!, { schema });
   });
   beforeEach(async () => {
-    await pool!.query("TRUNCATE users, partners CASCADE");
+    await pool!.query("TRUNCATE users, partners, webhook_inbox CASCADE");
     const users = await pool!.query("INSERT INTO users(email,google_id) VALUES('owner@example.com','owner'),('invited@example.com','invited'),('outsider@example.com','outsider') RETURNING id");
     [owner, invited, outsider] = users.rows.map(r => r.id) as [string,string,string];
     partner = (await pool!.query("INSERT INTO partners(name) VALUES('Publisher') RETURNING id")).rows[0].id;
     await membership(owner);
   });
   afterAll(async () => { await pool?.end(); });
+  it("keeps direct URLs unchanged by default and limits optional references to verified partner items", async () => {
+    const rawUrl='https://publisher.example/article?q=a%20b&literal=~#section';
+    const [item]=(await pool!.query('INSERT INTO saved_items(user_id,partner_id,url,title) VALUES($1,$2,$3,$4) RETURNING id,short_id',[owner,partner,rawUrl,'Article'])).rows;
+    await pool!.query("UPDATE partners SET allowed_domains=ARRAY['publisher.example'] WHERE id=$1",[partner]);
+    expect(await partnerReturnUrl(item.short_id,rawUrl,partner)).toBe(rawUrl);
+    expect(await partnerReturnUrl(item.short_id,rawUrl)).toBe(rawUrl);
+    await pool!.query('UPDATE partners SET return_tracking_enabled=true WHERE id=$1',[partner]);
+    const tracked=await partnerReturnUrl(item.short_id,rawUrl,partner);const parsed=new URL(tracked);const token=parsed.searchParams.get('__s7r')!;
+    expect(token).toMatch(/^[a-f0-9]{48}$/);expect(tracked).toContain('?q=a%20b&literal=~&__s7r=');expect(parsed.hash).toBe('#section');
+    expect(await partnerReturnUrl(item.short_id,rawUrl,partner)).toBe(tracked);
+    expect(await partnerReturnUrl(item.short_id,'https://outside.example/article',partner)).toBe('https://outside.example/article');
+    const key=(await pool!.query('SELECT api_key FROM partners WHERE id=$1',[partner])).rows[0].api_key;
+    expect(await reportPartnerReturn(token,key,'https://evil.example','https://publisher.example/article')).toBe(false);
+    expect(await reportPartnerReturn(token,key,'https://publisher.example','https://publisher.example/other')).toBe(false);
+    expect(await reportPartnerReturn(token,'wrong-key','https://publisher.example','https://publisher.example/article')).toBe(false);
+    expect(await reportPartnerReturn(token,key,'https://publisher.example','https://publisher.example/article?private=1')).toBe(false);
+    const reports=await Promise.all(Array.from({length:8},()=>reportPartnerReturn(token,key,'https://publisher.example','https://publisher.example/article')));
+    expect(reports.every(Boolean)).toBe(true);expect(await partnerReturnMetrics(partner)).toMatchObject({instrumentedItems:1,observedReturns:1});
+    await pool!.query('UPDATE partners SET return_tracking_enabled=false WHERE id=$1',[partner]);
+    expect(await reportPartnerReturn(token,key,'https://publisher.example','https://publisher.example/article')).toBe(false);
+    await pool!.query('UPDATE partners SET return_tracking_enabled=true WHERE id=$1',[partner]);
+    await pool!.query("UPDATE partner_return_references SET expires_at=now()-interval '1 second'");
+    expect(await reportPartnerReturn(token,key,'https://publisher.example','https://publisher.example/article')).toBe(false);
+    expect(await partnerReturnUrl(item.short_id,rawUrl,partner)).toBe(rawUrl);
+    await pool!.query("UPDATE partner_return_references SET issued_at=now()-interval '31 days'");await prunePartnerReturns();
+    expect(await partnerReturnMetrics(partner)).toMatchObject({instrumentedItems:0,observedReturns:0});
+  });
+  it("creates only one partner and membership under concurrent onboarding", async () => {
+    const results = await Promise.all(Array.from({ length: 8 }, () => createPartnerForUser(outsider, 'Concurrent publisher')));
+    expect(results.filter(Boolean)).toHaveLength(1);
+    expect((await pool!.query('SELECT count(*)::int AS n FROM partner_members WHERE user_id=$1', [outsider])).rows[0].n).toBe(1);
+    expect((await pool!.query("SELECT count(*)::int AS n FROM partners WHERE name='Concurrent publisher'")).rows[0].n).toBe(1);
+  });
+  it("rejects an attempt to attach the same account to another partner at the database boundary", async () => {
+    const other = await pool!.query("INSERT INTO partners(name) VALUES('Other') RETURNING id");
+    await expect(pool!.query('INSERT INTO partner_members(user_id,partner_id) VALUES($1,$2)', [owner, other.rows[0].id])).rejects.toMatchObject({code:'23505'});
+  });
+  it("persists failed inbound attempts and retries STOP without consuming the event", async () => {
+    const payload = {from:'447000000000',text:{body:'STOP'}};
+    await expect(processWebhookEvent('wamid.retry',payload,async()=>{throw new Error('Temporary failure');})).rejects.toThrow();
+    let row=(await pool!.query('SELECT * FROM webhook_inbox')).rows[0];
+    expect(row.status).toBe('failed');expect(row.attempts).toBe(1);expect(row.payload).toEqual(payload);
+    let calls=0;
+    expect(await processWebhookEvent('wamid.retry',payload,async()=>{calls++;})).toEqual({duplicate:false});
+    expect(await processWebhookEvent('wamid.retry',payload,async()=>{calls++;})).toEqual({duplicate:true});
+    expect(calls).toBe(1);
+    expect(await processWebhookEvent('wamid.retry',{text:{body:'STOP'},from:'447000000000'},async()=>{calls++;})).toEqual({duplicate:true});
+    expect(calls).toBe(1);
+    row=(await pool!.query('SELECT * FROM webhook_inbox')).rows[0];expect(row.attempts).toBe(2);expect(row.payload).toBeNull();expect(row.status).toBe('processed');
+  });
+  it("serializes simultaneous Meta deliveries across database connections", async () => {
+    let calls=0;
+    const results=await Promise.allSettled(Array.from({length:8},()=>processWebhookEvent('wamid.concurrent',{text:'Hello'},async()=>{
+      calls++;await new Promise(resolve=>setTimeout(resolve,80));
+    })));
+    expect(calls).toBe(1);expect(results.some(r=>r.status==='fulfilled')).toBe(true);
+    expect((await pool!.query('SELECT status,attempts FROM webhook_inbox')).rows[0]).toMatchObject({status:'processed',attempts:1});
+    await expect(processWebhookEvent('wamid.concurrent',{text:'START'},async()=>{})).rejects.toThrow('identity mismatch');
+  });
   it("rejects a forwarded invite without consuming it, then accepts the intended verified email", async () => {
     const code = await invite();
     expect(await acceptPartnerInvite(code, outsider)).toEqual({error:"identity_mismatch"});

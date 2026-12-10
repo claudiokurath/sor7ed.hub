@@ -2,7 +2,7 @@
 // session-window compliance and message formatting live in service.ts.
 // Meta expects the "to" field as E.164 without a leading "+" (e.g.
 // "447700900123", not "+447700900123") — this is a common gotcha.
-import { randomUUID } from 'node:crypto';
+import { outboundRelayId } from './inbound-context.js';
 import { savedCardImageUrl } from './card-images.js';
 import { relaySignature } from '../relay-auth.js';
 
@@ -43,7 +43,7 @@ async function callMetaApi(body: unknown): Promise<MetaSendResponse> {
     const target = new URL(endpoint);
     if (target.protocol !== 'https:' || target.hostname !== 'www.planetsorted.com' || target.pathname !== '/api/button/whatsapp') throw new WhatsAppSendError('WhatsApp relay is not configured correctly.', 'failed');
     const secret = requireEnv('WHATSAPP_RELAY_SECRET');
-    const timestamp = String(Date.now()), id = randomUUID();
+    const timestamp = String(Date.now()), id = outboundRelayId(encoded);
     headers = { 'Content-Type': 'application/json', 'x-sor7ed-ts': timestamp, 'x-sor7ed-id': id, 'x-sor7ed-signature': relaySignature(secret, 'outbound', timestamp, id, encoded) };
   } else {
     const phoneId = requireEnv("META_WHATSAPP_PHONE_ID");

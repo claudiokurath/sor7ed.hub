@@ -69,6 +69,7 @@ test('existing webhook verifies Meta first, keeps crisis first, and sends one co
   const previous = process.env.META_APP_SECRET
   process.env.META_APP_SECRET = 'fixture-meta-app-secret'
   const tasks = [], forwards = [], sends = [], updates = []
+  let forwardingFails = false, consentFails = false, duplicate = false
   const filename = fileURLToPath(new URL('../../app/api/whatsapp/webhook/route.ts', import.meta.url))
   const compiled = ts.transpileModule(readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
   const mod = new Module(filename); mod.filename = filename
@@ -79,27 +80,40 @@ test('existing webhook verifies Meta first, keeps crisis first, and sends one co
     if (name === '@/lib/whatsapp/crisis') return { detectCrisis, CRISIS_RESPONSE }
     if (name === '@/lib/whatsapp/websiteReplyDelivery') return { fulfilWebsiteReply: async () => false }
     if (name === '@/lib/whatsapp/send') return { sendWhatsAppMessage: async (...args) => sends.push(args) }
-    if (name === '@/lib/whatsapp/buttonRelay') return { buttonRelayConfigured: () => true, forwardButtonMessage: async m => forwards.push(m) }
+    if (name === '@/lib/whatsapp/buttonRelay') return { buttonRelayConfigured: () => true, forwardButtonMessage: async m => { if (forwardingFails) throw Error('Temporary relay failure'); forwards.push(m); return { duplicate } } }
     if (name === '@/lib/whatsapp/buttonRelayAuth') return { buttonCommand }
-    if (name === '@supabase/supabase-js') return { createClient: () => ({ from: () => ({ update: values => ({ eq: async () => { updates.push(values); return {} } }) }) }) }
+    if (name === '@supabase/supabase-js') return { createClient: () => ({ from: () => ({ update: values => ({ eq: async () => { updates.push(values); return { error: consentFails ? { message: 'temporary failure' } : null } } }) }) }) }
     return require(name)
   }
   mod._compile(compiled, filename)
   const post = (text, valid = true) => {
-    const raw = JSON.stringify({ object: 'whatsapp_business_account', entry: [{ changes: [{ value: { messages: [{ id: 'wamid.fixture', from: '447000000000', type: 'text', text: { body: text } }] } }] }] })
+    const raw = JSON.stringify({ object: 'whatsapp_business_account', entry: [{ changes: [{ value: { messages: (Array.isArray(text) ? text : [text]).map((body,index)=>({ id: 'wamid.fixture.'+index, from: '447000000000', type: 'text', text: { body } })) } }] }] })
     return mod.exports.POST(new Request('https://www.planetsorted.com/api/whatsapp/webhook', { method: 'POST', body: raw, headers: { 'x-hub-signature-256': valid ? 'sha256=' + createHmac('sha256', 'fixture-meta-app-secret').update(raw).digest('hex') : 'invalid' } }))
   }
   try {
     assert.equal((await post('SIGNIN-' + 'A'.repeat(48), false)).status, 401); assert.equal(tasks.length, 0)
-    assert.equal((await (await post('SIGNIN-' + 'A'.repeat(48))).json()).status, 'button'); assert.equal(sends.length, 0); await tasks.shift()(); assert.equal(forwards.length, 1)
-    await post('STOP'); assert.equal(sends.length, 1); assert.deepEqual(updates[0], { whatsapp_opted_out: true }); await tasks.shift()(); assert.equal(forwards.length, 2)
+    assert.equal((await (await post('SIGNIN-' + 'A'.repeat(48))).json()).status, 'button'); assert.equal(sends.length, 0); assert.equal(forwards.length, 1)
+    await post('STOP'); assert.equal(sends.length, 1); assert.deepEqual(updates[0], { whatsapp_opted_out: true }); assert.equal(forwards.length, 2)
     assert.deepEqual(sends[0], ['447000000000', 'SOR7ED messages paused. Reply START to resume.'])
-    await post('START'); assert.deepEqual(sends.at(-1), ['447000000000', 'SOR7ED messages resumed.']); assert.deepEqual(updates.at(-1), { whatsapp_opted_out: false }); await tasks.shift()()
+    await post('START'); assert.deepEqual(sends.at(-1), ['447000000000', 'SOR7ED messages resumed.']); assert.deepEqual(updates.at(-1), { whatsapp_opted_out: false })
     await post('STOPWEEKLY'); assert.deepEqual(sends.at(-1), ['447000000000', 'Weekly SOR7ED messages paused.'])
     await post('STARTWEEKLY'); assert.deepEqual(sends.at(-1), ['447000000000', 'Weekly SOR7ED messages resumed.'])
     const beforeUnknown = sends.length
     assert.equal((await (await post('Hello')).json()).status, 'button'); assert.equal(sends.length, beforeUnknown)
     while (tasks.length) await tasks.shift()()
+    forwardingFails = true
+    assert.equal((await post('STOP')).status, 503)
+    forwardingFails = false; consentFails = true
+    assert.equal((await post('STOP')).status, 503)
+    consentFails = false; duplicate = true
+    const sentBeforeRetry = sends.length
+    assert.equal((await post('STOP')).status, 200)
+    assert.equal(sends.length, sentBeforeRetry, 'duplicate consent delivery does not send another reply')
+    assert.deepEqual(updates.at(-1), { whatsapp_opted_out: true })
+    duplicate = false
+    const beforeBatch = forwards.length
+    assert.equal((await post(['Hello','ACCOUNT'])).status,200)
+    assert.equal(forwards.length,beforeBatch+2,'every text in a Meta batch is forwarded')
     await post('I am going to kill myself'); assert.equal(sends.at(-1)[1], CRISIS_RESPONSE); assert.equal(tasks.length, 0)
   } finally { if (previous === undefined) delete process.env.META_APP_SECRET; else process.env.META_APP_SECRET = previous }
 })

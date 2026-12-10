@@ -1,14 +1,14 @@
-# SORTED — Roadmap
+# SOR7ED — Roadmap
 
-Prioritized next work for the SORTED Save-to-WhatsApp product . Lean mode is the current production path.
+Prioritized next work for the SOR7ED Save-to-WhatsApp product . Lean mode is the current production path.
 
 ## Now (high value, low risk)
 
 - **Widget observability & UX** — clearer delivery statuses, data-status attributes, better timeout/failed messaging, and live-region announcements (in progress on this branch).
-- **Partner analytics gap** — extension direct-saves skip `/s/[shortId]` return-click tracking. Document the limitation and consider an optional lightweight open ping or short-link opt-in so ROI signals are not lost.
-- **Lean-mode failure visibility** — structured logging (and simple alerting) for Meta webhook failures, ambiguous sends, and “unknown” delivery states. `waitUntil` is bounded; a dead-letter table or periodic reconciliation would help.
+- **Audit fixes prepared, pending production migration** — durable inbound receipts and synchronous gateway forwarding, retryable STOP handling, duplicate suppression, single-partner membership enforcement and optional publisher return references. See `docs/webhook-reliability-2026-12-10.md` and `docs/optional-partner-returns.md`. Existing production behavior must not be described as fixed until the migrations and both API/gateway deployments are verified.
+
 - **Extension store readiness** — finish Chrome Web Store listing, privacy-policy alignment, and the real-device verification checklist already noted in the docs.
-- **Full brand rename** — continue replacing product-facing references with SORTED (code identifiers, domains, and Meta templates can follow in a later pass).
+- **Brand consistency** — follow `AGENTS.md`: SOR7ED for the company and Links by SOR7ED for the extension and mobile app. Technical identifiers, domains and Meta template names remain unchanged.
 
 ## Next
 

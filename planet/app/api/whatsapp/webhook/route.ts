@@ -1,5 +1,5 @@
 import { fulfilWebsiteReply } from '@/lib/whatsapp/websiteReplyDelivery'
-import { NextRequest, NextResponse, after } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import { buttonRelayConfigured, forwardButtonMessage } from '@/lib/whatsapp/buttonRelay'
 import { buttonCommand } from '@/lib/whatsapp/buttonRelayAuth'
 import { createClient } from '@supabase/supabase-js'
@@ -63,7 +63,8 @@ export async function POST(req: NextRequest) {
 
     const change = (body as { entry?: Array<{ changes?: WebhookChange[] }> })?.entry?.[0]?.changes?.[0]
     const value = change?.value
-    const message = value?.messages?.[0]
+    const messages = (body as { entry?: Array<{ changes?: WebhookChange[] }> })?.entry?.flatMap(entry => entry.changes?.flatMap(change => change.value?.messages ?? []) ?? []) ?? []
+    const message = messages.find(message => message.type === 'text' && message.from && message.text?.body)
 
     if (!message || message.type !== 'text' || !message.from || !message.text?.body) {
       // Diagnostics only — behaviour below is unchanged. This branch used to
@@ -104,6 +105,21 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ status: 'ignored' })
     }
 
+    let result = NextResponse.json({ status: 'ignored' })
+    for (const inbound of messages) {
+      if (inbound.type !== 'text' || !inbound.from || !inbound.text?.body) continue
+      result = await processInbound(inbound as { id?: string; from: string; type: string; text: { body: string }; context?: { id?: string } })
+    }
+    return result
+  } catch {
+    console.error('[Webhook error] Processing failed; provider retry required')
+    // Failed forwarding or consent writes must be retried by Meta.
+    return NextResponse.json({ status: 'retry_required' }, { status: 503 })
+  }
+}
+
+
+async function processInbound(message: { id?: string; from: string; type: string; text: { body: string }; context?: { id?: string } }) {
     const from: string = message.from
     const text: string = message.text.body.trim()
 
@@ -115,11 +131,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ status: 'crisis' })
     }
 
+    let duplicate = false
     if (buttonRelayConfigured()) {
-      after(async () => {
-        try { await forwardButtonMessage(message) }
-        catch { console.error('[Button relay] Event forwarding failed') }
-      })
+      // The central service commits its receipt and consent state before this
+      // endpoint acknowledges Meta. Forwarding failures propagate as 503.
+      duplicate = (await forwardButtonMessage(message)).duplicate
       // Button commands are handled exclusively by the Button service.
       // Ordinary messages refresh its session; consent still runs below.
       if (buttonCommand(text)) return NextResponse.json({ status: 'button' })
@@ -135,31 +151,30 @@ export async function POST(req: NextRequest) {
 
     // ── Consent commands — isolated on purpose.
     if (verb === 'STOP') {
-      await sb.from('users').update({ whatsapp_opted_out: true }).eq('whatsapp_number', from)
-      await sendWhatsAppMessage(from, 'SOR7ED messages paused. Reply START to resume.')
+      const { error } = await sb.from('users').update({ whatsapp_opted_out: true }).eq('whatsapp_number', from)
+      if (error) throw new Error('Consent state could not be persisted')
+      if (!duplicate) await sendWhatsAppMessage(from, 'SOR7ED messages paused. Reply START to resume.')
       return NextResponse.json({ status: 'ok' })
     }
     if (verb === 'START') {
-      await sb.from('users').update({ whatsapp_opted_out: false }).eq('whatsapp_number', from)
-      await sendWhatsAppMessage(from, 'SOR7ED messages resumed.')
+      const { error } = await sb.from('users').update({ whatsapp_opted_out: false }).eq('whatsapp_number', from)
+      if (error) throw new Error('Consent state could not be persisted')
+      if (!duplicate) await sendWhatsAppMessage(from, 'SOR7ED messages resumed.')
       return NextResponse.json({ status: 'ok' })
     }
     if (verb === 'STOPWEEKLY') {
-      await sb.from('users').update({ weekly_opted_in: false }).eq('whatsapp_number', from)
-      await sendWhatsAppMessage(from, 'Weekly SOR7ED messages paused.')
+      const { error } = await sb.from('users').update({ weekly_opted_in: false }).eq('whatsapp_number', from)
+      if (error) throw new Error('Consent state could not be persisted')
+      if (!duplicate) await sendWhatsAppMessage(from, 'Weekly SOR7ED messages paused.')
       return NextResponse.json({ status: 'ok' })
     }
     if (verb === 'STARTWEEKLY') {
-      await sb.from('users').update({ weekly_opted_in: true }).eq('whatsapp_number', from)
-      await sendWhatsAppMessage(from, 'Weekly SOR7ED messages resumed.')
+      const { error } = await sb.from('users').update({ weekly_opted_in: true }).eq('whatsapp_number', from)
+      if (error) throw new Error('Consent state could not be persisted')
+      if (!duplicate) await sendWhatsAppMessage(from, 'Weekly SOR7ED messages resumed.')
       return NextResponse.json({ status: 'ok' })
     }
 
     // Unrecognised text needs no automatic website advert or outdated notice.
     return NextResponse.json({ status: 'ok' })
-  } catch (err) {
-    console.error('[Webhook error]', err)
-    // Always 200 to Meta so it does not retry forever on application errors.
-    return NextResponse.json({ status: 'error_logged' }, { status: 200 })
-  }
 }

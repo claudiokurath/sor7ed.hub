@@ -3,6 +3,7 @@
 import { sendLinkCard, sendTemplate, WhatsAppSendError, type TemplateComponent } from "./client.js";
 import { isWhatsAppSessionOpen, isWhatsAppOptedOut } from "../queries.js";
 import { savedCardImageUrl } from "./card-images.js";
+import { partnerReturnUrl } from "../partner-returns.js";
 import { isLeanMode } from "../mode.js";
 
 // Deliberately narrower than the shared SavedItem DTO (@sor7ed/types),
@@ -11,6 +12,7 @@ import { isLeanMode } from "../mode.js";
 // Drizzle row instead, where those same columns come back as Date — a
 // type this function never touches, so it isn't coupled to either shape.
 interface SaveCardItem {
+  partnerId?: string | null;
   shortId: string;
   url: string;
   title: string;
@@ -63,7 +65,7 @@ export async function sendSaveCard(
   if (!sessionOpen) return { status: 'skipped', reason: 'session_closed' };
 
   // Only the presentation changes. Open still goes directly to the source URL.
-  const url = originalPageUrl(item.url);
+  const url = await partnerReturnUrl(item.shortId, originalPageUrl(item.url), item.partnerId);
   return acceptedOutcome(await sendLinkCard(userPhone, { title: item.title, url, imageUrl: savedCardImageUrl(item.shortId) }));
 }
 

@@ -1,6 +1,6 @@
-# Sorted
+# SOR7ED
 
-See it. Send it. Sorted.
+See it. Send it. SOR7ED.
 
 **Partner Save-to-WhatsApp product.** Site owners embed one script; visitors save any page into their personal WhatsApp library.
 
@@ -19,9 +19,9 @@ See it. Send it. Sorted.
 3. Sign in to the existing SOR7ED account and connect or reopen WhatsApp when prompted.
 4. An active WhatsApp conversation receives a card opening the original website directly. Provider acceptance is distinct from delivery.
 5. Lean mode has no enrichment worker, scheduled reminders or paid template fallback. The optional full stack can enrich cards and schedule reminders; commands depend on that deployment.
-6. Historical `/s/[shortId]` links display the destination. Only an explicit Continue POST records a tracked open; passive loads and crawlers do not count. Direct destination opens from WhatsApp and account history are not tracked.
+6. Historical `/s/[shortId]` links display the destination. Only an explicit Continue POST records a tracked open; passive loads and crawlers do not count. Uninstrumented destination opens and account-history links are not tracked. Publishers can separately enable seven-day reference tokens on new partner WhatsApp cards; the current widget reports a return only after a visible, focused page receives a trusted interaction. This is off by default and respects Do Not Track and Global Privacy Control. No interstitial or silent redirect is added.
 
-Partner dashboard: saves, unique savers, limited historical tracked-link open counts (no overall return-visit percentage), monthly save limits, API key rotation, verified allowed domains, embed snippets and team management. Invitations require the named Google-verified email, expire after seven days, and must be shared by the inviting admin. Concurrent removals cannot remove the last admin.
+Partner dashboard: saves, unique savers, limited historical tracked-link open counts plus optional 30-day counts of instrumented pages and observed returns (no overall return-visit percentage), monthly save limits, API key rotation, verified allowed domains, embed snippets and team management. Invitations require the named Google-verified email, expire after seven days, and must be shared by the inviting admin. Concurrent removals cannot remove the last admin.
 
 **No-signup demo**: `/demo` embeds the real widget with
 `data-demo="true"` — routes to `/save/demo`, a fully client-side
