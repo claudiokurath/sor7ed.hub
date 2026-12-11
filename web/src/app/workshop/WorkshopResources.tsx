@@ -50,8 +50,8 @@ export default function WorkshopResources() {
                 {resource.subtitle && <p className="wc-subtitle">{resource.subtitle}</p>}
                 <p className="wc-description">{resource.description}</p>
                 <div className="wc-footer">
-                  <span className="wc-action">{kind === "tool" ? "Try it" : "Read it"} <span aria-hidden="true">→</span></span>
-                  <span className="wc-note">{kind === "tool" ? "Free to use." : "Takes a few minutes."}</span>
+                  <span className="wc-action">{resource.comingSoon ? "View tool" : kind === "tool" ? "Try it" : "Read it"} <span aria-hidden="true">→</span></span>
+                  <span className="wc-note">{resource.comingSoon ? "Live rewrites coming soon." : kind === "tool" ? "Free to use." : "Takes a few minutes."}</span>
                 </div>
               </a>
             ))}
