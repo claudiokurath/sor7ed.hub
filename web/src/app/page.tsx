@@ -48,9 +48,9 @@ export default function HomePage() {
                 Practical support for brains that work differently. Clear tools, useful information and less pressure in everyday life.
               </p>
               <div className="s7-values-grid" id="about">
-                <div><h2>No shame.</h2><p>Getting stuck does not make you lazy or a failure. You deserve useful help, without a lecture.</p></div>
-                <div><h2>Make it easier.</h2><p>Clear information, practical tools and one manageable next step.</p></div>
-                <div><h2>Your pace.</h2><p>Take what helps, leave what does not, and come back when you are ready.</p></div>
+                <div><h2>No shame.</h2><p>Useful help, without a lecture.</p></div>
+                <div><h2>Make it easier.</h2><p>One manageable next step.</p></div>
+                <div><h2>Your pace.</h2><p>Come back when you’re ready.</p></div>
               </div>
 
             </div>
