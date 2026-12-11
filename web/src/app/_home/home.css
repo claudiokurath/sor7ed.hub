@@ -607,11 +607,11 @@ html:has(.s7--hub) { scroll-behavior:smooth; }
 /* Phone layouts use their own proportions rather than the desktop zoom. */
 @media(max-width:767px) {
   .s7--hub { zoom:1; min-height:100svh; }
-  .s7-nav--shared { display:grid; grid-template-columns:minmax(0,1fr) 44px; align-items:center; gap:8px; padding:12px 16px; }
-  .s7-nav--shared .s7-brand { min-width:0; min-height:44px; justify-content:flex-start; }
+  .s7-nav--shared { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; gap:8px; padding:12px 16px; }
+  .s7-nav--shared .s7-brand { grid-column:2; min-width:0; min-height:44px; justify-content:center; }
   .s7-nav--shared .s7-brand img { width:100%; max-width:170px; height:auto; }
   .s7-nav--shared .s7-member-login { position:static; min-height:44px; padding:8px 10px; font-size:11px; white-space:nowrap; }
-  .s7-nav--shared .s7-menu { grid-column:2; }
+  .s7-nav--shared .s7-menu { grid-column:3; }
   .s7-nav--shared .s7-menu > summary { width:44px; min-width:44px; min-height:44px; padding:8px; }
   .s7-nav--shared .s7-menu-links { left:auto; right:0; transform:none; max-height:calc(100dvh - 100px); }
   .s7--hub .s7-nav--shared :is(.s7-brand,.s7-member-login,.s7-menu>summary,.s7-menu-links a) { min-height:44px; }
