@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
 const websitePaths = [
   "/go/:slug", "/r/:path*", "/tools/:path*", "/intelligence/:path*",
   "/protocols/:path*", "/category/:path*",
-  "/brain-type", "/start", "/membership", "/signup", "/login",
+  "/tone-check", "/brain-type", "/start", "/membership", "/signup", "/login",
   "/connect", "/privacy", "/terms", "/cookies", "/contact", "/faq", "/sounds",
   "/auth/whatsapp-confirm", "/auth/callback", "/auth/confirm",
   "/brain-dump-sorter", "/financial-autopilot", "/decision-paralysis-solver",

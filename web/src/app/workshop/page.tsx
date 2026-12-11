@@ -44,6 +44,13 @@ export default function WorkshopPage() {
             <p>28 seconds. Play when you’re ready. Sound optional.</p>
           </div>
         </section>
+        <section className="s7-wrap s7-tone-feature" aria-labelledby="tone-check-heading">
+          <p className="s7-eyebrow">A pause before you hit send</p>
+          <h2 className="s7-h2" id="tone-check-heading">The Tone Check</h2>
+          <p className="s7-lede">Not sure how your message will land? Choose what you want to happen and get three ways to say it: direct, warm or concise.</p>
+          <p>Nothing is sent for you. Your draft is shared with OpenAI only when you ask for suggestions.</p>
+          <a className="s7-tone-link" href="https://www.planetsorted.com/tone-check">Try The Tone Check <span aria-hidden="true">→</span></a>
+        </section>
         <section className="s7-section s7-section--yellow" aria-label="Guides and tools">
           <WorkshopResources />
         </section>

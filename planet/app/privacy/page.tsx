@@ -11,11 +11,14 @@ export default function PrivacyPage() {
   return (
     <article className="mx-auto max-w-2xl px-6 py-12 text-neutral-300">
       <h1 className="mb-6 font-bebas text-4xl uppercase leading-[1.15] tracking-normal text-white sm:text-5xl lg:text-6xl">Privacy Policy</h1>
-      <p className="mb-8 text-sm text-neutral-500">Last updated: August 2026</p>
+      <p className="mb-8 text-sm text-neutral-500">Last updated: 11 December 2026</p>
 
       <p className="mb-6 text-lg leading-relaxed text-neutral-300">
         We believe privacy policies should be written in plain English, not legalese. Here is exactly how we handle your data, what we collect, and why.
       </p>
+
+      <h2 className="mt-8 mb-4 text-xl font-medium">The Tone Check</h2>
+      <p>When you choose Check the tone, your draft, selected goal and recipient category are sent through our server to OpenAI to generate suggestions. Nothing is sent to your recipient or WhatsApp. We do not save your draft or rewrites in your account, browser storage or our database, or include them in application logs. Your hosting provider processes the request in transit, and OpenAI may retain API data under its own processing and abuse-monitoring terms; this is not a promise of zero provider retention. We request that responses are not stored as saved API responses. We keep temporary keyed usage counters for rate limiting, without raw IP addresses or draft text. This tool is optional; avoid pasting sensitive personal details. <a href="https://platform.openai.com/docs/guides/your-data">OpenAI API data information</a>.</p>
 
       <h2 className="mt-8 mb-4 text-xl font-medium text-white">Who we are</h2>
       <p>

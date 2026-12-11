@@ -14,11 +14,14 @@ export default function PrivacyPolicy() {
       <a className="s7-skip" href="#main">Skip to privacy policy</a>
       <header className="s7-nav"><div className="s7-wrap s7-nav-inner"><a className="s7-brand" href="/" aria-label="SOR7ED home"><BrandLogo /></a></div></header>
       <main className="s7-wrap s7-policy" id="main">
-        <p className="s7-eyebrow">Updated 10 December 2026</p>
+        <p className="s7-eyebrow">Updated 11 December 2026</p>
         <h1 className="s7-h1">SOR7ED privacy policy</h1>
         <p className="s7-prose">SORTED LIMITED operates the SOR7ED Button at sor7ed.com. This notice covers the Button, its partner widget, the central account, and the Links by SOR7ED browser extension and mobile app. PlanetSorted is a separate content website with its own privacy notice. Account saving and WhatsApp delivery use the service described below. The public Button demonstration is a simulation that runs locally in your browser and does not send or save a message.</p>
 
-        <h2 className="s7-h2">What we collect and why</h2>
+<h2 className="s7-h2">The Tone Check</h2>
+      <p className="s7-prose">When you choose Check the tone, your draft, selected goal and recipient category are sent through our server to OpenAI to generate suggestions. Nothing is sent to your recipient or WhatsApp. We do not save your draft or rewrites in your account, browser storage or our database, or include them in application logs. Your hosting provider processes the request in transit, and OpenAI may retain API data under its own processing and abuse-monitoring terms; this is not a promise of zero provider retention. We request that responses are not stored as saved API responses. We keep temporary keyed usage counters for rate limiting, without raw IP addresses or draft text. This tool is optional; avoid pasting sensitive personal details. <a href="https://platform.openai.com/docs/guides/your-data">OpenAI API data information</a>.</p>
+
+              <h2 className="s7-h2">What we collect and why</h2>
         <ul className="s7-facts">
           <li><strong>Account and connection details:</strong> a WhatsApp number, account identifier, connection status and opt-out preference. Where Google sign-in is offered, we also receive your Google account ID, email address. These identify your account, connect the correct thread and protect access.</li>
           <li><strong>Pages you choose to save:</strong> the address, title, description and preview-image link provided by a participating website or captured after an explicit extension action. Saved items are associated with your account and, for partner saves, the originating website. Avoid saving confidential links, private documents or addresses containing access tokens.</li>
