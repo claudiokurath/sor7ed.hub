@@ -5,6 +5,7 @@ export type WorkshopResource = {
   subtitle: string;
   description: string;
   href: string;
+  comingSoon?: boolean;
 };
 
 // Owner-selected catalogue from PLANET SOR7ED — tool and guide previews.
@@ -32,6 +33,15 @@ export const workshopResources: WorkshopResource[] = [
     "subtitle": "",
     "description": "Sort messy notes into tasks, ideas, and emotions, then turn raw brain dumps into a clearer Notion-ready structure.",
     "href": "https://www.planetsorted.com/tools/brain-dump-sorter"
+  },
+  {
+    "kind": "tool",
+    "category": "CONNECTION",
+    "title": "THE TONE CHECK",
+    "subtitle": "",
+    "description": "A pause before you hit send. Paste your draft, choose what you want to happen, and get three ways to say it: direct, warm and concise.",
+    "href": "https://www.planetsorted.com/tools/tone-check",
+    "comingSoon": true
   },
   {
     "kind": "guide",
