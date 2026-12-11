@@ -23,7 +23,8 @@ const nextConfig: NextConfig = {
     '/links-preview.png': ['./public/static/sor7ed-icon.png', './public/static/sor7ed-logo-white.png', './public/fonts/Anton-Regular.ttf'],
     '/whatsapp-card-v2.png': ['./public/static/sor7ed-logo-white.png'],
     '/whatsapp-thumbnail-v3.png': ['./public/static/sor7ed-icon.png'],
-    '/opengraph-image': ['./public/static/sor7ed-logo-white.png'],
+    '/opengraph-image': ['./public/static/sor7ed-logo-white.png', './public/fonts/Anton-Regular.ttf', './public/fonts/Jost-Latin.ttf'],
+    '/workshop/opengraph-image': ['./public/static/sor7ed-logo-white.png', './public/fonts/Anton-Regular.ttf', './public/fonts/Jost-Latin.ttf'],
   },
   async redirects() {
     return ["sor7ed.com", "www.sor7ed.com"].flatMap((host) =>
@@ -51,7 +52,7 @@ const nextConfig: NextConfig = {
       { source: '/widget-font.css', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] },
       // The widget draws its tangle as a CSS mask, which publisher pages fetch in CORS mode.
       { source: '/static/tangle.png', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] },
-      ...['/resource','/account/:path*','/dashboard/:path*','/signin','/save/:path*','/s/:path*'].map(source=>({source,headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'}]})),
+      ...['/review','/resource','/account/:path*','/dashboard/:path*','/signin','/save/:path*','/s/:path*'].map(source=>({source,headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'}]})),
     ];
   },
   // The widget remains a public script; its save flow opens a top-level popup.

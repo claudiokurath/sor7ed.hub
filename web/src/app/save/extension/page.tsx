@@ -7,8 +7,9 @@ import { captureDraft, type Draft } from "../../_consumer/draft";
 import { hasExtensionApproval } from "../../_consumer/extension-approval";
 import { WhatsAppWindowLink } from "../../_consumer/WhatsAppWindowLink";
 type Receipt = { shortId: string; deliveryStatus: string; deliveryReason?: string | null };
-type Connection = { whatsappVerified: boolean; whatsappSessionOpen: boolean };
+type Connection = { reviewMode?: boolean; whatsappVerified: boolean; whatsappSessionOpen: boolean };
 export default function ExtensionSave() {
+  const [reviewMode, setReviewMode] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [error, setError] = useState("");
@@ -27,7 +28,8 @@ export default function ExtensionSave() {
     setError("");
     try {
       const me = await request<Connection>("/api/auth/me", { signal: AbortSignal.timeout(15_000) });
-      if (!me.whatsappVerified || !me.whatsappSessionOpen) {
+      setReviewMode(!!me.reviewMode);
+      if (!me.reviewMode && (!me.whatsappVerified || !me.whatsappSessionOpen)) {
         const c = await request<{ url: string }>("/api/whatsapp/connect", { method: "POST", body: "{}" });
         setReopen(c.url);
         setWaiting(true);
@@ -111,6 +113,7 @@ export default function ExtensionSave() {
 
   async function check() {
     if (!receipt) return;
+    setError('');
     setBusy(true);
     try { setReceipt(await request<Receipt>(`/api/saves/status/${receipt.shortId}`)); }
     catch (e) { setError((e as Error).message); }
@@ -120,6 +123,7 @@ export default function ExtensionSave() {
     <Shell>
       <p className={s.accent}>SOR7ED</p>
       <h1>{busy ? 'Saving your page…' : receipt ? 'Your saved page.' : 'Save to WhatsApp'}</h1>
+      {reviewMode ? <p role="status">App review account: saves are stored in your review history. No WhatsApp messages are sent.</p> : null}
       <section className={s.panel}>
         {draft ? <><h2>{draft.title}</h2><p style={{ overflowWrap: 'anywhere' }}>{draft.url}</p></> : null}
         {receipt ? <>

@@ -159,9 +159,8 @@ export default function SettingsScreen() {
               <Pressable
                 accessibilityRole="button"
                 testID="confirm-clear"
-                onPress={() => {
-                  clearLibrary();
-                  setConfirmClear(false);
+                onPress={async () => {
+                  if (await clearLibrary()) setConfirmClear(false);
                 }}
                 style={({ pressed }) => [
                   styles.confirmButton,

@@ -1,7 +1,7 @@
 # Sorted hub — 22 November 2026
 
 - `sor7ed.com` is the main hub for the company, products and central membership.
-- `/links` is the customer page for SOR7ED Links, pronounced Sorted Links. Use
+- `/links` is the customer page for Links by SOR7ED. Use
   the original white scribble, yellow `#FFBA2E` Anton LINKS, and
   “See it. Send it. SOR7ED.” The customer installation path is Chrome Web Store,
   not a developer ZIP. Its public sharing image is `/links-preview.png`.
@@ -48,7 +48,7 @@ configuration changed. The monorepo migration is a separate, later approval.
 - **Hero:** “Worry less. Live more.” eyebrow; “Practical support for brains that
   work differently.” No product names.
 - **Three entrances:** Find help → Planet SOR7ED (public reading, no account);
-  Keep something useful → `/links` (SOR7ED Links for desktop Chrome or the
+  Keep something useful → `/links` (Links by SOR7ED for desktop Chrome or the
   button on supported websites; account and connected WhatsApp required);
   Return to my resources → `/account` (saved links and supported resources
   only — no saved interactive results or progress tracking is claimed).
@@ -71,7 +71,7 @@ configuration changed. The monorepo migration is a separate, later approval.
 
 Read-only HTTP checks returned 200 for www.sor7ed.com, `/links`, `/signin`,
 `/widget.js`, api.sor7ed.com/health (`database: ok`, `redis: disabled`, the lean
-signature), www.planetsorted.com and the SOR7ED Links Chrome Web Store listing.
+signature), www.planetsorted.com and the Links by SOR7ED Chrome Web Store listing.
 These confirm **availability only**. Sign-in, WhatsApp connection, saving,
 resource requests and delivery were not exercised end to end, and nothing on
 the homepage should be read as evidence that they work.
@@ -96,3 +96,60 @@ to `/account`, which keeps the existing signed-in/account and signed-out/sign-in
 
 The homepage now renders at 80% scale (including headings, media, cards and spacing).
 Primary controls retain a 44px rendered minimum height. Other app/account screens retain their sizing.
+
+## 6 December 2026 — remove repeated marketing blocks
+
+Remove the homepage hero’s “Choose where to start” and “Our vision” links.
+Remove About’s “Support that fits real life” and two-column product/member sections.
+Keep its short introduction, and use the shared header (bounded logo, member login,
+working hub/quiz links) and footer instead of obsolete CSS-module header classes.
+
+## 6 December 2026 — larger wordmark, restrained animation and Workshop video
+
+The owner removed standalone hero scribbles from the hub and Links, enlarged the shared full wordmark, and requested subtle turbulence only inside its O. The generated header SVG clips motion to that area, leaving the letters and outer disc still, and disables motion for reduced-motion preferences.
+
+The separately supplied square icon artwork replaces the prior cropped O in favicons, web-app/mobile icons and Chrome/Firefox 0.2.9 packages. The full wordmark upload is unchanged.
+
+Move the Planet explainer from the hub homepage to `/workshop`, linked from the menu. The hub retains its quiz cards; Workshop has separate Tools and Guidebooks sections. The Links product explainer remains on `/links`.
+
+Owner confirmed the name **SOR7ED WORKSHOP**. `/lab` redirects permanently to `/workshop`.
+
+Final owner naming: **SOR7ED WORKSHOP**, containing **GUIDES** and **TOOLS**. Customer-facing Guidebooks labels become Guides; existing `/guidebooks` paths and CMS identifiers remain unchanged.
+
+Add a separate **SOR7ED LINKS** section on the hub after the quizzes, pointing directly to `/links`. Workshop contains Guides and Tools; Links has its own product page.
+
+## 6 December 2026 — supplied Workshop resource cards and catalogue previews
+
+Workshop uses the owner-supplied Tools and Guides HTML as two dark animated resource cards on yellow: a toolbox opens and a checklist draws itself. Existing local Anton/Jost fonts, #FFBA2E, keyboard focus, touch viewport entry and reduced-motion handling match the hub quiz cards. Its catalogue destinations stay separate.
+
+The new Planet deployment was missing its Notion publication integration. Restore NOTION_SECRET from the owner’s Notion Secrets Vault and NOTION_BLOG_DB_ID from the documented shared Blog source in Vercel, without exposing credentials. Verify the existing 16 guides and 3 tools load before publishing the 19 matching supplied card previews. No membership database or publication rules change.
+
+## 6 December 2026 — clearer section colours and spacing
+
+Owner requested a tidier homepage with each purpose visually grouped: black mission hero, charcoal quizzes, light-grey Workshop, yellow Links and white About. Remove the redundant delivery-instructions block; consolidate the values into the About section. The hero no longer reserves a full viewport after its extra artwork/buttons were removed. Use consistent responsive band spacing, anchor offsets and reduced-motion-aware smooth anchors.
+
+Owner correction: the homepage Links promotion uses one branded VISIT LINKS PAGE link with the SOR7ED tick. It navigates directly to `/links`; it does not mount the widget, open `/save/demo`, or imply an actual save. The separate product page retains its explicitly labelled demo.
+
+## 6 December 2026 — phone proportions
+
+Use an unzoomed layout below 768px with a single-row shared header: flexible logo, visible member login and menu button. Keep 44px controls and anchor offsets below the shorter header. Tune phone heading sizes, gutters and section spacing separately from the owner's 80% desktop scale. Owner follow-up: keep the original portrait quiz cards and full-size artwork. Enlarge all phone hub headings (hero, section titles, quiz questions and values), while retaining the compact header and phone spacing.
+
+## 6 December 2026 — supplied navigation cards
+
+The owner's Workshop/Links cards are the homepage navigation, replacing the separate promotional bands. The entire Workshop card links to `/workshop`, and Links to `/links`; neither opens a save or demo flow. Keep the existing `#workshop` and `#links` anchor targets on the cards. Inside Workshop, the supplied Free Tools and Guides cards link to the existing public catalogues, Tools first. Preserve the supplied illustrations and motion, local Anton/Jost fonts, #FFBA2E, keyboard focus, phone layout and reduced-motion fallback. Quizzes remain a separate homepage section.
+
+## 6 December 2026 — consolidated centered homepage
+
+Lead the black hero with “Make life a little easier”, the existing positioning and all three values; remove the duplicate lower About section and keep a quiet About link in the hero. Give the hero the remaining viewport height after the header, allowing content to grow on small screens. Follow with the four quizzes on white (dark text and visible black hover shadows), then Workshop/Links navigation on yellow. Center headings, labels and supporting copy consistently in the hero, quiz cards, hub navigation and Workshop cards. Preserve the restored quiz sizes and all destinations.
+
+Primary navigation uses the owner’s exact labels and order: SOR7ED WORKSHOP, SOR7ED LINK, SOR7ED ACCOUNT and SOR7ED HOME across the shared header. Quizzes are discovered on the homepage, Tools/Guides inside Workshop, and the demo inside Links. Keep About secondary rather than expanding the primary menu. The visible account shortcut is labelled SOR7ED ACCOUNT.
+
+Links now leads with the existing explainer video, enlarged in a viewport-height black hero, followed by the Links by SOR7ED title and official tagline. Attempt muted inline autoplay with native controls; reduced-motion preference disables autoplay and pauses playback. Chrome installation follows the three-step explanation rather than leading the page. Links content is centered too; its separate demo remains further down.
+
+Above each hub navigation card, show a short centered explanation: Workshop offers free tools and plain-language everyday guides; Links keeps articles, videos and pages in WhatsApp for later. Each description stays with its matching card when stacked on phones.
+
+Owner update: Workshop and Links navigation cards use landscape layouts, with artwork beside centered labels, headings and supporting copy. Keep the explanations above each card. Show two wide cards on large screens and stack them at narrower widths; retain their destinations and animations. Quiz and Workshop Tools/Guides card proportions are unchanged.
+
+## 9 December 2026 — bring Workshop and Links up
+
+The homepage now follows: centered mission/values hero → black landscape Workshop and Links cards on yellow → four quizzes on white → footer. Each product entrance has a prominent Anton h2 above its short explanation and card. Card question headings remain Anton. The hero uses “Live your life the SOR7ED way.” as the actual h1, with “Make life a little easier.” below it. Cap the desktop hero's viewport-based minimum height and let phone content determine its height, avoiding large empty gaps at wide/zoomed-out sizes. Preserve card animations, destinations, quiz sizes and mobile stacking.

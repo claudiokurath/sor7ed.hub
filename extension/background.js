@@ -12,6 +12,7 @@ extensionApi.tabs.onUpdated.addListener((tabId, change) => {
     if (url.origin !== SAVE_ORIGIN || url.pathname !== '/save/extension' ||
         url.searchParams.get('flow') !== save.flowId || url.searchParams.get('delivery') !== 'accepted') return;
     saveWindows.delete(tabId);
+    void extensionApi.action.setBadgeText({ text: "" }).catch(() => {});
     void extensionApi.windows.remove(save.windowId).catch(() => {});
   } catch { /* Ignore unrelated navigation. */ }
 });
@@ -97,7 +98,7 @@ export async function saveTab(tab, linkUrl) {
 extensionApi.runtime.onInstalled.addListener(() => {
   extensionApi.contextMenus.create({
     id: "sorted-save",
-    title: "Keep with SOR7ED Links",
+    title: "Keep with Links by SOR7ED",
     contexts: ["page", "link"],
   });
 });

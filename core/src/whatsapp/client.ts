@@ -2,7 +2,8 @@
 // session-window compliance and message formatting live in service.ts.
 // Meta expects the "to" field as E.164 without a leading "+" (e.g.
 // "447700900123", not "+447700900123") — this is a common gotcha.
-import { randomUUID } from 'node:crypto';
+import { outboundRelayId } from './inbound-context.js';
+import { savedCardImageUrl } from './card-images.js';
 import { relaySignature } from '../relay-auth.js';
 
 const META_API_VERSION = "v21.0"; // check Meta's changelog periodically; this drifts over time
@@ -42,7 +43,7 @@ async function callMetaApi(body: unknown): Promise<MetaSendResponse> {
     const target = new URL(endpoint);
     if (target.protocol !== 'https:' || target.hostname !== 'www.planetsorted.com' || target.pathname !== '/api/button/whatsapp') throw new WhatsAppSendError('WhatsApp relay is not configured correctly.', 'failed');
     const secret = requireEnv('WHATSAPP_RELAY_SECRET');
-    const timestamp = String(Date.now()), id = randomUUID();
+    const timestamp = String(Date.now()), id = outboundRelayId(encoded);
     headers = { 'Content-Type': 'application/json', 'x-sor7ed-ts': timestamp, 'x-sor7ed-id': id, 'x-sor7ed-signature': relaySignature(secret, 'outbound', timestamp, id, encoded) };
   } else {
     const phoneId = requireEnv("META_WHATSAPP_PHONE_ID");
@@ -108,6 +109,20 @@ export async function sendLinkCard(to: string, card: { title: string; url: strin
       type: 'cta_url', header: { type: 'image', image: { link: card.imageUrl } },
       body: { text: `${title}\n\n${hostname}` },
       action: { name: 'cta_url', parameters: { display_text: 'Open', url: card.url } },
+    },
+  });
+  return res.messages?.[0]?.id;
+}
+
+/** One branded welcome, with the account action; never send an extra image message. */
+export async function sendWelcomeCard(to: string, body: string): Promise<string | undefined> {
+  const res = await callMetaApi({
+    messaging_product: 'whatsapp', recipient_type: 'individual', to, type: 'interactive',
+    interactive: {
+      type: 'cta_url',
+      header: { type: 'image', image: { link: savedCardImageUrl('welcome-logo') } },
+      body: { text: body },
+      action: { name: 'cta_url', parameters: { display_text: 'Open', url: 'https://www.sor7ed.com/account' } },
     },
   });
   return res.messages?.[0]?.id;

@@ -19,18 +19,19 @@ function fixture(options = {}) {
   }
   const target = new Element();
   const second = new Element(); const reports = [];
-  const script = new Element(); script.src = "https://www.sor7ed.com/widget.js"; script.nonce = "fixture-nonce"; script.attrs["data-api-key"] = "public-partner-key";
+  const script = new Element(); script.src = options.scriptUrl ?? "https://www.sor7ed.com/widget.js"; script.nonce = "fixture-nonce"; script.attrs["data-api-key"] = "public-partner-key";
   if(options.label)script.attrs["data-label"]=options.label;
   Object.assign(script.attrs, options.attrs || {});
   const intervals = new Map(), timeouts = new Map(), events = new Map(); let id = 0;
   const assigned = [], opened = [];
   const popup = { closed: false, focus() {} };
-  const location = { href: "https://publisher.test/article?chapter=2#section", origin: "https://publisher.test", assign: value => assigned.push(value) };
-  const window = { location, screen: { width: 1440, height: 900 }, matchMedia: () => ({ matches: mobile }), open: (...args) => { opened.push(args); return blocked ? null : popup; }, addEventListener: (k, fn) => events.set(k, fn), removeEventListener: k => events.delete(k) };
-  const document = { currentScript: script, title: "Useful article", readyState: "complete", head: new Element(), body: new Element(), createElement: () => new Element(), createElementNS: () => new Element(), querySelector: () => null, querySelectorAll: () => options.twoTargets ? [target,second] : [target] };
-  vm.runInNewContext(code, { fetch: async (_url,init) => {reports.push(JSON.parse(init.body));return {};}, Date: options.clock ?? Date, window, document, crypto, URL, URLSearchParams, Uint8Array, Array, matchMedia: () => ({ matches: true }), setInterval: (fn, ms) => { const k = ++id; intervals.set(k, { fn, ms }); return k; }, clearInterval: k => intervals.delete(k), setTimeout: (fn, ms) => { const k = ++id; timeouts.set(k, { fn, ms }); return k; }, clearTimeout: k => timeouts.delete(k) });
+  const location = { href: options.url ?? "https://publisher.test/article?chapter=2#section", origin: "https://publisher.test", assign: value => assigned.push(value) };
+  const replacements=[];
+  const window = { location, history:{state:null,replaceState:(_state,_title,url)=>{replacements.push(url);location.href=url;}}, screen: { width: 1440, height: 900 }, matchMedia: () => ({ matches: mobile }), open: (...args) => { opened.push(args); return blocked ? null : popup; }, addEventListener: (k, fn) => events.set(k, fn), removeEventListener: k => events.delete(k) };
+  const document = { currentScript: script, title: "Useful article", visibilityState: options.hidden ? "hidden" : "visible", hasFocus:()=>true, readyState: "complete", head: new Element(), body: new Element(), createElement: () => new Element(), createElementNS: () => new Element(), querySelector: () => null, querySelectorAll: () => options.twoTargets ? [target,second] : [target] };
+  vm.runInNewContext(code, { fetch: async (_url,init) => {reports.push(JSON.parse(init.body));return {};}, Date: options.clock ?? Date, navigator:{globalPrivacyControl:options.gpc,doNotTrack:options.dnt}, window, document, crypto, URL, URLSearchParams, Uint8Array, Array, matchMedia: () => ({ matches: true }), setInterval: (fn, ms) => { const k = ++id; intervals.set(k, { fn, ms }); return k; }, clearInterval: k => intervals.delete(k), setTimeout: (fn, ms) => { const k = ++id; timeouts.set(k, { fn, ms }); return k; }, clearTimeout: k => timeouts.delete(k) });
   const root = target.children[0], button = root.children[1];
-  return { reports, root, button, assigned, opened, popup, events, intervals, timeouts, head: document.head, click: () => button.listeners.click() };
+  return { reports, replacements, root, button, assigned, opened, popup, events, intervals, timeouts, head: document.head, click: () => button.listeners.click() };
 }
 
 for (const options of [{ mobile: true }, { blocked: true }]) {
@@ -92,3 +93,45 @@ const hostile=fixture({attrs:{'data-style':'<b>','data-size':'xxl','data-color':
 assert.equal(hostile.root.getAttribute('data-style'),'pill'); assert.equal(hostile.root.style['--s7-h'],'56px');
 assert.equal(hostile.root.style['--s7-accent'],'#FFBA2E'); assert.equal(hostile.root.style['--s7-bg'],undefined);
 console.log('PASS publisher styles: pill default, mark prompt, custom size/shape/colours/sub-line, unsafe values ignored');
+
+// A third-party publisher may still load the documented historical apex URL.
+// The save popup and its completion message use the canonical www origin.
+for (const scriptUrl of ["https://sor7ed.com/widget.js", "https://www.sor7ed.com/widget.js"]) {
+  const f = fixture({ scriptUrl, attrs: { "data-demo": "true", "data-sub": "to WhatsApp" } });
+  assert.equal(f.button.getAttribute("aria-label"), null, "native accessible name includes both visible labels");
+  f.click();
+  const popupUrl = new URL(f.opened[0][0]);
+  assert.equal(popupUrl.origin, "https://www.sor7ed.com");
+  assert.equal(popupUrl.searchParams.get("openerOrigin"), "https://publisher.test");
+  const data = { source: "sor7ed-widget", type: "saved", demo: true, deliveryStatus: "accepted", flowId: popupUrl.searchParams.get("flowId") };
+  const handler = f.events.get("message");
+  for (const event of [
+    { origin: "https://attacker.test", source: f.popup, data },
+    { origin: "https://www.sor7ed.com", source: {}, data },
+    { origin: "https://www.sor7ed.com", source: f.popup, data: { ...data, flowId: "wrong-flow" } },
+    { origin: "https://www.sor7ed.com", source: f.popup, data: { ...data, demo: false } },
+  ]) { handler(event); assert.equal(f.root.getAttribute("data-status"), "open"); }
+  handler({ origin: "https://www.sor7ed.com", source: f.popup, data });
+  assert.equal(f.root.getAttribute("data-status"), "accepted");
+}
+console.log("PASS apex/canonical third-party embeds accept only matching popup, origin, flow and demo completion");
+
+const returnUrl='https://publisher.test/article?chapter=2&__s7r='+'a'.repeat(48)+'#section';
+const returned=fixture({url:returnUrl});
+const returnReports=()=>returned.reports.filter(r=>r.token);
+assert.equal(returnReports().length,0,'passive page loads do not report returns');
+assert.equal(returned.replacements[0],'https://publisher.test/article?chapter=2#section','remove only the reference token');
+returned.events.get('pointerdown')({type:'pointerdown',isTrusted:false});
+assert.equal(returnReports().length,0,'scripted events do not count');
+returned.events.get('pointerdown')({type:'pointerdown',isTrusted:true});
+assert.equal(returnReports().length,1);
+assert.equal(returnReports()[0].pageUrl,'https://publisher.test/article');
+assert.equal(returned.events.has('pointerdown'),false,'one report per reference and widget');
+for(const options of [{gpc:true},{dnt:'1'},{attrs:{'data-demo':'true'}}]) {
+ const f=fixture({...options,url:returnUrl});
+ assert.equal(f.events.has('pointerdown'),false,'privacy preferences and demos never report returns');
+}
+const hiddenReturn=fixture({url:returnUrl,hidden:true});
+hiddenReturn.events.get('pointerdown')({type:'pointerdown',isTrusted:true});
+assert.equal(hiddenReturn.reports.some(r=>r.token),false,'hidden pages never count');
+console.log('PASS optional return reports: no passive/synthetic/hidden loads, one trusted interaction, token removal and privacy preferences');

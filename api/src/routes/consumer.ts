@@ -1,3 +1,4 @@
+import { databaseErrorMetadata } from "../lib/database-error.js";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
 import net from "node:net";
@@ -151,6 +152,7 @@ export async function consumerRoutes(app: FastifyInstance) {
         .orderBy(desc(savedItems.createdAt))
         .limit(100);
       return {
+        ...(req.reviewMode ? { reviewMode: true } : {}),
         profile: {
           ...user,
           number: user.number ? `•••• ${user.number.slice(-4)}` : null,
@@ -183,6 +185,28 @@ export async function consumerRoutes(app: FastifyInstance) {
           displayName: body.displayName,
           whatsappOptedOutAt: body.paused ? new Date() : null,
         })
+        .where(eq(users.id, req.userId!));
+      return { ok: true };
+    },
+  );
+  // Sign-up asks "What should we call you?" once the number is verified.
+  // Name only: never touches the WhatsApp pause setting.
+  app.post(
+    "/api/account/name",
+    {
+      preHandler: [app.requireAuth, allowedOrigin],
+      config: { rateLimit: rate },
+    },
+    async (req, reply) => {
+      const body = parseBody(
+        z.object({ displayName: z.string().trim().min(1).max(80) }).strict(),
+        req.body,
+        reply,
+      );
+      if (!body) return;
+      await db
+        .update(users)
+        .set({ displayName: body.displayName })
         .where(eq(users.id, req.userId!));
       return { ok: true };
     },
@@ -275,7 +299,7 @@ export async function consumerRoutes(app: FastifyInstance) {
         let status: "accepted" | "skipped" | "unknown" | "failed" = "skipped",
           reason: string | null = "not_connected",
           messageId: string | undefined;
-        if (user?.whatsappVerified && user.whatsappNumber) {
+        if (!req.reviewMode && user?.whatsappVerified && user.whatsappNumber) {
           try {
             const outcome = await sendSaveCard(
               user.id,
@@ -327,7 +351,7 @@ export async function consumerRoutes(app: FastifyInstance) {
           let status: "accepted" | "skipped" | "unknown" | "failed" = "skipped";
           let reason: string | null = "not_connected";
           let messageId: string | undefined;
-          if (action.user.whatsappVerified && action.user.whatsappNumber) {
+          if (!req.reviewMode && action.user.whatsappVerified && action.user.whatsappNumber) {
             try {
               const outcome = await sendSaveCard(
                 req.userId!,
@@ -369,7 +393,7 @@ export async function consumerRoutes(app: FastifyInstance) {
       } catch (e) {
         if (e instanceof SaveActionError)
           return reply.code(e.statusCode).send({ error: e.message });
-        app.log.error("Personal save failed");
+        app.log.error(databaseErrorMetadata(e), "Personal save failed");
         return reply.code(503).send({
           error: "Could not save this page. Retry to check the same action.",
         });

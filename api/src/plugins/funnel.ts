@@ -11,6 +11,8 @@ import {
   recordFunnelEvent,
   recordFunnelSafely,
   pruneFunnelEvents,
+  pruneWebhookInbox,
+  prunePartnerReturns,
   isUrlAllowedForPartner,
   type FunnelInput,
   type FunnelEvent,
@@ -161,6 +163,8 @@ export default fp(async (app) => {
       !timingSafeEqual(Buffer.from(actual), Buffer.from(expected))
     )
       return reply.code(401).send({ error: "Not authorised." });
+    await pruneWebhookInbox();
+    await prunePartnerReturns();
     await pruneFunnelEvents();
     return { ok: true };
   });

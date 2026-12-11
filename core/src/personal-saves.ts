@@ -1,7 +1,8 @@
+import { saveActionInsertTable } from "./save-action-table.js";
 import { and, eq, gte, sql } from "drizzle-orm";
 import { db } from "./client.js";
 import { savedItems, users, saveResendActions } from "./schema.js";
-import { SaveActionError, saveActionRequestHash } from "./save-actions.js";
+import { SaveActionError, saveActionRequestHash, saveActionItemFields } from "./save-actions.js";
 
 type PersonalInput = {
   userId: string;
@@ -15,7 +16,7 @@ export async function claimPersonalSave(input: PersonalInput) {
   return db.transaction(async (tx) => {
     // Serialize the per-account budget and action claim, including retries.
     const [user] = await tx
-      .select()
+      .select({ id: users.id, whatsappNumber: users.whatsappNumber, whatsappVerified: users.whatsappVerified })
       .from(users)
       .where(eq(users.id, input.userId))
       .for("update");
@@ -23,7 +24,7 @@ export async function claimPersonalSave(input: PersonalInput) {
       throw new SaveActionError(401, "Sign in again to save this page.");
     const hash = saveActionRequestHash(input);
     const [existing] = await tx
-      .select()
+      .select(saveActionItemFields)
       .from(savedItems)
       .where(
         and(
@@ -53,7 +54,7 @@ export async function claimPersonalSave(input: PersonalInput) {
     if ((result[0]?.count ?? 0) >= 100)
       throw new SaveActionError(429, "Your daily save limit has been reached.");
     const [item] = await tx
-      .insert(savedItems)
+      .insert(saveActionInsertTable)
       .values({
         userId: input.userId,
         source: "extension",
@@ -66,7 +67,7 @@ export async function claimPersonalSave(input: PersonalInput) {
         requestHash: hash,
         deliveryStatus: "pending",
       })
-      .returning();
+      .returning(saveActionItemFields);
     if (!item) throw new Error("Could not claim save");
     return { item, user, created: true };
   });
@@ -80,7 +81,7 @@ export async function claimResend(
 ) {
   return db.transaction(async (tx) => {
     const [item] = await tx
-      .select()
+      .select(saveActionItemFields)
       .from(savedItems)
       .where(
         and(eq(savedItems.userId, userId), eq(savedItems.shortId, shortId)),
@@ -121,7 +122,7 @@ export async function claimResend(
         deliveryUpdatedAt: new Date(),
       })
       .where(eq(savedItems.id, item.id))
-      .returning();
+      .returning(saveActionItemFields);
     if (!updated) throw new Error("Could not claim resend");
     return { item: updated, created: true };
   });

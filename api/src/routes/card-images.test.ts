@@ -29,6 +29,15 @@ describe('signed saved-image route',()=>{
       expect((await a.inject({url:u.pathname+u.search})).statusCode).toBe(200);expect(f.render).toHaveBeenLastCalledWith(null);
     }finally{await a.close()}
   });
+  it('serves the signed welcome logo without a customer lookup, and rejects an unsigned request',async()=>{
+    const a=await app();try{
+      expect((await a.inject({url:'/api/card-images/welcome-logo'})).statusCode).toBe(403);
+      const u=new URL(savedCardImageUrl('welcome-logo'));
+      const r=await a.inject({url:u.pathname+u.search});
+      expect(r.statusCode).toBe(200);expect(r.body).toBe('brand-jpeg');
+      expect(f.read).not.toHaveBeenCalled();expect(f.render).not.toHaveBeenCalled();
+    }finally{await a.close()}
+  });
   it('offers public brand artwork without reading a customer record',async()=>{
     const a=await app();try{const r=await a.inject({url:'/api/card-images/brand'});expect(r.statusCode).toBe(200);expect(r.body).toBe('brand-jpeg');expect(f.read).not.toHaveBeenCalled()}finally{await a.close()}
   });

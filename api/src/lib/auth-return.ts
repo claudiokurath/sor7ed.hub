@@ -14,7 +14,7 @@ export function safeAuthReturn(
         "/dashboard",
         "/dashboard/setup",
       ].includes(url.pathname) ||
-      /^\/dashboard\/invite\/[a-f0-9]{16}$/.test(url.pathname);
+      /^\/dashboard\/invite\/(?:[a-f0-9]{16}|[a-f0-9]{64})$/.test(url.pathname);
     if (url.origin === base.origin && !url.username && !url.password && allowed)
       return url.pathname + url.search;
   } catch {

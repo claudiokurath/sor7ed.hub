@@ -5,7 +5,7 @@ import { Suspense, useState, useEffect, useCallback, useRef, type CSSProperties 
 import type { SaveResponse } from "@sor7ed/types";
 import { widgetReturnUrl } from "../../lib/widget-return";
 
-type Stage = "LOADING" | "PREVIEW_SIGNED_OUT" | "PREVIEW_NEEDS_WHATSAPP" | "SAVING" | "SAVED" | "ERROR";
+type Stage = "LOADING" | "PREVIEW_SIGNED_OUT" | "REVIEW_ACCOUNT" | "PREVIEW_NEEDS_WHATSAPP" | "SAVING" | "SAVED" | "ERROR";
 type ErrorAction = "session" | "save";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:3001";
@@ -19,6 +19,7 @@ interface MeResponse {
   whatsappVerified: boolean;
   requiresActiveSession?: boolean;
   whatsappSessionOpen?: boolean;
+  reviewMode?: boolean;
 }
 
 interface ConnectionResponse {
@@ -232,6 +233,7 @@ function SaveFlow() {
         if (!res.ok) throw new Error("We couldn’t check your account. Please try again.");
         const user = (await res.json()) as MeResponse;
         if (!user || typeof user.whatsappVerified !== "boolean") throw new Error("We couldn’t check your account. Please try again.");
+        if (user.reviewMode) { setStage("REVIEW_ACCOUNT"); return; }
         setRequiresActiveSession(user.requiresActiveSession === true);
         if (user.whatsappVerified && (!user.requiresActiveSession || user.whatsappSessionOpen)) { await performSave(); return; }
         if (!connectionRef.current) await prepareConnection();
@@ -316,7 +318,7 @@ function SaveFlow() {
     <main style={{ fontFamily: "system-ui,sans-serif", maxWidth: 400, margin: "0 auto", padding: 24, overflowWrap: "anywhere" }}>
       {image && <img src={image} alt="" style={{ width: "100%", borderRadius: 8, marginBottom: 16, objectFit: "cover", maxHeight: 200 }} />}
       <h1 style={{ fontSize: 24, margin: "0 0 8px" }}>KEEP THIS</h1>
-      <p>Arrives in your WhatsApp thread. Yours only.</p>
+      <p>{stage === "REVIEW_ACCOUNT" ? "Sign in with your WhatsApp account to receive this item." : "Arrives in your WhatsApp thread. Yours only."}</p>
       <h2 style={{ fontSize:18 }}>{title}</h2>
       {description && <p style={{ color: "#555", fontSize: 14, margin: "0 0 24px" }}>{description}</p>}
 
@@ -332,6 +334,14 @@ function SaveFlow() {
         )}
       </div>
 
+      {stage === "REVIEW_ACCOUNT" && (
+        <div>
+          <p role="status">You’re signed in to the app review account. This test account cannot connect WhatsApp or receive messages.</p>
+          <button onClick={handleSignin} style={btnStyle("#2866c4")}>Sign in with your WhatsApp account</button>
+          <p style={{ color: "#555", fontSize: 14 }}>To test the app’s review library without sending messages, <a href="/account">open the review account</a>.</p>
+        </div>
+      )}
+
       {stage === "PREVIEW_SIGNED_OUT" && (
         <div>
           {errorMsg && <p role="alert" style={{ color: "#b42318" }}>{errorMsg}</p>}
@@ -346,7 +356,7 @@ function SaveFlow() {
       {stage === "PREVIEW_NEEDS_WHATSAPP" && (
         <div style={{ textAlign: "center" }}>
           <p style={{ color: "#111", fontWeight: 600, marginBottom: 4 }}>Connect or reopen your WhatsApp conversation</p>
-          {requiresActiveSession && <p style={{ color: "#555", fontSize: 14 }}>An inactive conversation needs reopening before we can send without requesting a paid template.</p>}
+          {requiresActiveSession && <p style={{ color: "#555", fontSize: 14 }}>Send the prepared message in WhatsApp to reopen your conversation, then return here.</p>}
           <p style={{ color: "#555", marginBottom: 20, fontSize: 14, lineHeight: 1.5 }}>
             Tap below, then hit <strong>send</strong> on the pre-filled WhatsApp message. We’ll check your connection when you return.
           </p>

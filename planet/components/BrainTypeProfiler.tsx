@@ -10,6 +10,7 @@ type ProfilerState = { screen: 'intro' | 'quiz' | 'result'; index: number; score
 export function BrainTypeProfiler({ publishedToolSlugs, toolsAvailable }: { publishedToolSlugs: string[]; toolsAvailable: boolean }) {
   const [state, setState] = useState<ProfilerState>(() => ({ screen: 'intro', index: 0, scores: emptyBrainScores() }))
   const [copied, setCopied] = useState(false)
+  const [copyError, setCopyError] = useState('')
   const [animateBars, setAnimateBars] = useState(false)
   const screenRef = useRef<HTMLElement>(null)
   const moved = useRef(false)
@@ -48,11 +49,12 @@ export function BrainTypeProfiler({ publishedToolSlugs, toolsAvailable }: { publ
   const totalAnswers = DIMENSIONS.reduce((total, dimension) => total + state.scores[dimension], 0) || 1
 
   async function copyResult() {
+    setCopyError('')
     try {
       await navigator.clipboard.writeText(`I'm ${type.name} — ${type.tag} (sor7ed brain type)`)
       setCopied(true)
     } catch {
-      // Keep the original button label if the clipboard is unavailable.
+      setCopyError('Could not copy. Select the result text and copy it manually.')
     }
   }
 
@@ -66,6 +68,7 @@ export function BrainTypeProfiler({ publishedToolSlugs, toolsAvailable }: { publ
             <p className="lede">Twelve questions about how you actually work, start and recover — then a profile of what fuels you.</p>
             <hr className="rule" />
             <p className="meta">12 questions · about 2 minutes · nothing saved</p>
+            {copyError && <p role="alert">{copyError}</p>}
             <div className="row"><button className="btn" onClick={begin}>Begin</button></div>
             <p className="fineprint">A reflection tool, not a diagnosis. It describes patterns, not conditions, and it is not medical or psychological advice. If something here resonates, a qualified professional is the right next step.</p>
           </> : state.screen === 'quiz' ? <>
@@ -93,6 +96,7 @@ export function BrainTypeProfiler({ publishedToolSlugs, toolsAvailable }: { publ
             <div className="tools">{recommendations.map(([name, description]) => <a className="tool" key={name} href={RECOMMENDED_TOOL_URLS[name]}><div className="n">{name}</div><div className="d">{description}</div></a>)}</div>
             <hr className="rule" />
             <div className="share"><p className="brand">sor7ed · brain type</p><p className="big">{type.name}</p><p className="tag">{type.tag}</p></div>
+            {copyError && <p role="alert">{copyError}</p>}
             <div className="row"><button className="btn" onClick={begin}>Take it again</button><button className="btn ghost" onClick={copyResult}>{copied ? 'Copied' : 'Copy my result'}</button></div>
             <div className="brain-next">
               <h2>Keep going with Sorted</h2>

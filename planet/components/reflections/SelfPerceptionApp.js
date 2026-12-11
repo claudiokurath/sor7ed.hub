@@ -963,10 +963,12 @@ function ShareCard({ mode, records, headlineText }) {
 function ReportScreen({ records, onRestart, onReview }) {
   const [mode, setMode] = useStateR('numbers');
   const [copied, setCopied] = useStateR(false);
+  const [copyError, setCopyError] = useStateR('');
   const a = useMemoR(() => analyse(records), [records]);
   const h = useMemoR(() => headline(a, records), [a, records]);
 
   const copy = async () => {
+    setCopyError('');
     const best = a.surprise ? a.surprise.r : null;
     const text = best
       ? `I predicted ${best.prediction} of ${byId(best.task).max} on ${tName(best.task).toLowerCase()} and got ${best.result}. What would you predict? — The Self-Perception Gap`
@@ -977,6 +979,7 @@ function ReportScreen({ records, onRestart, onReview }) {
       setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
+      setCopyError('Could not copy. Select the result text and copy it manually.');
     }
   };
 
@@ -1145,7 +1148,7 @@ function ReportScreen({ records, onRestart, onReview }) {
           <div className="stack-s" style={{ marginTop: 14 }}>
             <button className={'btn-ghost' + (copied ? ' copied' : '')} type="button" onClick={copy}>
               {copied ? 'Copied to clipboard' : 'Copy the line'}
-            </button>
+            </button>{copyError && <p role="alert">{copyError}</p>}
             <p className="tiny">
               Detailed results stay on this device. Nothing clinical appears on the card, and the
               less revealing version shows no numbers at all.
@@ -1226,7 +1229,7 @@ function loadSession() {
 }
 
 function saveSession(s) {
-  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
+  try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; }
 }
 
 const emptySession = () => ({ step: 'intro', cursor: 0, records: [], started: false });
@@ -1240,7 +1243,10 @@ function roundInfo(cursor) {
 function SelfPerceptionApp() {
   const [session, setSession] = useStateM(() => loadSession() || emptySession());
 
-  useEffectM(() => { if (!session.started && !session.records.length) { try { localStorage.removeItem(KEY); } catch {} } else saveSession(session); }, [session]);
+  const [storageError, setStorageError] = useStateM('');
+  useEffectM(() => {
+    if (session.started || session.records.length) setStorageError(saveSession(session) ? '' : 'Your progress is visible, but could not be saved in this browser. Keep this page open and free some storage before trying again.');
+  }, [session]);
   useEffectM(() => { window.scrollTo(0, 0); }, [session.step, session.cursor]);
 
   const { step, cursor, records } = session;
@@ -1322,7 +1328,7 @@ function SelfPerceptionApp() {
         round={round}
         prior={prior}
         onConfirm={confirmPrediction}
-        onBack={() => patch({ step: round === 1 ? 'preview' : 'reveal' })}
+        onBack={() => patch(round === 1 ? { step: 'preview' } : { step: 'reveal', cursor: cursor - 1 })}
       />
     );
   } else if (step === 'play') {
@@ -1354,7 +1360,7 @@ function SelfPerceptionApp() {
     <div className="self-perception-app"><div className="app">
       <TopBar round={headerRound} totalRounds={showTicks ? TOTAL_ROUNDS : 0} />
       <div className="pt">
-        <div className="frame">{body}</div>
+        <div className="frame">{storageError && <p role="alert">{storageError} <button type="button" onClick={() => setStorageError(saveSession(session) ? '' : 'Could not save. Free some browser storage and try again.')}>Retry save</button></p>}{body}</div>
       </div>
       <footer>
         <div className="frame">

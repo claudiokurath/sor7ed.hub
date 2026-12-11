@@ -78,6 +78,20 @@
       "when": 1795881836439,
       "tag": "0010_legacy_member_import",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796902391176,
+      "tag": "0011_webhook_inbox_partner_members",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796903175496,
+      "tag": "0012_optional_partner_returns",
+      "breakpoints": true
     }
   ]
 }

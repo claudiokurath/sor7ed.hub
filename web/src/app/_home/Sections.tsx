@@ -64,8 +64,8 @@
             or manage.
           </p>
           <h3 className="s7-h3" id="extension">The browser extension</h3>
-          <p className="s7-prose">SOR7ED Links lets you keep useful pages from desktop Chrome in WhatsApp. One click saves the selected page when you are signed in and your WhatsApp conversation is active. It does not continuously read your browsing history.</p>
-          <p className="s7-prose"><a href="/links">Explore SOR7ED Links and add it to Chrome →</a></p>
+          <p className="s7-prose">Links by SOR7ED lets you keep useful pages from desktop Chrome in WhatsApp. One click saves the selected page when you are signed in and your WhatsApp conversation is active. It does not continuously read your browsing history.</p>
+          <p className="s7-prose"><a href="/links">Explore Links by SOR7ED and add it to Chrome →</a></p>
           <ol className="s7-facts">
             <li>Extract the ZIP into a folder.</li>
             <li>Open your browser's Extensions settings and enable Developer mode.</li>
@@ -167,7 +167,7 @@
           <p>© {new Date().getFullYear()} SORTED LIMITED</p>
           <nav aria-label="Footer" className="s7-footerlinks">
             <a href="https://www.planetsorted.com/tools" rel="noopener">PLANET SOR7ED ↗</a>
-            <a href="/links">SOR7ED Links</a>
+            <a href="/links">Links by SOR7ED</a>
             <a href="/account">My saved</a>
             <a href="/about">About and vision</a>
             <a href="/privacy-policy">Privacy policy</a>

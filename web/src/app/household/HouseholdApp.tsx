@@ -90,6 +90,7 @@ function TaskForm({
 export default function HouseholdApp() {
   const [data, setData] = useState<Household>(() => emptyHousehold());
   const [ready, setReady] = useState(false);
+  const [storageBlocked, setStorageBlocked] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -103,6 +104,7 @@ export default function HouseholdApp() {
     const result = loadHousehold();
     setData(result.data);
     setStorageError(result.error);
+    setStorageBlocked(!!result.error);
     if (result.migrated) {
       setNotice(`Moved ${result.migrated} responsibilities from the earlier version. Their saved frequencies were converted.`);
     }
@@ -110,8 +112,8 @@ export default function HouseholdApp() {
   }, []);
 
   useEffect(() => {
-    if (ready) setStorageError(saveHousehold(data));
-  }, [data, ready]);
+    if (ready && !storageBlocked) setStorageError(saveHousehold(data));
+  }, [data, ready, storageBlocked]);
 
   const personName = (key: "A" | "B") => data.names[key].trim() || `Person ${key}`;
   const assigneeLabel = (assignee: Assignee) => assignee === "shared" ? "Shared" : personName(assignee);
@@ -173,7 +175,7 @@ export default function HouseholdApp() {
             {storageError && (
               <div className={styles.alert} role="alert">
                 <span>{storageError}</span>
-                <button className={styles.secondaryButton} onClick={() => setStorageError(saveHousehold(data))}>Retry save</button>
+                {storageBlocked ? <button className={styles.secondaryButton} onClick={() => window.location.reload()}>Reload saved data</button> : <button className={styles.secondaryButton} onClick={() => setStorageError(saveHousehold(data))}>Retry save</button>}
               </div>
             )}
             {notice && (

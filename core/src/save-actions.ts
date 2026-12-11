@@ -1,3 +1,4 @@
+import { saveActionInsertTable } from "./save-action-table.js";
 import { createHash } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "./client.js";
@@ -5,6 +6,23 @@ import { isUrlAllowedForPartner } from "./domain-check.js";
 import { verifyPartnerUrl } from "./domain-verification.js";
 import { isLeanMode } from "./mode.js";
 import { partners, savedItems, users, type SaveDeliveryStatus } from "./schema.js";
+
+// Saving and retrying use the operational schema. Do not SELECT/RETURN
+// every model column: optional analytics migrations must not block a save.
+export const saveActionItemFields = {
+  id: savedItems.id, shortId: savedItems.shortId,
+  userId: savedItems.userId, partnerId: savedItems.partnerId,
+  collectionId: savedItems.collectionId,
+  url: savedItems.url, title: savedItems.title, description: savedItems.description,
+  imageUrl: savedItems.imageUrl, cachedImageUrl: savedItems.cachedImageUrl,
+  aiSummary: savedItems.aiSummary, aiTags: savedItems.aiTags, embedding: savedItems.embedding,
+  reminderAt: savedItems.reminderAt, reminderSent: savedItems.reminderSent,
+  createdAt: savedItems.createdAt, whatsappMessageId: savedItems.whatsappMessageId,
+  idempotencyKey: savedItems.idempotencyKey, requestHash: savedItems.requestHash,
+  deliveryStatus: savedItems.deliveryStatus, deliveryReason: savedItems.deliveryReason,
+  deliveryUpdatedAt: savedItems.deliveryUpdatedAt,
+  source: savedItems.source, sourceHost: savedItems.sourceHost,
+};
 
 export class SaveActionError extends Error {
   constructor(public readonly statusCode: number, message: string) {
@@ -72,7 +90,7 @@ export async function claimSaveAction(input: SaveActionInput) {
     if (!user) throw new SaveActionError(404, "User not found");
 
     const [createdItem] = await tx
-      .insert(savedItems)
+      .insert(saveActionInsertTable)
       .values({
         userId: input.userId,
         partnerId: partner.id,
@@ -85,12 +103,12 @@ export async function claimSaveAction(input: SaveActionInput) {
         deliveryStatus: "pending",
       })
       .onConflictDoNothing({ target: [savedItems.userId, savedItems.partnerId, savedItems.idempotencyKey] })
-      .returning();
+      .returning(saveActionItemFields);
 
     const resultPartner = { id: partner.id, name: partner.name, brandName: partner.brandName };
     if (!createdItem) {
       const [existingItem] = await tx
-        .select()
+        .select(saveActionItemFields)
         .from(savedItems)
         .where(and(
           eq(savedItems.userId, input.userId),

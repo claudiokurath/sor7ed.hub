@@ -8,7 +8,7 @@ import s from "./button-maker.module.css";
 // so what they see here is exactly what lands on their site. Every option
 // maps 1:1 to a data-* attribute documented in docs/button-styles.md.
 
-const WEB_BASE = process.env.NEXT_PUBLIC_WEB_BASE_URL ?? "https://sor7ed.com";
+const WEB_BASE = process.env.NEXT_PUBLIC_WEB_BASE_URL ?? "https://www.sor7ed.com";
 
 type Style = "pill" | "outline" | "mark";
 type Size = "sm" | "md" | "lg";
@@ -60,7 +60,18 @@ export function ButtonMaker({ apiKey, initialLabel }: { apiKey?: string | undefi
   const frame = useRef<HTMLIFrameElement>(null);
   const set = (patch: Partial<Look>) => setLook(l => ({ ...l, ...patch }));
 
-  useEffect(() => { setOrigin(window.location.origin); }, []);
+  useEffect(() => {
+    setOrigin(window.location.origin);
+    const navigate = (event: MessageEvent) => {
+      if (event.source !== frame.current?.contentWindow || event.origin !== window.location.origin || event.data?.type !== "sor7ed:demo-navigation") return;
+      try {
+        const url = new URL(event.data.url);
+        if (url.origin === window.location.origin && url.pathname === "/save/demo") window.location.assign(url.href);
+      } catch { /* Ignore malformed preview messages. */ }
+    };
+    window.addEventListener("message", navigate);
+    return () => window.removeEventListener("message", navigate);
+  }, []);
 
   const list = useMemo(() => attrs(look), [look]);
   const snippet = [
@@ -111,10 +122,14 @@ export function ButtonMaker({ apiKey, initialLabel }: { apiKey?: string | undefi
     }), 1600));
   }
 
+  const [copyError, setCopyError] = useState("");
   async function copy() {
-    await navigator.clipboard.writeText(snippet);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setCopyError("");
+    try {
+      await navigator.clipboard.writeText(snippet);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch { setCopyError("Could not copy. Select the code above and copy it manually."); }
   }
 
   const pills = look.style !== "mark";
@@ -164,10 +179,11 @@ export function ButtonMaker({ apiKey, initialLabel }: { apiKey?: string | undefi
         <p className={s.hint}>Live preview of the real Button. Tap it to try the whole save, or play just the scribble-to-tick.</p>
 
         <div className={s.codeWrap}>
-          <pre className={s.code}><code>{snippet}</code></pre>
+          <pre className={s.code} tabIndex={0} role="region" aria-label="Website embed code"><code>{snippet}</code></pre>
           <button type="button" className={s.copy} onClick={() => void copy()}>{copied ? "Copied ✓" : "Copy code"}</button>
         </div>
-        {!apiKey && <p className={s.hint}>Swap <code>YOUR_API_KEY</code> for your key: <a href="/signin">get one here</a>.</p>}
+        {copyError && <p role="alert">{copyError}</p>}
+        {!apiKey && <p className={s.hint}>Swap <code>YOUR_API_KEY</code> for your key: <a href="/signin?next=/dashboard">get one here</a>.</p>}
       </div>
     </div>
   );
@@ -181,7 +197,18 @@ function Segmented<T extends string>({ value, options, onChange }: { value: T; o
   return (
     <div className={s.segmented} role="radiogroup">
       {options.map(([v, l]) => (
-        <button key={v} type="button" role="radio" aria-checked={v === value} className={v === value ? s.segOn : s.seg} onClick={() => onChange(v)}>{l}</button>
+        <button key={v} type="button" role="radio" aria-checked={v === value} className={v === value ? s.segOn : s.seg} tabIndex={v === value ? 0 : -1} onKeyDown={event => {
+          const index = options.findIndex(([option]) => option === v);
+          let next = index;
+          if (["ArrowRight", "ArrowDown"].includes(event.key)) next = (index + 1) % options.length;
+          else if (["ArrowLeft", "ArrowUp"].includes(event.key)) next = (index + options.length - 1) % options.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = options.length - 1;
+          else return;
+          event.preventDefault();
+          onChange(options[next]![0]);
+          (event.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus();
+        }} onClick={() => onChange(v)}>{l}</button>
       ))}
     </div>
   );

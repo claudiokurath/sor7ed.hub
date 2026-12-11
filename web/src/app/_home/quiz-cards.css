@@ -43,3 +43,14 @@
 @media(max-width:1100px){.qh-quiz{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.qh-quiz{grid-template-columns:minmax(0,1fr);max-width:420px;margin-inline:auto;gap:28px}.qh-card{min-height:450px}.qh-card .qh-q{font-size:2.2rem}}
 @media(prefers-reduced-motion:reduce){.qh-card:hover,.qh-card:focus-visible,.qh-card.is-on{transform:none}.qh-quiz *{animation:none!important;transition:none!important}}
+
+/* Keep the original portrait cards; give their headings more presence on phones. */
+@media(max-width:767px) {
+  .qh-card .qh-q { font-size:clamp(2.4rem,10vw,2.75rem); line-height:1.05; }
+}
+
+/* Center card labels, headings and supporting copy consistently. */
+.qh-card { text-align:center; }
+.qh-tag { align-self:center; }
+.qh-foot { flex-direction:column; justify-content:center; text-align:center; }
+.qh-foot > span:first-child { flex:initial; width:100%; }

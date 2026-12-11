@@ -2,10 +2,8 @@ name: Save flow checks
 
 on:
   pull_request:
-    paths-ignore: ['planet/**', '.github/workflows/planet-ci.yml']
   push:
     branches: [main]
-    paths-ignore: ['planet/**', '.github/workflows/planet-ci.yml']
 
 permissions:
   contents: read
@@ -28,6 +26,7 @@ jobs:
       SOR7ED_TEST_ADMIN_URL: postgresql://sor7ed_test:local-test-only@127.0.0.1:5432/postgres
       SOR7ED_TEST_DATABASE_URL: postgresql://sor7ed_test:local-test-only@127.0.0.1:5432/sor7ed_save_tests
       SOR7ED_CONNECTION_TEST_DATABASE_URL: postgresql://sor7ed_test:local-test-only@127.0.0.1:5432/sor7ed_connect_tests
+      SOR7ED_PARTNER_TEST_DATABASE_URL: postgresql://sor7ed_test:local-test-only@127.0.0.1:5432/sor7ed_partner_tests
       SOR7ED_API_TEST_DATABASE_URL: postgresql://sor7ed_test:local-test-only@127.0.0.1:5432/sor7ed_api_tests
       SORTED_FUNNEL_TEST_DATABASE_URL: postgresql://sor7ed_test:local-test-only@127.0.0.1:5432/sor7ed_funnel_tests
       SORTED_MEMBER_IMPORT_TEST_DATABASE_URL: postgresql://sor7ed_test:local-test-only@127.0.0.1:5432/sor7ed_member_tests
