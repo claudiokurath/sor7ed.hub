@@ -166,7 +166,7 @@
         <div className="s7-wrap s7-footer-inner">
           <nav aria-label="Workshop and Links" className="s7-footer-products">
             <a href="/workshop">Workshop</a>
-            <a href="/links">Links by SOR7ED</a>
+            <a href="/links" aria-label="Links by SOR7ED">Links</a>
           </nav>
           <p>© {new Date().getFullYear()} SORTED LIMITED</p>
           <nav aria-label="Footer" className="s7-footerlinks">
