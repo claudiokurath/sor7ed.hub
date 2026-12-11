@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import FeaturedQuizzes from "./_home/FeaturedQuizzes";
 import HomeNav from "./_home/HomeNav";
+import MobileHero from "./_home/MobileHero";
 import { Footer } from "./_home/Sections";
 import "./_home/home.css";
 
@@ -39,6 +40,7 @@ export default function HomePage() {
 
         <main id="main">
           <section className="s7-wrap s7-hero" aria-labelledby="hero-title">
+            <MobileHero />
             <div className="s7-hero-copy">
               <h1 id="hero-title" className="s7-h1">
                 <span className="s7-hero-line">Live your life</span>{" "}
