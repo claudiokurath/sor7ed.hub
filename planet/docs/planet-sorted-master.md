@@ -32,6 +32,8 @@
 
 ## Executive Summary
 
+**11 December 2026 — The Tone Check:** owner-approved standalone Connection tool at `/tone-check`, linked from the SOR7ED Workshop and Tools page. Preserve the uploaded draft/goals/recipient layout and Direct, Warm and Concise suggestions. Rewrites use a server-only OpenAI request after an explicit click; no accounts, draft persistence or WhatsApp sends. Reuse existing atomic usage counters under independent keyed `tone-check:v1` buckets (3 checks/minute and 20/day per source IP, 200/day globally). No new database schema. Public example copy must not invent facts such as cancellation counts. Provider processing is disclosed before submission and in both privacy notices.
+
 **6 December 2026 — integrated tool/guide previews:** the three published tools and sixteen guides use borderless yellow artwork cards with live titles and one or two sentences from the existing Notion summary/excerpt. Keep the original wide 1200×750 (8:5) poster proportions, with compact line-clamped preview copy. The supplied poster's illustration is cropped into the right side; its baked category label and duplicated headline/action are not displayed. Real text sits under the headline within the artwork, with Try it / Read it at the bottom-right. Black-on-yellow contrast, white hover/focus shadows, subtle artwork/arrow motion and phone scroll activation honor reduced motion. Preserve the cover fallback, filters and published-source checks. Remove the separate Money Reset preview and the Brain Sorter promotion below the catalogues; public routes remain available.
 
 
