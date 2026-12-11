@@ -164,10 +164,12 @@
     return (
       <footer className="s7-footer">
         <div className="s7-wrap s7-footer-inner">
+          <nav aria-label="Workshop and Links" className="s7-footer-products">
+            <a href="/workshop">Workshop</a>
+            <a href="/links">Links by SOR7ED</a>
+          </nav>
           <p>© {new Date().getFullYear()} SORTED LIMITED</p>
           <nav aria-label="Footer" className="s7-footerlinks">
-            <a href="https://www.planetsorted.com/tools" rel="noopener">PLANET SOR7ED ↗</a>
-            <a href="/links">Links by SOR7ED</a>
             <a href="/account">My saved</a>
             <a href="/about">About and vision</a>
             <a href="/privacy-policy">Privacy policy</a>

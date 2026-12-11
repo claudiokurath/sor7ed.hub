@@ -678,3 +678,10 @@ html:has(.s7--hub) { scroll-behavior:smooth; }
   .s7--hub .s7-hero .s7-values-grid p{font-size:13px}
   .s7--hub :is(.s7-products,#quizzes){padding-block:28px}
 }
+
+/* Clear product destinations in the footer, with room for mobile labels. */
+.s7-footer-products{flex:0 0 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.s7-footer-products a{display:flex;align-items:center;justify-content:center;width:100%;max-width:240px;min-height:48px;padding:8px;color:#FFBA2E;font:400 clamp(19px,3vw,24px)/1.2 Anton,Impact,sans-serif;text-transform:uppercase;text-decoration:underline;text-underline-offset:6px}
+.s7-footer-products a:first-child{justify-self:end}
+.s7-footer-products a:last-child{justify-self:start}
+.s7-footer-products a:focus-visible{outline:2px solid #FFBA2E;outline-offset:2px}
