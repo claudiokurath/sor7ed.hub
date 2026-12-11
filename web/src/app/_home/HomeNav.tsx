@@ -21,7 +21,7 @@ export default function HomeNav({ linksPage = false, innerPage = false }: { link
           if ((event.target as HTMLElement).closest("a")) closeMenu();
         }}>
           <a href="/workshop">SOR7ED WORKSHOP</a>
-          <a href="/links">SOR7ED LINK</a>
+          <a href="/links">LINKS BY SOR7ED</a>
           <a href="/">SOR7ED HOME</a>
         </nav>
       </details>

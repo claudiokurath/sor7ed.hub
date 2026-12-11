@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import FeaturedQuizzes from "./_home/FeaturedQuizzes";
-import HubNavigationCards from "./_home/HubNavigationCards";
 import HomeNav from "./_home/HomeNav";
 import { Footer } from "./_home/Sections";
 import "./_home/home.css";
@@ -26,8 +25,9 @@ export const metadata: Metadata = {
 };
 
 /*
- * Hub order (owner update, 9 December 2026):
- * mission and values → Workshop/Links on yellow → quizzes on white → footer.
+ * Hub order (owner update, 11 December 2026):
+ * mission and compact values → quizzes on white → footer.
+ * Workshop and Links stay in the shared navigation menu.
  * Copy describes only what is live. Availability is not end-to-end delivery:
  * never imply that signing in or requesting confirms arrival in WhatsApp.
  */
@@ -53,13 +53,6 @@ export default function HomePage() {
                 <div><h2>Your pace.</h2><p>Come back when you’re ready.</p></div>
               </div>
 
-            </div>
-          </section>
-
-          <section className="s7-hub-band s7-band--yellow s7-products" aria-labelledby="products-heading">
-            <div className="s7-wrap">
-              <h2 className="s7-products-heading" id="products-heading">Built for brains that work differently</h2>
-              <HubNavigationCards />
             </div>
           </section>
 
