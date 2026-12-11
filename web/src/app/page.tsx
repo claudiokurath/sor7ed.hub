@@ -41,10 +41,9 @@ export default function HomePage() {
           <section className="s7-wrap s7-hero" aria-labelledby="hero-title">
             <div className="s7-hero-copy">
               <h1 id="hero-title" className="s7-h1">
-                Live your life{" "}
-                <em>the SOR7ED way.</em>
+                <span className="s7-hero-line">Live your life</span>{" "}
+                <span className="s7-hero-line">The <em>SOR7ED</em> way.</span>
               </h1>
-              <p className="s7-hero-tagline">Make life a little easier.</p>
               <p className="s7-lede">
                 Practical support for brains that work differently. Clear tools, useful information and less pressure in everyday life.
               </p>
@@ -53,7 +52,6 @@ export default function HomePage() {
                 <div><h2>Make it easier.</h2><p>Clear information, practical tools and one manageable next step.</p></div>
                 <div><h2>Your pace.</h2><p>Take what helps, leave what does not, and come back when you are ready.</p></div>
               </div>
-              <a className="s7-hero-about-link" href="/about">About SOR7ED <span aria-hidden="true">→</span></a>
 
             </div>
           </section>
