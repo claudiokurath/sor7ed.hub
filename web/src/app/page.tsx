@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 /*
  * Hub order (owner update, 11 December 2026):
- * mission and compact values → quizzes on white → footer.
+ * mission → quizzes on white → footer.
  * Workshop and Links stay in the shared navigation menu.
  * Copy describes only what is live. Availability is not end-to-end delivery:
  * never imply that signing in or requesting confirms arrival in WhatsApp.
@@ -47,11 +47,7 @@ export default function HomePage() {
               <p className="s7-lede">
                 Practical support for brains that work differently. Clear tools, useful information and less pressure in everyday life.
               </p>
-              <div className="s7-values-grid" id="about">
-                <div><h2>No shame.</h2><p>Useful help, without a lecture.</p></div>
-                <div><h2>Make it easier.</h2><p>One manageable next step.</p></div>
-                <div><h2>Your pace.</h2><p>Come back when you’re ready.</p></div>
-              </div>
+
 
             </div>
           </section>
