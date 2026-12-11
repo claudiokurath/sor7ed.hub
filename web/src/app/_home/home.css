@@ -662,3 +662,19 @@ html:has(.s7--hub) { scroll-behavior:smooth; }
   .s7--hub .s7-hero .s7-values-grid { margin-top:32px; gap:16px; }
   .s7--hub .s7-hero .s7-values-grid>div { padding:24px; }
 }
+
+/* Keep the values secondary: a compact three-column strip at every width. */
+.s7--hub .s7-hero{min-height:0;padding-block:32px}
+.s7--hub .s7-hero .s7-values-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:800px;gap:12px;margin:24px auto 0;text-align:center}
+.s7--hub .s7-hero .s7-values-grid>div{padding:14px 12px}
+.s7--hub .s7-hero .s7-values-grid h2{font-size:clamp(18px,2vw,24px);line-height:1.15;margin-bottom:6px}
+.s7--hub .s7-hero .s7-values-grid p{font-size:14px;line-height:1.4}
+.s7--hub :is(.s7-products,#quizzes){padding-block:36px}
+@media(max-width:600px){
+  .s7--hub .s7-hero{padding-block:24px}
+  .s7--hub .s7-hero .s7-values-grid{gap:8px;margin-top:20px}
+  .s7--hub .s7-hero .s7-values-grid>div{padding:12px 8px}
+  .s7--hub .s7-hero .s7-values-grid h2{display:flex;align-items:center;justify-content:center;min-height:2.3em;font-size:18px}
+  .s7--hub .s7-hero .s7-values-grid p{font-size:13px}
+  .s7--hub :is(.s7-products,#quizzes){padding-block:28px}
+}
