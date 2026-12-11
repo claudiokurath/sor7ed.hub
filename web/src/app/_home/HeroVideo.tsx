@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export default function MobileHero() {
+export default function HeroVideo() {
   const video = useRef<HTMLVideoElement>(null);
-  const [mobile, setMobile] = useState(false);
+  const [variant, setVariant] = useState<"mobile" | "desktop" | null>(null);
   const [paused, setPaused] = useState(true);
   const [autoplay, setAutoplay] = useState(false);
 
@@ -12,7 +12,7 @@ export default function MobileHero() {
     const screen = window.matchMedia("(max-width: 767px)");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
-      setMobile(screen.matches);
+      setVariant(screen.matches ? "mobile" : "desktop");
       setAutoplay(!motion.matches);
       if (motion.matches) video.current?.pause();
     };
@@ -26,14 +26,15 @@ export default function MobileHero() {
   }, []);
 
   return (
-    <div className="s7-mobile-hero">
-      {mobile && <>
+    <div className="s7-video-hero">
+      {variant && <>
         <video
+          key={variant}
           ref={video}
-          width={1080}
-          height={1920}
-          src="/media/hero-mobile.mp4"
-          poster="/media/hero-mobile-poster.jpg"
+          width={variant === "mobile" ? 1080 : 1920}
+          height={variant === "mobile" ? 1920 : 1080}
+          src={`/media/hero-${variant}.mp4`}
+          poster={`/media/hero-${variant}-poster.jpg`}
           autoPlay={autoplay}
           loop
           muted
@@ -44,7 +45,7 @@ export default function MobileHero() {
           onPause={() => setPaused(true)}
         />
         <button
-          className="s7-mobile-hero-toggle"
+          className="s7-video-hero-toggle"
           type="button"
           aria-label={paused ? "Play welcome video" : "Pause welcome video"}
           onClick={() => {
