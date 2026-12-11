@@ -15,11 +15,11 @@
 .wc-card:hover .wc-tool,.wc-card:focus-visible .wc-tool,.wc-card.is-on .wc-tool{transform:rotate(-10deg) translateY(-3px)}
 .wc-card:hover .wc-spark,.wc-card:focus-visible .wc-spark,.wc-card.is-on .wc-spark{opacity:1}
 .wc-card:hover .wc-lines,.wc-card:focus-visible .wc-lines,.wc-card.is-on .wc-lines{stroke-dashoffset:0}
-.wc-title{font-family:var(--font-anton),Anton,Impact,sans-serif;font-size:clamp(28px,2.5vw,38px);font-weight:400;line-height:1.12;text-transform:uppercase;overflow-wrap:break-word;margin:0}
+.wc-title{font-family:Anton,Impact,sans-serif;font-size:clamp(28px,2.5vw,38px);font-weight:400;line-height:1.12;text-transform:uppercase;overflow-wrap:break-word;margin:0}
 .wc-subtitle{color:#FFBA2E;font-size:19px;line-height:1.4;margin:14px 0 0}
 .wc-description{color:#e5e5e5;font-size:17px;line-height:1.6;margin:18px 0 28px}
 .wc-footer{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.wc-action{display:inline-flex;align-items:center;gap:20px;background:#FFBA2E;color:#141414;border-radius:28px;padding:12px 20px;min-height:48px;font-family:var(--font-anton),Anton,Impact,sans-serif;font-size:19px;text-transform:uppercase}
+.wc-action{display:inline-flex;align-items:center;gap:20px;background:#FFBA2E;color:#141414;border-radius:28px;padding:12px 20px;min-height:48px;font-family:Anton,Impact,sans-serif;font-size:19px;text-transform:uppercase}
 .wc-action>span{font-family:Arial,sans-serif;font-size:24px;line-height:1}
 .wc-note{font-size:14px;color:#d0d0d0}
 @media(max-width:1000px){.wc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
