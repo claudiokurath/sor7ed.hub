@@ -56,8 +56,9 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section className="s7-hub-band s7-band--yellow" aria-label="Workshop and Links">
+          <section className="s7-hub-band s7-band--yellow s7-products" aria-labelledby="products-heading">
             <div className="s7-wrap">
+              <h2 className="s7-products-heading" id="products-heading">Built for brains that work differently</h2>
               <HubNavigationCards />
             </div>
           </section>
