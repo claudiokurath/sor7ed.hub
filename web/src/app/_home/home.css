@@ -689,8 +689,9 @@ html:has(.s7--hub) { scroll-behavior:smooth; }
 /* Match the supplied portrait and landscape videos without cropping text. */
 .s7--hub .s7-hero{max-width:none;padding:0;gap:0;grid-template-columns:minmax(0,1fr)}
 .s7-video-hero{display:block;position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 139px);background:#080808}
-.s7-video-hero video{display:block;width:100%;height:100%;object-fit:contain}
-.s7-video-hero-toggle{position:absolute;right:12px;bottom:12px;min-width:64px;min-height:44px;padding:8px 12px;border:1px solid #ffffff66;border-radius:6px;background:#000b;color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.s7-video-hero video{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0}
+.s7-video-hero-controls{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.s7-video-hero-toggle{min-width:64px;min-height:44px;padding:8px 12px;border:1px solid #ffffff66;border-radius:6px;background:#000b;color:#fff;font:inherit;font-size:14px;cursor:pointer}
 .s7-video-hero-toggle:focus-visible{outline:2px solid #FFBA2E;outline-offset:3px}
 .s7--hub .s7-hero-copy{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:767px){

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import WorkshopResources from "./WorkshopResources";
 import HomeNav from "../_home/HomeNav";
+import HeroVideo from "../_home/HeroVideo";
 import { Footer } from "../_home/Sections";
 import "../_home/home.css";
 
@@ -36,12 +37,8 @@ export default function WorkshopPage() {
         </section>
         <section className="s7-wrap s7-hub-video" aria-label="Watch how SOR7ED helps">
           <div className="s7-hub-explainer">
-            <video controls muted playsInline preload="none" width={1920} height={1080}
-              poster="/media/planet-sorted-explainer-poster.jpg" aria-label="How SOR7ED helps">
-              <source src="/media/planet-sorted-explainer.mp4" type="video/mp4" />
-              <a href="/media/planet-sorted-explainer.mp4">Watch the SOR7ED explainer</a>
-            </video>
-            <p>28 seconds. Play when you’re ready. Sound optional.</p>
+            <HeroVideo kind="workshop" />
+            <p>31 seconds. Loops. Sound optional.</p>
           </div>
         </section>
         <section className="s7-section s7-section--yellow" aria-label="Guides and tools">

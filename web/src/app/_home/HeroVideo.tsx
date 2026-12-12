@@ -2,11 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export default function HeroVideo() {
+export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" | "workshop" }) {
   const video = useRef<HTMLVideoElement>(null);
   const [variant, setVariant] = useState<"mobile" | "desktop" | null>(null);
   const [paused, setPaused] = useState(true);
   const [autoplay, setAutoplay] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const label = kind === "hero" ? "welcome video" : kind === "links" ? "Links video" : "Workshop video";
+
+  useEffect(() => {
+    setPaused(true);
+    setMuted(true);
+  }, [variant]);
 
   useEffect(() => {
     const screen = window.matchMedia("(max-width: 767px)");
@@ -33,27 +40,41 @@ export default function HeroVideo() {
           ref={video}
           width={variant === "mobile" ? 1080 : 1920}
           height={variant === "mobile" ? 1920 : 1080}
-          src={`/media/hero-${variant}.mp4`}
-          poster={`/media/hero-${variant}-poster.jpg`}
+          src={`/media/${kind}-${variant}-music.mp4`}
+          poster={`/media/${kind}-${variant}-music-poster.jpg`}
           autoPlay={autoplay}
           loop
           muted
           playsInline
           preload="metadata"
-          aria-label="SOR7ED welcome video"
+          aria-label={`SOR7ED ${label}`}
           onPlay={() => setPaused(false)}
           onPause={() => setPaused(true)}
+          onVolumeChange={() => setMuted(video.current?.muted ?? true)}
         />
+        <div className="s7-video-hero-controls">
         <button
           className="s7-video-hero-toggle"
           type="button"
-          aria-label={paused ? "Play welcome video" : "Pause welcome video"}
+          aria-label={`${paused ? "Play" : "Pause"} ${label}`}
           onClick={() => {
             if (!video.current) return;
             if (video.current.paused) void video.current.play().catch(() => setPaused(true));
             else video.current.pause();
           }}
         >{paused ? "Play" : "Pause"}</button>
+        <button
+          className="s7-video-hero-toggle"
+          type="button"
+          aria-label={`${muted ? "Enable" : "Mute"} sound for ${label}`}
+          aria-pressed={!muted}
+          onClick={() => {
+            if (!video.current) return;
+            video.current.muted = !video.current.muted;
+            setMuted(video.current.muted);
+          }}
+        >{muted ? "Sound on" : "Sound off"}</button>
+        </div>
       </>}
     </div>
   );
