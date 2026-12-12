@@ -25,7 +25,7 @@
 .primary:hover{background:#ffcb64;transform:translateY(-2px)}
 .arrow{font-family:system-ui,sans-serif;font-size:23px;line-height:1}
 .requirements{max-width:52ch;margin:20px auto 0;font-size:14px;color:#b5b5b5}
-.demoSection{max-width:1120px;margin:0 auto 64px;padding:32px 24px;border:1px solid #303030;border-radius:8px;background:#141414}
+.demoSection{width:calc(100% - 48px);max-width:1120px;margin:0 auto 64px;padding:32px 24px;border:1px solid #303030;border-radius:8px;background:#141414}
 .details{max-width:1120px;margin:auto;padding:24px 24px 80px}
 .details>div:first-child{max-width:740px;margin:0 auto}
 .details p{color:#d4d4d4;font-size:18px}
@@ -46,3 +46,4 @@
 @media(max-width:1180px){.installSection,.demoSection{margin-inline:24px}}
 @media(max-width:767px){.hero{padding:20px}.stepsSection{padding-inline:20px}.steps{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}.steps li{padding:24px}.steps h3{font-size:28px}.installSection,.demoSection{margin-inline:20px;margin-bottom:48px;padding:28px 20px}.details{padding:0 20px 48px}.questions{margin-top:32px}.questions details{padding-inline:18px}.questions summary{font-size:17px;min-height:64px}.primary{font-size:17px;min-height:52px}.requirements{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.primary{transition:none}.primary:hover{transform:none}}
+@media(max-width:767px){.demoSection{width:calc(100% - 40px)}}
