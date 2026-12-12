@@ -30,16 +30,9 @@ export default function WorkshopPage() {
       <a className="s7-skip" href="#workshop-main">Skip to content</a>
       <HomeNav innerPage />
       <main id="workshop-main">
-        <section className="s7-wrap s7-about-intro" aria-labelledby="workshop-heading">
-          <p className="s7-eyebrow">SOR7ED Workshop</p>
-          <h1 className="s7-h1" id="workshop-heading">Practical help.<br />At your pace.</h1>
-          <p className="s7-lede">Tools and plain-language guides for everyday life. Start with what helps you today.</p>
-        </section>
-        <section className="s7-wrap s7-hub-video" aria-label="Watch how SOR7ED helps">
-          <div className="s7-hub-explainer">
-            <HeroVideo kind="workshop" />
-            <p>31 seconds. Loops. Sound optional.</p>
-          </div>
+        <section className="s7-workshop-hero" aria-labelledby="workshop-heading">
+          <h1 className="s7-video-heading" id="workshop-heading">SOR7ED Workshop — practical tools and guides</h1>
+          <HeroVideo kind="workshop" />
         </section>
         <section className="s7-section" aria-label="Guides and tools">
           <WorkshopResources />

@@ -93,7 +93,7 @@ export default function LinksPage() {
           </p>
         </section>
 
-        <section id="demo" className="s7-wrap s7-home-demo" aria-label="Try saving a sample link">
+        <section id="demo" className={`s7-wrap s7-home-demo ${styles.demoSection}`} aria-label="Try saving a sample link">
           <HeroDemo />
         </section>
         <section className={styles.details} aria-labelledby="yours-heading">
