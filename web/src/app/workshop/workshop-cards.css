@@ -4,7 +4,7 @@
 .wc-group+.wc-group{margin-top:48px}
 .wc-heading{text-align:center;margin:0 auto 24px}
 .wc-card{aspect-ratio:auto;overflow:visible}
-.wc-tag{margin:0;text-align:center}
+.wc-tag{margin:0;text-align:center;text-transform:uppercase}
 .qh-card .wc-art{flex:0 0 140px;min-height:140px;height:140px}
 .wc-art svg{width:140px;height:140px;max-width:100%;animation:none}
 .wc-card .wc-title{font-size:clamp(26px,2.5vw,34px);line-height:1.08}
