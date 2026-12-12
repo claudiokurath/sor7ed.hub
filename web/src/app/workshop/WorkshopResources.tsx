@@ -13,6 +13,10 @@ export default function WorkshopResources() {
   return (
     <div className="wc-catalogue s7-wrap" ref={catalogue}>
       <p className="wc-intro">Hover a card, or scroll on your phone, to see it move. Each one opens the live page.</p>
+      <nav className="wc-section-nav" aria-label="Tools and guides">
+        <a href="#workshop-tools">Tools <span>{workshopResources.filter(resource => resource.kind === "tool").length}</span></a>
+        <a href="#workshop-guides">Guides <span>{workshopResources.filter(resource => resource.kind === "guide").length}</span></a>
+      </nav>
       {(["tool", "guide"] as const).map(kind => (
         <section className="wc-group" aria-labelledby={`workshop-${kind}s`} key={kind}>
           <h2 className="s7-h2 wc-heading" id={`workshop-${kind}s`}>The {kind}s</h2>
