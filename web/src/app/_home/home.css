@@ -39,6 +39,10 @@
 
 /* Shared public-site header: centred logo, icon-only burger, no label. */
 .s7-nav { position:sticky; top:0; z-index:50; display:flex; flex-direction:column; align-items:center; gap:4px; padding:14px 20px 8px; border-bottom:1px solid #ffffff20; background:#000; color:#fff; }
+.s7-nav--shared { transition:transform .2s ease,opacity .2s ease; }
+.s7-nav--idle { transform:translateY(-100%); opacity:0; pointer-events:none; }
+.s7-nav--idle:focus-within { transform:none; opacity:1; pointer-events:auto; }
+@media(prefers-reduced-motion:reduce) { .s7-nav--shared { transition:none; } }
 .s7-brand { display:inline-flex; align-items:center; justify-content:center; min-height:44px; text-decoration:none; }
 .s7-nav .s7-brand img { width:auto; height:56px; }
 .s7-member-login { position:absolute; top:14px; right:24px; display:flex; align-items:center; min-height:44px; padding:8px 12px; border:1px solid var(--sor7ed-yellow); color:var(--sor7ed-yellow); font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; }
