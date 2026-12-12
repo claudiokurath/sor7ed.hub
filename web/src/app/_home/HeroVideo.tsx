@@ -8,8 +8,7 @@ export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" |
   const [paused, setPaused] = useState(true);
   const [autoplay, setAutoplay] = useState(false);
   const [muted, setMuted] = useState(true);
-  // The latest upload batch replaces five clips; Links mobile keeps its existing version.
-  const mediaVersion = kind === "links" && variant === "mobile" ? "v2" : "v3";
+  const mediaVersion = "v4";
   const label = kind === "hero" ? "welcome video" : kind === "links" ? "Links video" : "Workshop video";
 
   useEffect(() => {
