@@ -1,33 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { usePreviewCards } from "./usePreviewCards";
 import "./quiz-cards.css";
 
 export default function FeaturedQuizzes() {
   const grid = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const touch = window.matchMedia('(hover: none)');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let observer: IntersectionObserver | undefined;
-    function update() {
-      observer?.disconnect();
-      const cards = grid.current?.querySelectorAll('.qh-card');
-      cards?.forEach(card => card.classList.remove('is-on'));
-      if (!touch.matches || reduced.matches || !('IntersectionObserver' in window)) return;
-      observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => entry.target.classList.toggle('is-on', entry.intersectionRatio > .6));
-      }, { threshold: [0, .6, 1] });
-      cards?.forEach(card => observer?.observe(card));
-    }
-    update();
-    touch.addEventListener('change', update);
-    reduced.addEventListener('change', update);
-    return () => {
-      observer?.disconnect();
-      touch.removeEventListener('change', update);
-      reduced.removeEventListener('change', update);
-    };
-  }, []);
+  usePreviewCards(grid);
 
   return <section id="quizzes" className="s7-wrap s7-quiz-section" aria-labelledby="featured-quizzes-heading">
     <p className="s7-eyebrow">Optional · A little curiosity, no pressure</p>

@@ -34,7 +34,7 @@ export default function WorkshopPage() {
           <h1 className="s7-video-heading" id="workshop-heading">SOR7ED Workshop — practical tools and guides</h1>
           <HeroVideo kind="workshop" />
         </section>
-        <section className="s7-section" aria-label="Guides and tools">
+        <section className="s7-section s7-band--white" aria-label="Guides and tools">
           <WorkshopResources />
         </section>
       </main>

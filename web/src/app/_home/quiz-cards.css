@@ -32,7 +32,7 @@
 .qh-card:hover .qh-mark,.qh-card:focus-visible .qh-mark,.qh-card.is-on .qh-mark{opacity:1;transform:scale(1)}
 @media (prefers-reduced-motion:reduce){.qh-quiz *{transition:none!important}}
 
-.qh-card:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.qh-card:focus-visible{outline:3px solid #111;outline-offset:5px}
 .qh-foot>span:first-child{min-width:0;flex:1}
 .qh-go{display:flex;align-items:center;justify-content:center;gap:0;flex-shrink:0}
 .qh-q{overflow-wrap:break-word}
@@ -54,3 +54,8 @@
 .qh-tag { align-self:center; }
 .qh-foot { flex-direction:column; justify-content:center; text-align:center; }
 .qh-foot > span:first-child { flex:initial; width:100%; }
+
+/* Shared icon response for every quiz, tool and guide card. */
+.qh-art>svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.qh-card:is(:hover,:focus-visible,.is-on) .qh-art>svg{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){.qh-card:is(:hover,:focus-visible,.is-on) .qh-art>svg{transform:none}}
