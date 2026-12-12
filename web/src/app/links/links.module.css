@@ -211,7 +211,8 @@
 .page { text-align:center; }
 .page h2 { text-transform:uppercase; }
 .steps h3 { font:400 28px/1.2 LinksAnton, Impact, sans-serif; text-transform:uppercase; }
-.videoHero { min-height:calc(100svh - 127px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding-block:24px; }
+.videoHero { min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; padding-block:24px; }
+.screenReaderOnly { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .videoHero .heading { font-size:clamp(2.5rem,4vw,4rem); }
 .heroVideo { display:block; width:100%; max-width:1120px; height:auto; max-height:48svh; aspect-ratio:16/9; object-fit:contain; background:#000; }
 .heroVideo:focus-visible { outline:3px solid var(--yellow); outline-offset:5px; }
@@ -219,4 +220,4 @@
 .videoHero .intro { margin:0; font-size:clamp(1rem,1.5vw,1.25rem); }
 .videoNote { margin:0; color:#b5b5b5; font-size:.875rem; }
 .installSection { padding:64px 24px; background:#141414; }
-@media(max-width:767px) { .videoHero { min-height:calc(100svh - 69px); padding-inline:20px; } }
+@media(max-width:767px) { .videoHero { padding-inline:20px; } }

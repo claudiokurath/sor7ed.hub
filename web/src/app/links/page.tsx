@@ -45,10 +45,7 @@ export default function LinksPage() {
       <main id="links-main">
         <section className={`${styles.hero} ${styles.videoHero}`} aria-labelledby="links-heading">
           <HeroVideo kind="links" />
-          <h1 className={styles.heading} id="links-heading"><em>Links</em> by SOR7ED</h1>
-          <p className={styles.tagline}>Live your life the SOR7ED way.</p>
-          <p className={styles.intro}>Keep the good stuff. In your WhatsApp.</p>
-          <p className={styles.videoNote}>26 seconds · Loops · Sound optional</p>
+          <h1 className={styles.screenReaderOnly} id="links-heading">Links by SOR7ED</h1>
         </section>
 
         <section id="how-it-works" className={styles.stepsSection} aria-labelledby="how-heading">
