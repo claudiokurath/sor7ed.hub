@@ -20,7 +20,7 @@ export default function AccountScreen(_props: { shareCapture?: import('@/lib/sha
 const styles = StyleSheet.create({
   root: { flex: 1, padding: 24, justifyContent: 'center', gap: 24, backgroundColor: '#000' },
   title: { fontFamily: 'Anton', color: '#FFBA2E', fontSize: 32 },
-  body: { color: '#ccc', fontSize: 16, lineHeight: 24 },
+  body: { color: '#d4d4d4', fontSize: 16, lineHeight: 24 },
   button: { backgroundColor: '#FFBA2E', padding: 18, alignSelf: 'flex-start' },
   buttonText: { color: '#000', fontWeight: '700' },
 });
