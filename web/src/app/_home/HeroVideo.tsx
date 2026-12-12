@@ -57,16 +57,22 @@ export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" |
         <button
           className="s7-video-hero-toggle"
           type="button"
+          title={paused ? "Play video" : "Pause video"}
           aria-label={`${paused ? "Play" : "Pause"} ${label}`}
           onClick={() => {
             if (!video.current) return;
             if (video.current.paused) void video.current.play().catch(() => setPaused(true));
             else video.current.pause();
           }}
-        >{paused ? "Play" : "Pause"}</button>
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+            {paused ? <path d="m8 5 11 7-11 7V5Z" /> : <><path d="M8 5v14M16 5v14" /></>}
+          </svg>
+        </button>
         <button
           className="s7-video-hero-toggle"
           type="button"
+          title={muted ? "Turn sound on" : "Mute sound"}
           aria-label={`${muted ? "Enable" : "Mute"} sound for ${label}`}
           aria-pressed={!muted}
           onClick={() => {
@@ -74,7 +80,12 @@ export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" |
             video.current.muted = !video.current.muted;
             setMuted(video.current.muted);
           }}
-        >{muted ? "Sound on" : "Sound off"}</button>
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+            <path d="m11 5-5 4H3v6h3l5 4V5Z" />
+            {muted ? <path d="m17 9 5 6m0-6-5 6" /> : <><path d="M15 8.5a5 5 0 0 1 0 7M18.5 5a10 10 0 0 1 0 14" /></>}
+          </svg>
+        </button>
         </div>
       </>}
     </div>
