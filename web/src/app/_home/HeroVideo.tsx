@@ -40,8 +40,8 @@ export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" |
           ref={video}
           width={variant === "mobile" ? 1080 : 1920}
           height={variant === "mobile" ? 1920 : 1080}
-          src={`/media/${kind}-${variant}-music.mp4`}
-          poster={`/media/${kind}-${variant}-music-poster.jpg`}
+          src={`/media/${kind}-${variant}-music-v2.mp4`}
+          poster={`/media/${kind}-${variant}-music-v2-poster.jpg`}
           autoPlay={autoplay}
           loop
           muted

@@ -97,14 +97,14 @@ export default function AccountScreen({ shareCapture }: { shareCapture?: ShareCa
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#000', paddingBottom: 70 },
-  toolbar: { padding: 14, gap: 10, backgroundColor: '#141414', borderBottomWidth: 1, borderBottomColor: '#383838' },
+  toolbar: { padding: 14, gap: 10, backgroundColor: '#141414', borderBottomWidth: 1, borderBottomColor: '#777777' },
   heading: { color: '#FFBA2E', fontFamily: 'Anton', fontSize: 20 },
   browserButton: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
   browserText: { color: '#fff', fontSize: 12, textDecorationLine: 'underline' },
   web: { flex: 1, backgroundColor: '#000' },
   loading: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, justifyContent: 'center', backgroundColor: '#000' },
   error: { flex: 1, justifyContent: 'center', padding: 24, gap: 20 },
-  body: { color: '#ccc', fontSize: 16, lineHeight: 24 },
+  body: { color: '#d4d4d4', fontSize: 16, lineHeight: 24 },
   notice: { color: '#FFBA2E', padding: 12 },
   retry: { backgroundColor: '#FFBA2E', padding: 16, alignSelf: 'flex-start' },
   retryText: { color: '#000', fontWeight: '700' },
