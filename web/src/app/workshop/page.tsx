@@ -41,7 +41,7 @@ export default function WorkshopPage() {
             <p>31 seconds. Loops. Sound optional.</p>
           </div>
         </section>
-        <section className="s7-section s7-section--yellow" aria-label="Guides and tools">
+        <section className="s7-section" aria-label="Guides and tools">
           <WorkshopResources />
         </section>
       </main>
