@@ -1,40 +1,16 @@
-.wc-catalogue{color:#fff;padding-top:8px;padding-bottom:24px}
-.wc-intro{color:#bbb;font-size:18px;line-height:1.6;text-align:center;max-width:660px;margin:0 auto 40px}
-.wc-group+.wc-group{margin-top:64px}
-.wc-heading{text-align:center;margin:0 auto 28px}
-.wc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1240px;margin:auto}
-.wc-card{container-type:inline-size;display:flex;flex-direction:column;min-width:0;background:#FFBA2E;color:#141414;border:1px solid #14141426;border-radius:6px;padding:28px;text-decoration:none;transition:transform .35s ease,box-shadow .35s ease}
-.wc-card:hover,.wc-card:focus-visible,.wc-card.is-on{transform:translateY(-4px);box-shadow:0 16px 32px #14141426}
-.wc-card:focus-visible{outline:3px solid #fff;outline-offset:5px}
-.wc-tag{align-self:flex-start;background:#141414;color:#FFBA2E;font-size:11px;line-height:1.2;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:7px 10px;margin:0}
-.wc-preview-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:12px;margin:18px 0;min-height:160px}
-.wc-title{font-family:Anton,Impact,sans-serif;font-size:clamp(28px,7.8cqw,44px);font-weight:400;line-height:1.04;text-transform:uppercase;overflow-wrap:break-word;margin:0;position:relative;z-index:1}
-.wc-art{color:#141414;min-width:0;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
-.wc-art svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:center;animation:var(--wc-motion,wc-bob) 6s ease-in-out infinite}
-.wc-card:hover .wc-art svg,.wc-card:focus-visible .wc-art svg,.wc-card.is-on .wc-art svg{animation-duration:1.6s}
-.wc-copy{display:grid;margin:0 0 20px}
-.wc-copy>p{grid-area:1/1;margin:0;font-size:16px;line-height:1.5;transition:opacity .25s ease,transform .35s ease}
-.wc-subtitle{color:#141414;font-weight:500;align-self:start}
-.wc-subtitle+.wc-description{opacity:0;transform:translateY(6px)}
-.wc-card:hover .wc-description,.wc-card:focus-visible .wc-description,.wc-card.is-on .wc-description{opacity:1;transform:none}
-.wc-card:hover .wc-subtitle,.wc-card:focus-visible .wc-subtitle,.wc-card.is-on .wc-subtitle{opacity:0;transform:translateY(-6px)}
-.wc-footer{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-.wc-action{display:inline-flex;align-items:center;gap:18px;background:#141414;color:#fff;border-radius:28px;padding:10px 18px;min-height:44px;font-family:Anton,Impact,sans-serif;font-size:18px;text-transform:uppercase}
-.wc-action>span{font-family:Arial,sans-serif;color:#FFBA2E;font-size:23px;line-height:1;transition:transform .3s ease}
-.wc-card:hover .wc-action>span,.wc-card:focus-visible .wc-action>span,.wc-card.is-on .wc-action>span{transform:translateX(4px)}
-.wc-note{font-size:13px;line-height:1.4;color:#333}
-.wc-art.m-bob{--wc-motion:wc-bob}.wc-art.m-shake{--wc-motion:wc-shake}.wc-art.m-spin{--wc-motion:wc-spin}.wc-art.m-tilt{--wc-motion:wc-tilt}.wc-art.m-pulse{--wc-motion:wc-pulse}.wc-art.m-blink{--wc-motion:wc-blink}.wc-art.m-flip{--wc-motion:wc-flip}.wc-art.m-wobble{--wc-motion:wc-wobble}.wc-art.m-swing{--wc-motion:wc-swing}.wc-art.m-drop{--wc-motion:wc-drop}.wc-art.m-shuffle{--wc-motion:wc-shuffle}
-@keyframes wc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}
-@keyframes wc-shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}85%{transform:rotate(-4deg)}90%{transform:rotate(3deg)}}
-@keyframes wc-spin{0%,60%{transform:rotate(0)}100%{transform:rotate(-12deg)}}
-@keyframes wc-tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
-@keyframes wc-pulse{0%,100%{transform:scale(1)}15%{transform:scale(1.07)}30%{transform:scale(.98)}45%{transform:scale(1.04)}}
-@keyframes wc-blink{0%,45%,55%,65%,100%{opacity:1}50%,60%{opacity:.35}}
-@keyframes wc-flip{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(180deg)}}
-@keyframes wc-wobble{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3%) rotate(-4deg)}75%{transform:translateX(3%) rotate(4deg)}}
-@keyframes wc-swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-@keyframes wc-drop{0%{transform:translateY(-6%)}40%{transform:translateY(2%)}55%{transform:translateY(-1%)}70%,100%{transform:translateY(0)}}
-@keyframes wc-shuffle{0%,100%{transform:rotate(0) translateX(0)}30%{transform:rotate(-3deg) translateX(-2%)}60%{transform:rotate(2deg) translateX(2%)}}
-@media(max-width:800px){.wc-grid{grid-template-columns:minmax(0,1fr);max-width:600px}.wc-card{padding:22px}.wc-preview-top{min-height:130px}.wc-title{font-size:clamp(27px,7.8cqw,42px)}.wc-intro{font-size:17px}.wc-group+.wc-group{margin-top:48px}}
-@media(hover:none),(prefers-reduced-motion:reduce){.wc-copy{display:block}.wc-copy .wc-subtitle{margin-bottom:10px;opacity:1!important;transform:none!important}.wc-copy .wc-description{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.wc-card,.wc-copy>p,.wc-action>span{transition:none}.wc-art svg{animation:none!important}.wc-card:hover,.wc-card:focus-visible,.wc-card.is-on{transform:none}}
+/* Card shape, grid, colours, controls and motion come from quiz-cards.css. */
+.wc-catalogue{color:#111;padding-top:8px;padding-bottom:24px}
+.wc-intro{color:#555;font-size:17px;line-height:1.6;text-align:center;max-width:660px;margin:0 auto 32px}
+.wc-group+.wc-group{margin-top:48px}
+.wc-heading{text-align:center;margin:0 auto 24px}
+.wc-card{aspect-ratio:auto;overflow:visible}
+.wc-tag{margin:0;text-align:center;text-transform:uppercase}
+.qh-card .wc-art{flex:0 0 140px;min-height:140px;height:140px}
+.wc-art svg{width:140px;height:140px;max-width:100%;animation:none}
+.wc-card .wc-title{font-size:clamp(26px,2.5vw,34px);line-height:1.08}
+.wc-copy{margin:16px 0 0;min-width:0}
+.wc-copy>p{margin:0;font-size:16px;line-height:1.5}
+.wc-copy .wc-subtitle{font-weight:500;margin-bottom:10px}
+.wc-footer{margin-top:auto;padding-top:20px}
+.wc-note{font-size:14px;line-height:1.4;color:#363636}
+@media(max-width:600px){.wc-card .wc-title{font-size:32px}.wc-group+.wc-group{margin-top:40px}}
