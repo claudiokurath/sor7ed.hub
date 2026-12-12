@@ -1,8 +1,13 @@
 /* Card shape, grid, colours, controls and motion come from quiz-cards.css. */
 .wc-catalogue{color:#111;padding-top:8px;padding-bottom:24px}
-.wc-intro{color:#555;font-size:17px;line-height:1.6;text-align:center;max-width:660px;margin:0 auto 32px}
-.wc-group+.wc-group{margin-top:48px}
-.wc-heading{text-align:center;margin:0 auto 24px}
+.wc-intro{color:#333;font-size:17px;line-height:1.6;text-align:center;max-width:660px;margin:0 auto 24px}
+.wc-section-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:0 auto 40px}
+.wc-section-nav a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:10px 22px;border:2px solid #111;border-radius:30px;background:#111;color:#fff;text-decoration:none;font-size:17px;font-weight:600}
+.wc-section-nav a span{color:#FFBA2E}
+.wc-section-nav a:hover{background:#333}
+.wc-section-nav a:focus-visible{outline:3px solid #111;outline-offset:4px}
+.wc-group+.wc-group{margin-top:64px;padding-top:48px;border-top:2px solid #111}
+.wc-heading{text-align:center;margin:0 auto 24px;color:#111;scroll-margin-top:160px}
 .wc-card{aspect-ratio:auto;overflow:visible}
 .wc-tag{margin:0;text-align:center;text-transform:uppercase}
 .qh-card .wc-art{flex:0 0 140px;min-height:140px;height:140px}
@@ -12,5 +17,6 @@
 .wc-copy>p{margin:0;font-size:16px;line-height:1.5}
 .wc-copy .wc-subtitle{font-weight:500;margin-bottom:10px}
 .wc-footer{margin-top:auto;padding-top:20px}
-.wc-note{font-size:14px;line-height:1.4;color:#363636}
-@media(max-width:600px){.wc-card .wc-title{font-size:32px}.wc-group+.wc-group{margin-top:40px}}
+.wc-note{font-size:14px;line-height:1.4;color:#242424}
+@media(max-width:767px){.wc-heading{scroll-margin-top:96px}}
+@media(max-width:600px){.wc-card .wc-title{font-size:32px}.wc-group+.wc-group{margin-top:48px;padding-top:36px}}
