@@ -8,6 +8,8 @@ export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" |
   const [paused, setPaused] = useState(true);
   const [autoplay, setAutoplay] = useState(false);
   const [muted, setMuted] = useState(true);
+  // The latest upload batch replaces five clips; Links mobile keeps its existing version.
+  const mediaVersion = kind === "links" && variant === "mobile" ? "v2" : "v3";
   const label = kind === "hero" ? "welcome video" : kind === "links" ? "Links video" : "Workshop video";
 
   useEffect(() => {
@@ -40,8 +42,8 @@ export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" |
           ref={video}
           width={variant === "mobile" ? 1080 : 1920}
           height={variant === "mobile" ? 1920 : 1080}
-          src={`/media/${kind}-${variant}-music-v2.mp4`}
-          poster={`/media/${kind}-${variant}-music-v2-poster.jpg`}
+          src={`/media/${kind}-${variant}-music-${mediaVersion}.mp4`}
+          poster={`/media/${kind}-${variant}-music-${mediaVersion}-poster.jpg`}
           autoPlay={autoplay}
           loop
           muted
