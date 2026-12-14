@@ -6,6 +6,7 @@ import { request, ApiError, outcomeText } from "../../_consumer/api";
 import { captureDraft, type Draft } from "../../_consumer/draft";
 import { hasExtensionApproval } from "../../_consumer/extension-approval";
 import { WhatsAppWindowLink } from "../../_consumer/WhatsAppWindowLink";
+import { SaveCardPreview } from "../../_library/SaveCardPreview";
 type Receipt = { shortId: string; deliveryStatus: string; deliveryReason?: string | null };
 type Connection = { reviewMode?: boolean; whatsappVerified: boolean; whatsappSessionOpen: boolean };
 export default function ExtensionSave() {
@@ -123,9 +124,9 @@ export default function ExtensionSave() {
     <Shell>
       <p className={s.accent}>SOR7ED</p>
       <h1>{busy ? 'Saving your page…' : receipt ? 'Your saved page.' : 'Save to WhatsApp'}</h1>
+      {draft ? <SaveCardPreview title={draft.title} description={draft.description ?? ""} url={draft.url} image={draft.imageUrl ?? null} /> : null}
       {reviewMode ? <p role="status">App review account: saves are stored in your review history. No WhatsApp messages are sent.</p> : null}
       <section className={s.panel}>
-        {draft ? <><h2>{draft.title}</h2><p style={{ overflowWrap: 'anywhere' }}>{draft.url}</p></> : null}
         {receipt ? <>
           <p role="status">{outcomeText[receipt.deliveryStatus] ?? outcomeText.unknown}</p>
           <button onClick={check} disabled={busy}>Check status</button>
@@ -133,7 +134,7 @@ export default function ExtensionSave() {
         </> : draft ? <>
           {reopen ? <>
             <WhatsAppWindowLink url={reopen} className={s.button} />
-            <p>Keep this window open. Send the prepared message in WhatsApp, then return here. Your selected page saves automatically once your conversation is active.</p>
+            <p>Your selected page is still here. Send the ready-made message in WhatsApp, then return to this window. This connects your chat the first time, or reopens it after a break. Your selected page saves automatically once your conversation is active.</p>
           </> : null}
           {busy ? <p role="status">Sending your selected page…</p> : !waiting ? <button onClick={() => void save(draft)} disabled={busy}>Save to WhatsApp</button> : <p role="status">Waiting for your WhatsApp connection…</p>}
         </> : null}
