@@ -19,8 +19,9 @@ Workshop keeps Tools and Guides separate, with the supplied black illustrations
 and animations. Reduced-motion preferences disable animation. Existing live
 destinations and the Tone Check availability notice remain unchanged.
 The new three-card homepage navigation replaces the earlier navigation-only
-product entrances. The centered logo, idle
-header, icon video controls, black video sides and reduced-motion rules remain.
+product entrances. The centered header stays visible on desktop (768px and up);
+phone headers retain idle hiding and reveal on scroll. Icon video controls,
+black video sides and reduced-motion rules remain.
 
 The publisher maker links prominently to the demo and explains default-off,
 limited return signals. Account and publisher dashboard show current allowances
