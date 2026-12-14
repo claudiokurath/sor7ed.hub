@@ -2,9 +2,9 @@ import Shell from "../../_consumer/Shell";
 import { ButtonMaker } from "../../_button/ButtonMaker";
 
 export const metadata = {
-  title: "For websites — make your SOR7ED Button",
+  title: "Make your own Button | SOR7ED",
   alternates: { canonical: "https://www.sor7ed.com/button/make" },
-  description: "Give readers a personal WhatsApp library and a route back to your original pages. Try the demo, customise your SOR7ED Button and copy the embed.",
+  description: "Pick a style, your colours and your words. The scribble still turns into a tick.",
 };
 
 export default function MakeButtonPage() {
@@ -15,15 +15,11 @@ export default function MakeButtonPage() {
           The Button · make it yours
         </p>
         <h1 style={{ fontFamily: "SOR7EDAnton, Anton, Impact, sans-serif", fontWeight: 400, textTransform: "uppercase", fontSize: "clamp(44px, 7vw, 88px)", lineHeight: 0.95, margin: "12px 0 16px" }}>
-          Give useful pages a place in your readers’ <span style={{ color: "#FFBA2E" }}>WhatsApp.</span>
+          What would your readers tap<span style={{ color: "#FFBA2E" }}>?</span>
         </h1>
         <p style={{ fontSize: 19, lineHeight: 1.5, color: "#c9c9c9", maxWidth: 640, margin: "0 0 40px" }}>
-          Readers keep a link in their own SOR7ED conversation and return to your original page when ready. You keep the destination, and can opt in to limited return signals in your dashboard. Measurement is off by default and does not prove that the original reader returned.
+          Pick a style, your colours and your words. Whatever you choose, the scribble still winds itself into a tick when the save lands.
         </p>
-        <p><a href="/links#demo" style={{display:"inline-flex",alignItems:"center",minHeight:48,padding:"12px 20px",background:"#FFBA2E",color:"#000",fontWeight:700}}>Try the interactive demo →</a></p>
-        <p style={{color:"#d4d4d4",maxWidth:680}}>No sign-in or messages in the demo. For your live site, create a website account, verify domain ownership and copy your embed code. Readers use their existing SOR7ED account and connected WhatsApp.</p>
-        <h2>Make the Button fit your website</h2>
-        <p>Pick a style, colours and words below, then copy the snippet. The preview is a simulation, not confirmation of a real WhatsApp delivery.</p>
         <ButtonMaker />
       </section>
     </Shell>
