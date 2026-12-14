@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import crypto from "node:crypto";
 import { accountMessage, ACCOUNT_WELCOME_MESSAGE } from "./account-message.js";
+import { parseReminderOffset } from "../lib/reminder-time.js";
 import { eq, desc } from "drizzle-orm";
 import {
   db,
@@ -36,57 +37,6 @@ interface InboundMessage {
 interface WebhookPayload {
   object: string;
   entry?: Array<{ changes?: Array<{ value?: { messages?: InboundMessage[] } }> }>;
-}
-
-function parseReminderOffset(input: string): Date | null {
-  const now = new Date();
-
-  if (input === "tomorrow") {
-    const d = new Date(now);
-    d.setDate(d.getDate() + 1);
-    d.setHours(9, 0, 0, 0);
-    return d;
-  }
-
-  if (input === "this weekend" || input === "weekend") {
-    const d = new Date(now);
-    const daysUntilSat = (6 - d.getDay() + 7) % 7 || 7;
-    d.setDate(d.getDate() + daysUntilSat);
-    d.setHours(10, 0, 0, 0);
-    return d;
-  }
-
-  const hoursMatch = input.match(/^(\d+)\s*hours?$/);
-  if (hoursMatch) return new Date(now.getTime() + parseInt(hoursMatch[1]!) * 60 * 60 * 1000);
-
-  const daysMatch = input.match(/^(\d+)\s*days?$/);
-  if (daysMatch) {
-    const d = new Date(now);
-    d.setDate(d.getDate() + parseInt(daysMatch[1]!));
-    d.setHours(9, 0, 0, 0);
-    return d;
-  }
-
-  const dayNames = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
-  for (let i = 0; i < dayNames.length; i++) {
-    if (input.startsWith(dayNames[i]!)) {
-      const target = new Date(now);
-      const diff = (i - now.getDay() + 7) % 7 || 7;
-      target.setDate(target.getDate() + diff);
-      const timeMatch = input.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/);
-      if (timeMatch) {
-        let hour = parseInt(timeMatch[1]!);
-        const minute = parseInt(timeMatch[2] ?? "0");
-        if (timeMatch[3] === "pm" && hour < 12) hour += 12;
-        if (timeMatch[3] === "am" && hour === 12) hour = 0;
-        target.setHours(hour, minute, 0, 0);
-      } else {
-        target.setHours(9, 0, 0, 0);
-      }
-      return target;
-    }
-  }
-  return null;
 }
 
 // Confirms a payload genuinely came from Meta rather than an arbitrary
@@ -288,7 +238,7 @@ async function handleInboundMessage(app: FastifyInstance, message: InboundMessag
     const offset = command.slice("REMIND".length).trim().toLowerCase();
     const reminderAt = parseReminderOffset(offset);
     if (!reminderAt) {
-      await sendText(from, "I didn't understand that. Try: REMIND tomorrow, REMIND 2 hours, or REMIND friday 10am");
+      await sendText(from, "I didn't understand that. Try: REMIND tomorrow, REMIND 2 hours, REMIND 3 days or REMIND friday 10am (UK time, up to a year ahead).");
       return;
     }
 
