@@ -10,7 +10,7 @@ export default function Shell({ children }: { children: ReactNode }) {
         </a>
         <nav className={styles.row}>
           <a href="/account">Your account</a>
-          <a href="/links#how-it-works">How it works</a>
+          <a href="/#demo">How it works</a>
         </nav>
       </header>
       <main>{children}</main>
