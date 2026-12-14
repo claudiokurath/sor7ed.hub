@@ -181,10 +181,38 @@ export async function createOrReuseConnectionRequest(
   });
 }
 
+/** The number already belongs to a different account. Nothing was changed:
+ * accounts are never merged and the number is never moved automatically. */
+export class WhatsAppNumberInUseError extends Error {
+  constructor() {
+    super("This WhatsApp number is already linked to another account");
+    this.name = "WhatsAppNumberInUseError";
+  }
+}
+
+function isWhatsAppNumberUniqueViolation(error: unknown): boolean {
+  for (let e = error as { code?: string; constraint?: string; cause?: unknown } | undefined, depth = 0; e && depth < 3; e = e.cause as typeof e, depth++) {
+    if (e.code === "23505" && /whatsapp_number|wa_number/.test(e.constraint ?? "")) return true;
+  }
+  return false;
+}
+
 // Claim exactly one pending, unexpired token AND link its user's number in
 // one transaction. A repeated/concurrent webhook returns null rather than
-// overwriting the number. A uniqueness failure rolls back the token claim.
+// overwriting the number. A number owned by another account throws
+// WhatsAppNumberInUseError and rolls back the token claim, so the webhook
+// can reply instead of failing and being retried by the provider forever.
 export async function verifyConnectionRequest(token: string, phoneNumber: string): Promise<string | null> {
+  try {
+    return await claimConnectionRequest(token, phoneNumber);
+  } catch (error) {
+    // A concurrent sign-in can claim the number after the check below.
+    if (isWhatsAppNumberUniqueViolation(error)) throw new WhatsAppNumberInUseError();
+    throw error;
+  }
+}
+
+async function claimConnectionRequest(token: string, phoneNumber: string): Promise<string | null> {
   return db.transaction(async (tx) => {
     // This read only establishes lock order. The conditional UPDATE below
     // decides whether the token is still live after any competing refresh.
@@ -211,6 +239,11 @@ export async function verifyConnectionRequest(token: string, phoneNumber: string
       .returning({ userId: whatsappConnectionRequests.userId });
 
     if (!request) return null;
+
+    const [holder] = await tx.select({ id: users.id }).from(users)
+      .where(and(eq(users.whatsappNumber, phoneNumber), sql`${users.id} <> ${request.userId}`))
+      .limit(1);
+    if (holder) throw new WhatsAppNumberInUseError();
 
     await tx
       .update(users)

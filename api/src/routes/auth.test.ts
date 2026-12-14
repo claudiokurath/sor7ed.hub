@@ -1,10 +1,11 @@
 import Fastify from "fastify";
 import cookie from "@fastify/cookie";
 import { beforeEach, afterEach, it, expect, vi } from "vitest";
-const { insert } = vi.hoisted(() => ({ insert: vi.fn() }));
+const { resolveGoogleSignin } = vi.hoisted(() => ({ resolveGoogleSignin: vi.fn() }));
 vi.mock("@sor7ed/core", () => ({
-  db: { insert },
-  users: { email: "email" },
+  db: {},
+  users: {},
+  resolveGoogleSignin,
   isLeanMode: () => true,
   isWhatsAppSessionOpen: async () => false,
 }));
@@ -20,12 +21,7 @@ beforeEach(() => {
   process.env["GOOGLE_CLIENT_ID"] = "fixture";
   process.env["GOOGLE_CLIENT_SECRET"] = "fixture";
   process.env["WEB_ORIGIN"] = "https://www.sor7ed.com";
-  const chain: any = {
-    values: () => chain,
-    onConflictDoUpdate: () => chain,
-    returning: async () => [{ id: "fixture-user" }],
-  };
-  insert.mockReturnValue(chain);
+  resolveGoogleSignin.mockResolvedValue({ status: "signed_in", userId: "fixture-user" });
 });
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -67,7 +63,7 @@ it("unverified Google email never creates or links an account", async () => {
   try {
     const r = await a.inject({ url: "/api/auth/google/callback" });
     expect(r.statusCode).toBe(403);
-    expect(insert).not.toHaveBeenCalled();
+    expect(resolveGoogleSignin).not.toHaveBeenCalled();
   } finally {
     await a.close();
   }
@@ -92,7 +88,46 @@ it("verified Google login revalidates a tampered return cookie", async () => {
     });
     expect(r.statusCode).toBe(302);
     expect(r.headers.location).toBe("https://www.sor7ed.com/account");
-    expect(insert).toHaveBeenCalledOnce();
+    expect(resolveGoogleSignin).toHaveBeenCalledExactlyOnceWith("google-user", "member@example.invalid");
+  } finally {
+    await a.close();
+  }
+});
+
+for (const status of ["email_unproven", "google_mismatch", "email_conflict"] as const) {
+  it(`${status} signs nobody in and sets no session`, async () => {
+    resolveGoogleSignin.mockResolvedValue({ status });
+    vi.stubGlobal(
+      "fetch",
+      async () =>
+        new Response(
+          JSON.stringify({ id: "google-user", email: "member@example.invalid", verified_email: true }),
+        ),
+    );
+    const a = await app();
+    try {
+      const r = await a.inject({ url: "/api/auth/google/callback" });
+      expect(r.statusCode).toBe(409);
+      expect(String(r.headers["set-cookie"] ?? "")).not.toContain("sor7ed_session");
+    } finally {
+      await a.close();
+    }
+  });
+}
+it("a sign-in race asks for a retry without a session", async () => {
+  resolveGoogleSignin.mockRejectedValue(new Error("raced"));
+  vi.stubGlobal(
+    "fetch",
+    async () =>
+      new Response(
+        JSON.stringify({ id: "google-user", email: "member@example.invalid", verified_email: true }),
+      ),
+  );
+  const a = await app();
+  try {
+    const r = await a.inject({ url: "/api/auth/google/callback" });
+    expect(r.statusCode).toBe(503);
+    expect(String(r.headers["set-cookie"] ?? "")).not.toContain("sor7ed_session");
   } finally {
     await a.close();
   }

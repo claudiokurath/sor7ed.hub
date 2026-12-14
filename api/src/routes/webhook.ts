@@ -8,6 +8,7 @@ import {
   savedItems,
   updateLastInbound,
   verifyConnectionRequest,
+  WhatsAppNumberInUseError,
   getRecentSaves,
   searchSavedItems,
   sendText,
@@ -199,7 +200,19 @@ async function handleInboundMessage(app: FastifyInstance, message: InboundMessag
 
   if (command.startsWith("CONNECT-")) {
     const token = command.slice("CONNECT-".length);
-    const userId = await verifyConnectionRequest(token, from);
+    let userId: string | null;
+    try {
+      userId = await verifyConnectionRequest(token, from);
+    } catch (error) {
+      if (!(error instanceof WhatsAppNumberInUseError)) throw error;
+      // Nothing changed and the link stays usable. Never merge or move a number.
+      await sendText(
+        from,
+        "This WhatsApp number already belongs to another SOR7ED account, so nothing was changed. To open that account, sign in with WhatsApp:\nhttps://www.sor7ed.com/account",
+        { previewUrl: false }
+      );
+      return;
+    }
     if (userId) {
       await sendText(
         from,

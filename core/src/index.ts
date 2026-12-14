@@ -23,6 +23,7 @@ export * from "./funnel-policy.js";
 export * from "./funnel.js";
 export * from "./nudge-copy.js";
 export * from "./legacy-members.js";
+export * from "./google-identity.js";
 
 export * from "./webhook-inbox.js";
 
