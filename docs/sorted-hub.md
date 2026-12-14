@@ -2,11 +2,12 @@
 
 ## Current direction — 14 December 2026
 
-This section supersedes the historical layout notes below. Home leads with useful
-pages in the WhatsApp chat people already open, followed by its existing video
-and optional quizzes. Its primary link goes to `/links`; demo and account-history
-links are secondary. Links has the same visible library outcome above its existing
-video, then the capture steps, Chrome install, simulated demo and library guidance.
+This section supersedes the historical layout notes below. The homepage order is:
+a full-width #FFBA2E introduction with black “Live your life / The SOR7ED way.”
+heading and the practical-support paragraph, then the existing HeroVideo, then
+quizzes. The heading uses Anton and the paragraph remains readable on phones.
+This owner update supersedes the earlier video-first and WhatsApp-library-led
+homepage proposals. Links retains its existing video-first layout.
 Workshop/Links image navigation cards remain removed. The centered logo, idle
 header, icon video controls, black video sides and reduced-motion rules remain.
 

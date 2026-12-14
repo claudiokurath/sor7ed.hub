@@ -700,8 +700,10 @@ html:has(.s7--hub) { scroll-behavior:smooth; }
 .s7-video-hero-toggle:focus-visible{outline:2px solid #FFBA2E;outline-offset:3px}
 .s7-workshop-hero{width:100%;padding:0}
 .s7-video-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.s7--hub .s7-hero-copy{position:static;width:100%;max-width:1000px;padding:clamp(28px,5vw,64px) 24px;margin:auto;overflow:visible;white-space:normal}
-.s7--hub .s7-hero-copy .s7-h1{font-size:clamp(38px,5vw,72px)}
+.s7--hub .s7-hero-copy{position:static;width:100%;max-width:none;padding:clamp(28px,4vw,56px) 24px;margin:0;background:var(--sor7ed-yellow);color:#000;overflow:visible;white-space:normal}
+.s7--hub .s7-hero-copy .s7-h1{font-size:clamp(38px,5vw,72px);color:#000}
+.s7--hub .s7-hero-copy .s7-h1 em{color:#000}
+.s7--hub .s7-hero-copy .s7-lede{max-width:70ch;color:#141414}
 .s7--hub .s7-hero-copy .s7-hero-detail{color:#d4d4d4}
 .s7--hub .s7-hero-copy .s7-ctas{flex-direction:row;gap:16px}
 .s7--hub .s7-hero-copy .s7-btn{min-height:48px;padding:14px 20px;font-size:20px}
