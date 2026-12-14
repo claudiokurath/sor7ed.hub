@@ -1,0 +1,9 @@
+.panel{background:#141414;color:#fff;border:1px solid #ffffff40;border-top:3px solid #FFBA2E;padding:clamp(20px,4vw,32px);margin:28px auto;max-width:900px;text-align:left;line-height:1.65;overflow-wrap:anywhere}
+.panel h2{font-family:SOR7EDAnton,Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,3vw,36px);line-height:1.15;color:#fff;margin:8px 0 20px}
+.panel p,.panel li{color:#d4d4d4}
+.panel ul{padding-left:22px}.panel li+li{margin-top:12px}
+.panel a{color:#FFBA2E;text-underline-offset:4px;display:inline-block;min-height:44px;padding-block:8px}
+.panel a:focus-visible{outline:2px solid #FFBA2E;outline-offset:4px}
+.panel code{color:#FFBA2E;font-size:1em}
+.panel .label{color:#FFBA2E;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.panel .note{font-size:14px}
