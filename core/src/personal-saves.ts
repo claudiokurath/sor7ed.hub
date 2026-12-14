@@ -12,6 +12,19 @@ type PersonalInput = {
   description?: string | undefined;
   imageUrl?: string | undefined;
 };
+export const PERSONAL_SAVE_LIMIT = 100;
+export const PERSONAL_SAVE_WINDOW_MS = 86400_000;
+
+/** Read the same owner/source/window counted by the existing save budget. */
+export async function getPersonalSaveUsage(userId: string) {
+  const [row] = await db.select({ count: sql<number>`count(*)::int` }).from(savedItems).where(and(
+    eq(savedItems.userId, userId), eq(savedItems.source, "extension"),
+    gte(savedItems.createdAt, new Date(Date.now() - PERSONAL_SAVE_WINDOW_MS)),
+  ));
+  const used = row?.count ?? 0;
+  return { used, limit: PERSONAL_SAVE_LIMIT, remaining: Math.max(0, PERSONAL_SAVE_LIMIT - used), windowHours: 24 };
+}
+
 export async function claimPersonalSave(input: PersonalInput) {
   return db.transaction(async (tx) => {
     // Serialize the per-account budget and action claim, including retries.
@@ -48,10 +61,10 @@ export async function claimPersonalSave(input: PersonalInput) {
         and(
           eq(savedItems.userId, input.userId),
           eq(savedItems.source, "extension"),
-          gte(savedItems.createdAt, new Date(Date.now() - 86400_000)),
+          gte(savedItems.createdAt, new Date(Date.now() - PERSONAL_SAVE_WINDOW_MS)),
         ),
       );
-    if ((result[0]?.count ?? 0) >= 100)
+    if ((result[0]?.count ?? 0) >= PERSONAL_SAVE_LIMIT)
       throw new SaveActionError(429, "Your daily save limit has been reached.");
     const [item] = await tx
       .insert(saveActionInsertTable)
