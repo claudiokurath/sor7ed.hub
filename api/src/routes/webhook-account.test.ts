@@ -136,3 +136,24 @@ it('CONNECT database failures stay unacknowledged for a provider retry', async (
     expect(f.sendText).not.toHaveBeenCalled();
   } finally { await app.close(); }
 });
+it('a malformed message is skipped and a failed one never holds back the rest of its batch', async () => {
+  const { app } = await fixture();
+  vi.stubEnv('META_APP_SECRET', 'fixture-meta');
+  const batch = (messages: unknown[]) => {
+    const body = JSON.stringify({ object: 'whatsapp_business_account', entry: [{ changes: [{ value: { messages } }] }] });
+    return app.inject({ method:'POST', url:'/webhook/whatsapp', payload:body, headers:{'content-type':'application/json','x-hub-signature-256':'sha256='+createHmac('sha256','fixture-meta').update(body).digest('hex')} });
+  };
+  const text = (id: string, body: string, from = '447000000000') => ({ id, from, type: 'text', text: { body } });
+  try {
+    expect((await batch([text('wamid.bad', 'Hello', 'not-a-number'), text('wamid.after-bad', 'STOP')])).statusCode).toBe(200);
+    expect(f.optOut).toHaveBeenCalledExactlyOnceWith('447000000000', true);
+
+    f.optOut.mockRejectedValueOnce(new Error('temporary database failure'));
+    const mixed = [text('wamid.stop-2', 'STOP'), text('wamid.hello-2', 'Hello')];
+    expect((await batch(mixed)).statusCode).toBe(503);
+    expect(f.sendWelcomeCard).toHaveBeenCalledOnce();
+    expect((await batch(mixed)).statusCode).toBe(200);
+    expect(f.optOut).toHaveBeenCalledTimes(3);
+    expect(f.sendWelcomeCard).toHaveBeenCalledOnce();
+  } finally { await app.close(); }
+});

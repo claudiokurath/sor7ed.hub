@@ -156,24 +156,34 @@ export async function webhookRoutes(app: FastifyInstance) {
 
     const body = req.body as WebhookPayload;
     if (body.object !== "whatsapp_business_account") return reply.code(200).send("OK");
-    try {
-      for (const entry of body.entry ?? []) {
-        for (const change of entry.changes ?? []) {
-          for (const message of change.value?.messages ?? []) {
-            if (message.type !== 'text') continue;
-            if (typeof message.id !== 'string' || !message.id || message.id.length > 512 ||
-                !/^\d{7,15}$/.test(message.from) || typeof message.text?.body !== 'string' || message.text.body.length > 4096)
-              return reply.code(400).send({ error: 'Invalid inbound message' });
+    // Meta redelivers the whole batch on any non-2xx. A malformed message can
+    // never become valid, so it is skipped rather than rejecting its batch.
+    // A failed valid message must not hold back the others either: every
+    // message is attempted, and processed ones are duplicates on retry.
+    let unacknowledged = 0;
+    for (const entry of body.entry ?? []) {
+      for (const change of entry.changes ?? []) {
+        for (const message of change.value?.messages ?? []) {
+          if (message.type !== 'text') continue;
+          if (typeof message.id !== 'string' || !message.id || message.id.length > 512 ||
+              !/^\d{7,15}$/.test(message.from) || typeof message.text?.body !== 'string' || message.text.body.length > 4096) {
+            app.log.warn('Skipped an invalid inbound WhatsApp message');
+            continue;
+          }
+          try {
             const result = await processWebhookEvent(message.id, message, () => handleInboundMessage(app, message));
             if ('replyUnconfirmed' in result) app.log.warn('Inbound command persisted; reply send is unconfirmed');
+          } catch {
+            unacknowledged++;
           }
         }
       }
-      return reply.code(200).send("OK");
-    } catch {
-      app.log.error('WhatsApp event not acknowledged; provider retry required');
+    }
+    if (unacknowledged) {
+      app.log.error({ unacknowledged }, 'WhatsApp event not acknowledged; provider retry required');
       return reply.code(503).send({ error: 'Please retry this event.' });
     }
+    return reply.code(200).send("OK");
   });
 }
 
