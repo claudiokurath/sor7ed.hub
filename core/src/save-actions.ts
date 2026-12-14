@@ -68,18 +68,32 @@ export async function claimSaveAction(input: SaveActionInput) {
   }
   const requestHash = saveActionRequestHash(input);
 
+  // The DNS ownership re-check can take seconds, so it runs before the
+  // transaction rather than while holding a pooled connection.
+  const [candidate] = await db
+    .select({ id: partners.id, allowedDomains: partners.allowedDomains })
+    .from(partners)
+    .where(eq(partners.apiKey, input.partnerApiKey))
+    .limit(1);
+  if (!candidate) throw new SaveActionError(403, "Invalid partner API key");
+  if (!isUrlAllowedForPartner(input.url, candidate.allowedDomains)) {
+    throw new SaveActionError(403, "This URL's domain is not registered to this partner account");
+  }
+  if (!await verifyPartnerUrl(candidate.id, input.url, candidate.allowedDomains)) {
+    throw new SaveActionError(403, "This website must verify its domain before using the Button.");
+  }
+
   return db.transaction(async (tx) => {
+    // Re-read: the key may have rotated or the domain been removed meanwhile.
+    // A domain added meanwhile was DNS-verified when it was stored.
     const [partner] = await tx
       .select({ id: partners.id, name: partners.name, brandName: partners.brandName, allowedDomains: partners.allowedDomains })
       .from(partners)
       .where(eq(partners.apiKey, input.partnerApiKey))
       .limit(1);
-    if (!partner) throw new SaveActionError(403, "Invalid partner API key");
+    if (!partner || partner.id !== candidate.id) throw new SaveActionError(403, "Invalid partner API key");
     if (!isUrlAllowedForPartner(input.url, partner.allowedDomains)) {
       throw new SaveActionError(403, "This URL's domain is not registered to this partner account");
-    }
-    if (!await verifyPartnerUrl(partner.id, input.url, partner.allowedDomains)) {
-      throw new SaveActionError(403, "This website must verify its domain before using the Button.");
     }
 
     const [user] = await tx
