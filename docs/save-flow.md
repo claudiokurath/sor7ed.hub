@@ -1,5 +1,15 @@
 # Save and WhatsApp connection reliability
 
+## Preview and first-save guidance — 14 December 2026
+
+Both save entrances show an illustrative card using selected-page metadata
+before authentication or connection checks finish. It is labelled as a preview,
+not a send confirmation. CONNECT guidance explains the one-time chat connection
+and later reopening without changing authentication, approval or action identity.
+The manual “I’ve sent it” check uses the existing single-flight check. A closed
+conversation after saving links to existing history; checking delivery status
+still never resends. See [product-library.md](product-library.md).
+
 ## API contract
 
 Updated widgets submit a stable `idempotencyKey` with `/api/saves`. The key

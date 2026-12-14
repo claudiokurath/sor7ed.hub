@@ -1,4 +1,22 @@
-# Sorted hub — 22 November 2026
+# SOR7ED hub
+
+## Current direction — 14 December 2026
+
+This section supersedes the historical layout notes below. Home leads with useful
+pages in the WhatsApp chat people already open, followed by its existing video
+and optional quizzes. Its primary link goes to `/links`; demo and account-history
+links are secondary. Links has the same visible library outcome above its existing
+video, then the capture steps, Chrome install, simulated demo and library guidance.
+Workshop/Links image navigation cards remain removed. The centered logo, idle
+header, icon video controls, black video sides and reduced-motion rules remain.
+
+The publisher maker links prominently to the demo and explains default-off,
+limited return signals. Account and publisher dashboard show current allowances
+and a clearly labelled future paid-plan concept, with no checkout or new feature
+entitlements. See [product-library.md](product-library.md) for exact scope,
+verified command behaviour and current versus future features.
+
+## Historical decisions — from 22 November 2026
 
 - `sor7ed.com` is the main hub for the company, products and central membership.
 - `/links` is the customer page for Links by SOR7ED. Use

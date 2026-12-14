@@ -2,7 +2,7 @@
 
 See it. Send it. SOR7ED.
 
-**Partner Save-to-WhatsApp product.** Site owners embed one script; visitors save any page into their personal WhatsApp library.
+**Useful pages in the WhatsApp chat you already open.** Keep a link now and return to the original page when ready. Publishers add the SOR7ED Button; Links by SOR7ED captures a chosen page from the browser or app. Practical support for brains that work differently, without shame. See [the product scope](docs/product-library.md) for current allowances, commands and future paid-plan ideas.
 
 > **One repository, two websites.** This root is the SOR7ED hub, Button, API and extension (`sor7ed.com`).
 > [`planet/`](./planet) is Planet Sorted (`planetsorted.com`), imported with full history on 4 Dec 2026.

@@ -118,6 +118,12 @@ try {
   assert.equal((await api(base,`/api/saves/status/${saved.body.shortId}`,{headers:{cookie:cookie(other)}})).status,404);
   assert.equal((await save({...body,url:'http://127.0.0.1/private',idempotencyKey:randomUUID()})).status,403);
   console.log('PASS: automatic image card, direct Open URL, duplicate protection, domain restrictions and status ownership');
+  const libraryStart = outbound.length;
+  await inbound('LIBRARY'); await eventually(() => outbound.length > libraryStart);
+  assert.match(outbound.at(-1).text.body, /Your recent saves:[\s\S]*Lean resource/);
+  const searchStart = outbound.length;
+  await inbound('LIBRARY Lean'); await eventually(() => outbound.length > searchStart);
+  assert.match(outbound.at(-1).text.body, /Results for "LEAN":[\s\S]*Lean resource/);
   omitMessageId = true;
   const uncertain = {...body,title:'Unconfirmed',idempotencyKey:randomUUID()};
   assert.equal((await save(uncertain)).body.deliveryStatus,'unknown'); const attempts = outbound.length;
@@ -169,6 +175,10 @@ try {
   const personalRace=await Promise.all(Array.from({length:8},()=>post('/api/personal-saves',draft)));
   assert.equal(personalRace.filter(r=>r.status===201).length,1);assert.equal(outbound.length,c0+1);
   const personal=personalRace.find(r=>r.status===201).body;
+  const usage = (await api(base, '/api/account', { headers: consumerHeaders })).body.usage;
+  assert.deepEqual(usage, { used: 1, limit: 100, remaining: 99, windowHours: 24 });
+  await pool.query("insert into saved_items(user_id,source,url,title,created_at) values($1,'extension','https://example.org/old','Expired budget fixture',now()-interval '25 hours'),($1,'partner','https://example.org/publisher','Publisher budget fixture',now()),($2,'extension','https://example.org/other','Other account budget fixture',now())", [user, other]);
+  assert.deepEqual((await api(base, '/api/account', { headers: consumerHeaders })).body.usage, usage, 'old, publisher and other-account saves must not consume this personal allowance');
   const card=outbound.at(-1);assert.equal(card.type,'interactive');assert.equal(card.interactive.action.parameters.url,draft.url);
   const image=new URL(card.interactive.header.image.link);
   const media=await fetch(base+image.pathname+image.search);assert.equal(media.status,200);assert.equal(media.headers.get('content-type'),'image/jpeg');
