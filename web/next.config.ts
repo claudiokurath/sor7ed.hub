@@ -27,14 +27,18 @@ const nextConfig: NextConfig = {
     '/workshop/opengraph-image': ['./public/static/sor7ed-logo-white.png', './public/fonts/Anton-Regular.ttf', './public/fonts/Jost-Latin.ttf'],
   },
   async redirects() {
-    return ["sor7ed.com", "www.sor7ed.com"].flatMap((host) =>
-      websitePaths.map((source) => ({
-        source,
-        has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
-        destination: `https://www.planetsorted.com${source}`,
-        permanent: false,
-      })),
-    );
+    return [
+      // A store listing included a trailing full stop; keep that issued URL usable.
+      { source: "/privacy-policy.", destination: "/privacy-policy", permanent: true },
+      ...["sor7ed.com", "www.sor7ed.com"].flatMap((host) =>
+        websitePaths.map((source) => ({
+          source,
+          has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
+          destination: `https://www.planetsorted.com${source}`,
+          permanent: false,
+        })),
+      ),
+    ];
   },
   async headers() {
     const api = new URL(process.env["NEXT_PUBLIC_API_BASE_URL"] ?? 'https://api.sor7ed.com').origin;
