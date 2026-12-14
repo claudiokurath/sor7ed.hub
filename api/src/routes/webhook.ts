@@ -89,12 +89,13 @@ export async function webhookRoutes(app: FastifyInstance) {
   // application/x-www-form-urlencoded, which this isn't).
   app.get("/webhook/whatsapp", async (req, reply) => {
     const query = req.query as Record<string, string | undefined>;
-    const mode = query["hub.mode"];
-    const token = query["hub.verify_token"];
     const challenge = query["hub.challenge"];
-
-    if (mode === "subscribe" && token === process.env["META_WEBHOOK_VERIFY_TOKEN"]) {
-      return reply.code(200).send(challenge);
+    if (
+      query["hub.mode"] === "subscribe" &&
+      typeof challenge === "string" && challenge.length > 0 && challenge.length <= 256 &&
+      verifyTokenMatches(query["hub.verify_token"], process.env["META_WEBHOOK_VERIFY_TOKEN"])
+    ) {
+      return reply.code(200).type("text/plain; charset=utf-8").header("X-Content-Type-Options", "nosniff").send(challenge);
     }
     return reply.code(403).send("Forbidden");
   });
@@ -282,4 +283,13 @@ async function handleInboundMessage(app: FastifyInstance, message: InboundMessag
   }
 
   app.log.info({ hasFrom: Boolean(from) }, "Unrecognised inbound WhatsApp message");
+}
+
+/** Meta's subscription check. With no token configured nothing passes:
+ *  otherwise a request without hub.verify_token would match undefined.
+ *  Hashing first gives equal-length inputs for a constant-time compare. */
+export function verifyTokenMatches(received: unknown, configured: string | undefined): boolean {
+  if (!configured || typeof received !== "string" || received.length === 0) return false;
+  const digest = (value: string) => crypto.createHash("sha256").update(value).digest();
+  return crypto.timingSafeEqual(digest(received), digest(configured));
 }

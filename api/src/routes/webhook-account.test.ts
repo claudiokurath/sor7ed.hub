@@ -17,7 +17,7 @@ vi.mock('@sor7ed/core', async () => {
   resolveItemFromQuotedMessage: vi.fn(), isLeanMode: () => true, prepareSigninCode: vi.fn(),
 });
 });
-import { webhookRoutes } from './webhook.js';
+import { webhookRoutes, verifyTokenMatches } from './webhook.js';
 const secret = 'fixture-relay-secret';
 beforeEach(() => {
   vi.clearAllMocks(); f.claims.clear();
@@ -156,4 +156,44 @@ it('a malformed message is skipped and a failed one never holds back the rest of
     expect(f.optOut).toHaveBeenCalledTimes(3);
     expect(f.sendWelcomeCard).toHaveBeenCalledOnce();
   } finally { await app.close(); }
+});
+
+it('Meta verification never passes without a configured token', async () => {
+  vi.stubEnv('META_WEBHOOK_VERIFY_TOKEN', '');
+  delete process.env['META_WEBHOOK_VERIFY_TOKEN'];
+  const { app } = await fixture();
+  for (const url of [
+    '/webhook/whatsapp?hub.mode=subscribe&hub.challenge=planted',
+    '/webhook/whatsapp?hub.mode=subscribe&hub.verify_token=&hub.challenge=planted',
+  ]) {
+    const r = await app.inject({ url });
+    expect(r.statusCode).toBe(403);
+    expect(r.body).not.toContain('planted');
+  }
+  vi.stubEnv('META_WEBHOOK_VERIFY_TOKEN', '');
+  expect((await app.inject({ url: '/webhook/whatsapp?hub.mode=subscribe&hub.verify_token=&hub.challenge=planted' })).statusCode).toBe(403);
+  await app.close();
+});
+it('Meta verification echoes the challenge only for the configured token', async () => {
+  vi.stubEnv('META_WEBHOOK_VERIFY_TOKEN', 'fixture-verify-token');
+  const { app } = await fixture();
+  const ok = await app.inject({ url: '/webhook/whatsapp?hub.mode=subscribe&hub.verify_token=fixture-verify-token&hub.challenge=1158201444' });
+  expect(ok.statusCode).toBe(200);
+  expect(ok.body).toBe('1158201444');
+  expect(ok.headers['content-type']).toMatch(/^text\/plain/);
+  for (const url of [
+    '/webhook/whatsapp?hub.mode=subscribe&hub.verify_token=wrong&hub.challenge=1',
+    '/webhook/whatsapp?hub.mode=subscribe&hub.verify_token=fixture-verify-token',
+    '/webhook/whatsapp?hub.mode=unsubscribe&hub.verify_token=fixture-verify-token&hub.challenge=1',
+    '/webhook/whatsapp?hub.mode=subscribe&hub.verify_token=fixture-verify-token&hub.verify_token=x&hub.challenge=1',
+  ]) expect((await app.inject({ url })).statusCode, url).toBe(403);
+  await app.close();
+});
+it('verifyTokenMatches', () => {
+  expect(verifyTokenMatches(undefined, undefined)).toBe(false);
+  expect(verifyTokenMatches('', '')).toBe(false);
+  expect(verifyTokenMatches('a', undefined)).toBe(false);
+  expect(verifyTokenMatches(['a'], 'a')).toBe(false);
+  expect(verifyTokenMatches('ab', 'a')).toBe(false);
+  expect(verifyTokenMatches('a', 'a')).toBe(true);
 });
