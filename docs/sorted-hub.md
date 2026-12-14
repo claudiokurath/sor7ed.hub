@@ -4,7 +4,8 @@
 
 This section supersedes the historical layout notes below. The homepage order is
 header/logo → Account, Workshop and Links cards → HeroVideo → quizzes.
-The three charcoal cards on yellow use the owner-supplied illustrations and
+The three pure-black cards on yellow use white headings and supporting text,
+black-on-yellow labels/buttons, and the owner-supplied illustrations and
 motion, with local fonts and existing internal destinations. The owner has
 removed the separate “Live your life /
 The SOR7ED way.” introduction and practical-support paragraph on yellow above
