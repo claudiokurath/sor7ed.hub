@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 };
 
 /*
- * Hub order (owner update, 11 December 2026):
- * mission → quizzes on white → footer.
+ * Hub order (owner update, 14 December 2026):
+ * yellow mission introduction → video → quizzes on white → footer.
  * Workshop and Links stay in the shared navigation menu.
  * Copy describes only what is live. Availability is not end-to-end delivery:
  * never imply that signing in or requesting confirms arrival in WhatsApp.
@@ -40,7 +40,6 @@ export default function HomePage() {
 
         <main id="main">
           <section className="s7-wrap s7-hero" aria-labelledby="hero-title">
-            <HeroVideo />
             <div className="s7-hero-copy">
               <h1 id="hero-title" className="s7-h1">
                 <span className="s7-hero-line">Live your life</span>{" "}
@@ -52,6 +51,7 @@ export default function HomePage() {
 
 
             </div>
+            <HeroVideo />
           </section>
 
           <div className="s7-band--white s7-quiz-band">
