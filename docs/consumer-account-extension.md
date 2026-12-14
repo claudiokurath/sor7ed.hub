@@ -54,7 +54,7 @@ permission for https://www.sor7ed.com/* (never all websites). A toolbar or
 context-menu click opens a first-party progress window and injects a short-lived
 approval bound to that capture's flow and URL. A generated URL alone cannot
 approve delivery. Once signed in with a verified, active WhatsApp conversation,
-the selected page saves automatically, without a second Save confirmation.
+the selected page is reviewed with an optional personal note before the explicit Keep action. After a started save reconnects, that same frozen action resumes.
 The progress window signals acceptance back to its own extension-created tab;
 the extension closes only a matching first-party flow. Sign-in or reconnect
 resumes the same capture and action key. No login cookies or session tokens
@@ -139,3 +139,12 @@ a specific browser session. PlanetSorted accounts/content are not advertised,
 created or linked by this response. Generic unrecognised notes remain silent.
 STOP/START consent, signed relay deduplication and crisis-first gateway routing
 remain unchanged. No real WhatsApp tests are sent automatically.
+
+## Personal context — 14 December 2026
+
+See `product-library.md` for migration 0013, private notes, immutable retry hashes,
+and owner-only tool snapshots. The review step now precedes the first save for
+extension captures too. Drafts stay in tab session storage through central sign-in;
+notes freeze on the first attempt. A matching extension approval can still close
+its own progress tab after provider acceptance. Tool snapshots use the same path
+and require central authentication and explicit confirmation. No homepage changes.

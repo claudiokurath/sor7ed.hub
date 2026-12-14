@@ -4,9 +4,11 @@ Prioritized next work for the SOR7ED Save-to-WhatsApp product . Lean mode is the
 
 ## Now (high value, low risk)
 
-- **WhatsApp library outcome** — Home, Links and publisher maker lead with keeping useful pages in the chat people already open. Existing videos remain; quizzes are optional. See `docs/product-library.md`.
+- **Personal context** — optional one-line save notes, existing descriptions in WhatsApp, and private snapshots from the two native member tools. Migration 0013 is required before release; no production rollout is performed by this change.
+
+- **In-product library value** — Links, save review and publisher maker explain keeping useful pages close. Homepage stays restored: HeroVideo → Live your life / The SOR7ED way. → quizzes. See `docs/product-library.md`.
 - **First-save clarity** — early illustrative card previews, one-time CONNECT guidance and calmer reopening instructions retain existing approval, idempotency and delivery guarantees.
-- **Free-to-paid foundation** — expose the existing personal 100-save rolling daily allowance and publisher monthly usage. Future unlimited saves, richer cards, reminders and saved tool results are labelled roadmap ideas, with no checkout, pricing or entitlement change.
+- **Free-to-paid foundation** — expose the existing personal 100-save rolling daily allowance and publisher monthly usage. Future unlimited saves, richer cards, reminders and more tool-result formats are labelled roadmap ideas, with no checkout, pricing or entitlement change.
 - **Light retention** — surface verified LIBRARY/search and manual chat-pinning guidance. Lean mode still has no automatic reminders, worker or AI. Validate usability and return behaviour with early publishers before scaling acquisition.
 
 - **Widget observability & UX** — clearer delivery statuses, data-status attributes, better timeout/failed messaging, and live-region announcements (in progress on this branch).
@@ -19,7 +21,7 @@ Prioritized next work for the SOR7ED Save-to-WhatsApp product . Lean mode is the
 
 ## Next
 
-- Validate the paid-plan benefits and fair-use terms with users before building billing or promising unlimited saves. Saved tool results need a scoped design and privacy review; no result-saving feature is available yet.
+- Validate the paid-plan benefits and fair-use terms with users before building billing or promising unlimited saves. Two member tools now offer private text snapshots through central save review; expand formats only after validating usefulness.
 
 - **Account completeness** — WhatsApp number migration / history merge. Changing number currently orphans history; this will become a support request once real users exist.
 - **Widget isolation** — optional Shadow DOM (or stronger scoping) so host CSS cannot affect the button. Current scoped CSS is intentional but limited; make any change opt-in to avoid surprising existing partners.

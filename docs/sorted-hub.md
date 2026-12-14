@@ -2,13 +2,13 @@
 
 ## Current direction — 14 December 2026
 
-This section supersedes the historical layout notes below. Home leads with useful
-pages in the WhatsApp chat people already open, followed by its existing video
-and optional quizzes. Its primary link goes to `/links`; demo and account-history
-links are secondary. Links has the same visible library outcome above its existing
-video, then the capture steps, Chrome install, simulated demo and library guidance.
-Workshop/Links image navigation cards remain removed. The centered logo, idle
-header, icon video controls, black video sides and reduced-motion rules remain.
+This section supersedes the historical layout notes below. Preserve the restored
+homepage order: `HeroVideo` first, then “Live your life / The SOR7ED way.” copy,
+then quizzes. No WhatsApp-library-led hero or homepage section rearrangement.
+Workshop/Links image navigation cards remain removed; both entrances stay in
+navigation. Links retains its video-first layout and gains in-product library
+guidance below it. The centered logo, idle header, icon video controls, black
+video sides and reduced-motion rules remain.
 
 The publisher maker links prominently to the demo and explains default-off,
 limited return signals. Account and publisher dashboard show current allowances
@@ -32,8 +32,7 @@ verified command behaviour and current versus future features.
   content routes stay intact, and Notion publication is unchanged.
 - Members can request supported protocols and keep links/protocols in WhatsApp
   and their saved library. Public guide reading and tool explanations stay open.
-- Saved interactive tool results were suggested as a possible future member
-  perk. They are not advertised as available or implemented by this change.
+- Earlier interactive-result proposals remain historical. The current private text-snapshot scope is documented in `product-library.md`; these do not restore interactive inputs.
 
 The interactive Button demo is available on the Links page, alongside the extension information.
 The extension source and upload-ready v0.2.7 package are in `extension/`; its
