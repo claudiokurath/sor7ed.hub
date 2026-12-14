@@ -2,13 +2,24 @@
 
 ## Current direction — 14 December 2026
 
-This section supersedes the historical layout notes below. The homepage order is:
-a full-width #FFBA2E introduction with black “Live your life / The SOR7ED way.”
-heading and the practical-support paragraph, then the existing HeroVideo, then
-quizzes. The heading uses Anton and the paragraph remains readable on phones.
-This owner update supersedes the earlier video-first and WhatsApp-library-led
-homepage proposals. Links retains its existing video-first layout, with yellow information bands, black text and dark step/FAQ cards contrasting against the black video and demo areas.
-Workshop/Links image navigation cards remain removed. The centered logo, idle
+This section supersedes the historical layout notes below. The homepage order is
+header/logo → Account, Workshop and Links cards → HeroVideo → quizzes.
+The three charcoal cards on yellow use the owner-supplied illustrations and
+motion, with local fonts and existing internal destinations. The owner has
+removed the separate “Live your life /
+The SOR7ED way.” introduction and practical-support paragraph on yellow above
+the video. Retain a screen-reader heading without a visible introduction band.
+
+Links and Workshop retain full-width, uncropped video-first layouts. Links
+information sections use #FFBA2E backgrounds and charcoal cards. Workshop uses
+the latest owner HTML: a white catalogue, yellow cards with black borders and
+black hover shadows. Preserve the 8:5 card ratio, 1240px maximum grid, 520px
+minimum tracks, 22px gaps and 28px side gutters. Only published entries appear.
+Workshop keeps Tools and Guides separate, with the supplied black illustrations
+and animations. Reduced-motion preferences disable animation. Existing live
+destinations and the Tone Check availability notice remain unchanged.
+The new three-card homepage navigation replaces the earlier navigation-only
+product entrances. The centered logo, idle
 header, icon video controls, black video sides and reduced-motion rules remain.
 
 The publisher maker links prominently to the demo and explains default-off,

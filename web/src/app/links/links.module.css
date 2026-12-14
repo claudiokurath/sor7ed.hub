@@ -68,3 +68,5 @@
 
 /* Match the homepage video: no content-width cap or surrounding gutters. */
 .hero.videoHero{max-width:none;margin:0;padding:0}
+
+.page .details .secondary:focus-visible{outline-color:#000}

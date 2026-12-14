@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import FeaturedQuizzes from "./_home/FeaturedQuizzes";
 import HomeNav from "./_home/HomeNav";
 import HeroVideo from "./_home/HeroVideo";
+import HomeEntrances from "./_home/HomeEntrances";
 import { Footer } from "./_home/Sections";
 import "./_home/home.css";
 
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 
 /*
  * Hub order (owner update, 14 December 2026):
- * yellow mission introduction → video → quizzes on white → footer.
+ * Account/Workshop/Links cards → video → quizzes on white → footer.
  * Workshop and Links stay in the shared navigation menu.
  * Copy describes only what is live. Availability is not end-to-end delivery:
  * never imply that signing in or requesting confirms arrival in WhatsApp.
@@ -39,18 +40,9 @@ export default function HomePage() {
         <HomeNav />
 
         <main id="main">
-          <section className="s7-wrap s7-hero" aria-labelledby="hero-title">
-            <div className="s7-hero-copy">
-              <h1 id="hero-title" className="s7-h1">
-                <span className="s7-hero-line">Live your life</span>{" "}
-                <span className="s7-hero-line">The <em>SOR7ED</em> way.</span>
-              </h1>
-              <p className="s7-lede">
-                Practical support for brains that work differently. Clear tools, useful information and less pressure in everyday life.
-              </p>
-
-
-            </div>
+          <h1 id="hero-title" className="s7-video-heading">SOR7ED — practical help, without shame</h1>
+          <HomeEntrances />
+          <section className="s7-wrap s7-hero" aria-label="SOR7ED welcome video">
             <HeroVideo />
           </section>
 
