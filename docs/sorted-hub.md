@@ -7,7 +7,7 @@ a full-width #FFBA2E introduction with black “Live your life / The SOR7ED way.
 heading and the practical-support paragraph, then the existing HeroVideo, then
 quizzes. The heading uses Anton and the paragraph remains readable on phones.
 This owner update supersedes the earlier video-first and WhatsApp-library-led
-homepage proposals. Links retains its existing video-first layout.
+homepage proposals. Links retains its existing video-first layout, with yellow information bands, black text and dark step/FAQ cards contrasting against the black video and demo areas.
 Workshop/Links image navigation cards remain removed. The centered logo, idle
 header, icon video controls, black video sides and reduced-motion rules remain.
 
