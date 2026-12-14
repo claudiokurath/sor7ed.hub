@@ -89,3 +89,13 @@ Evidence: planetsorted Actions runs 46166463565 (audit), 46166538283 (import),
 46166646223 (repeat) and 46166648679 (canonical CRM). The first audit setup was
 fixed in planetsorted PR 130; compact legacy Notion IDs were supported in
 sor7ed-button PR 46 before any import was applied.
+
+## CRM endpoint after the public-site move — 14 December 2026
+
+The public `planet` deployment does not hold the member relay connection or CRM
+configuration. Its production `/api/cron/sync-crm` route must proxy to the existing
+credentialed `planetsorted.vercel.app` gateway, just like its WhatsApp routes.
+The gateway handles the request locally (no self-proxy) and retains the existing
+GitHub OIDC workflow, repository and audience checks. The old repository's job
+continues calling the canonical public URL; no credential copy or new identity
+store is needed. Keep this projection until the HubSpot replacement is verified.
