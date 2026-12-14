@@ -7,3 +7,5 @@
 .panel code{color:#FFBA2E;font-size:1em}
 .panel .label{color:#FFBA2E;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .panel .note{font-size:14px}
+.panel summary{color:#FFBA2E;cursor:pointer;min-height:44px;padding-block:10px}
+.panel summary:focus-visible{outline:2px solid #FFBA2E;outline-offset:4px}
