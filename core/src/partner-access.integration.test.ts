@@ -109,6 +109,18 @@ describe.skipIf(!raw)("partner access and analytics with real PostgreSQL", () =>
     expect((await pool!.query('SELECT status,attempts FROM webhook_inbox')).rows[0]).toMatchObject({status:'processed',attempts:1});
     await expect(processWebhookEvent('wamid.concurrent',{text:'START'},async()=>{})).rejects.toThrow('identity mismatch');
   });
+  it("finishes more simultaneous events than the pool has connections, each handler querying the database", async () => {
+    let active=0,peak=0;
+    const events=Array.from({length:20},(_,i)=>processWebhookEvent(`wamid.pool-${i}`,{text:'Hello',i},async()=>{
+      active++;peak=Math.max(peak,active);
+      try{await pool!.query('SELECT pg_sleep(0.05)');}finally{active--;}
+    }));
+    const outcome=await Promise.race([Promise.allSettled(events),new Promise(resolve=>setTimeout(()=>resolve('stalled'),8000))]);
+    expect(outcome).not.toBe('stalled');
+    expect((outcome as PromiseSettledResult<unknown>[]).every(r=>r.status==='fulfilled')).toBe(true);
+    expect(peak).toBeLessThanOrEqual(4);
+    expect((await pool!.query("SELECT count(*)::int AS n FROM webhook_inbox WHERE status='processed'")).rows[0].n).toBe(20);
+  }, 15000);
   it("rejects a forwarded invite without consuming it, then accepts the intended verified email", async () => {
     const code = await invite();
     expect(await acceptPartnerInvite(code, outsider)).toEqual({error:"identity_mismatch"});
