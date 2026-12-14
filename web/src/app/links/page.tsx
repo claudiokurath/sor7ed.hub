@@ -1,3 +1,4 @@
+import { LibraryGuide } from "../_library/LibraryGuide";
 import type { Metadata } from "next";
 import HomeNav from "../_home/HomeNav";
 import HeroDemo from "../_home/HeroDemo";
@@ -51,7 +52,7 @@ export default function LinksPage() {
         <section id="how-it-works" className={styles.stepsSection} aria-labelledby="how-heading">
           <div className={styles.inner}>
             <p className={styles.eyebrow}>
-              Keep it now. Come back when you’re ready.
+              Keep the useful bit close.
             </p>
             <h2 id="how-heading">Three small steps.</h2>
             <ol className={styles.steps}>
@@ -93,6 +94,7 @@ export default function LinksPage() {
           </p>
         </section>
 
+        <LibraryGuide />
         <section id="demo" className={`s7-wrap s7-home-demo ${styles.demoSection}`} aria-label="Try saving a sample link">
           <HeroDemo />
         </section>

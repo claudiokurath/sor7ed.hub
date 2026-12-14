@@ -5,9 +5,10 @@ import { Suspense, useState, useEffect, useCallback, useRef, type CSSProperties 
 import type { SaveResponse } from "@sor7ed/types";
 import { widgetReturnUrl } from "../../lib/widget-return";
 import { SaveCardPreview } from "../_library/SaveCardPreview";
+import { PersonalNoteField } from "../_library/PersonalNoteField";
 import styles from "./save.module.css";
 
-type Stage = "LOADING" | "PREVIEW_SIGNED_OUT" | "REVIEW_ACCOUNT" | "PREVIEW_NEEDS_WHATSAPP" | "SAVING" | "SAVED" | "ERROR";
+type Stage = "LOADING" | "READY" | "PREVIEW_SIGNED_OUT" | "REVIEW_ACCOUNT" | "PREVIEW_NEEDS_WHATSAPP" | "SAVING" | "SAVED" | "ERROR";
 type ErrorAction = "session" | "save";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:3001";
@@ -112,6 +113,10 @@ function SaveFlow() {
   const sameTab = params.get("navigation") === "redirect";
 
   const [stage, setStage] = useState<Stage>("LOADING");
+  const [note, setNote] = useState("");
+  const [noteLocked, setNoteLocked] = useState(false);
+  const [noteReady, setNoteReady] = useState(false);
+  const submittedNote = useRef<string | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
   const [errorAction, setErrorAction] = useState<ErrorAction>("session");
   const [connection, setConnection] = useState<ConnectionResponse | null>(null);
@@ -132,6 +137,24 @@ function SaveFlow() {
   const connectionRef = useRef<ConnectionResponse | null>(null);
   const resultRef = useRef<SaveResponse | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    actionIdRef.current ??= actionIdForContent(contentScope, suppliedFlowId);
+    try {
+      const old = JSON.parse(sessionStorage.getItem(`sor7ed:note:${actionIdRef.current}`) ?? "null");
+      if (old && Date.now() - old.savedAt < ACTION_LIFETIME_MS) {
+        setNote(String(old.note || "").slice(0,160));
+        if (old.locked) { submittedNote.current = String(old.note || "").slice(0,160); setNoteLocked(true); }
+      }
+    } catch {}
+    setNoteReady(true);
+  }, [contentScope, suppliedFlowId]);
+
+  function editNote(value: string) {
+    if (noteLocked) return;
+    setNote(value);
+    try { sessionStorage.setItem(`sor7ed:note:${actionIdRef.current}`, JSON.stringify({note:value,locked:false,savedAt:Date.now()})); } catch {}
+  }
 
   useEffect(() => {
     setIsPopup(!sameTab && Boolean(window.opener));
@@ -157,12 +180,15 @@ function SaveFlow() {
     if (saveFlight.current) return saveFlight.current;
     const operation = (async () => {
       setStage("SAVING");
+      submittedNote.current ??= note.trim();
+      setNoteLocked(true);
+      try { sessionStorage.setItem(`sor7ed:note:${actionIdRef.current}`, JSON.stringify({note:submittedNote.current,locked:true,savedAt:Date.now()})); } catch {}
       setErrorMsg("");
       actionIdRef.current ??= actionIdForContent(contentScope, suppliedFlowId);
       try {
         const res = await fetch(`${API_BASE}${isPlanetResource ? "/api/planet-sorted/saves" : "/api/saves"}`, {
           method: "POST", credentials: "include", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(isPlanetResource ? { slug: resourceSlug, context: resourceContext, idempotencyKey: actionIdRef.current } : { partnerApiKey: apiKey, url, title, description, ...(image ? { imageUrl: image } : {}), idempotencyKey: actionIdRef.current }),
+          body: JSON.stringify(isPlanetResource ? { slug: resourceSlug, context: resourceContext, idempotencyKey: actionIdRef.current, note: submittedNote.current } : { partnerApiKey: apiKey, url, title, description, ...(image ? { imageUrl: image } : {}), idempotencyKey: actionIdRef.current, note: submittedNote.current }),
         });
         if (res.status === 401) {
           setErrorMsg("Your session expired. Sign in again to continue this save.");
@@ -190,7 +216,7 @@ function SaveFlow() {
     saveFlight.current = operation;
     void operation.finally(() => { saveFlight.current = null; });
     return operation;
-  }, [apiKey, url, suppliedFlowId, title, description, image, contentScope, recordResult, isPlanetResource, resourceSlug, resourceContext]);
+  }, [apiKey, url, suppliedFlowId, title, description, image, contentScope, recordResult, isPlanetResource, resourceSlug, resourceContext, note]);
 
   const prepareConnection = useCallback((refresh = false): Promise<void> => {
     if (connectFlight.current) return connectFlight.current;
@@ -239,7 +265,7 @@ function SaveFlow() {
         if (user.reviewMode) { setStage("REVIEW_ACCOUNT"); return; }
         setRequiresActiveSession(user.requiresActiveSession === true);
         setWhatsappLinked(user.whatsappVerified);
-        if (user.whatsappVerified && (!user.requiresActiveSession || user.whatsappSessionOpen)) { await performSave(); return; }
+        if (user.whatsappVerified && (!user.requiresActiveSession || user.whatsappSessionOpen)) { setStage("READY"); return; }
         if (!connectionRef.current) await prepareConnection();
         else {
           setConnectExpired(Date.parse(connectionRef.current.expiresAt) <= Date.now());
@@ -254,7 +280,7 @@ function SaveFlow() {
     sessionFlight.current = operation;
     void operation.finally(() => { sessionFlight.current = null; });
     return operation;
-  }, [performSave, prepareConnection]);
+  }, [prepareConnection]);
 
   useEffect(() => { void checkSession(); }, [checkSession]);
 
@@ -320,9 +346,11 @@ function SaveFlow() {
 
   return (
     <div className={styles.page}><main>
-      <h1 style={{ fontSize: 28, margin: "0 0 8px" }}>Keep it in your WhatsApp.</h1>
-      <p>{stage === "REVIEW_ACCOUNT" ? "Sign in with your WhatsApp account to receive this item." : "A useful page, ready to find again when you are."}</p>
-      <SaveCardPreview title={title} description={description} url={url} image={image ?? null} />
+      <h1 style={{ fontSize: 28, margin: "0 0 8px" }}>Keep the useful bit close.</h1>
+      <p>{stage === "REVIEW_ACCOUNT" ? "Sign in with your WhatsApp account to receive this item." : "Return when you’re ready. Less hunting, less pressure."}</p>
+      <SaveCardPreview title={title} description={description} url={url} image={image ?? null} note={note} />
+      {noteReady && !result && <PersonalNoteField note={note} onChange={editNote} locked={noteLocked} />}
+      {stage === "READY" && <button disabled={!noteReady} onClick={() => void performSave()} style={btnStyle("#FFBA2E", "#000")}>Keep in my library</button>}
 
       <div role="status" aria-live="polite" aria-atomic="true">
         {stage === "LOADING" && <p style={{ textAlign: "center", color: "#d4d4d4" }}>Checking your account…</p>}

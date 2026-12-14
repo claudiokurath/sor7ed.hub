@@ -54,6 +54,16 @@ storage.setItem(
   JSON.stringify({ ...draft, savedAt: Date.now() - 1900000 }),
 );
 assert.equal(captureDraft(storage, `?flow=${flow}`, ""), null);
+const toolFlow = "22222222-2222-4222-8222-222222222222";
+const toolCapture = { ...raw, flowId: toolFlow, toolResult: { slug: "adhd-tax-calculator", text: "Cash estimate £42/month" } };
+const toolDraft = captureDraft(storage, "", "#" + encodeURIComponent(JSON.stringify(toolCapture)));
+assert.deepEqual(toolDraft.toolResult, toolCapture.toolResult);
+storage.setItem(`sor7ed:draft:${toolFlow}`, JSON.stringify({ ...toolDraft, note: "For Saturday", attempted: true }));
+assert.equal(captureDraft(storage, `?flow=${toolFlow}`, "").note, "For Saturday");
+assert.equal(captureDraft(storage, "", "#" + encodeURIComponent(JSON.stringify({ ...toolCapture, toolResult: { ...toolCapture.toolResult, text: "Changed result" } }))).toolResult.text, toolCapture.toolResult.text);
+for (const invalid of [{ slug: "unknown", text: "result" }, { slug: "adhd-tax-calculator", text: "x".repeat(2001) }, { slug: "adhd-tax-calculator", text: " " }]) {
+  assert.throws(() => captureDraft(storage, "", "#" + encodeURIComponent(JSON.stringify({ ...raw, flowId: "33333333-3333-4333-8333-333333333333", toolResult: invalid }))));
+}
 const manifest = JSON.parse(readFileSync("extension/manifest.json"));
 for (const size of [16, 32, 48, 128]) {
   const file = `icons/scribble-${size}.png`;

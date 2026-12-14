@@ -6,6 +6,7 @@ import { request, ApiError, outcomeText } from "../_consumer/api";
 import { FuturePlans } from "../_library/FuturePlans";
 import { LibraryGuide } from "../_library/LibraryGuide";
 type Item = {
+  description?: string | null; summary?: string | null; note?: string | null; toolResult?: string | null;
   shortId: string;
   title: string;
   url: string;
@@ -213,7 +214,7 @@ export default function AccountPage() {
               See how to save a page with SOR7ED
             </a>
           </section>
-          <h2>Recent history</h2>
+          <h2 id="recent-saves">Recent saves</h2>
           {data.items.length ? (
             <div className={s.cards}>
               {data.items.map((item) => (
@@ -239,6 +240,9 @@ export default function AccountPage() {
                       {item.title}
                     </a>
                   </h3>
+                  {item.summary || item.description ? <p>{item.summary || item.description}</p> : null}
+                  {item.note ? <p><strong>For later:</strong> {item.note}</p> : null}
+                  {item.toolResult ? <details><summary>Your saved result</summary><p>A snapshot of your result; opening the tool starts a fresh calculation.</p><p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{item.toolResult}</p></details> : null}
                   <p className={s.small}>
                     {publicPage(item.url)?.hostname ??
                       "Unavailable page address"}

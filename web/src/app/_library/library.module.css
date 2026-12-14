@@ -1,0 +1,4 @@
+.panel { background: #141414; color: white; padding: clamp(16px, 4vw, 32px); margin-block: 24px; overflow-wrap: anywhere; }
+.panel h2 { font-family: SOR7EDAnton, Anton, sans-serif; text-transform: uppercase; }
+.panel a { color: #FFBA2E; }
+.label { color: #FFBA2E; }
