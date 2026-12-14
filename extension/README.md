@@ -2,7 +2,7 @@
 
 Build from the repository root: `npm run extension:package`.
 Extract `dist/send-to-sorted-extension.zip`, then choose **Load unpacked** in
-Chrome/Edge's extensions developer mode. Version 0.2.10 uses the original
+Chrome/Edge's extensions developer mode. Version 0.2.11 uses the original
 scribble on a yellow circular badge and a narrow host grant for `https://www.sor7ed.com/*`.
 
 Clicking the toolbar scribble or the context menu authorizes that selected page.
@@ -46,3 +46,11 @@ original standalone bold logo remains in extension/brand/scribble-bold.svg.
 Build a separate Firefox desktop package with `npm run extension:package:firefox`.
 See [FIREFOX.md](FIREFOX.md) for requirements, privacy disclosures, temporary
 installation and Mozilla signing/publication.
+
+## Edge and Safari
+
+Build dedicated packages with `npm run extension:package:edge` and
+`npm run extension:package:safari`. Edge retains the Chromium MV3 manifest.
+Safari produces a macOS WebExtension source ZIP for Apple’s packaging tools,
+not an installable signed app. See [BROWSER-RELEASES.md](BROWSER-RELEASES.md)
+for submission notes, Safari packaging and the manual browser release gates.
