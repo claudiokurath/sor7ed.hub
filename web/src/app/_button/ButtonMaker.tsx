@@ -176,7 +176,7 @@ export function ButtonMaker({ apiKey, initialLabel }: { apiKey?: string | undefi
           {srcDoc && <iframe ref={frame} title="Button preview" srcDoc={srcDoc} className={s.frame} />}
           <button type="button" className={s.play} onClick={playTick}>▶ See the tick</button>
         </div>
-        <p className={s.hint}>Live preview of the real Button. Tap it to try the whole save, or play just the scribble-to-tick.</p>
+        <p className={s.hint}>Style preview of the real Button. Tap to try a simulated save, or play just the scribble-to-tick. No message is sent.</p>
 
         <div className={s.codeWrap}>
           <pre className={s.code} tabIndex={0} role="region" aria-label="Website embed code"><code>{snippet}</code></pre>

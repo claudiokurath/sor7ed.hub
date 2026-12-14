@@ -4,6 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useState, useEffect, useCallback, useRef, type CSSProperties } from "react";
 import type { SaveResponse } from "@sor7ed/types";
 import { widgetReturnUrl } from "../../lib/widget-return";
+import { SaveCardPreview } from "../_library/SaveCardPreview";
+import styles from "./save.module.css";
 
 type Stage = "LOADING" | "PREVIEW_SIGNED_OUT" | "REVIEW_ACCOUNT" | "PREVIEW_NEEDS_WHATSAPP" | "SAVING" | "SAVED" | "ERROR";
 type ErrorAction = "session" | "save";
@@ -85,7 +87,7 @@ function deliveryCopy(result: SaveResponse): { title: string; detail: string } {
     case "skipped":
       if (result.deliveryReason === "session_closed") return {
         title: "Saved — WhatsApp conversation needs reopening",
-        detail: "No message was sent. Message SOR7ED in WhatsApp, then reply LIBRARY to find this item. No paid template was requested.",
+        detail: "Your page is saved, but no WhatsApp message was sent. Send LIBRARY in your SOR7ED chat to find it, or open your account history. Checking status will not send it again.",
       };
       return { title: "Saved in your library", detail: result.deliveryReason === "opted_out" ? "WhatsApp messages are paused for your account." : "A WhatsApp message could not be sent for this save." };
     default:
@@ -117,6 +119,7 @@ function SaveFlow() {
   const [refreshingConnection, setRefreshingConnection] = useState(false);
   const [connectTapped, setConnectTapped] = useState(false);
   const [requiresActiveSession, setRequiresActiveSession] = useState(false);
+  const [whatsappLinked, setWhatsappLinked] = useState(false);
   const [result, setResult] = useState<SaveResponse | null>(null);
   const [statusError, setStatusError] = useState("");
   const [checkingStatus, setCheckingStatus] = useState(false);
@@ -235,6 +238,7 @@ function SaveFlow() {
         if (!user || typeof user.whatsappVerified !== "boolean") throw new Error("We couldn’t check your account. Please try again.");
         if (user.reviewMode) { setStage("REVIEW_ACCOUNT"); return; }
         setRequiresActiveSession(user.requiresActiveSession === true);
+        setWhatsappLinked(user.whatsappVerified);
         if (user.whatsappVerified && (!user.requiresActiveSession || user.whatsappSessionOpen)) { await performSave(); return; }
         if (!connectionRef.current) await prepareConnection();
         else {
@@ -315,21 +319,19 @@ function SaveFlow() {
   const copy = result ? deliveryCopy(result) : null;
 
   return (
-    <main style={{ fontFamily: "system-ui,sans-serif", maxWidth: 400, margin: "0 auto", padding: 24, overflowWrap: "anywhere" }}>
-      {image && <img src={image} alt="" style={{ width: "100%", borderRadius: 8, marginBottom: 16, objectFit: "cover", maxHeight: 200 }} />}
-      <h1 style={{ fontSize: 24, margin: "0 0 8px" }}>KEEP THIS</h1>
-      <p>{stage === "REVIEW_ACCOUNT" ? "Sign in with your WhatsApp account to receive this item." : "Arrives in your WhatsApp thread. Yours only."}</p>
-      <h2 style={{ fontSize:18 }}>{title}</h2>
-      {description && <p style={{ color: "#555", fontSize: 14, margin: "0 0 24px" }}>{description}</p>}
+    <div className={styles.page}><main>
+      <h1 style={{ fontSize: 28, margin: "0 0 8px" }}>Keep it in your WhatsApp.</h1>
+      <p>{stage === "REVIEW_ACCOUNT" ? "Sign in with your WhatsApp account to receive this item." : "A useful page, ready to find again when you are."}</p>
+      <SaveCardPreview title={title} description={description} url={url} image={image ?? null} />
 
       <div role="status" aria-live="polite" aria-atomic="true">
-        {stage === "LOADING" && <p style={{ textAlign: "center", color: "#555" }}>Checking your account…</p>}
-        {stage === "SAVING" && <p style={{ textAlign: "center", color: "#555" }}>Saving and checking the WhatsApp send result…</p>}
+        {stage === "LOADING" && <p style={{ textAlign: "center", color: "#d4d4d4" }}>Checking your account…</p>}
+        {stage === "SAVING" && <p style={{ textAlign: "center", color: "#d4d4d4" }}>Saving and checking the WhatsApp send result…</p>}
         {stage === "SAVED" && copy && (
           <div style={{ textAlign: "center" }}>
-            <p style={{ color: result?.deliveryStatus === "accepted" ? "#137a39" : "#111", fontWeight: 700, fontSize: 17 }}>{copy.title}</p>
-            <p style={{ color: "#555", fontSize: 14, lineHeight: 1.5 }}>{copy.detail}</p>
-            {isPopup && result?.deliveryStatus === "accepted" && <p style={{ color: "#555", fontSize: 12, marginTop: 8 }}>Closing this window…</p>}
+            <p style={{ color: result?.deliveryStatus === "accepted" ? "#FFBA2E" : "#fff", fontWeight: 700, fontSize: 17 }}>{copy.title}</p>
+            <p style={{ color: "#d4d4d4", fontSize: 14, lineHeight: 1.5 }}>{copy.detail}</p>
+            {isPopup && result?.deliveryStatus === "accepted" && <p style={{ color: "#d4d4d4", fontSize: 12, marginTop: 8 }}>Closing this window…</p>}
           </div>
         )}
       </div>
@@ -337,16 +339,16 @@ function SaveFlow() {
       {stage === "REVIEW_ACCOUNT" && (
         <div>
           <p role="status">You’re signed in to the app review account. This test account cannot connect WhatsApp or receive messages.</p>
-          <button onClick={handleSignin} style={btnStyle("#2866c4")}>Sign in with your WhatsApp account</button>
-          <p style={{ color: "#555", fontSize: 14 }}>To test the app’s review library without sending messages, <a href="/account">open the review account</a>.</p>
+          <button onClick={handleSignin} style={btnStyle("#FFBA2E", "#000")}>Sign in with your WhatsApp account</button>
+          <p style={{ color: "#d4d4d4", fontSize: 14 }}>To test the app’s review library without sending messages, <a href="/account">open the review account</a>.</p>
         </div>
       )}
 
       {stage === "PREVIEW_SIGNED_OUT" && (
         <div>
-          {errorMsg && <p role="alert" style={{ color: "#b42318" }}>{errorMsg}</p>}
-          <button onClick={handleSignin} style={btnStyle("#2866c4")}>Continue with WhatsApp</button>
-          <p style={{ color: "#555", fontSize: 12, marginTop: 12, textAlign: "center", lineHeight: 1.5 }}>
+          {errorMsg && <p role="alert" style={{ color: "#FFBA2E" }}>{errorMsg}</p>}
+          <button onClick={handleSignin} style={btnStyle("#FFBA2E", "#000")}>Continue with WhatsApp</button>
+          <p style={{ color: "#d4d4d4", fontSize: 12, marginTop: 12, textAlign: "center", lineHeight: 1.5 }}>
             Sign in using your WhatsApp number to receive this item. No Google account is required.
             Stop WhatsApp messages anytime by replying <strong>STOP</strong>.
           </p>
@@ -355,43 +357,45 @@ function SaveFlow() {
 
       {stage === "PREVIEW_NEEDS_WHATSAPP" && (
         <div style={{ textAlign: "center" }}>
-          <p style={{ color: "#111", fontWeight: 600, marginBottom: 4 }}>Connect or reopen your WhatsApp conversation</p>
-          {requiresActiveSession && <p style={{ color: "#555", fontSize: 14 }}>Send the prepared message in WhatsApp to reopen your conversation, then return here.</p>}
-          <p style={{ color: "#555", marginBottom: 20, fontSize: 14, lineHeight: 1.5 }}>
+          <p style={{ color: "#fff", fontWeight: 600, marginBottom: 4 }}>{whatsappLinked ? "Your page is here. Reopen your WhatsApp chat." : "One quick connection, so we know which chat is yours."}</p>
+          {requiresActiveSession && <p style={{ color: "#d4d4d4", fontSize: 14 }}>{whatsappLinked ? "After a break, WhatsApp needs a message from you before SOR7ED can send again. Nothing has been lost." : "For the one-time connection, send the ready-made CONNECT message. You don’t need to type your number or make a new WhatsApp account."}</p>}
+          <p style={{ color: "#d4d4d4", marginBottom: 20, fontSize: 14, lineHeight: 1.5 }}>
             Tap below, then hit <strong>send</strong> on the pre-filled WhatsApp message. We’ll check your connection when you return.
           </p>
           {connectExpired ? (
             <div>
-              <p role="status" style={{ color: "#555" }}>Your connection link has expired. Get a fresh link to continue.</p>
-              <button disabled={refreshingConnection} onClick={() => void prepareConnection(true)} style={btnStyle("#25D366", "#12331e")}>
+              <p role="status" style={{ color: "#d4d4d4" }}>Your connection link has expired. Get a fresh link to continue.</p>
+              <button disabled={refreshingConnection} onClick={() => void prepareConnection(true)} style={btnStyle("#FFBA2E", "#000")}>
                 {refreshingConnection ? "Preparing link…" : "Get a new connection link"}
               </button>
             </div>
           ) : connection ? (
-            <a href={connection.url} target="_blank" rel="noreferrer" onClick={() => setConnectTapped(true)} style={{ ...btnStyle("#25D366", "#12331e"), display: "flex", alignItems: "center", justifyContent: "center", gap: 8, textDecoration: "none", boxSizing: "border-box" }}>
-              <span aria-hidden="true">💬</span> Connect WhatsApp
+            <a href={connection.url} target="_blank" rel="noreferrer" onClick={() => setConnectTapped(true)} style={{ ...btnStyle("#FFBA2E", "#000"), display: "flex", alignItems: "center", justifyContent: "center", gap: 8, textDecoration: "none", boxSizing: "border-box" }}>
+              <span aria-hidden="true">💬</span> {whatsappLinked ? "Reopen WhatsApp" : "Connect WhatsApp"}
             </a>
           ) : <p role="status">Preparing your connection link…</p>}
-          {!connectExpired && <p role="status" style={{ color: "#555", fontSize: 13, marginTop: 16 }}>{connectTapped ? "Waiting for you to send the message…" : "Nothing to type — the message is already filled in for you."}</p>}
+          {!connectExpired && <p role="status" style={{ color: "#d4d4d4", fontSize: 13, marginTop: 16 }}>{connectTapped ? "Waiting for you to send the message…" : "Nothing to type — the message is already filled in for you."}</p>}
+          {connectTapped && <button onClick={() => void checkSession()} style={btnStyle("#141414")}>I’ve sent it — check connection</button>}
         </div>
       )}
 
       {stage === "SAVED" && result?.deliveryStatus !== "accepted" && (
         <div style={{ textAlign: "center" }}>
           <button disabled={checkingStatus} onClick={() => void checkDeliveryStatus()} style={btnStyle("#111")}>{checkingStatus ? "Checking status…" : "Check send status"}</button>
-          {statusError && <p role="alert" style={{ color: "#b42318", fontSize: 14 }}>{statusError}</p>}
+          {statusError && <p role="alert" style={{ color: "#FFBA2E", fontSize: 14 }}>{statusError}</p>}
           <p style={{ marginTop: 16 }}><a href={result?.cardUrl}>Open saved item</a></p>
         </div>
       )}
 
       {stage === "ERROR" && (
         <div style={{ textAlign: "center" }}>
-          <p role="alert" style={{ color: "#b42318" }}>{errorMsg}</p>
+          <p role="alert" style={{ color: "#FFBA2E" }}>{errorMsg}</p>
           <button onClick={() => void (errorAction === "save" ? performSave() : checkSession())} style={btnStyle("#111")}>{errorAction === "save" ? "Check this save again" : "Try account check again"}</button>
         </div>
       )}
       {returnTo && <p style={{ marginTop: 24 }}><a href={returnTo} rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>Back to {new URL(returnTo).hostname}</a></p>}
-    </main>
+      <p><a href="/account">Open your saved history</a></p>
+    </main></div>
   );
 }
 

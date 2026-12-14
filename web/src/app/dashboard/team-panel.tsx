@@ -108,7 +108,7 @@ export function TeamPanel({
               alignItems: "center",
               justifyContent: "space-between",
               padding: "8px 12px",
-              background: "#f9f9f9",
+              background: "#141414",
               borderRadius: 6,
               marginBottom: 6,
               fontSize: 14,
@@ -116,12 +116,12 @@ export function TeamPanel({
           >
             <span>
               {m.email ?? "(no email)"}
-              {m.userId === currentUserId && <span style={{ color: "#999", fontSize: 12 }}> — you</span>}
+              {m.userId === currentUserId && <span style={{ color: "#d4d4d4", fontSize: 12 }}> — you</span>}
             </span>
             {m.userId !== currentUserId && (
               <button
                 disabled={busy} onClick={() => void removeMember(m.id)}
-                style={{ background: "none", border: "none", color: "#c00", cursor: "pointer", fontSize: 13 }}
+                style={{ background: "none", border: "none", color: "#FFBA2E", cursor: "pointer", fontSize: 13 }}
               >
                 Remove
               </button>
@@ -132,7 +132,7 @@ export function TeamPanel({
 
       {invites.length > 0 && (
         <div style={{ marginBottom: 16 }}>
-          <div style={{ fontSize: 12, color: "#999", marginBottom: 6 }}>Pending invites</div>
+          <div style={{ fontSize: 12, color: "#d4d4d4", marginBottom: 6 }}>Pending invites</div>
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
             {invites.map((i) => (
               <li
@@ -142,8 +142,8 @@ export function TeamPanel({
                   alignItems: "center",
                   justifyContent: "space-between",
                   padding: "8px 12px",
-                  background: "#fffdf5",
-                  border: "1px dashed #e5d8a8",
+                  background: "#141414",
+                  border: "1px dashed #777",
                   borderRadius: 6,
                   marginBottom: 6,
                   fontSize: 14,
@@ -152,7 +152,7 @@ export function TeamPanel({
                 <span>{i.email}</span>
                 <button
                   disabled={busy} onClick={() => void revokeInvite(i.id)}
-                  style={{ background: "none", border: "none", color: "#c00", cursor: "pointer", fontSize: 13 }}
+                  style={{ background: "none", border: "none", color: "#FFBA2E", cursor: "pointer", fontSize: 13 }}
                 >
                   Revoke
                 </button>
@@ -173,14 +173,14 @@ export function TeamPanel({
         <button
           type="submit"
           disabled={busy}
-          style={{ padding: "8px 16px", background: "#25D366", color: "#fff", border: "none", borderRadius: 6, cursor: "pointer", fontSize: 13 }}
+          style={{ padding: "8px 16px", background: "#FFBA2E", color: "#000", border: "none", borderRadius: 6, cursor: "pointer", fontSize: 13 }}
         >
           {busy ? "Sending…" : "Invite"}
         </button>
       </form>
 
       {inviteUrl && (
-        <div style={{ marginTop: 12, padding: 12, background: "#eefcf3", border: "1px solid #b8ecc9", borderRadius: 6 }}>
+        <div style={{ marginTop: 12, padding: 12, background: "#141414", border: "1px solid #777", borderRadius: 6 }}>
           <p style={{ margin: "0 0 8px", fontSize: 13 }}>
             Invite created — send this link to your teammate (there&apos;s no automatic email yet, so copy and share it
             yourself). Your teammate must sign in with the invited Google email:
@@ -194,7 +194,7 @@ export function TeamPanel({
             />
             <button
               onClick={() => void copyInvite()}
-              style={{ padding: "6px 12px", background: "#1a7a3d", color: "#fff", border: "none", borderRadius: 6, cursor: "pointer", fontSize: 12 }}
+              style={{ padding: "6px 12px", background: "#FFBA2E", color: "#000", border: "none", borderRadius: 6, cursor: "pointer", fontSize: 12 }}
             >
               {copied ? "Copied!" : "Copy"}
             </button>
@@ -202,7 +202,7 @@ export function TeamPanel({
         </div>
       )}
 
-      {error && <p style={{ color: "#c00", fontSize: 13, marginTop: 8 }}>{error}</p>}
+      {error && <p style={{ color: "#FFBA2E", fontSize: 13, marginTop: 8 }}>{error}</p>}
     </div>
   );
 }

@@ -12,6 +12,7 @@ import {
   createSigninChallenge,
   consumeSigninChallenge,
   claimPersonalSave,
+  getPersonalSaveUsage,
   claimResend,
   sendSaveCard,
   updateSaveDelivery,
@@ -158,6 +159,7 @@ export async function consumerRoutes(app: FastifyInstance) {
           number: user.number ? `•••• ${user.number.slice(-4)}` : null,
         },
         items,
+        usage: await getPersonalSaveUsage(user.id),
       };
     },
   );

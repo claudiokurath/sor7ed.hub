@@ -30,6 +30,12 @@ production substitute. No live message was sent during this implementation.
 
 ## Account
 
+14 December 2026: the account API also reports the actual personal rolling-window
+usage separately from its capped history list. The existing 100-save allowance
+is unchanged. Account and Links now explain LIBRARY/search and the absence of
+automatic reminders in lean mode. Future paid-plan ideas are labelled unavailable
+and have no checkout. See [product-library.md](product-library.md).
+
 - Latest 100 saved pages shown as compact cards, with websites used.
 - No fabricated recommendations or populated empty history.
 - Display-name edit, masked phone, pause/resume and sign-out.

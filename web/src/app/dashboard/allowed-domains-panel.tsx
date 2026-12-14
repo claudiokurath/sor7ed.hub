@@ -76,7 +76,7 @@ export function AllowedDomainsPanel({
         verification cache expires.
       </p>
       {!domains.length ? (
-        <p role="status" style={{ color: "#8a5a00" }}>
+        <p role="status" style={{ color: "#FFBA2E" }}>
           No verified domains yet. Your key is disabled.
         </p>
       ) : null}
@@ -169,7 +169,7 @@ export function AllowedDomainsPanel({
         </div>
       ) : null}
       {error ? (
-        <p role="alert" style={{ color: "#a00" }}>
+        <p role="alert" style={{ color: "#FFBA2E" }}>
           {error}
         </p>
       ) : null}
