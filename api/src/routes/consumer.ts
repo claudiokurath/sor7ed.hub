@@ -8,6 +8,9 @@ import {
   users,
   whatsappSigninChallenges,
   savedItems,
+  savedItemContext,
+  readOwnSaveContext,
+  RESULT_TOOLS,
   partnerMembers,
   createSigninChallenge,
   consumeSigninChallenge,
@@ -21,6 +24,7 @@ import {
 } from "@sor7ed/core";
 import { cookieBase } from "./auth.js";
 import { parseBody } from "../schemas/validate.js";
+import { personalNoteSchema } from "../schemas/saves.js";
 
 const urlSchema = z
   .string()
@@ -45,6 +49,8 @@ const personalSchema = z
     url: urlSchema,
     title: z.string().trim().min(1).max(500),
     description: z.string().max(2000).optional(),
+    note: personalNoteSchema,
+    toolResult: z.object({ slug: z.enum(["adhd-tax-calculator", "decision-paralysis-solver"]), text: z.string().trim().min(1).max(2000) }).strict().optional(),
     imageUrl: urlSchema.refine((v) => v.startsWith("https:")).optional(),
     idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,100}$/),
   })
@@ -145,10 +151,16 @@ export async function consumerRoutes(app: FastifyInstance) {
           title: savedItems.title,
           url: savedItems.url,
           imageUrl: savedItems.imageUrl,
+          description: savedItems.description,
+          summary: savedItems.aiSummary,
+          note: savedItemContext.note,
+          toolSlug: savedItemContext.toolSlug,
+          toolResult: savedItemContext.toolResult,
           deliveryStatus: savedItems.deliveryStatus,
           createdAt: savedItems.createdAt,
         })
         .from(savedItems)
+        .leftJoin(savedItemContext, eq(savedItemContext.savedItemId, savedItems.id))
         .where(eq(savedItems.userId, user.id))
         .orderBy(desc(savedItems.createdAt))
         .limit(100);
@@ -308,6 +320,7 @@ export async function consumerRoutes(app: FastifyInstance) {
               user.whatsappNumber,
               action.item,
               new URL(action.item.url).hostname,
+              await readOwnSaveContext(req.userId!, action.item.id),
             );
             status = outcome.status;
             reason = outcome.reason;
@@ -347,6 +360,7 @@ export async function consumerRoutes(app: FastifyInstance) {
       try {
         const action = await claimPersonalSave({
           ...body,
+          ...(body.toolResult ? { url: RESULT_TOOLS[body.toolResult.slug].url, title: RESULT_TOOLS[body.toolResult.slug].title, description: undefined, imageUrl: undefined } : {}),
           userId: req.userId!,
         });
         if (action.created) {
@@ -360,6 +374,7 @@ export async function consumerRoutes(app: FastifyInstance) {
                 action.user.whatsappNumber,
                 action.item,
                 action.item.sourceHost ?? "your saved page",
+                { note: body.note, toolResult: body.toolResult },
               );
               status = outcome.status;
               reason = outcome.reason;

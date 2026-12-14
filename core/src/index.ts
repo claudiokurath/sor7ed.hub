@@ -15,6 +15,7 @@ export * from "./ssrf-guard.js";
 export * from "./save-actions.js";
 export * from "./consumer-auth.js";
 export * from "./personal-saves.js";
+export * from "./save-context.js";
 export { relaySignature, verifyRelay } from './relay-auth.js';
 
 export * from "./whatsapp/card-images.js";

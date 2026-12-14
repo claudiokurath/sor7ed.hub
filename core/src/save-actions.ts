@@ -6,6 +6,8 @@ import { isUrlAllowedForPartner } from "./domain-check.js";
 import { verifyPartnerUrl } from "./domain-verification.js";
 import { isLeanMode } from "./mode.js";
 import { partners, savedItems, users, type SaveDeliveryStatus } from "./schema.js";
+import { savedItemContext } from "./schema.js";
+import { contextValues, type SaveContext } from "./save-context.js";
 
 // Saving and retrying use the operational schema. Do not SELECT/RETURN
 // every model column: optional analytics migrations must not block a save.
@@ -31,7 +33,7 @@ export class SaveActionError extends Error {
   }
 }
 
-export interface SaveActionInput {
+export interface SaveActionInput extends SaveContext {
   userId: string;
   partnerApiKey: string;
   idempotencyKey: string;
@@ -44,9 +46,12 @@ export interface SaveActionInput {
 /** Keep the payload immutable across retries, while treating omitted and
  * null optional values alike. The hash is scoped by user and partner in the
  * unique key, so it contains only the content that will actually be saved. */
-export function saveActionRequestHash(input: Pick<SaveActionInput, "url" | "title" | "description" | "imageUrl">): string {
+export function saveActionRequestHash(input: Pick<SaveActionInput, "url" | "title" | "description" | "imageUrl"> & SaveContext): string {
+  const fields: unknown[] = [input.url, input.title, input.description ?? null, input.imageUrl ?? null];
+  // Preserve old no-note action hashes across rollout and retries.
+  if (input.note || input.toolResult) fields.push(input.note || null, input.toolResult?.slug ?? null, input.toolResult?.text ?? null);
   return createHash("sha256")
-    .update(JSON.stringify([input.url, input.title, input.description ?? null, input.imageUrl ?? null]))
+    .update(JSON.stringify(fields))
     .digest("hex");
 }
 
@@ -105,6 +110,7 @@ export async function claimSaveAction(input: SaveActionInput) {
       .onConflictDoNothing({ target: [savedItems.userId, savedItems.partnerId, savedItems.idempotencyKey] })
       .returning(saveActionItemFields);
 
+    if (createdItem && (input.note || input.toolResult)) await tx.insert(savedItemContext).values(contextValues(createdItem.id, input));
     const resultPartner = { id: partner.id, name: partner.name, brandName: partner.brandName };
     if (!createdItem) {
       const [existingItem] = await tx
