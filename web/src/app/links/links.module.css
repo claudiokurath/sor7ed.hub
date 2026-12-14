@@ -65,3 +65,6 @@
 .stepsSection :is(a,button,summary):focus-visible,.details :is(a,button,summary):focus-visible{outline-color:#000}
 .questions summary:focus-visible{outline-color:var(--yellow)}
 @media(max-width:767px){.details{padding-inline:20px}}
+
+/* Match the homepage video: no content-width cap or surrounding gutters. */
+.hero.videoHero{max-width:none;margin:0;padding:0}
