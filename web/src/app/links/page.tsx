@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import HomeNav from "../_home/HomeNav";
 import HeroDemo from "../_home/HeroDemo";
 import HeroVideo from "../_home/HeroVideo";
-import { LibraryGuide } from "../_library/LibraryGuide";
 import "../_home/home.css";
 import styles from "./links.module.css";
 
@@ -12,7 +11,7 @@ const storeUrl =
 export const metadata: Metadata = {
   title: "Links by SOR7ED",
   description:
-    "Your useful pages, in the WhatsApp chat you already open. Build a personal library with Links by SOR7ED and return when you’re ready.",
+    "That article you meant to read. That video worth another look. Keep useful links in WhatsApp with Links by SOR7ED.",
   alternates: { canonical: "https://www.sor7ed.com/links" },
   openGraph: {
     type: "website",
@@ -45,15 +44,8 @@ export default function LinksPage() {
       <HomeNav linksPage />
       <main id="links-main">
         <section className={`${styles.hero} ${styles.videoHero}`} aria-labelledby="links-heading">
-          <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Links by SOR7ED · See it. Send it. SOR7ED.</p>
-            <h1 id="links-heading">Your library. In the chat you already open.</h1>
-            <p>Useful articles, videos and pages land in your SOR7ED WhatsApp conversation, ready when you are. Less to remember. No shame about coming back later.</p>
-            <p>Skip another bookmark folder or reading app to check. Keep the link where you already look.</p>
-            <a className={styles.primary} href="#install-heading">Save your first page →</a>{" "}
-            <a className={styles.secondary} href="#demo">Try the demo · no sign-in</a>
-          </div>
           <HeroVideo kind="links" />
+          <h1 className={styles.screenReaderOnly} id="links-heading">Links by SOR7ED</h1>
         </section>
 
         <section id="how-it-works" className={styles.stepsSection} aria-labelledby="how-heading">
@@ -83,8 +75,8 @@ export default function LinksPage() {
                 <span aria-hidden="true">03</span>
                 <h3>Find it in your thread.</h3>
                 <p>
-                  Open the original page from your WhatsApp conversation when
-                  you’re ready. Your SOR7ED account keeps recent history too.
+                  Receive the link in WhatsApp. Your SOR7ED account keeps a
+                  backup history too.
                 </p>
               </li>
             </ol>
@@ -104,7 +96,6 @@ export default function LinksPage() {
         <section id="demo" className={`s7-wrap s7-home-demo ${styles.demoSection}`} aria-label="Try saving a sample link">
           <HeroDemo />
         </section>
-        <div id="library-guide" className={styles.inner}><LibraryGuide /></div>
         <section className={styles.details} aria-labelledby="yours-heading">
           <div>
             <p className={styles.eyebrow}>Your thread. Your links.</p>
@@ -159,7 +150,6 @@ export default function LinksPage() {
         <a href="/">SOR7ED hub</a>
         <a href="/privacy-policy">Privacy</a>
         <a href="/button-terms">Terms</a>
-        <a href="/button/make">For websites</a>
         <a href="https://www.planetsorted.com/tools">Planet SOR7ED ↗</a>
       </footer>
     </div>
