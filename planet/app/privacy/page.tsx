@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <article className="mx-auto max-w-2xl px-6 py-12 text-neutral-300">
       <h1 className="mb-6 font-bebas text-4xl uppercase leading-[1.15] tracking-normal text-white sm:text-5xl lg:text-6xl">Privacy Policy</h1>
-      <p className="mb-8 text-sm text-neutral-500">Last updated: August 2026</p>
+      <p className="mb-8 text-sm text-neutral-500">Last updated: 14 December 2026</p>
 
       <p className="mb-6 text-lg leading-relaxed text-neutral-300">
         We believe privacy policies should be written in plain English, not legalese. Here is exactly how we handle your data, what we collect, and why.
@@ -40,9 +40,16 @@ export default function PrivacyPage() {
         Your personal data and saved library items are stored securely on Supabase servers located within the UK/EU.
       </p>
 
-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">We never sell or share your data</h2>
+      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Optional website analytics</h2>
       <p>
-        We do not sell, rent, or share your data with advertisers or third parties. We keep things clean, simple, and private.
+        With your permission, Google Analytics measures visits to public Planet Sorted pages using page-view events and browser/device information. Google receives technical request information when its tag loads and may process information outside the UK. Our page-view events exclude query strings, fragments and personal tool results. Account, sign-in, quiz, embedded member-tool and protocol routes are excluded from this integration. We do not configure advertising storage, advertising personalisation or Google signals.
+      </p>
+      <p className="mt-4">
+        You can decline analytics and still use the website. Change or withdraw your choice using Analytics preferences in the footer. Withdrawal stops future collection by this tag; it does not erase previously collected data. See our <a href="/cookies" className="text-[#FFBA2E] underline">cookie policy</a> and <a href="https://policies.google.com/privacy" className="text-[#FFBA2E] underline" rel="noopener noreferrer">Google’s privacy policy</a> for more information.
+      </p>
+      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Service providers</h2>
+      <p>
+        We do not sell your personal data. Providers process information needed to operate the service, and Google receives analytics information only when you allow this optional tag.
       </p>
 
       <h2 className="mt-8 mb-4 text-xl font-medium text-white">Your rights & GDPR Deletion</h2>
