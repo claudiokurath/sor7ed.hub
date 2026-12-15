@@ -1,3 +1,5 @@
+import { isStage1Review } from '@/lib/preview/stage1Review'
+import { readStage1PublicContent } from '@/lib/notion/contentSync'
 import { getLiveContent } from '@/lib/notion/liveContent'
 import { LiveContentRefresh } from '@/components/LiveContentRefresh'
 import 'server-only'
@@ -23,6 +25,7 @@ const TOOL_RANK = new Map(TOOL_ORDER.map((slug, index) => [slug, index]))
 
 export async function loadCollectionCatalog(type: CollectionType): Promise<CatalogResult> {
   try {
+    if (isStage1Review()) return { status:'ready', items:await readStage1PublicContent(type) }
     const snapshot = await getLiveContent(type)
     const published = type === 'Tool' ? snapshot.tools : snapshot.articles
     if (!published.length) return { status: 'ready', items: [] }

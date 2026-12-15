@@ -1,3 +1,5 @@
+import { isStage1Review } from '@/lib/preview/stage1Review'
+import { readStage1PublicContent } from '@/lib/notion/contentSync'
 import { publicPageMetadata, seoText, contentStructuredData, structuredDataJson } from '@/lib/seo'
 import { isContentPublished } from '@/lib/notion/liveContent'
 import { LiveContentRefresh } from '@/components/LiveContentRefresh'
@@ -16,6 +18,11 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
+  if (isStage1Review()) {
+    const item=(await readStage1PublicContent('Tool')).find(row=>row.slug===slug)
+    if (!item) notFound()
+    return publicPageMetadata({title:item.seo_title||item.title,description:seoText(item.meta_description||item.excerpt||item.summary),path:`/tools/${slug}`})
+  }
   if (!await isContentPublished(slug, 'Tool')) notFound()
   const supabase = createServerClient()
   const { data: tool } = await supabase
@@ -38,6 +45,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ToolPage({ params }: Props) {
   const { slug } = await params
+  if (isStage1Review()) {
+    const item=(await readStage1PublicContent('Tool')).find(row=>row.slug===slug)
+    if (!item) notFound()
+    return <><LiveContentRefresh /><ContentPage kind="tool" slug={slug} title={item.title} body={item.problem||null} coverImage={item.cover_image} audioUrl={item.deep_dive_audio_url??null} /></>
+  }
   if (!await isContentPublished(slug, 'Tool')) notFound()
   const supabase = createServerClient()
   

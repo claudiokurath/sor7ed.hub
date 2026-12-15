@@ -1,4 +1,5 @@
 import 'server-only'
+import { reviewPublicPage, type ReviewPublicContent } from '@/lib/preview/stage1PublicContent'
 import { isStage1Review, reviewPublishedSnapshot } from '@/lib/preview/stage1Review'
 import { Client } from '@notionhq/client'
 import { createClient } from '@supabase/supabase-js'
@@ -51,8 +52,7 @@ export async function syncPublishedContent(type?: SyncSource['type']): Promise<{
   if (!process.env.NOTION_SECRET) throw new Error('Notion content is not configured')
   if (!databaseId) throw new Error('Notion content is not configured')
   if (isStage1Review()) return reviewPublishedSnapshot(type, async sourceType => {
-    const pages = await queryAllPublishedPages(databaseId, sourceType)
-    return pages.map(page => getText(page.properties['Slug']))
+    return (await readStage1PublicContent(sourceType)).map(page => page.slug)
   })
   if (type === 'Tool') {
     const result = await reconcilePublishedContent({ databaseId, type })
@@ -67,6 +67,24 @@ export async function syncPublishedContent(type?: SyncSource['type']): Promise<{
     reconcilePublishedContent({ databaseId, type: 'Tool' }),
   ])
   return { tools: results[1].slugs, articles: results[0].slugs }
+}
+
+const reviewContent = new Map<string, { rows: ReviewPublicContent[]; expires: number }>()
+const reviewPending = new Map<string, Promise<ReviewPublicContent[]>>()
+/** Review-only, fresh Published Notion data; never reads private fields into UI or writes storage/DB. */
+export async function readStage1PublicContent(type: 'Article'|'Tool'): Promise<ReviewPublicContent[]> {
+  if (!isStage1Review()) throw new Error('This data reader is available only in the review preview')
+  const databaseId = contentDatabaseId()
+  if (!databaseId || !process.env.NOTION_SECRET) throw new Error('Notion content is not configured')
+  const cached=reviewContent.get(type)
+  if (cached && cached.expires>Date.now()) return cached.rows
+  const pending=reviewPending.get(type)
+  if (pending) return pending
+  const request=queryAllPublishedPages(databaseId,type).then(pages=>{
+    const rows=pages.map(page=>reviewPublicPage(page,type)).filter((row): row is ReviewPublicContent=>row!==null)
+    reviewContent.set(type,{rows,expires:Date.now()+30_000});return rows
+  }).catch(error=>{reviewContent.delete(type);throw error}).finally(()=>reviewPending.delete(type))
+  reviewPending.set(type,request);return request
 }
 
 /** Notion filter for one content type inside the shared Blog database. */

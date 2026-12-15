@@ -49,7 +49,7 @@ Guide detail pages and non-conflicting pages use the imported design. Conflicted
 
 The retained collection component needs its original `GammaCollectionPage.module.css`; that supporting stylesheet is restored with it rather than leaving a broken import.
 
-The exact source comparison for these files is in [source-conflicts.patch](source-conflicts.patch). It is a review artifact, **not** a patch to apply wholesale.
+The zero-context source comparison for these files is in [source-conflicts.patch](source-conflicts.patch). It is a review artifact, **not** a patch to apply wholesale.
 
 ## Read-only preview protection
 
@@ -61,6 +61,8 @@ On Vercel preview target **and** branch `planet-merge` only:
 - Production and other branches retain existing behavior. No migrations were applied.
 
 The protected review index is `/stage-1-review`; it does not exist on production. Normal guide/tool pages still use fresh publication checks, not hard-coded publication bypasses.
+
+Vercel exposes the Supabase credentials to production only. This preview therefore reads a strict allowlist of public Published Notion fields directly (title, public Blog Post, summary, category and public media). It excludes private Protocol and Protocol Gamma fields. No credentials were copied, no preview database was provisioned, and no live reconciliation was run. The catalogue and guide/tool route data adapters are review-only; production data paths remain unchanged.
 
 ## Stage boundaries
 
