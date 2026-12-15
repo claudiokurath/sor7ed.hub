@@ -52,13 +52,13 @@ export const stage1Conflicts = [
     "path": "planet/components/CatalogBrowser.tsx",
     "hub": "Current ContentCard grid with synced cover images and copy fallback.",
     "incoming": "New PreviewCard grid and motion component.",
-    "status": "Current hub file retained; owner decision pending."
+    "status": "Owner approved supplied Workshop design for preview; current publication, filters and error handling retained."
   },
   {
     "path": "planet/components/CollectionCatalog.tsx",
     "hub": "Current collection headings and existing catalogue presentation.",
     "incoming": "New S7 heading treatment and shared-frame catalogue.",
-    "status": "Current hub file retained; owner decision pending."
+    "status": "Owner approved supplied Workshop design for preview; current publication, filters and error handling retained."
   },
   {
     "path": "planet/components/DecisionParalysisApp.tsx",
@@ -76,7 +76,7 @@ export const stage1Conflicts = [
     "path": "planet/components/GammaCollectionPage.tsx",
     "hub": "Current authored collection introduction and existing catalogue shell.",
     "incoming": "Wide S7Page with cover, summary and new preview cards.",
-    "status": "Current hub file retained; owner decision pending."
+    "status": "Owner approved supplied Workshop design for preview; current publication, filters and error handling retained."
   },
   {
     "path": "planet/components/SmartNav.tsx",

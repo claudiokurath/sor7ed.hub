@@ -1,3 +1,4 @@
+import handoffArt from './handoffArt.json'
 /**
  * Artwork for the yellow preview cards on the Guides, Tools and category lists
  * (design: "PLANET SOR7ED — all tools and guides", 15 Dec 2026). Each entry is
@@ -49,5 +50,5 @@ const BY_CATEGORY: Record<string, CardArt> = {
 }
 
 export function cardArt(slug: string, category?: string | null): CardArt {
-  return ART[slug] ?? BY_CATEGORY[category ?? ''] ?? BY_CATEGORY.Mind
+  return (handoffArt as Record<string, CardArt>)[slug] ?? ART[slug] ?? BY_CATEGORY[category ?? ''] ?? BY_CATEGORY.Mind
 }

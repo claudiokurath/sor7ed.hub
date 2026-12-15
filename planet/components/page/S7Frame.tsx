@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { guideBody } from './fonts'
 import { ReadingProgress } from './ReadingProgress'
 import './s7.css'
+import './workshop-handoff.css'
 
 /** The page frame without server-only parts, for client pages such as the error screen. */
 export function S7Frame({ children }: { children: ReactNode }) {

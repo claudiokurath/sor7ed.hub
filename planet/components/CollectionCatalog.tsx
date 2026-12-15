@@ -56,22 +56,23 @@ interface CollectionCatalogProps {
   type: CollectionType
   heading?: string
   description?: string
+  hideHeading?: boolean
 }
 
-export async function CollectionCatalog({ type, heading, description }: CollectionCatalogProps) {
+export async function CollectionCatalog({ type, heading, description, hideHeading }: CollectionCatalogProps) {
   const result = await loadCollectionCatalog(type)
   const route = type === 'Tool' ? '/tools' : '/guidebooks'
   const label = type === 'Tool' ? 'tools' : 'guides'
 
   return (
-    <section id="collection-content" aria-labelledby="collection-heading" className="w-full scroll-mt-28">
+    <section id="collection-content" aria-labelledby={hideHeading ? undefined : "collection-heading"} aria-label={hideHeading ? label : undefined} className="w-full scroll-mt-28">
       <LiveContentRefresh />
-      <header className="mb-8 text-center">
+      {!hideHeading ? <header className="mb-8 text-center">
         <h2 id="collection-heading" className="font-bebas text-4xl uppercase text-white sm:text-5xl">
           {heading ?? (type === 'Tool' ? 'The free tools' : 'Library of guides')}
         </h2>
         {description ? <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">{description}</p> : null}
-      </header>
+      </header> : null}
 
       {result.status === 'error' ? (
         <div className="border border-white/15 p-6 sm:p-8">

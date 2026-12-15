@@ -1,4 +1,6 @@
 import Image from 'next/image'
+import { WorkshopIntro } from './WorkshopIntro'
+import { S7TitleCard } from './S7Frame'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { parseGuidePost, parseInline, type GuideBlock } from '@/lib/guidePost'
@@ -7,6 +9,7 @@ import { AudioPlayer } from './AudioPlayer'
 import { ReadingProgress } from './ReadingProgress'
 import { guideBody } from './fonts'
 import './s7.css'
+import './workshop-handoff.css'
 
 /** Only https covers load; the site's own Storage copies go through the optimiser. */
 function coverSource(src: string | null): { src: string; optimize: boolean } | null {
@@ -183,7 +186,7 @@ export function ContentPage({ kind, slug, title, body, coverImage, audioUrl }: {
   const audio = audioSource(audioUrl)
   return (
     <S7Page backHref={k.base} backLabel={k.back} minutes={minutes}>
-      <S7Cover src={coverImage} title={title} eyebrow={kind === 'tool' ? 'Tool' : 'Guide'} />
+      {kind === 'guide' ? <><WorkshopIntro /><S7TitleCard tag="Workshop · Guides" title={title} /></> : <S7Cover src={coverImage} title={title} eyebrow="Tool" />}
       {audio ? <AudioPlayer src={audio} title={title} /> : null}
       <S7Body blocks={blocks} />
       <S7ActionCard id="get-sor7ed" tag={k.tag} heading={k.heading} text={k.text} note={k.note}>

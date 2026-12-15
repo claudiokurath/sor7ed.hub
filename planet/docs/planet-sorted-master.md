@@ -32,6 +32,9 @@
 
 ## Executive Summary
 
+**15 December 2026 — Workshop design preview:** the owner explicitly requested the uploaded `design_handoff_workshop_page_system (1).zip` design as supplied, including #FDBA2F, sticky centred-logo top bar, 16:9 intro, white title panel beneath video, original 8:5 illustrated cards (3/2/1 grid), narrow Roboto reading column and white next-step card. Applies on the review branch only until rollout approval. Use supplied artwork; never ship the prototype's private protocol dataset, mock AI call or localStorage router. Real published-only Notion reads, central account, save flow and functional error states remain authoritative. Latest yellow Main, Workshop and Links landscape clips replace the previous hero media in preview; no homepage layout change.
+
+
 **6 December 2026 — integrated tool/guide previews:** the three published tools and sixteen guides use borderless yellow artwork cards with live titles and one or two sentences from the existing Notion summary/excerpt. Keep the original wide 1200×750 (8:5) poster proportions, with compact line-clamped preview copy. The supplied poster's illustration is cropped into the right side; its baked category label and duplicated headline/action are not displayed. Real text sits under the headline within the artwork, with Try it / Read it at the bottom-right. Black-on-yellow contrast, white hover/focus shadows, subtle artwork/arrow motion and phone scroll activation honor reduced motion. Preserve the cover fallback, filters and published-source checks. Remove the separate Money Reset preview and the Brain Sorter promotion below the catalogues; public routes remain available.
 
 

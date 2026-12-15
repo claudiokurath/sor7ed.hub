@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { guideBody } from '@/components/page/fonts'
 import '@/components/page/s7.css'
+import '@/components/page/workshop-handoff.css'
 import { ReadingProgress } from '@/components/page/ReadingProgress'
 
 interface StandaloneToolShellProps {
