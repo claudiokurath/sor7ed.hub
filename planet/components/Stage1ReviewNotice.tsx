@@ -2,7 +2,7 @@
 import { useLayoutEffect, useState } from 'react'
 
 /** No credentials enter the browser. Scope is decided by the server layout. */
-export function Stage1ReviewNotice() {
+export function Stage1ReviewNotice({ title = 'STAGE 1 — NOT LIVE.', overview = '/stage-1-review' }: { title?: string; overview?: string }) {
   const [notice, setNotice] = useState('Read-only review: saving, sign-in, payments and WhatsApp delivery are disabled.')
   useLayoutEffect(() => {
     const originalFetch = window.fetch
@@ -29,6 +29,6 @@ export function Stage1ReviewNotice() {
     }
   }, [])
   return <aside aria-label="Stage 1 review" style={{ background:'#FFBA2E',color:'#000',padding:'12px 20px',fontFamily:'system-ui,sans-serif',fontSize:14,lineHeight:1.5,textAlign:'center' }}>
-    <strong>STAGE 1 — NOT LIVE.</strong> <a href="/stage-1-review" style={{color:'#000',textDecoration:'underline'}}>Review overview</a>. <span role="status">{notice}</span>
+    <strong>{title}</strong> <a href={overview} style={{color:'#000',textDecoration:'underline'}}>Review overview</a>. <span role="status">{notice}</span>
   </aside>
 }

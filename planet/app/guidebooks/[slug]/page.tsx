@@ -49,7 +49,7 @@ export default async function ArticlePage({ params }: Props) {
   if (isStage1Review()) {
     const item=(await readStage1PublicContent('Article')).find(row=>row.slug===slug)
     if (!item) notFound()
-    return <><LiveContentRefresh /><ContentPage kind="guide" slug={slug} title={item.title} body={item.problem||null} coverImage={item.cover_image} audioUrl={item.deep_dive_audio_url??null} /></>
+    return <><LiveContentRefresh /><ContentPage kind="guide" slug={slug} title={item.title} category={item.category} description={item.excerpt||item.summary} body={item.problem||null} coverImage={item.cover_image} audioUrl={item.deep_dive_audio_url??null} /></>
   }
   if (!await isContentPublished(slug, 'Article')) notFound()
   const supabase = createServerClient()
@@ -83,6 +83,6 @@ export default async function ArticlePage({ params }: Props) {
   return <>
     <LiveContentRefresh />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson(contentStructuredData(item.title, description || '', `/guidebooks/${slug}`, 'Article', item.cover_image)) }} />
-    <ContentPage kind="guide" slug={slug} title={item.title} body={item.problem ?? null} coverImage={item.cover_image} audioUrl={audioUrl} />
+    <ContentPage kind="guide" slug={slug} title={item.title} category={item.category} description={item.excerpt||item.summary} body={item.problem ?? null} coverImage={item.cover_image} audioUrl={audioUrl} />
   </>
 }
