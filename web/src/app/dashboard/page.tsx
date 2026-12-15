@@ -1,3 +1,4 @@
+import { FuturePlans } from "../_library/FuturePlans";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { PartnerKeyPanel } from "./partner-key-panel";
@@ -53,9 +54,9 @@ async function serverFetch<T>(path: string): Promise<{ ok: true; data: T } | { o
 
 function StatCard({ label, value }: { label: string; value: number | string }) {
   return (
-    <div style={{ background: "#f9f9f9", border: "1px solid #eee", borderRadius: 10, padding: "20px 24px", minWidth: 140 }}>
+    <div style={{ background: "#141414", border: "1px solid #777", borderRadius: 10, padding: "20px 24px", minWidth: 140 }}>
       <div style={{ fontSize: 28, fontWeight: 700 }}>{value}</div>
-      <div style={{ fontSize: 13, color: "#666", marginTop: 4 }}>{label}</div>
+      <div style={{ fontSize: 13, color: "#d4d4d4", marginTop: 4 }}>{label}</div>
     </div>
   );
 }
@@ -85,8 +86,10 @@ export default async function DashboardPage() {
   const usagePercent = partner.monthlySaveLimit > 0 ? Math.min(100, Math.round((partner.savesThisMonth / partner.monthlySaveLimit) * 100)) : 0;
 
   return (
-    <main style={{ fontFamily: "system-ui,sans-serif", maxWidth: 900, margin: "0 auto", padding: "40px 24px" }}>
+    <div style={{background:"#000",color:"#fff",minHeight:"100vh"}}><main style={{ fontFamily: "system-ui,sans-serif", maxWidth: 900, margin: "0 auto", padding: "40px 24px", overflowWrap:"anywhere" }}>
       <h1 style={{ margin: "0 0 24px" }}>{partner.brandName ?? partner.name}</h1>
+      <p>Give readers a personal WhatsApp library and a route back to your pages. Return signals are optional and off by default.</p>
+      <p><a href="/links#demo" style={{color:"#FFBA2E",display:"inline-flex",alignItems:"center",minHeight:44}}>Try the interactive demo →</a></p>
 
       {partner.allowedDomains.length === 0 && (
         // New accounts cannot save until DNS ownership is verified.
@@ -95,7 +98,7 @@ export default async function DashboardPage() {
             display: "flex",
             alignItems: "center",
             gap: 12,
-            background: "#fff7e6",
+            background: "#141414",
             border: "1px solid #FFBA2E",
             borderRadius: 8,
             padding: "12px 16px",
@@ -109,7 +112,7 @@ export default async function DashboardPage() {
           <span style={{ flex: 1 }}>
             <strong>Your embed key is disabled</strong> — verify ownership of your domain before your website can save links.
           </span>
-          <a href="#allowed-domains" style={{ color: "#8a5a00", fontWeight: 600, whiteSpace: "nowrap" }}>
+          <a href="#allowed-domains" style={{ color: "#FFBA2E", fontWeight: 600, whiteSpace: "nowrap" }}>
             Verify your domain →
           </a>
         </div>
@@ -123,26 +126,28 @@ export default async function DashboardPage() {
       </div>
 
       <div style={{ marginBottom: 32 }}>
-        <div style={{ fontSize: 13, color: "#666", marginBottom: 6 }}>Monthly save usage — {usagePercent}%</div>
-        <div style={{ height: 8, background: "#eee", borderRadius: 4, overflow: "hidden" }}>
-          <div style={{ height: "100%", width: `${usagePercent}%`, background: usagePercent >= 90 ? "#e55" : "#25D366" }} />
+        <div style={{ fontSize: 13, color: "#d4d4d4", marginBottom: 6 }}>{partner.plan} website plan · {Math.max(0, partner.monthlySaveLimit-partner.savesThisMonth)} saves remaining this calendar month — {usagePercent}% used</div>
+        <div role="progressbar" aria-label="Monthly website save usage" aria-valuenow={usagePercent} aria-valuemin={0} aria-valuemax={100} style={{ height: 8, background: "#777", borderRadius: 4, overflow: "hidden" }}>
+          <div style={{ height: "100%", width: `${usagePercent}%`, background: "#FFBA2E" }} />
         </div>
       </div>
 
+      <p style={{color:"#d4d4d4"}}>Your website allowance renews each calendar month. Reaching the limit pauses new Button saves; existing saved links remain available.</p>
+      <FuturePlans publisher />
       {analytics && analytics.totalSaves > 0 && (
         <div
           style={{
             display: "flex",
             alignItems: "center",
             gap: 20,
-            background: "#eefcf3",
-            border: "1px solid #b8ecc9",
+            background: "#141414",
+            border: "1px solid #777",
             borderRadius: 10,
             padding: "18px 24px",
             marginBottom: 32,
           }}
         >
-          <div style={{ fontSize: 13, color: "#356b48", lineHeight: 1.5 }}>
+          <div style={{ fontSize: 13, color: "#d4d4d4", lineHeight: 1.5 }}>
             <strong>Historical tracked-link opens</strong> — {analytics.returnVisits.itemsClicked} saved
             items with {analytics.returnVisits.totalClicks} confirmed opens through SOR7ED tracked links.
             <p style={{ margin: "6px 0 0" }}>Uninstrumented direct links and account-history opens are not measured here.
@@ -163,9 +168,9 @@ export default async function DashboardPage() {
           <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 12 }}>Top saved pages</div>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
             <thead>
-              <tr style={{ borderBottom: "2px solid #eee" }}>
-                <th style={{ textAlign: "left", padding: "8px 0", color: "#666" }}>Page</th>
-                <th style={{ textAlign: "right", padding: "8px 0", color: "#666" }}>Saves</th>
+              <tr style={{ borderBottom: "2px solid #777" }}>
+                <th style={{ textAlign: "left", padding: "8px 0", color: "#d4d4d4" }}>Page</th>
+                <th style={{ textAlign: "right", padding: "8px 0", color: "#d4d4d4" }}>Saves</th>
               </tr>
             </thead>
             <tbody>
@@ -173,7 +178,7 @@ export default async function DashboardPage() {
                 <tr key={p.url} style={{ borderBottom: "1px solid #f0f0f0" }}>
                   <td style={{ padding: "10px 0" }}>
                     <div style={{ fontWeight: 500 }}>{p.title}</div>
-                    <div style={{ fontSize: 12, color: "#999" }}>{p.url}</div>
+                    <div style={{ fontSize: 12, color: "#d4d4d4" }}>{p.url}</div>
                   </td>
                   <td style={{ textAlign: "right", fontWeight: 600, padding: "10px 0" }}>{p.saves}</td>
                 </tr>
@@ -190,7 +195,7 @@ export default async function DashboardPage() {
 
       <div id="allowed-domains" style={{ marginBottom: 32 }}>
         <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>Allowed domains</div>
-        <p style={{ color: "#666", fontSize: 13, marginBottom: 12 }}>
+        <p style={{ color: "#d4d4d4", fontSize: 13, marginBottom: 12 }}>
           Your embed key only works for saves from these domains (and their subdomains).
         </p>
         <AllowedDomainsPanel initialDomains={partner.allowedDomains} />
@@ -198,11 +203,11 @@ export default async function DashboardPage() {
 
       <div>
         <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>Team</div>
-        <p style={{ color: "#666", fontSize: 13, marginBottom: 12 }}>
+        <p style={{ color: "#d4d4d4", fontSize: 13, marginBottom: 12 }}>
           Anyone listed here can sign in and manage this dashboard.
         </p>
         <TeamPanel initialMembers={members} initialInvites={invites} currentUserId={me.data.id} />
       </div>
-    </main>
+    </main></div>
   );
 }

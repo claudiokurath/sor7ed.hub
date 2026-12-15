@@ -1,4 +1,4 @@
-"""Check the distributable manifests and package boundary for both browsers."""
+"""Check the distributable manifests and package boundary for desktop browser packages."""
 import json
 from pathlib import Path
 import subprocess
@@ -6,7 +6,7 @@ import zipfile
 
 root = Path(__file__).resolve().parent.parent
 base = json.loads((root / 'extension/manifest.json').read_text())
-for browser in ('chrome', 'firefox'):
+for browser in ('chrome', 'firefox', 'edge', 'safari'):
     result = subprocess.run(
         ['python3', 'scripts/package-extension.py', '--browser', browser],
         cwd=root, check=True, text=True, capture_output=True,
@@ -36,4 +36,4 @@ for browser in ('chrome', 'firefox'):
         cwd=root, capture_output=True,
     )
     assert rejected.returncode != 0
-print('PASS Chrome and Firefox distribution manifests, ZIP roots, shared source, least permissions and development-origin guard')
+print('PASS Chrome, Firefox, Edge and Safari source distribution manifests, ZIP roots, shared source, least permissions and development-origin guard')

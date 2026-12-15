@@ -13,7 +13,7 @@ import {
   savedItemClicks,
   partnerInvites,
 } from "./schema.js";
-import { eq, desc, and, lt, gte, isNotNull, sql, count, countDistinct } from "drizzle-orm";
+import { eq, desc, and, gte, sql, count, countDistinct } from "drizzle-orm";
 import { generateEmbedding } from "./ai.js";
 import crypto from "node:crypto";
 
@@ -118,23 +118,58 @@ export async function getRecentSaves(userId: string, limit = 5) {
     .limit(limit);
 }
 
-export async function getPendingReminders() {
-  return db
-    .select({
-      id: savedItems.id,
-      shortId: savedItems.shortId,
-      title: savedItems.title,
-      url: savedItems.url,
-      userId: savedItems.userId,
-      userPhone: users.whatsappNumber,
-      userWhatsappVerified: users.whatsappVerified,
-    })
-    .from(savedItems)
-    .innerJoin(users, eq(savedItems.userId, users.id))
-    .where(
-      and(eq(savedItems.reminderSent, false), isNotNull(savedItems.reminderAt), lt(savedItems.reminderAt, new Date()))
+export interface ClaimedReminder extends Record<string, unknown> {
+  id: string;
+  shortId: string;
+  title: string;
+  url: string;
+  userId: string;
+  userPhone: string | null;
+  userWhatsappVerified: boolean;
+  reminderAt: Date;
+}
+
+/** Claims due reminders, oldest first, by marking them sent BEFORE any send.
+ * A reminder Meta may have accepted is therefore never sent twice, and one
+ * that keeps failing cannot hold its place at the head of the queue. SKIP
+ * LOCKED lets overlapping workers take different reminders. */
+export async function claimDueReminders(limit = 50): Promise<ClaimedReminder[]> {
+  const result = await db.execute<ClaimedReminder>(sql`
+    UPDATE saved_items s SET reminder_sent = true
+    FROM users u
+    WHERE u.id = s.user_id AND s.id IN (
+      SELECT id FROM saved_items
+      WHERE reminder_sent = false AND reminder_at IS NOT NULL AND reminder_at < now()
+      ORDER BY reminder_at, id
+      LIMIT ${limit}
+      FOR UPDATE SKIP LOCKED
     )
-    .limit(50);
+    RETURNING s.id, s.short_id AS "shortId", s.title, s.url, s.user_id AS "userId",
+      u.whatsapp_number AS "userPhone", u.whatsapp_verified AS "userWhatsappVerified",
+      s.reminder_at AS "reminderAt"`);
+  return result.rows.map(row => ({ ...row, reminderAt: new Date(row.reminderAt) }));
+}
+
+/** Retry window for a reminder whose send never started (for example a
+ * database error before sending). Older reminders are given up. */
+export const REMINDER_RETRY_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+/** Returns a claim only when nothing can have been sent, and only for the
+ * same due time: a REMIND that rescheduled it meanwhile is left alone. */
+export async function releaseReminderClaim(id: string, reminderAt: Date): Promise<boolean> {
+  if (Date.now() - reminderAt.getTime() > REMINDER_RETRY_WINDOW_MS) return false;
+  const rows = await db.update(savedItems).set({ reminderSent: false })
+    // JavaScript dates keep milliseconds; PostgreSQL keeps microseconds.
+    // Matching within the claimed millisecond still refuses a REMIND that
+    // moved the time, which must not be overwritten.
+    .where(and(
+      eq(savedItems.id, id),
+      gte(savedItems.reminderAt, reminderAt),
+      sql`${savedItems.reminderAt} < ${new Date(reminderAt.getTime() + 1)}`,
+      eq(savedItems.reminderSent, true),
+    ))
+    .returning({ id: savedItems.id });
+  return rows.length > 0;
 }
 
 // Reuse the current link instead of minting a new token on every request.
@@ -181,10 +216,38 @@ export async function createOrReuseConnectionRequest(
   });
 }
 
+/** The number already belongs to a different account. Nothing was changed:
+ * accounts are never merged and the number is never moved automatically. */
+export class WhatsAppNumberInUseError extends Error {
+  constructor() {
+    super("This WhatsApp number is already linked to another account");
+    this.name = "WhatsAppNumberInUseError";
+  }
+}
+
+function isWhatsAppNumberUniqueViolation(error: unknown): boolean {
+  for (let e = error as { code?: string; constraint?: string; cause?: unknown } | undefined, depth = 0; e && depth < 3; e = e.cause as typeof e, depth++) {
+    if (e.code === "23505" && /whatsapp_number|wa_number/.test(e.constraint ?? "")) return true;
+  }
+  return false;
+}
+
 // Claim exactly one pending, unexpired token AND link its user's number in
 // one transaction. A repeated/concurrent webhook returns null rather than
-// overwriting the number. A uniqueness failure rolls back the token claim.
+// overwriting the number. A number owned by another account throws
+// WhatsAppNumberInUseError and rolls back the token claim, so the webhook
+// can reply instead of failing and being retried by the provider forever.
 export async function verifyConnectionRequest(token: string, phoneNumber: string): Promise<string | null> {
+  try {
+    return await claimConnectionRequest(token, phoneNumber);
+  } catch (error) {
+    // A concurrent sign-in can claim the number after the check below.
+    if (isWhatsAppNumberUniqueViolation(error)) throw new WhatsAppNumberInUseError();
+    throw error;
+  }
+}
+
+async function claimConnectionRequest(token: string, phoneNumber: string): Promise<string | null> {
   return db.transaction(async (tx) => {
     // This read only establishes lock order. The conditional UPDATE below
     // decides whether the token is still live after any competing refresh.
@@ -211,6 +274,11 @@ export async function verifyConnectionRequest(token: string, phoneNumber: string
       .returning({ userId: whatsappConnectionRequests.userId });
 
     if (!request) return null;
+
+    const [holder] = await tx.select({ id: users.id }).from(users)
+      .where(and(eq(users.whatsappNumber, phoneNumber), sql`${users.id} <> ${request.userId}`))
+      .limit(1);
+    if (holder) throw new WhatsAppNumberInUseError();
 
     await tx
       .update(users)

@@ -11,25 +11,27 @@ export default function CookiesPage() {
   return (
     <article className="mx-auto max-w-2xl px-6 py-12 text-neutral-300">
       <h1 className="mb-6 font-bebas text-4xl uppercase leading-[1.15] tracking-normal text-white sm:text-5xl lg:text-6xl">Cookie Policy</h1>
-      <p className="mb-8 text-sm text-neutral-500">Last updated: August 2026</p>
+      <p className="mb-8 text-sm text-neutral-500">Last updated: 14 December 2026</p>
 
       <p className="mb-6 text-lg leading-relaxed text-neutral-300">
         We believe in keeping things simple, fast, and secure. That applies to how we use cookies, too.
       </p>
 
-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Only Strictly Necessary Cookies</h2>
+      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Essential Cookies</h2>
       <p>
         SOR7ED only uses <strong>strictly necessary session cookies</strong>. These are required to keep you securely signed in to your dashboard using your magic link. Without these cookies, the site would not be able to remember your login session as you navigate between pages.
       </p>
 
-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">No Third-Party Tracking or Ads</h2>
+      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Optional Google Analytics</h2>
       <p>
-        We do not use analytics cookies, advertising cookies, retargeting pixels, or third-party tracking services. Your browsing activity on this site is not tracked or shared.
+        If you choose Allow analytics, we load Google Analytics on public information, tool-preview and guide pages to understand visits. Google may set cookies such as <code>_ga</code> and <code>_ga_*</code>. We do not load this tag before your choice or after you choose Essential only. Advertising storage, advertising personalisation and Google signals are disabled by this integration.
       </p>
-
-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Why there is no Cookie Banner</h2>
+      <p className="mt-4">
+        Our page-view events use a public page address without query strings or fragments. Sign-in, account, embedded member tools, quiz and protocol routes are excluded. This website tag is separate from Chrome Web Store installation reporting.
+      </p>
+      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Your choice</h2>
       <p>
-        Because we only use cookies that are strictly necessary for the operation of the service (under GDPR and PECR rules), we are not legally required to show a cookie consent banner. We prefer to keep your screen clean and clutter-free.
+        Both choices keep the website usable. We remember your selection in this browser’s local storage for up to 180 days, then ask again. Use Analytics preferences in the footer to change it. Choosing Essential only stops this tag and removes its accessible Google Analytics cookies; it does not delete data Google has already received. If browser storage is unavailable, analytics stays off.
       </p>
 
       <p className="mt-10 text-sm text-neutral-500">

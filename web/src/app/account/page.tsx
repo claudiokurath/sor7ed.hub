@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import Shell from "../_consumer/Shell";
 import s from "../_consumer/consumer.module.css";
 import { request, ApiError, outcomeText } from "../_consumer/api";
+import { FuturePlans } from "../_library/FuturePlans";
+import { LibraryGuide } from "../_library/LibraryGuide";
 type Item = {
   shortId: string;
   title: string;
@@ -20,6 +22,7 @@ type Account = {
     pausedAt: string | null;
   };
   items: Item[];
+  usage?: { used: number; limit: number; remaining: number; windowHours: number };
 };
 function publicPage(raw: string): URL | null {
   try {
@@ -60,14 +63,44 @@ export default function AccountPage() {
     event.preventDefault();
     setBusy(true);
     setError("");
+    // Send the WhatsApp setting only when it was toggled here, together with
+    // the state this page showed, so saving a name never undoes a STOP sent
+    // in WhatsApp after the page loaded.
+    const shown = !!data?.profile.pausedAt;
+    const toggled = paused !== shown;
     try {
-      await request("/api/account/profile", {
+      const result = await request<{ paused?: boolean }>("/api/account/profile", {
         method: "POST",
-        body: JSON.stringify({ displayName: name, paused }),
+        body: JSON.stringify(
+          toggled ? { displayName: name, paused, pausedWas: shown } : { displayName: name },
+        ),
       });
+      const nowPaused = result.paused ?? paused;
+      setPaused(nowPaused);
+      setData((d) =>
+        d
+          ? {
+              ...d,
+              profile: {
+                ...d.profile,
+                pausedAt: nowPaused ? (d.profile.pausedAt ?? new Date().toISOString()) : null,
+              },
+            }
+          : d,
+      );
       setNotice("Profile updated.");
     } catch (e) {
       setError((e as Error).message);
+      if (e instanceof ApiError && e.status === 409) {
+        // Show the setting as it is now; keep the name being edited.
+        try {
+          const d = await request<Account>("/api/account");
+          setData(d);
+          setPaused(!!d.profile.pausedAt);
+        } catch {
+          /* The message above already asks for a reload. */
+        }
+      }
     } finally {
       setBusy(false);
     }
@@ -180,6 +213,17 @@ export default function AccountPage() {
         error ? <button onClick={() => void load()}>Retry loading account</button> : <p>Loading your account…</p>
       ) : (
         <>
+          <section className={s.panel} aria-labelledby="usage-heading">
+            <p className={s.accent}>Your current allowance</p>
+            <h2 id="usage-heading">Personal saves</h2>
+            {data.usage ? <>
+              <p><strong>{data.usage.used} of {data.usage.limit}</strong> personal saves in the last {data.usage.windowHours} hours · {data.usage.remaining} remaining.</p>
+              <meter className={s.usageMeter} min={0} max={data.usage.limit} value={Math.min(data.usage.used,data.usage.limit)} aria-label="Personal saves used in the last 24 hours" />
+              <p className={s.small}>This is a rolling window, not a midnight reset. Space becomes available as older saves leave the window. Website Button saves use that website’s allowance.</p>
+              {data.usage.remaining === 0 ? <p role="status">Your personal allowance is used for now. Your saved pages are still available; try a new save later.</p> : null}
+            </> : <p>Usage is temporarily unavailable. Your existing save limit still applies.</p>}
+            <a className={s.button} href="/links">Save your next useful page →</a>
+          </section>
           <section className={s.panel}>
             <h2>Your websites</h2>
             {sites.length ? (
@@ -195,7 +239,7 @@ export default function AccountPage() {
               </p>
             )}
             <p className={s.small}>Based on your latest 100 saves.</p>
-            <a href="/#demo">
+            <a href="/links#demo">
               See how to save a page with SOR7ED
             </a>
           </section>
@@ -250,6 +294,8 @@ export default function AccountPage() {
               No saved pages yet. Nothing is added until you choose to save it.
             </p>
           )}
+          <LibraryGuide />
+          <FuturePlans />
           <section className={s.panel}>
             <h2>Edit profile</h2>
             <p>WhatsApp {data.profile.number ?? "not connected"}</p>

@@ -4,6 +4,11 @@ Prioritized next work for the SOR7ED Save-to-WhatsApp product . Lean mode is the
 
 ## Now (high value, low risk)
 
+- **WhatsApp library outcome** — Home, Links and publisher maker lead with keeping useful pages in the chat people already open. Existing videos remain; quizzes are optional. See `docs/product-library.md`.
+- **First-save clarity** — early illustrative card previews, one-time CONNECT guidance and calmer reopening instructions retain existing approval, idempotency and delivery guarantees.
+- **Free-to-paid foundation** — expose the existing personal 100-save rolling daily allowance and publisher monthly usage. Future unlimited saves, richer cards, reminders and saved tool results are labelled roadmap ideas, with no checkout, pricing or entitlement change.
+- **Light retention** — surface verified LIBRARY/search and manual chat-pinning guidance. Lean mode still has no automatic reminders, worker or AI. Validate usability and return behaviour with early publishers before scaling acquisition.
+
 - **Widget observability & UX** — clearer delivery statuses, data-status attributes, better timeout/failed messaging, and live-region announcements (in progress on this branch).
 - **Release validation** — the 10 December audit fixes are deployed: durable inbound receipts, synchronous gateway forwarding, retryable STOP handling, duplicate suppression, one-partner membership enforcement and default-off publisher return references. Remaining manual checks are actual WhatsApp delivery and physical-device/browser UI flows. See `docs/webhook-reliability-2026-12-10.md`.
 - **HubSpot CRM handoff** — contact schema and import preparation are under way; retain the current account authority and CRM synchronization until the handoff is verified. See `docs/hubspot-crm-setup.md`.
@@ -13,6 +18,8 @@ Prioritized next work for the SOR7ED Save-to-WhatsApp product . Lean mode is the
 - **Brand consistency** — follow `AGENTS.md`: SOR7ED for the company and Links by SOR7ED for the extension and mobile app. Technical identifiers, domains and Meta template names remain unchanged.
 
 ## Next
+
+- Validate the paid-plan benefits and fair-use terms with users before building billing or promising unlimited saves. Saved tool results need a scoped design and privacy review; no result-saving feature is available yet.
 
 - **Account completeness** — WhatsApp number migration / history merge. Changing number currently orphans history; this will become a support request once real users exist.
 - **Widget isolation** — optional Shadow DOM (or stronger scoping) so host CSS cannot affect the button. Current scoped CSS is intentional but limited; make any change opt-in to avoid surprising existing partners.

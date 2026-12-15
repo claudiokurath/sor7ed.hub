@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import HomeNav from "../_home/HomeNav";
 import HeroDemo from "../_home/HeroDemo";
-import LinksHeroVideo from "./LinksHeroVideo";
+import HeroVideo from "../_home/HeroVideo";
 import "../_home/home.css";
 import styles from "./links.module.css";
 
@@ -44,11 +44,8 @@ export default function LinksPage() {
       <HomeNav linksPage />
       <main id="links-main">
         <section className={`${styles.hero} ${styles.videoHero}`} aria-labelledby="links-heading">
-          <LinksHeroVideo />
-          <h1 className={styles.heading} id="links-heading"><em>Links</em> by SOR7ED</h1>
-          <p className={styles.tagline}>Live your life the SOR7ED way.</p>
-          <p className={styles.intro}>Keep the good stuff. In your WhatsApp.</p>
-          <p className={styles.videoNote} id="links-video-note">28 seconds · Sound optional</p>
+          <HeroVideo kind="links" />
+          <h1 className={styles.screenReaderOnly} id="links-heading">Links by SOR7ED</h1>
         </section>
 
         <section id="how-it-works" className={styles.stepsSection} aria-labelledby="how-heading">
@@ -96,7 +93,7 @@ export default function LinksPage() {
           </p>
         </section>
 
-        <section id="demo" className="s7-wrap s7-home-demo" aria-label="Try saving a sample link">
+        <section id="demo" className={`s7-wrap s7-home-demo ${styles.demoSection}`} aria-label="Try saving a sample link">
           <HeroDemo />
         </section>
         <section className={styles.details} aria-labelledby="yours-heading">

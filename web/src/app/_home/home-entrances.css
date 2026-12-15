@@ -1,0 +1,44 @@
+.hc-surface{background:#FFBA2E;color:#141414}
+.hc-grid{--y:#FFBA2E;--k:#000;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1180px;margin:0 auto;padding:32px 24px 40px}
+.hc-card{width:100%;position:relative;display:flex;flex-direction:column;min-width:0;min-height:460px;aspect-ratio:3/4;background:#000;color:#fff!important;border-radius:22px;padding:26px;text-align:left;text-decoration:none;overflow:hidden;box-shadow:0 0 0 0 #fff;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.hc-card:hover,.hc-card:focus-visible,.hc-card.is-on{transform:translateY(-8px) rotate(-1deg);box-shadow:8px 10px 0 0 #fff}
+.hc-surface .hc-grid .hc-card:focus-visible{outline:3px solid #000;outline-offset:5px}
+.hc-tag{align-self:flex-start;max-width:100%;background:var(--y);color:#000;font:600 13px/1.3 Jost,system-ui,sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:10px 12px;border-radius:4px}
+.hc-art{width:100%;min-width:0;flex:1;display:flex;align-items:center;justify-content:center;min-height:100px}
+.hc-art svg{width:100%;height:100%;max-height:260px;overflow:visible}
+.hc-card .hc-question{font:400 clamp(30px,3.6vw,48px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;overflow-wrap:break-word;margin:0;color:#fff}
+.hc-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font:500 16px/1.4 Jost,system-ui,sans-serif}
+.hc-foot>span:first-child{min-width:0;color:#fff}
+.hc-go{flex:none;width:52px;height:52px;border-radius:50%;background:var(--y);color:#000;display:flex;align-items:center;justify-content:center;transition:width .35s,border-radius .35s}
+.hc-go span{font:400 20px/1.2 Anton,Impact,sans-serif;text-transform:uppercase;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s}
+.hc-go svg{flex:none}
+.hc-card:is(:hover,:focus-visible,.is-on) .hc-go{width:130px;border-radius:30px;gap:10px}
+.hc-card:is(:hover,:focus-visible,.is-on) .hc-go span{max-width:90px}
+.hc-gear{transform-box:view-box;transform-origin:130px 140px;transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+.hc-card:is(:hover,:focus-visible,.is-on) .hc-gear{transform:rotate(90deg)}
+.hc-gear2{transform-box:view-box;transform-origin:205px 92px;transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+.hc-card:is(:hover,:focus-visible,.is-on) .hc-gear2{transform:rotate(-120deg)}
+.hc-spark{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .4s cubic-bezier(.3,1.8,.5,1)}
+.hc-card:is(:hover,:focus-visible,.is-on) .hc-spark{opacity:1;transform:scale(1)}
+.hc-fly{transition:transform .55s cubic-bezier(.5,0,.2,1),opacity .3s .35s}
+.hc-card:is(:hover,:focus-visible,.is-on) .hc-fly{transform:translate(118px,-34px) scale(.4);opacity:0}
+.hc-bub{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:20% 100%;transition:opacity .25s .45s,transform .45s .45s cubic-bezier(.3,1.7,.5,1)}
+.hc-card:is(:hover,:focus-visible,.is-on) .hc-bub{opacity:1;transform:scale(1)}
+.hc-btick{stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset .35s ease-out .85s}
+.hc-card:is(:hover,:focus-visible,.is-on) .hc-btick{stroke-dashoffset:0}
+.hc-fan{transform-box:view-box;transform-origin:150px 220px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.hc-f2{transition-delay:.06s}.hc-f3{transition-delay:.12s}
+.hc-card:is(:hover,:focus-visible,.is-on) .hc-f1{transform:rotate(-16deg) translate(-8px,-4px)}
+.hc-card:is(:hover,:focus-visible,.is-on) .hc-f2{transform:rotate(-4deg) translate(4px,-14px)}
+.hc-card:is(:hover,:focus-visible,.is-on) .hc-f3{transform:rotate(9deg) translate(18px,-12px)}
+.hc-badge{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.8,.5,1) .45s}
+.hc-card:is(:hover,:focus-visible,.is-on) .hc-badge{transform:scale(1)}
+.hc-atick{stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .3s ease-out .75s}
+.hc-card:is(:hover,:focus-visible,.is-on) .hc-atick{stroke-dashoffset:0}
+@media(max-width:1100px){.hc-foot{flex-direction:column;align-items:flex-start}}
+@media(max-width:900px){.hc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hc-card{min-height:420px}.hc-foot{flex-direction:column;align-items:flex-start}.hc-card .hc-question{font-size:34px}}
+@media(max-width:600px){.hc-grid{grid-template-columns:minmax(0,1fr);max-width:440px;padding-inline:24px}.hc-card{min-height:430px;aspect-ratio:auto}.hc-art{height:180px;flex-basis:180px}.hc-card .hc-question{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.hc-grid *{transition:none!important;animation:none!important}.hc-card:is(:hover,:focus-visible,.is-on){transform:none}}
+
+/* Share the headline/video/quiz content edges, including on phones. */
+.s7--hub .hc-grid{max-width:var(--s7-frame-width);padding-inline:var(--s7-gutter)}
