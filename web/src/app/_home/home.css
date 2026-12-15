@@ -731,5 +731,5 @@ html:has(.s7--hub) { scroll-behavior:smooth; }
 @media(max-width:600px){.s7--hub .s7-quiz-section .qh-quiz{max-width:none}}
 
 /* Owner preference: strong page titles above the full-width video lettering. */
-.s7--hub .s7-home-intro h1{font-size:clamp(80px,16vw,224px);line-height:.98}
-.s7--hub .s7-quiz-section .s7-h2{max-width:none;font-size:clamp(64px,12vw,176px);line-height:1.02}
+.s7--hub .s7-home-intro h1{font-size:clamp(64px,16vw,224px);line-height:.98}
+.s7--hub .s7-quiz-section .s7-h2{max-width:none;font-size:clamp(64px,16vw,224px);line-height:1.02}
