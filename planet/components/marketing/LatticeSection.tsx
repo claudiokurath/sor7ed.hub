@@ -19,26 +19,26 @@ const PILLARS = [
 
 export function LatticeSection() {
   return (
-    <div className="border-t border-white/10">
+    <div className="border-t border-white">
       {PILLARS.map((p) => (
         <Link
           key={p.slug}
           href={`/category/${p.slug}`}
-          className="group grid grid-cols-[auto_1fr_auto_auto] items-center gap-6 border-b border-white/10 px-2 py-7 transition-colors hover:bg-white/[0.02] md:gap-10 md:py-9"
+          className="group grid grid-cols-[auto_1fr_auto_auto] items-center gap-6 border-b border-white px-2 py-7 transition-colors hover:bg-[#FFBA2E]/15 md:gap-10 md:py-9"
         >
-          <span className="font-mono text-[11px] tracking-widest text-neutral-500 group-hover:text-[#FFBA2E]">
+          <span className="font-mono text-[11px] tracking-widest text-white group-hover:text-[#FFBA2E]">
             {p.idx}
           </span>
           <div>
             <div className="font-bebas text-4xl uppercase leading-none tracking-normal text-white transition-colors group-hover:text-[#FFBA2E] md:text-6xl">
               {p.name}
             </div>
-            <div className="mt-2 text-[12px] text-neutral-500 md:text-sm">{p.tag}</div>
+            <div className="mt-2 text-[12px] text-white md:text-sm">{p.tag}</div>
           </div>
-          <span className="hidden text-[11px] uppercase tracking-widest text-neutral-500 md:inline">
+          <span className="hidden text-[11px] uppercase tracking-widest text-white md:inline">
             {p.count} Protocols
           </span>
-          <span className="font-mono text-lg text-neutral-500 group-hover:text-[#FFBA2E]" aria-hidden>
+          <span className="font-mono text-lg text-white group-hover:text-[#FFBA2E]" aria-hidden>
             →
           </span>
         </Link>

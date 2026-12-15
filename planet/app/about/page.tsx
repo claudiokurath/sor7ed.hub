@@ -1,9 +1,8 @@
 import { publicPageMetadata } from '@/lib/seo'
-import { ArrowIcon } from '@/components/ArrowIcon'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ABOUT_COPY } from '@/lib/content/aboutCopy'
-import styles from './about.module.css'
+import { S7Page, S7Cover, S7Text, S7Summary, S7ActionCard } from '@/components/page/ContentPage'
 
 export const metadata: Metadata = publicPageMetadata({
   "title": "About SOR7ED and Planet Sorted",
@@ -14,30 +13,21 @@ export const metadata: Metadata = publicPageMetadata({
 export default function AboutPage() {
   const { story, differences, branches } = ABOUT_COPY
   return (
-    <div className={styles.page}>
-      <section className={styles.panel} aria-labelledby="about-story">
-        <p className={styles.eyebrow}>About · Planet SOR7ED</p>
-        <h1 id="about-story">{story.title}</h1>
+    <S7Page>
+      <S7Cover title={story.title} eyebrow="About · Planet SOR7ED" />
+      <S7Text>
         {story.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-      </section>
-
-      <section className={`${styles.panel} ${styles.yellow}`} aria-labelledby="about-differences">
-        <p className={styles.eyebrow}>Our approach</p>
-        <h2 id="about-differences">{differences.title}</h2>
-        <div className={styles.differences}>
-          {differences.items.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.body}</p></article>)}
-        </div>
-      </section>
-      <section className={styles.panel} aria-labelledby="about-branches">
-        <p className={styles.eyebrow}>Everyday life, all of it</p>
-        <h2 id="about-branches">{branches.title}</h2>
-        <div className={styles.branches}>
-          {branches.items.map((item, index) => <Link href={`/category/${item.slug}`} key={item.slug}>
-            <span className={styles.index} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{item.title}</h3><p>{item.body}</p><ArrowIcon />
-          </Link>)}
-        </div>
-      </section>
-    </div>
+        <S7Summary label="Our approach">
+          <p>{differences.title}</p>
+          <ul>{differences.items.map(item => <li key={item.title}><strong>{item.title}.</strong> {item.body}</li>)}</ul>
+        </S7Summary>
+        <h2>{branches.title}</h2>
+        <p>Everyday life, all of it.</p>
+        <ul>{branches.items.map(item => <li key={item.slug}><Link href={`/category/${item.slug}`}><strong>{item.title}</strong></Link> — {item.body}</li>)}</ul>
+      </S7Text>
+      <S7ActionCard tag="Start here" heading="Not sure where to begin?">
+        <Link href="/brain-type" className="s7g-btn">Find your starting point</Link>
+      </S7ActionCard>
+    </S7Page>
   )
 }

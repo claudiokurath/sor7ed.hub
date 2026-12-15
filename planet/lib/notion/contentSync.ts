@@ -1,8 +1,11 @@
 import 'server-only'
+import { reviewPublicPage, type ReviewPublicContent } from '@/lib/preview/stage1PublicContent'
+import { isStage1Review, reviewPublishedSnapshot } from '@/lib/preview/stage1Review'
 import { Client } from '@notionhq/client'
 import { createClient } from '@supabase/supabase-js'
 import type { Database } from '@/lib/types/database'
 import { buildVersionedCoverPath } from '@/lib/content/coverStorage'
+import { DEEP_DIVE_BUCKET, audioContentType, audioExtension, deepDiveAudioPath } from '@/lib/content/audioStorage'
 import { getNotionProperty } from '@/lib/content/notionProperties'
 
 let _notion: Client | null = null
@@ -48,6 +51,9 @@ export async function syncPublishedContent(type?: SyncSource['type']): Promise<{
   const databaseId = contentDatabaseId()
   if (!process.env.NOTION_SECRET) throw new Error('Notion content is not configured')
   if (!databaseId) throw new Error('Notion content is not configured')
+  if (isStage1Review()) return reviewPublishedSnapshot(type, async sourceType => {
+    return (await readStage1PublicContent(sourceType)).map(page => page.slug)
+  })
   if (type === 'Tool') {
     const result = await reconcilePublishedContent({ databaseId, type })
     return { tools: result.slugs, articles: [] }
@@ -61,6 +67,24 @@ export async function syncPublishedContent(type?: SyncSource['type']): Promise<{
     reconcilePublishedContent({ databaseId, type: 'Tool' }),
   ])
   return { tools: results[1].slugs, articles: results[0].slugs }
+}
+
+const reviewContent = new Map<string, { rows: ReviewPublicContent[]; expires: number }>()
+const reviewPending = new Map<string, Promise<ReviewPublicContent[]>>()
+/** Review-only, fresh Published Notion data; never reads private fields into UI or writes storage/DB. */
+export async function readStage1PublicContent(type: 'Article'|'Tool'): Promise<ReviewPublicContent[]> {
+  if (!isStage1Review()) throw new Error('This data reader is available only in the review preview')
+  const databaseId = contentDatabaseId()
+  if (!databaseId || !process.env.NOTION_SECRET) throw new Error('Notion content is not configured')
+  const cached=reviewContent.get(type)
+  if (cached && cached.expires>Date.now()) return cached.rows
+  const pending=reviewPending.get(type)
+  if (pending) return pending
+  const request=queryAllPublishedPages(databaseId,type).then(pages=>{
+    const rows=pages.map(page=>reviewPublicPage(page,type)).filter((row): row is ReviewPublicContent=>row!==null)
+    reviewContent.set(type,{rows,expires:Date.now()+30_000});return rows
+  }).catch(error=>{reviewContent.delete(type);throw error}).finally(()=>reviewPending.delete(type))
+  reviewPending.set(type,request);return request
 }
 
 /** Notion filter for one content type inside the shared Blog database. */
@@ -205,6 +229,11 @@ async function syncPageFromNotion(page: any, sourceType: 'Article' | 'Tool') {
     sharedRow.cover_image = coverImage
   }
 
+  {
+    const deepDiveAudio = await getDeepDiveAudio(slug, props['Deep Dive Audio'])
+    if (deepDiveAudio !== undefined) sharedRow.deep_dive_audio_url = deepDiveAudio
+  }
+
   const row: any = sourceType === 'Article'
     ? {
         ...sharedRow,
@@ -277,6 +306,49 @@ async function syncCoverImage(slug: string, notionUrl: string): Promise<string> 
 
   if (error) throw error
   return getSupabase().storage.from('public').getPublicUrl(path).data.publicUrl
+}
+
+/**
+ * The Guide deep dive: a file uploaded to Notion is copied once to the
+ * deep-dive-audio bucket; a direct external audio link is used as it is.
+ * undefined keeps the stored value when a download fails, like covers.
+ */
+async function getDeepDiveAudio(slug: string, prop: any): Promise<string | null | undefined> {
+  const file = prop?.files?.[0]
+  if (!file) return null
+  if (file.type === 'external') return /^https:\/\//i.test(file.external?.url ?? '') ? file.external.url : null
+  if (file.type !== 'file') return null
+  try {
+    const notionUrl: string = file.file.url
+    const named = audioExtension('', file.name ?? new URL(notionUrl).pathname)
+    if (named) {
+      const path = deepDiveAudioPath(slug, notionUrl, named)
+      const folder = path.slice(0, path.lastIndexOf('/'))
+      const { data: existing } = await getSupabase().storage.from(DEEP_DIVE_BUCKET).list(folder, { search: path.slice(folder.length + 1) })
+      if (existing?.some(item => `${folder}/${item.name}` === path)) {
+        return getSupabase().storage.from(DEEP_DIVE_BUCKET).getPublicUrl(path).data.publicUrl
+      }
+    }
+    const response = await fetch(notionUrl)
+    if (!response.ok) throw new Error(`Could not download the Notion deep dive for ${slug}.`)
+    const extension = audioExtension(response.headers.get('content-type') ?? '', file.name ?? '')
+    if (!extension) {
+      console.warn(`[Notion sync] Deep Dive Audio for "${slug}" is not an audio file; skipped.`)
+      return null
+    }
+    const bytes = new Uint8Array(await response.arrayBuffer())
+    const path = deepDiveAudioPath(slug, notionUrl, extension)
+    const { error } = await getSupabase().storage.from(DEEP_DIVE_BUCKET).upload(path, bytes, {
+      contentType: audioContentType(extension),
+      cacheControl: '31536000',
+      upsert: true,
+    })
+    if (error) throw error
+    return getSupabase().storage.from(DEEP_DIVE_BUCKET).getPublicUrl(path).data.publicUrl
+  } catch (err) {
+    console.warn(`[Notion sync] Deep dive audio copy failed for "${slug}":`, err)
+    return undefined
+  }
 }
 
 // Applied to Articles and Tools alike: a retired descriptive name left on any

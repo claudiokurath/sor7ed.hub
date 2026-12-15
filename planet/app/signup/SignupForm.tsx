@@ -172,7 +172,7 @@ export function SignupForm() {
     const inboxUrl = email && emailLinkSent ? INBOXES[email.split('@')[1]?.toLowerCase()] : null
     const viaEmail = emailLinkSent
     return (
-      <div className="w-full max-w-lg rounded-none border border-white/10 bg-black p-7 text-center shadow-2xl sm:p-10">
+      <div className="w-full max-w-lg rounded-none border border-white bg-black p-7 text-center shadow-2xl sm:p-10">
         <Image
           src="/images/tangle-yellow.png"
           alt=""
@@ -185,7 +185,7 @@ export function SignupForm() {
         <h1 className="font-bebas mt-4 text-4xl uppercase leading-[1.15] text-white sm:text-5xl">
           {viaEmail ? 'Check your email.' : 'Check your phone.'}
         </h1>
-        <p className="mx-auto mt-5 max-w-sm text-sm leading-6 text-neutral-400 sm:text-base">
+        <p className="mx-auto mt-5 max-w-sm text-sm leading-6 text-white sm:text-base">
           {viaEmail && !whatsappLinkSent
             ? 'Open the sign-in link in your email. No WhatsApp message was sent with this request.'
             : viaEmail
@@ -193,15 +193,15 @@ export function SignupForm() {
               : 'WhatsApp accepted the sign-in link request. Open the message to continue. If it does not arrive, use your email backup.'}
         </p>
         {whatsappLinkSent ? <>
-          <WhatsAppWindowLink url="https://wa.me/447591922247" className="mt-7 min-h-14 border border-white/15 px-6 py-4 text-white" />
-          <p className="mt-3 text-sm text-neutral-400">Keep this screen open. On your phone, switch to WhatsApp and open your private sign-in link. If it opens in another browser, continue there.</p>
+          <WhatsAppWindowLink url="https://wa.me/447591922247" className="mt-7 min-h-14 border border-white px-6 py-4 text-white" />
+          <p className="mt-3 text-sm text-white">Keep this screen open. On your phone, switch to WhatsApp and open your private sign-in link. If it opens in another browser, continue there.</p>
         </> : null}
         {inboxUrl ? (
-          <a href={inboxUrl} target="_blank" rel="noopener noreferrer" className="mt-7 block min-h-14 rounded-full border border-white/15 px-6 py-4 text-sm font-medium uppercase tracking-wider text-white hover:border-[#FFBA2E]">
+          <a href={inboxUrl} target="_blank" rel="noopener noreferrer" className="mt-7 block min-h-14 rounded-full border border-white px-6 py-4 text-sm font-medium uppercase tracking-wider text-white hover:border-[#FFBA2E]">
             Open email →
           </a>
         ) : null}
-        <button onClick={() => setState('idle')} className="mt-6 text-xs font-medium text-neutral-500 underline underline-offset-4 hover:text-white">
+        <button onClick={() => setState('idle')} className="mt-6 text-xs font-medium text-white underline underline-offset-4 hover:text-white">
           Send again or change details
         </button>
       </div>
@@ -209,7 +209,7 @@ export function SignupForm() {
   }
 
   return (
-    <div className="w-full max-w-lg rounded-none border border-white/10 bg-black p-6 shadow-2xl sm:p-10">
+    <div className="w-full max-w-lg rounded-none border border-white bg-black p-6 shadow-2xl sm:p-10">
       <div className="mb-8 grid grid-cols-2 gap-2">
         <button
           type="button"
@@ -218,7 +218,7 @@ export function SignupForm() {
           className={`border px-4 py-3 text-[11px] font-medium uppercase tracking-[0.24em] transition-colors ${
             mode === 'first'
               ? 'border-[#FFBA2E] bg-[#FFBA2E]/10 text-white'
-              : 'border-white/10 text-neutral-500 hover:border-white/25 hover:text-white'
+              : 'border-white text-white hover:border-white hover:text-white'
           }`}
         >
           First time
@@ -230,7 +230,7 @@ export function SignupForm() {
           className={`border px-4 py-3 text-[11px] font-medium uppercase tracking-[0.24em] transition-colors ${
             mode === 'returning'
               ? 'border-[#FFBA2E] bg-[#FFBA2E]/10 text-white'
-              : 'border-white/10 text-neutral-500 hover:border-white/25 hover:text-white'
+              : 'border-white text-white hover:border-white hover:text-white'
           }`}
         >
           Returning member
@@ -244,32 +244,32 @@ export function SignupForm() {
         <h1 className="font-bebas mt-4 text-4xl uppercase leading-[1.15] text-white sm:text-5xl">
           {mode === 'returning' ? 'Sign in to SOR7ED.' : 'Get SOR7ED.'}
         </h1>
-        <p className="mt-5 max-w-md text-sm leading-6 text-neutral-400 sm:text-base">
+        <p className="mt-5 max-w-md text-sm leading-6 text-white sm:text-base">
           {mode === 'returning'
             ? 'Send a secure sign-in link to your WhatsApp or email. No password needed.'
             : 'Use WhatsApp to sign in. If you add a backup email, verify that inbox using its own link before completing WhatsApp sign-in.'}
         </p>
       </div>
 
-      {bannerMessage ? <div className="mb-6 rounded-none border border-[#FFBA2E]/30 bg-[#FFBA2E]/10 px-4 py-3 text-xs leading-relaxed text-[#FFBA2E]">{bannerMessage}</div> : null}
+      {bannerMessage ? <div className="mb-6 rounded-none border border-[#FFBA2E] bg-[#FFBA2E]/10 px-4 py-3 text-xs leading-relaxed text-[#FFBA2E]">{bannerMessage}</div> : null}
 
       {mode === 'first' ? (
         <form onSubmit={handleFirstTimeSubmit} className="space-y-4">
           <FieldLabel htmlFor="first-name">First name</FieldLabel>
-          <input id="first-name" required autoComplete="given-name" value={firstName} onChange={(event) => setFirstName(event.target.value)} placeholder="Your first name" className="min-h-14 w-full rounded-none border border-white/10 bg-black px-4 text-base text-white outline-none placeholder:text-neutral-600 focus:border-[#FFBA2E]" />
+          <input id="first-name" required autoComplete="given-name" value={firstName} onChange={(event) => setFirstName(event.target.value)} placeholder="Your first name" className="min-h-14 w-full rounded-none border border-white bg-black px-4 text-base text-white outline-none placeholder:text-black focus:border-[#FFBA2E]" />
 
-          <FieldLabel htmlFor="signup-email">Email <span className="font-normal normal-case tracking-normal text-neutral-600">optional backup</span></FieldLabel>
-          <input id="signup-email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="min-h-14 w-full rounded-none border border-white/10 bg-black px-4 text-base text-white outline-none placeholder:text-neutral-600 focus:border-[#FFBA2E]" />
+          <FieldLabel htmlFor="signup-email">Email <span className="font-normal normal-case tracking-normal text-black">optional backup</span></FieldLabel>
+          <input id="signup-email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="min-h-14 w-full rounded-none border border-white bg-black px-4 text-base text-white outline-none placeholder:text-black focus:border-[#FFBA2E]" />
 
           <FieldLabel htmlFor="signup-phone">WhatsApp number</FieldLabel>
           <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-2">
             <label className="sr-only" htmlFor="country-code">Country code</label>
-            <select id="country-code" value={countryCode} onChange={(event) => setCountryCode(event.target.value)} className="min-h-14 min-w-0 rounded-none border border-white/10 bg-black px-3 text-sm text-white outline-none focus:border-[#FFBA2E]">
+            <select id="country-code" value={countryCode} onChange={(event) => setCountryCode(event.target.value)} className="min-h-14 min-w-0 rounded-none border border-white bg-black px-3 text-sm text-white outline-none focus:border-[#FFBA2E]">
               {COUNTRY_CODES.map(([iso, country, code]) => <option key={`${iso}-${code}`} value={code}>{iso === 'GB' ? 'UK' : country} (+{code})</option>)}
             </select>
-            <input id="signup-phone" type="tel" inputMode="numeric" autoComplete="tel-national" required value={phone} onChange={(event) => setPhone(event.target.value.replace(/\D/g, ''))} placeholder="7700 900123" className="min-h-14 min-w-0 rounded-none border border-white/10 bg-black px-4 font-mono text-base text-white outline-none placeholder:text-neutral-600 focus:border-[#FFBA2E]" />
+            <input id="signup-phone" type="tel" inputMode="numeric" autoComplete="tel-national" required value={phone} onChange={(event) => setPhone(event.target.value.replace(/\D/g, ''))} placeholder="7700 900123" className="min-h-14 min-w-0 rounded-none border border-white bg-black px-4 font-mono text-base text-white outline-none placeholder:text-black focus:border-[#FFBA2E]" />
           </div>
-          <p className="text-xs text-neutral-600">Choose the code, then enter the number without its first zero.</p>
+          <p className="text-xs text-black">Choose the code, then enter the number without its first zero.</p>
 
           {errorMessage ? <p className="text-sm text-red-400" role="alert">{errorMessage}</p> : null}
           <button type="submit" disabled={state === 'loading'} className="min-h-14 w-full rounded-full bg-[#FFBA2E] px-6 text-sm font-normal uppercase tracking-wider text-black disabled:opacity-50">
@@ -287,12 +287,12 @@ export function SignupForm() {
               <FieldLabel htmlFor="returning-phone">WhatsApp number</FieldLabel>
               <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-2">
                 <label className="sr-only" htmlFor="returning-country">Country code</label>
-                <select id="returning-country" value={countryCode} onChange={(event) => setCountryCode(event.target.value)} className="min-h-14 min-w-0 rounded-none border border-white/10 bg-black px-3 text-sm text-white outline-none focus:border-[#FFBA2E]">
+                <select id="returning-country" value={countryCode} onChange={(event) => setCountryCode(event.target.value)} className="min-h-14 min-w-0 rounded-none border border-white bg-black px-3 text-sm text-white outline-none focus:border-[#FFBA2E]">
                   {COUNTRY_CODES.map(([iso, country, code]) => <option key={`${iso}-${code}`} value={code}>{iso === 'GB' ? 'UK' : country} (+{code})</option>)}
                 </select>
-                <input id="returning-phone" type="tel" inputMode="numeric" autoComplete="tel-national" required value={phone} onChange={(event) => setPhone(event.target.value.replace(/\D/g, ''))} placeholder="7700 900123" className="min-h-14 min-w-0 rounded-none border border-white/10 bg-black px-4 font-mono text-base text-white outline-none placeholder:text-neutral-600 focus:border-[#FFBA2E]" />
+                <input id="returning-phone" type="tel" inputMode="numeric" autoComplete="tel-national" required value={phone} onChange={(event) => setPhone(event.target.value.replace(/\D/g, ''))} placeholder="7700 900123" className="min-h-14 min-w-0 rounded-none border border-white bg-black px-4 font-mono text-base text-white outline-none placeholder:text-black focus:border-[#FFBA2E]" />
               </div>
-              <p className="text-xs text-neutral-600">Choose the code, then enter the number without its first zero.</p>
+              <p className="text-xs text-black">Choose the code, then enter the number without its first zero.</p>
 
               {errorMessage ? <p className="text-sm text-red-400" role="alert">{errorMessage}</p> : null}
               <button type="submit" disabled={state === 'loading'} className="min-h-14 w-full rounded-full bg-[#FFBA2E] px-6 text-sm font-normal uppercase tracking-wider text-black disabled:opacity-50">
@@ -302,9 +302,9 @@ export function SignupForm() {
           ) : (
             <form onSubmit={handleReturningEmailSubmit} className="space-y-4">
               <FieldLabel htmlFor="returning-email">Email address</FieldLabel>
-              <input id="returning-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="min-h-14 w-full rounded-none border border-white/10 bg-black px-4 text-base text-white outline-none placeholder:text-neutral-600 focus:border-[#FFBA2E]" />
+              <input id="returning-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="min-h-14 w-full rounded-none border border-white bg-black px-4 text-base text-white outline-none placeholder:text-black focus:border-[#FFBA2E]" />
               {errorMessage ? <p className="text-sm text-red-400" role="alert">{errorMessage}</p> : null}
-              <button type="submit" disabled={state === 'loading'} className="min-h-14 w-full rounded-full border border-white/15 px-6 text-sm font-normal uppercase tracking-wider text-white hover:border-[#FFBA2E] disabled:opacity-50">{state === 'loading' ? 'Sending…' : 'Send email sign-in link →'}</button>
+              <button type="submit" disabled={state === 'loading'} className="min-h-14 w-full rounded-full border border-white px-6 text-sm font-normal uppercase tracking-wider text-white hover:border-[#FFBA2E] disabled:opacity-50">{state === 'loading' ? 'Sending…' : 'Send email sign-in link →'}</button>
             </form>
           )}
         </>
@@ -320,7 +320,7 @@ function ChannelButton({ active, onClick, children }: { active: boolean; onClick
       onClick={onClick}
       aria-pressed={active}
       className={`border-b-2 pb-1 text-[11px] font-medium uppercase tracking-[0.24em] transition-colors ${
-        active ? 'border-[#FFBA2E] text-white' : 'border-transparent text-neutral-500 hover:text-white'
+        active ? 'border-[#FFBA2E] text-white' : 'border-transparent text-white hover:text-white'
       }`}
     >
       {children}
@@ -329,5 +329,5 @@ function ChannelButton({ active, onClick, children }: { active: boolean; onClick
 }
 
 function FieldLabel({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
-  return <label htmlFor={htmlFor} className="block text-xs font-medium uppercase tracking-wider text-neutral-300">{children}</label>
+  return <label htmlFor={htmlFor} className="block text-xs font-medium uppercase tracking-wider text-white">{children}</label>
 }

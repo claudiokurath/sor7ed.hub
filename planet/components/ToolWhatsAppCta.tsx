@@ -9,10 +9,12 @@ interface Props {
   returnPath?: string
   context?: 'article' | 'tool'
   compact?: boolean
+  label?: string
+  badge?: string
 }
 
 /** Planet Sorted has no member session. The separate Button window handles it. */
-export function ToolWhatsAppCta({ slug, context = 'tool', compact = false }: Props) {
+export function ToolWhatsAppCta({ slug, context = 'tool', compact = false, label, badge }: Props) {
   const action = useRef<string | null>(null)
   function send() {
     const key = `sorted-button-request:${context}:${slug}`
@@ -26,7 +28,7 @@ export function ToolWhatsAppCta({ slug, context = 'tool', compact = false }: Pro
     }
     return requestButtonResource(slug, context, action.current)
   }
-  return <SortedSaveButton onSave={send} compact={compact} copy={{ lead: context === 'article' ? 'Get this protocol with your Button account' : 'Get this tool with your Button account', trail: 'receive it on WhatsApp and keep it in your library' }} />
+  return <SortedSaveButton onSave={send} compact={compact} label={label} badge={badge} copy={{ lead: context === 'article' ? 'Get this protocol with your Button account' : 'Get this tool with your Button account', trail: 'receive it on WhatsApp and keep it in your library' }} />
 }
 
 /** No unspecified content is sent by the general Button-account link. */

@@ -1,7 +1,7 @@
 
 .brain-type-profiler{
   --bg:#000; --fg:#fff; --accent:var(--sor7ed-gold, #FFBA2E); --panel:#000;
-  --line:rgba(255,255,255,.16); --muted:rgba(255,255,255,.58);
+  --line:#FFFFFF; --muted:#FFFFFF;
   --display:var(--font-anton),'Arial Narrow',sans-serif;
   --body:var(--font-jost),system-ui,sans-serif;
 }
@@ -31,7 +31,7 @@
 .brain-type-profiler .btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
 .brain-type-profiler .btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
 .brain-type-profiler .meta{font-size:13px;color:var(--muted);letter-spacing:.04em}
-.brain-type-profiler .fineprint{font-size:12px;color:#b5b5b5;margin-top:34px;max-width:52ch;line-height:1.6}
+.brain-type-profiler .fineprint{font-size:12px;color:#FFFFFF;margin-top:34px;max-width:52ch;line-height:1.6}
 /* quiz */
 .brain-type-profiler .prog{display:flex;align-items:center;gap:16px;margin-bottom:44px}
 .brain-type-profiler .prog .count{font-family:var(--display);font-size:24px;letter-spacing:.04em;color:var(--accent);min-width:74px}
@@ -52,12 +52,12 @@
 .brain-type-profiler .profile{display:grid;gap:18px;margin:8px 0 0}
 .brain-type-profiler .dim{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
 .brain-type-profiler .dim .lbl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.brain-type-profiler .bar{height:6px;background:rgba(255,255,255,.1);position:relative;border-radius:3px;overflow:hidden}
+.brain-type-profiler .bar{height:6px;background:#FFFFFF;position:relative;border-radius:3px;overflow:hidden}
 .brain-type-profiler .bar > i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
 .brain-type-profiler .cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
 .brain-type-profiler .cols h3{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:500;margin:0 0 12px}
 .brain-type-profiler .cols ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.brain-type-profiler .cols li{font-size:15px;color:rgba(255,255,255,.85);padding-left:16px;position:relative}
+.brain-type-profiler .cols li{font-size:15px;color:#FFFFFF;padding-left:16px;position:relative}
 .brain-type-profiler .cols li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--accent)}
 .brain-type-profiler .tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
 .brain-type-profiler .tool{border:1px solid var(--line);padding:18px 20px;border-radius:2px}
@@ -92,3 +92,37 @@ body:has(.brain-type-profiler) > main { padding-bottom: 0; }
 .brain-type-profiler .brain-next h2 { margin:0 0 16px; font-family:var(--display); font-size:38px; text-transform:uppercase; }
 .brain-type-profiler .brain-next p { color:var(--muted); max-width:40ch; margin-inline:auto; }
 .brain-type-profiler .brain-next a.btn { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; max-width:100%; }
+
+/* Shared SOR7ED page frame (15 Dec 2026): one 680px column, yellow title card,
+   white answer cards, white closing card. Same values as components/page/s7.css. */
+.brain-type-profiler{ --body:var(--font-guide-body),'Roboto',system-ui,sans-serif; --mono:var(--font-jetbrains-mono),ui-monospace,monospace; font-size:17px; }
+.brain-type-profiler .wrap{ max-width:680px; padding:16px 24px 64px; min-height:0; }
+.brain-type-profiler .kicker,.brain-type-profiler .you,.brain-type-profiler .cols h3,.brain-type-profiler .share .brand,.brain-type-profiler .dim .lbl{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; font-weight:400; }
+/* intro = yellow title card */
+.brain-type-profiler .screen--intro{ background:var(--accent); color:#000; border-radius:14px; padding:40px 28px 32px; }
+.brain-type-profiler .screen--intro .kicker{ display:inline-block; background:#000; color:var(--accent); padding:6px 10px; }
+.brain-type-profiler .screen--intro .display{ color:#000; font-size:clamp(44px,9vw,80px); line-height:.95; }
+.brain-type-profiler .screen--intro .lede,.brain-type-profiler .screen--intro .meta,.brain-type-profiler .screen--intro .fineprint{ color:#000; }
+.brain-type-profiler .screen--intro .rule{ background:#000; margin:28px 0; }
+.brain-type-profiler .screen--intro .btn{ background:#000; border-color:#000; color:var(--accent); }
+.brain-type-profiler .screen--intro .btn:hover{ background:#fff; border-color:#000; color:#000; }
+/* buttons */
+.brain-type-profiler .btn{ border-radius:10px; font-family:var(--display); font-weight:400; font-size:20px; letter-spacing:.02em; padding:14px 28px; min-height:52px; }
+/* questions = white answer cards */
+.brain-type-profiler .q{ font-size:clamp(28px,4.6vw,40px); line-height:1.02; }
+.brain-type-profiler .track{ height:4px; border-radius:2px; overflow:hidden; }
+.brain-type-profiler .opt{ background:#fff; color:#000; border:2px solid #fff; border-radius:14px; padding:18px 20px; font-size:17px; font-weight:400; }
+.brain-type-profiler .opt:hover,.brain-type-profiler .opt:focus-visible{ background:var(--accent); border-color:var(--accent); color:#000; }
+.brain-type-profiler .opt .idx{ display:grid; place-items:center; min-width:30px; height:30px; border-radius:50%; background:var(--accent); color:#000; font-size:16px; line-height:1; }
+.brain-type-profiler .opt:hover .idx,.brain-type-profiler .opt:focus-visible .idx{ background:#000; color:var(--accent); }
+/* result */
+.brain-type-profiler .share{ border-radius:14px; }
+.brain-type-profiler .tool{ background:#fff; color:#000; border:2px solid #fff; border-radius:14px; }
+.brain-type-profiler .tool .d{ color:#000; }
+.brain-type-profiler a.tool:hover{ border-color:var(--accent); background:var(--accent); }
+.brain-type-profiler .brain-next{ background:#fff; color:#000; border-top:0; border-radius:14px; padding:32px 24px 30px; }
+.brain-type-profiler .brain-next h2{ color:#000; font-size:clamp(1.7rem,3.3vw,2.3rem); }
+.brain-type-profiler .brain-next p{ color:#000; }
+.brain-type-profiler .brain-next .btn.ghost{ color:#000; border-color:#000; }
+.brain-type-profiler .brain-next .btn.ghost:hover{ background:#000; color:var(--accent); border-color:#000; }
+.brain-type-profiler .brain-next .btn:not(.ghost):hover{ background:#000; border-color:#000; color:var(--accent); }

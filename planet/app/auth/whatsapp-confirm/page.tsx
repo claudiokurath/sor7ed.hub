@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { S7Page, S7Cover, S7ActionCard } from '@/components/page/ContentPage'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import { createServerClient } from '@/lib/supabase/server'
@@ -130,15 +131,11 @@ export default async function WhatsAppConfirmPage({ searchParams }: Props) {
 
 function VerificationMessage({ title, body, href, label }: { title: string; body: string; href: string; label: string }) {
   return (
-    <main className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-black p-6 text-white">
-      <div className="w-full max-w-lg rounded-none border border-white/10 bg-black p-8 sm:p-10">
-        <p className="text-[10px] font-normal uppercase tracking-[0.22em] text-[#FFBA2E]">SOR7ED verification</p>
-        <h1 className="font-bebas mt-4 text-4xl uppercase leading-[1.15] sm:text-5xl">{title}</h1>
-        <p className="mt-5 text-sm leading-6 text-neutral-400 sm:text-base">{body}</p>
-        <Link href={href} className="mt-8 inline-flex min-h-14 w-full items-center justify-center rounded-full bg-[#FFBA2E] px-6 text-sm font-normal uppercase tracking-wider text-black">
-          {label} →
-        </Link>
-      </div>
-    </main>
+    <S7Page>
+      <S7Cover title={title} eyebrow="SOR7ED verification" lede={body} />
+      <S7ActionCard tag="Next step" heading={title}>
+        <Link href={href} className="s7g-btn">{label} →</Link>
+      </S7ActionCard>
+    </S7Page>
   )
 }

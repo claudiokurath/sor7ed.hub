@@ -11,7 +11,7 @@ const LEAKS = [
 
 export function LeakBreakdownCard() {
   return (
-    <div className="relative overflow-hidden border border-white/10 bg-neutral-950 p-6 md:p-10">
+    <div className="relative overflow-hidden border border-white bg-black p-6 md:p-10">
       <div className="absolute inset-x-0 top-0 h-[3px] bg-[#FFBA2E]" />
 
       <div className="mb-5 flex items-center justify-between">
@@ -21,9 +21,9 @@ export function LeakBreakdownCard() {
 
       <div className="font-bebas text-[72px] uppercase leading-none tracking-normal text-white md:text-[104px]">
         £2,847
-        <span className="ml-3 text-[36px] text-white/50 md:text-[56px]">/yr</span>
+        <span className="ml-3 text-[36px] text-white md:text-[56px]">/yr</span>
       </div>
-      <p className="mt-5 max-w-md text-[14px] text-neutral-400 md:text-[15px]">
+      <p className="mt-5 max-w-md text-[14px] text-white md:text-[15px]">
         That's £237/month — roughly one weekend a month, gone.
       </p>
 
@@ -32,9 +32,9 @@ export function LeakBreakdownCard() {
         <ul className="space-y-4">
           {LEAKS.map((l) => (
             <li key={l.label} className="grid grid-cols-[1fr_auto_auto] items-baseline gap-x-4">
-              <span className="text-[13px] text-neutral-300 md:text-sm">{l.label}</span>
+              <span className="text-[13px] text-white md:text-sm">{l.label}</span>
               <span className="font-mono text-[13px] text-white md:text-sm">£{l.amt}</span>
-              <span className="font-mono text-[11px] text-neutral-500">{l.pct}%</span>
+              <span className="font-mono text-[11px] text-white">{l.pct}%</span>
               <span className="col-span-3 mt-1.5 block h-[2px] w-full bg-white/[0.06]">
                 <span
                   className="block h-full bg-[#FFBA2E]"

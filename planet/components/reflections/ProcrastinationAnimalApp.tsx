@@ -44,7 +44,7 @@ export default function ProcrastinationAnimalApp() {
 
   return <div className={styles.page}>
     <div className={styles.brand}><span>SOR7ED · THE PROCRASTINATION ZOO</span><a href="https://www.sor7ed.com/#quizzes">Back to SOR7ED hub</a></div>
-    <section className={styles.card} aria-label="Procrastination animal quiz">
+    <section className={`${styles.card}${stage === 'intro' ? ` ${styles.introCard}` : ''}`} aria-label="Procrastination animal quiz">
       {stage === 'intro' ? <>
         <p className={styles.eyebrow}>A tiny quiz for your big to-do list</p>
         <h1 ref={heading} tabIndex={-1}>WHAT’S YOUR <em>PROCRASTINATION ANIMAL?</em></h1>

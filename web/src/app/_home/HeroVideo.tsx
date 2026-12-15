@@ -8,7 +8,7 @@ export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" |
   const [paused, setPaused] = useState(true);
   const [autoplay, setAutoplay] = useState(false);
   const [muted, setMuted] = useState(true);
-  const mediaVersion = "v4";
+  const mediaVersion = "v5";
   const label = kind === "hero" ? "welcome video" : kind === "links" ? "Links video" : "Workshop video";
 
   useEffect(() => {

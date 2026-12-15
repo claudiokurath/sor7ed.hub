@@ -1,9 +1,11 @@
+import { isStage1Review } from '@/lib/preview/stage1Review'
+import { readStage1PublicContent } from '@/lib/notion/contentSync'
 import { publicPageMetadata, seoText, contentStructuredData, structuredDataJson } from '@/lib/seo'
 import { isContentPublished } from '@/lib/notion/liveContent'
 import { LiveContentRefresh } from '@/components/LiveContentRefresh'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ToolClient } from '@/components/ToolClient'
+import { ContentPage } from '@/components/page/ContentPage'
 import { createServerClient } from '@/lib/supabase/server'
 import type { Protocol } from '@/lib/types/database'
 
@@ -16,6 +18,11 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
+  if (isStage1Review()) {
+    const item=(await readStage1PublicContent('Tool')).find(row=>row.slug===slug)
+    if (!item) notFound()
+    return publicPageMetadata({title:item.seo_title||item.title,description:seoText(item.meta_description||item.excerpt||item.summary),path:`/tools/${slug}`})
+  }
   if (!await isContentPublished(slug, 'Tool')) notFound()
   const supabase = createServerClient()
   const { data: tool } = await supabase
@@ -38,6 +45,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ToolPage({ params }: Props) {
   const { slug } = await params
+  if (isStage1Review()) {
+    const item=(await readStage1PublicContent('Tool')).find(row=>row.slug===slug)
+    if (!item) notFound()
+    return <><LiveContentRefresh /><ContentPage kind="tool" slug={slug} title={item.title} body={item.problem||null} coverImage={item.cover_image} audioUrl={item.deep_dive_audio_url??null} /></>
+  }
   if (!await isContentPublished(slug, 'Tool')) notFound()
   const supabase = createServerClient()
   
@@ -53,5 +65,5 @@ export default async function ToolPage({ params }: Props) {
     notFound()
   }
 
-  return <><LiveContentRefresh /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson(contentStructuredData(tool.title, tool.meta_description || tool.excerpt || tool.summary, `/tools/${slug}`, 'Tool', tool.cover_image)) }} /><ToolClient toolData={tool as Protocol} /></>
+  return <><LiveContentRefresh /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson(contentStructuredData(tool.title, tool.meta_description || tool.excerpt || tool.summary, `/tools/${slug}`, 'Tool', tool.cover_image)) }} /><ContentPage kind="tool" slug={slug} title={tool.title} body={(tool as Protocol).problem ?? null} coverImage={tool.cover_image} audioUrl={(tool as Protocol).deep_dive_audio_url ?? null} /></>
 }

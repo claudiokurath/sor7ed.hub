@@ -19,7 +19,7 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       { name: 'Brain type', url: '/brain-type' },
-      { name: 'Toolbox', url: '/tools' },
+      { name: 'Tools', url: '/tools' },
       { name: 'Guides', url: '/guidebooks' },
     ],
   }

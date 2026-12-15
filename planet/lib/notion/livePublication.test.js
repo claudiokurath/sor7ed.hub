@@ -1,4 +1,6 @@
 import { test } from 'node:test'
+import * as stage1Review from '../preview/stage1Review.ts'
+import * as stage1PublicContent from '../preview/stage1PublicContent.ts'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createRequire, Module } from 'node:module'
@@ -9,7 +11,7 @@ function load(file,stubs){
  const name=fileURLToPath(new URL(file,import.meta.url))
  const compiled=ts.transpileModule(readFileSync(name,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText
  const mod=new Module(name);mod.filename=name;mod.paths=Module._nodeModulePaths(fileURLToPath(new URL('../../',import.meta.url)))
- mod.require=id=>id==='server-only'?{}:stubs[id]??require(id)
+ mod.require=id=>id==='server-only'?{}:id==='@/lib/preview/stage1Review'?stage1Review:id==='@/lib/preview/stage1PublicContent'?stage1PublicContent:stubs[id]??require(id)
  mod._compile(compiled,name);return mod.exports
 }
 
@@ -60,7 +62,7 @@ test('Notion publication reconciliation reads tools and guidebooks from the one 
    then:resolve=>{const data=[...rows.values()].filter(row=>filters.every(f=>f(row)));if(update)data.forEach(row=>Object.assign(row,update));return Promise.resolve({data,error:null}).then(resolve)}
   };return q
  }}
- const sync=load('./contentSync.ts',{'@notionhq/client':{Client:Notion},'@supabase/supabase-js':{createClient:()=>db},'@/lib/content/coverStorage':{},'@/lib/content/notionProperties':{getNotionProperty:(p,n)=>p[n]}})
+ const sync=load('./contentSync.ts',{'@notionhq/client':{Client:Notion},'@supabase/supabase-js':{createClient:()=>db},'@/lib/content/coverStorage':{},'@/lib/content/audioStorage':{},'@/lib/content/notionProperties':{getNotionProperty:(p,n)=>p[n]}})
  const first=await sync.syncPublishedContent()
  assert.deepEqual(first.tools,['one','new']);assert.deepEqual(first.articles,['other'])
  assert.equal(rows.get('one').status,'Published');assert.equal(rows.get('one').title,'Republished');assert.equal(rows.get('new').type,'Tool')

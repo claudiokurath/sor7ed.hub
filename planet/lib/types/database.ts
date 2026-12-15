@@ -26,6 +26,7 @@ export type Protocol = {
   gamma_url?: string | null    // "Protocol Gamma" — WhatsApp Sorted-button delivery link
   blog_gamma_url?: string | null // "Blog post Gamma" — embedded on the article page
   audio_url?: string | null    // NotebookLM Audio Deep Dive URL
+  deep_dive_audio_url?: string | null // Notion "Deep Dive Audio" file, copied to Storage
   audio?: string | null        // Alternate audio URL key
   read_time: string            // e.g. '3 min'
   meta_description: string     // SEO meta description

@@ -6,6 +6,8 @@ import './globals.css'
 import { SmartNav } from '@/components/SmartNav'
 import { SitewideSortedButton } from '@/components/SitewideSortedButton'
 import { SiteFooter } from '@/components/SiteFooter'
+import { isStage1Review } from '@/lib/preview/stage1Review'
+import { Stage1ReviewNotice } from '@/components/Stage1ReviewNotice'
 import { GoogleAnalytics } from '@/components/GoogleAnalytics'
 
 // Display face — heavy condensed grotesque, matches the customer-facing
@@ -54,7 +56,7 @@ export default function RootLayout({
     '@graph': [
       { '@type': 'Organization', '@id': `${SEO_SITE}/#organization`, name: SEO_BRAND,
         legalName: 'SOR7ED LIMITED', alternateName: ['Planet Sorted', 'SOR7ED', 'Sorted'], url: SEO_SITE,
-        logo: { '@type': 'ImageObject', url: `${SEO_SITE}/images/sor7ed-logo-white.png`, width: 1832, height: 430 } },
+        logo: { '@type': 'ImageObject', url: `${SEO_SITE}/images/sor7ed-logo.png`, width: 2196, height: 494 } },
       { '@type': 'WebSite', '@id': `${SEO_SITE}/#website`, url: SEO_SITE, name: SEO_BRAND,
         alternateName: ['Planet Sorted', 'SOR7ED'], inLanguage: 'en-GB', publisher: { '@id': `${SEO_SITE}/#organization` } },
     ],
@@ -70,6 +72,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <a href="#main-content" className="sorted-skip-link">Skip to content</a>
+        {isStage1Review() ? <Stage1ReviewNotice /> : null}
         <SmartNav />
         <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
         <SitewideSortedButton />

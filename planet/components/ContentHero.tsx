@@ -29,11 +29,11 @@ export function ContentHero({ title, description, category, meta, articleMode = 
       </h1>
 
       {description ? (
-        <p className="max-w-2xl text-base leading-relaxed text-neutral-400 sm:text-lg">{description}</p>
+        <p className="max-w-2xl text-base leading-relaxed text-white sm:text-lg">{description}</p>
       ) : null}
 
       {meta ? (
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">{meta}</p>
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-white">{meta}</p>
       ) : null}
     </>
   )

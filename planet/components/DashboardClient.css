@@ -16,7 +16,7 @@
 }
 .sorted-account-eyebrow {
   margin-bottom: 8px;
-  color: #a3a3a3;
+  color: #FFFFFF;
   font-size: 12px;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -37,20 +37,20 @@
   color: var(--sor7ed-gold, #FFBA2E);
   font-size: 12px;
 }
-.sorted-account-email { margin-top: 8px; overflow-wrap: anywhere; color: #a3a3a3; font-size: 14px; }
+.sorted-account-email { margin-top: 8px; overflow-wrap: anywhere; color: #FFFFFF; font-size: 14px; }
 .sorted-account-header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; flex-shrink: 0; }
-.sorted-account-plan { display: flex; flex-direction: column; justify-content: center; min-height: 44px; font-size: 14px; color: #d4d4d4; }
+.sorted-account-plan { display: flex; flex-direction: column; justify-content: center; min-height: 44px; font-size: 14px; color: #FFFFFF; }
 .sorted-account-plan-link { color: var(--sor7ed-gold, #FFBA2E); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 .sorted-account-plan:hover .sorted-account-plan-link { color: #fff; }
-.sorted-account-signout { border: 1px solid #737373; padding: 8px 16px; color: #e5e5e5; }
+.sorted-account-signout { border: 1px solid #FFFFFF; padding: 8px 16px; color: #FFFFFF; }
 .sorted-account-signout:hover { border-color: #fff; color: #fff; }
-.sorted-account-tabs { display: flex; gap: 24px; margin-bottom: 20px; border-bottom: 1px solid #333; }
+.sorted-account-tabs { display: flex; gap: 24px; margin-bottom: 20px; border-bottom: 1px solid #FFFFFF; }
 .sorted-account .sorted-account-library h2 { font-size: 1.5rem; }
-.sorted-account-library-state { padding: 24px 16px; border: 1px solid #333; text-align: center; }
+.sorted-account-library-state { padding: 24px 16px; border: 1px solid #FFFFFF; text-align: center; }
 .sorted-account-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px; }
 .sorted-account-delete { grid-column: 1 / -1; }
 .sorted-account-whatsapp-recovery { padding: 16px; border: 1px solid var(--sor7ed-gold, #FFBA2E); font-size: 14px; line-height: 1.6; }
-.sorted-account-whatsapp-recovery p { color: #e5e5e5; }
+.sorted-account-whatsapp-recovery p { color: #FFFFFF; }
 .sorted-account-whatsapp-recovery a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sor7ed-gold, #FFBA2E); text-decoration: underline; text-underline-offset: 3px; }
 .sorted-account-whatsapp-recovery a:hover { color: #fff; }
 .sorted-account a:focus-visible,
@@ -111,14 +111,14 @@
 .sorted-account input:not([type="checkbox"]) {
   min-width: 0;
   min-height: 48px;
-  border-color: #525252;
+  border-color: #FFFFFF;
   border-radius: 0;
-  background: #111;
+  background: #000000;
   font-size: 16px;
 }
 
 .sorted-account input::placeholder {
-  color: #a3a3a3;
+  color: #FFFFFF;
 }
 
 .sorted-account label:not(.sr-only) {
@@ -185,7 +185,7 @@
 .sorted-members-copy { display: grid; gap: 20px; }
 .sorted-members-copy p,
 .sorted-members-note,
-.sorted-members-affirmation p { color: #c2c2c2; font-size: 17px; line-height: 1.75; }
+.sorted-members-affirmation p { color: #FFFFFF; font-size: 17px; line-height: 1.75; }
 .sorted-members-experiences { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .sorted-members-experience { min-width: 0; padding: 24px 20px 28px; border-radius: 6px; background: var(--sor7ed-gold, #FFBA2E); color: #000; }
 .sorted-members-experience svg { width: 28px; height: 28px; margin: 2px 0 30px 10px; }
@@ -230,8 +230,8 @@
 }
 @media print {
   .sorted-members-art { display: none !important; }
-  .sorted-account-workspace, .sorted-members-intro, .sorted-members-section { background: #fff !important; color: #000 !important; border-color: #999 !important; }
-  .sorted-members-experience, .sorted-members-affirmation { background: #fff !important; color: #000 !important; border: 1px solid #999 !important; break-inside: avoid; }
+  .sorted-account-workspace, .sorted-members-intro, .sorted-members-section { background: #fff !important; color: #000 !important; border-color: #000000 !important; }
+  .sorted-members-experience, .sorted-members-affirmation { background: #fff !important; color: #000 !important; border: 1px solid #000000 !important; break-inside: avoid; }
   .sorted-members-section { break-inside: auto; }
   .sorted-members-intro h2, .sorted-members-intro h3, .sorted-members-intro p { color: #000 !important; }
   .sorted-members-experiences { grid-template-columns: repeat(2, minmax(0, 1fr)); }

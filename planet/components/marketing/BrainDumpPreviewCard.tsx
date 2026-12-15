@@ -22,38 +22,38 @@ const SORTED: { bucket: 'Now' | 'Later' | 'Delegate' | 'Drop'; text: string }[] 
 
 const BUCKET_STYLES: Record<string, string> = {
   Now:      'bg-[#FFBA2E] text-black',
-  Later:    'bg-white/10 text-white',
-  Delegate: 'bg-white/5 text-neutral-300',
-  Drop:     'bg-transparent text-neutral-500 line-through',
+  Later:    'bg-white text-black',
+  Delegate: 'border border-white text-white',
+  Drop:     'bg-transparent text-white line-through',
 }
 
 export function BrainDumpPreviewCard() {
   return (
     <div
-      className="overflow-hidden rounded-lg border bg-neutral-950 shadow-[0_30px_60px_-30px_rgba(10,10,10,0.35)]"
-      style={{ borderColor: 'rgba(10,10,10,0.25)' }}
+      className="overflow-hidden rounded-lg border bg-black shadow-[0_30px_60px_-30px_rgba(10,10,10,0.35)]"
+      style={{ borderColor: '#FFFFFF' }}
     >
-      <div className="flex items-center gap-3 border-b border-white/10 bg-white/[0.02] px-5 py-3.5">
+      <div className="flex items-center gap-3 border-b border-white bg-white/[0.02] px-5 py-3.5">
         <div className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#FFBA2E]/70" />
         </div>
-        <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.24em] text-neutral-500">
+        <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.24em] text-white">
           sor7ed / brain-dump-sorter
         </span>
       </div>
 
-      <div className="space-y-8 p-5 text-neutral-100 md:p-8">
+      <div className="space-y-8 p-5 text-white md:p-8">
         <div>
-          <div className="mb-3 font-mono text-[10px] tracking-[0.12em] text-neutral-500">
+          <div className="mb-3 font-mono text-[10px] tracking-[0.12em] text-white">
             01 · YOU DUMPED
           </div>
           <div className="grid gap-2.5 sm:grid-cols-2">
             {DUMPS.map((d) => (
               <div
                 key={d}
-                className="border border-white/10 bg-white/[0.02] px-3 py-2.5 text-[13px] text-neutral-300"
+                className="border border-white bg-white/[0.02] px-3 py-2.5 text-[13px] text-white"
               >
                 {d}
               </div>
@@ -62,14 +62,14 @@ export function BrainDumpPreviewCard() {
         </div>
 
         <div>
-          <div className="mb-3 font-mono text-[10px] tracking-[0.12em] text-neutral-500">
+          <div className="mb-3 font-mono text-[10px] tracking-[0.12em] text-white">
             02 · WE SORTED
           </div>
           <div className="flex flex-wrap gap-2.5">
             {SORTED.map((s) => (
               <span
                 key={s.text}
-                className="inline-flex items-center gap-2 border border-white/10 px-3 py-1.5 text-[12px]"
+                className="inline-flex items-center gap-2 border border-white px-3 py-1.5 text-[12px]"
               >
                 <span
                   className={`inline-block rounded-sm px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-widest ${BUCKET_STYLES[s.bucket]}`}
@@ -82,8 +82,8 @@ export function BrainDumpPreviewCard() {
           </div>
         </div>
 
-        <div className="border-t border-white/5 pt-2">
-          <div className="mb-2 font-mono text-[10px] tracking-[0.12em] text-neutral-500">
+        <div className="border-t border-white pt-2">
+          <div className="mb-2 font-mono text-[10px] tracking-[0.12em] text-white">
             03 · ONE NEXT STEP
           </div>
           <p className="text-[15px] text-white">

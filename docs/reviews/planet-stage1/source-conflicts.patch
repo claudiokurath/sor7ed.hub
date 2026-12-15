@@ -1,0 +1,1509 @@
+--- hub/planet/app/category/[slug]/page.tsx
++++ design/planet/app/category/[slug]/page.tsx
+@@ -6 +6,2 @@
+-import { ContentCard } from '@/components/ContentCard'
++import { PreviewCard } from '@/components/page/PreviewCard'
++import { PreviewCardMotion } from '@/components/page/PreviewCardMotion'
+@@ -10,0 +12 @@
++import { S7Page, S7Cover, S7Text, S7ActionCard } from '@/components/page/ContentPage'
+@@ -19 +21 @@
+-    .select('slug, title, summary, cover_image, read_time, category, type')
++    .select('slug, title, summary, excerpt, cover_image, read_time, category, type')
+@@ -48,4 +49,0 @@
+-const SectionLabel = ({ children }: { children: string }) => (
+-  <h2 className="mb-6 font-bebas text-3xl uppercase leading-tight text-white">{children}</h2>
+-)
+-
+@@ -66 +64 @@
+-    <main className="sorted-category-page min-h-screen bg-black text-white">
++    <S7Page wide backHref="/tools" backLabel="All tools">
+@@ -68,56 +66,10 @@
+-      {/* Pillar header */}
+-      <header className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-5 py-12 text-center sm:py-16">
+-        <span className="sor7ed-pill">Pillar</span>
+-        <h1 className="font-bebas text-4xl uppercase leading-[1.15] tracking-normal text-white sm:text-5xl lg:text-6xl">
+-          {category.label}
+-        </h1>
+-        {category.tagline ? (
+-          <p className="max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg">{category.tagline}</p>
+-        ) : null}
+-        <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+-          <Link href="/tools" className="transition-colors hover:text-white">All tools</Link>
+-          <span className="text-neutral-700">·</span>
+-          <Link href="/guidebooks" className="transition-colors hover:text-white">Guides</Link>
+-        </div>
+-      </header>
+-
+-      <div className="mx-auto max-w-6xl px-5 pb-24">
+-        {tools.length === 0 && articles.length === 0 ? (
+-          <p className="py-12 text-center text-neutral-500">Nothing published in {category.label} yet.</p>
+-        ) : (
+-          <div className="flex flex-col gap-10">
+-            {tools.length > 0 && (
+-              <section>
+-                <SectionLabel>Tools</SectionLabel>
+-                <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+-                  {tools.map((tool) => (
+-                    <ContentCard
+-                      key={tool.slug}
+-                      href={`/tools/${tool.slug}`}
+-                      title={tool.title}
+-                      summary={tool.summary}
+-                      category={tool.category}
+-                      coverImage={tool.cover_image}
+-                    />
+-                  ))}
+-                </div>
+-              </section>
+-            )}
+-
+-            {articles.length > 0 && (
+-              <section>
+-                <SectionLabel>Guides</SectionLabel>
+-                <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+-                  {articles.map((article) => (
+-                    <ContentCard
+-                      key={article.slug}
+-                      href={`/guidebooks/${article.slug}`}
+-                      title={article.title}
+-                      summary={article.summary}
+-                      category={article.category}
+-                      coverImage={article.cover_image}
+-                    />
+-                  ))}
+-                </div>
+-              </section>
+-            )}
++      <PreviewCardMotion />
++      <S7Cover title={category.label} eyebrow="Pillar" lede={category.tagline || undefined} />
++      {tools.length === 0 && articles.length === 0 ? (
++        <S7Text><p>Nothing published in {category.label} yet.</p></S7Text>
++      ) : null}
++      {tools.length > 0 ? (
++        <section className="s7g-catalog" aria-labelledby="category-tools">
++          <h2 id="category-tools" className="s7g-h">{category.label} <span className="s7g-hl">tools</span></h2>
++          <div className="s7p-grid">
++            {tools.map(tool => <PreviewCard key={tool.slug} slug={tool.slug} href={`/tools/${tool.slug}`} kind="tool" title={tool.title} intro={tool.summary} category={tool.category} />)}
+@@ -125,14 +77,14 @@
+-        )}
+-      </div>
+-
+-      {/* Next pillar */}
+-      <footer className="border-t border-white/12 px-5 py-16 text-center">
+-        <p className="mb-4 text-xs font-medium uppercase tracking-[0.24em] text-neutral-500">Next pillar</p>
+-        <Link
+-          href={`/category/${nextCategory.slug}`}
+-          className="font-bebas text-3xl uppercase tracking-normal text-white transition-colors hover:text-[#FFBA2E] sm:text-4xl"
+-        >
+-          {nextCategory.label} &rarr;
+-        </Link>
+-      </footer>
+-    </main>
++        </section>
++      ) : null}
++      {articles.length > 0 ? (
++        <section className="s7g-catalog" aria-labelledby="category-guides">
++          <h2 id="category-guides" className="s7g-h">{category.label} <span className="s7g-hl">guides</span></h2>
++          <div className="s7p-grid">
++            {articles.map(article => <PreviewCard key={article.slug} slug={article.slug} href={`/guidebooks/${article.slug}`} kind="guide" title={article.title} intro={article.excerpt || article.summary} category={article.category} />)}
++          </div>
++        </section>
++      ) : null}
++      <S7ActionCard tag="Next pillar" heading={nextCategory.label}>
++        <Link href={`/category/${nextCategory.slug}`} className="s7g-btn">Open {nextCategory.label} →</Link>
++      </S7ActionCard>
++    </S7Page>
+--- hub/planet/app/cookies/page.tsx
++++ design/planet/app/cookies/page.tsx
+@@ -2,0 +3 @@
++import { S7Page, S7Cover, S7Text } from '@/components/page/ContentPage'
+@@ -12,3 +13,4 @@
+-    <article className="mx-auto max-w-2xl px-6 py-12 text-neutral-300">
+-      <h1 className="mb-6 font-bebas text-4xl uppercase leading-[1.15] tracking-normal text-white sm:text-5xl lg:text-6xl">Cookie Policy</h1>
+-      <p className="mb-8 text-sm text-neutral-500">Last updated: 14 December 2026</p>
++    <S7Page>
++      <S7Cover title="Cookie Policy" eyebrow="Legal" />
++      <S7Text>
++      <p><em>Last updated: August 2026</em></p>
+@@ -16 +18 @@
+-      <p className="mb-6 text-lg leading-relaxed text-neutral-300">
++      <p>
+@@ -20 +22 @@
+-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Essential Cookies</h2>
++      <h2>Only Strictly Necessary Cookies</h2>
+@@ -25 +27 @@
+-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Optional Google Analytics</h2>
++      <h2>No Third-Party Tracking or Ads</h2>
+@@ -27,8 +29 @@
+-        If you choose Allow analytics, we load Google Analytics on public information, tool-preview and guide pages to understand visits. Google may set cookies such as <code>_ga</code> and <code>_ga_*</code>. We do not load this tag before your choice or after you choose Essential only. Advertising storage, advertising personalisation and Google signals are disabled by this integration.
+-      </p>
+-      <p className="mt-4">
+-        Our page-view events use a public page address without query strings or fragments. Sign-in, account, embedded member tools, quiz and protocol routes are excluded. This website tag is separate from Chrome Web Store installation reporting.
+-      </p>
+-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Your choice</h2>
+-      <p>
+-        Both choices keep the website usable. We remember your selection in this browser’s local storage for up to 180 days, then ask again. Use Analytics preferences in the footer to change it. Choosing Essential only stops this tag and removes its accessible Google Analytics cookies; it does not delete data Google has already received. If browser storage is unavailable, analytics stays off.
++        We do not use analytics cookies, advertising cookies, retargeting pixels, or third-party tracking services. Your browsing activity on this site is not tracked or shared.
+@@ -37,2 +32,3 @@
+-      <p className="mt-10 text-sm text-neutral-500">
+-        If you have any questions, feel free to email us at <a href="mailto:hello@planetsorted.com" className="text-[#FFBA2E] underline">hello@planetsorted.com</a>.
++      <h2>Why there is no Cookie Banner</h2>
++      <p>
++        Because we only use cookies that are strictly necessary for the operation of the service (under GDPR and PECR rules), we are not legally required to show a cookie consent banner. We prefer to keep your screen clean and clutter-free.
+@@ -40 +36,6 @@
+-    </article>
++
++      <p>
++        If you have any questions, feel free to email us at <a href="mailto:hello@planetsorted.com">hello@planetsorted.com</a>.
++      </p>
++      </S7Text>
++    </S7Page>
+--- hub/planet/app/globals.css
++++ design/planet/app/globals.css
+@@ -15,4 +15,4 @@
+-  --sor7ed-muted: #8A8A8A;
+-  --sor7ed-dim: #6A6A6A;
+-  --sor7ed-hairline: rgba(255, 255, 255, 0.12);
+-  --sor7ed-section-border: rgba(255, 255, 255, 0.24);
++  --sor7ed-muted: #FFFFFF;
++  --sor7ed-dim: #FFFFFF;
++  --sor7ed-hairline: #FFFFFF;
++  --sor7ed-section-border: #FFFFFF;
+@@ -126 +126 @@
+-  color: var(--sor7ed-muted, #8a8a8a);
++  color: var(--sor7ed-muted, #FFFFFF);
+@@ -134,3 +134,3 @@
+-  --local-muted: #a3a3a3;
+-  --local-dim: #8a8a8a;
+-  --local-body: #d4d4d4;
++  --local-muted: #FFFFFF;
++  --local-dim: #FFFFFF;
++  --local-body: #FFFFFF;
+@@ -142,2 +142,2 @@
+-.themed-hair-t { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+-.themed-hair-b { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
++.themed-hair-t { border-top: 1px solid #FFFFFF; }
++.themed-hair-b { border-bottom: 1px solid #FFFFFF; }
+@@ -153 +153 @@
+-.sorted-photo-hero { max-width: 1280px; margin: 24px auto 0; display: grid; grid-template-columns: 3fr 2fr; background: #b89972; color: #191511; }
++.sorted-photo-hero { max-width: 1280px; margin: 24px auto 0; display: grid; grid-template-columns: 3fr 2fr; background: #b89972; color: #000000; }
+@@ -163,5 +163,5 @@
+-.sorted-photo-hero .sorted-action-primary { background: #191511; border-color: #191511; color: #fff; }
+-.sorted-photo-hero .sorted-action-primary:hover { background: #34302a; }
+-.sorted-photo-hero .sorted-action-secondary { border-color: #191511; color: #191511; }
+-.sorted-photo-hero .sorted-action-secondary:hover { background: #ffffff26; }
+-.sorted-photo-hero a:focus-visible { outline-color: #191511; }
++.sorted-photo-hero .sorted-action-primary { background: #000000; border-color: #000000; color: #fff; }
++.sorted-photo-hero .sorted-action-primary:hover { background: #000000;box-shadow:inset 0 0 0 2px #FFBA2E;}
++.sorted-photo-hero .sorted-action-secondary { border-color: #000000; color: #000000; }
++.sorted-photo-hero .sorted-action-secondary:hover { background: #000000; color: #FFFFFF; }
++.sorted-photo-hero a:focus-visible { outline-color: #000000; }
+@@ -189 +189 @@
+-.sorted-hero-motto { font-size: .875rem; color: #aaa; }
++.sorted-hero-motto { font-size: .875rem; color: #FFFFFF; }
+@@ -196 +196 @@
+-.sorted-hero-copy > p { font-size: 1.125rem; color: #b7b7b7; }
++.sorted-hero-copy > p { font-size: 1.125rem; color: #FFFFFF; }
+@@ -201 +201 @@
+-.sorted-action-secondary { border: 1px solid #555; color: #fff; }
++.sorted-action-secondary { border: 1px solid #FFFFFF; color: #fff; }
+@@ -205,2 +205,2 @@
+-.sorted-brand-stamp span { font-size: .875rem; line-height: 1.4; text-align: center; color: #aaa; }
+-.sorted-hero-footnote { border-top: 1px solid #292929; margin-top: 32px; padding-top: 20px; font-size: .875rem; color: #999; }
++.sorted-brand-stamp span { font-size: .875rem; line-height: 1.4; text-align: center; color: #FFFFFF; }
++.sorted-hero-footnote { border-top: 1px solid #FFFFFF; margin-top: 32px; padding-top: 20px; font-size: .875rem; color: #FFFFFF; }
+@@ -210,2 +210,2 @@
+-.sorted-section h2 span { color: #909090; }
+-.sorted-section-heading > p { max-width: 420px; font-size: 1.125rem; color: #b7b7b7; margin-bottom: 5px; }
++.sorted-section h2 span { color: #FFFFFF; }
++.sorted-section-heading > p { max-width: 420px; font-size: 1.125rem; color: #FFFFFF; margin-bottom: 5px; }
+@@ -213 +213 @@
+-.sorted-step { padding: 28px 24px; border: 1px solid #292929; border-top: 3px solid #FFBA2E; border-radius: 8px; }
++.sorted-step { padding: 28px 24px; border: 1px solid #FFFFFF; border-top: 3px solid #FFBA2E; border-radius: 8px; }
+@@ -216 +216 @@
+-.sorted-step p { color: #aaa; font-size: 1rem; }
++.sorted-step p { color: #FFFFFF; font-size: 1rem; }
+@@ -220 +220 @@
+-.sorted-about-copy > p { max-width: 480px; color: #b7b7b7; font-size: 1.125rem; line-height: 1.75; margin-top: 20px; }
++.sorted-about-copy > p { max-width: 480px; color: #FFFFFF; font-size: 1.125rem; line-height: 1.75; margin-top: 20px; }
+@@ -222 +222 @@
+-.sorted-life-areas { border: 1px solid #343038; }
++.sorted-life-areas { border: 1px solid #FFFFFF; }
+@@ -224,2 +224,2 @@
+-.sorted-life-area { display: grid; grid-template-columns: 28px minmax(0, 1fr) 24px; align-items: center; gap: 18px; height: 104px; padding: 18px 24px; border-top: 1px solid #29262d; transition: background .18s; }
+-.sorted-life-area:hover, .sorted-life-area:focus-visible { background: #17131d; }
++.sorted-life-area { display: grid; grid-template-columns: 28px minmax(0, 1fr) 24px; align-items: center; gap: 18px; height: 104px; padding: 18px 24px; border-top: 1px solid #FFFFFF; transition: background .18s; }
++.sorted-life-area:hover, .sorted-life-area:focus-visible { background: #000000;box-shadow:inset 0 0 0 2px #FFBA2E;}
+@@ -229 +229 @@
+-.sorted-life-area-description { color: #aaa; font-size: .95rem; line-height: 1.4; }
++.sorted-life-area-description { color: #FFFFFF; font-size: .95rem; line-height: 1.4; }
+@@ -286 +286 @@
+-.sorted-about-page p { color: #bdbdbd; font-size: 1.125rem; line-height: 1.75; }
++.sorted-about-page p { color: #FFFFFF; font-size: 1.125rem; line-height: 1.75; }
+@@ -303 +303 @@
+-.sorted-about-domains a { display: flex; flex-direction: column; gap: 14px; border: 1px solid #333; min-height: 220px; padding: 28px; }
++.sorted-about-domains a { display: flex; flex-direction: column; gap: 14px; border: 1px solid #FFFFFF; min-height: 220px; padding: 28px; }
+@@ -326 +326 @@
+-/* Preserve the supplied wordmark's white lettering and yellow O. */
++/* The SOR7ED wordmark: white letters with the yellow scribble O (dark surfaces). */
+@@ -330,4 +330,4 @@
+-  aspect-ratio: 1832 / 430;
+-  object-fit: contain;
+-}
+-@media print { .sorted-brand-logo { color: black !important; print-color-adjust: exact; } }
++  aspect-ratio: 2196 / 494;
++  background: url('/images/sor7ed-logo.png') center / contain no-repeat;
++}
++@media print { .sorted-brand-logo { aspect-ratio: 1832 / 430; background: black !important; mask: url('/images/sor7ed-logo-white.png') center / contain no-repeat luminance; print-color-adjust: exact; } }
+@@ -338 +338 @@
+-  --tool-line: #383838;
++  --tool-line: #FFFFFF;
+@@ -358 +358 @@
+-.sorted-tool-back { flex-shrink: 0; padding: 10px 0; color: #ddd; font-size: .875rem; }
++.sorted-tool-back { flex-shrink: 0; padding: 10px 0; color: #FFFFFF; font-size: .875rem; }
+@@ -368 +368 @@
+-  border: 1px solid #555;
++  border: 1px solid #FFFFFF;
+@@ -370 +370 @@
+-  background: #151515;
++  background: #000000;
+@@ -376 +376 @@
+-.sorted-tool-app :is(input, textarea)::placeholder { color: #a3a3a3; }
++.sorted-tool-app :is(input, textarea)::placeholder { color: #FFFFFF; }
+@@ -378,2 +378,2 @@
+-.sorted-tool-app [class*="text-slate-400"], .sorted-tool-app [class*="text-neutral-400"] { color: #bdbdbd; }
+-.sorted-tool-app [class*="text-slate-500"], .sorted-tool-app [class*="text-neutral-500"] { color: #a3a3a3; }
++.sorted-tool-app [class*="text-slate-400"], .sorted-tool-app [class*="text-neutral-400"] { color: #FFFFFF; }
++.sorted-tool-app [class*="text-slate-500"], .sorted-tool-app [class*="text-neutral-500"] { color: #FFFFFF; }
+@@ -385 +385 @@
+-  color: #111 !important;
++  color: #000000 !important;
+@@ -397 +397 @@
+-.sorted-tool-task-heading p { margin-top: 20px; color: #bdbdbd; }
++.sorted-tool-task-heading p { margin-top: 20px; color: #FFFFFF; }
+@@ -439 +439 @@
+-  #main-content :where(div, section, article, header, aside, input, select, textarea) { background-color: white !important; background-image: none !important; box-shadow: none !important; color: black !important; border-color: #bbb !important; }
++  #main-content :where(div, section, article, header, aside, input, select, textarea) { background-color: white !important; background-image: none !important; box-shadow: none !important; color: black !important; border-color: #000000 !important; }
+@@ -496 +496 @@
+-@media screen { .sorted-tool-app .glass, .sorted-tool-app section[class*="border"], .sorted-tool-app header[class*="border"] { background:#141414; } }
++@media screen { .sorted-tool-app .glass, .sorted-tool-app section[class*="border"], .sorted-tool-app header[class*="border"] { background:#000000; } }
+--- hub/planet/app/install/page.tsx
++++ design/planet/app/install/page.tsx
+@@ -3,0 +4 @@
++import { S7Page, S7Cover, S7Text, S7ActionCard } from '@/components/page/ContentPage'
+@@ -5 +6 @@
+-export const metadata = publicPageMetadata({ title: 'SOR7ED on your phone', path: '/install', description: 'Add SOR7ED to your iPhone or Android home screen for quick access to tools and guides.' })
++export const metadata = publicPageMetadata({ title: 'SOR7ED on your phone', path: '/install', description: 'Add SOR7ED to your iPhone or Android home screen for quick access to tools and guidebooks.' })
+@@ -8,8 +9,12 @@
+-  return <section className="mx-auto max-w-3xl px-6 py-16 text-center text-white">
+-    <p className="text-sm uppercase tracking-widest text-[#FFBA2E]">SOR7ED on your phone</p>
+-    <h1 className="mt-5 font-bebas text-5xl sm:text-6xl">One tap. One clear next step.</h1>
+-    <p className="mt-6 leading-7 text-neutral-300">Keep the tools and guides on your home screen, with your SOR7ED scribble icon. Free to add. No app-store download needed.</p>
+-    <AppInstall />
+-    <p className="mt-10 border-t border-white/20 pt-6 text-sm leading-6 text-neutral-400">This is the live website in a home-screen app. You need an internet connection. WhatsApp opens separately. Sign in inside this version if needed; a sign-in link opened in another browser may only sign in that browser.</p>
+-    <Link className="mt-8 inline-flex min-h-12 items-center text-[#FFBA2E] underline underline-offset-4" href="/brain-type">Find your starting point →</Link>
+-  </section>
++  return (
++    <S7Page>
++      <S7Cover title="One tap. One clear next step." eyebrow="SOR7ED on your phone" lede="Keep the tools and guidebooks on your home screen, with your SOR7ED scribble icon. Free to add. No app-store download needed." />
++      <S7Text>
++        <AppInstall />
++        <p>This is the live website in a home-screen app. You need an internet connection. WhatsApp opens separately. Sign in inside this version if needed; a sign-in link opened in another browser may only sign in that browser.</p>
++      </S7Text>
++      <S7ActionCard tag="Start here" heading="Not sure where to begin?">
++        <Link className="s7g-btn" href="/brain-type">Find your starting point</Link>
++      </S7ActionCard>
++    </S7Page>
++  )
+--- hub/planet/app/manifest.ts
++++ design/planet/app/manifest.ts
+@@ -8 +8 @@
+-    description: 'Practical tools and guides. One clear next step.',
++    description: 'Practical tools and guidebooks. One clear next step.',
+@@ -22,2 +22,2 @@
+-      { name: 'Toolbox', url: '/tools' },
+-      { name: 'Guides', url: '/guidebooks' },
++      { name: 'Tools', url: '/tools' },
++      { name: 'Guidebooks', url: '/guidebooks' },
+--- hub/planet/app/privacy/page.tsx
++++ design/planet/app/privacy/page.tsx
+@@ -2,0 +3 @@
++import { S7Page, S7Cover, S7Text } from '@/components/page/ContentPage'
+@@ -12,3 +13,4 @@
+-    <article className="mx-auto max-w-2xl px-6 py-12 text-neutral-300">
+-      <h1 className="mb-6 font-bebas text-4xl uppercase leading-[1.15] tracking-normal text-white sm:text-5xl lg:text-6xl">Privacy Policy</h1>
+-      <p className="mb-8 text-sm text-neutral-500">Last updated: 14 December 2026</p>
++    <S7Page>
++      <S7Cover title="Privacy Policy" eyebrow="Legal" />
++      <S7Text>
++      <p><em>Last updated: August 2026</em></p>
+@@ -16 +18 @@
+-      <p className="mb-6 text-lg leading-relaxed text-neutral-300">
++      <p>
+@@ -20 +22 @@
+-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Who we are</h2>
++      <h2>Who we are</h2>
+@@ -25 +27 @@
+-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">What we collect & why</h2>
++      <h2>What we collect & why</h2>
+@@ -27 +29 @@
+-      <ul className="list-disc space-y-2 pl-6">
++      <ul>
+@@ -33 +35 @@
+-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Consent & WhatsApp</h2>
++      <h2>Consent & WhatsApp</h2>
+@@ -38 +40 @@
+-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">How we store data</h2>
++      <h2>How we store data</h2>
+@@ -43 +45 @@
+-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Optional website analytics</h2>
++      <h2>We never sell or share your data</h2>
+@@ -45,8 +47 @@
+-        With your permission, Google Analytics measures visits to public Planet Sorted pages using page-view events and browser/device information. Google receives technical request information when its tag loads and may process information outside the UK. Our page-view events exclude query strings, fragments and personal tool results. Account, sign-in, quiz, embedded member-tool and protocol routes are excluded from this integration. We do not configure advertising storage, advertising personalisation or Google signals.
+-      </p>
+-      <p className="mt-4">
+-        You can decline analytics and still use the website. Change or withdraw your choice using Analytics preferences in the footer. Withdrawal stops future collection by this tag; it does not erase previously collected data. See our <a href="/cookies" className="text-[#FFBA2E] underline">cookie policy</a> and <a href="https://policies.google.com/privacy" className="text-[#FFBA2E] underline" rel="noopener noreferrer">Google’s privacy policy</a> for more information.
+-      </p>
+-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Service providers</h2>
+-      <p>
+-        We do not sell your personal data. Providers process information needed to operate the service, and Google receives analytics information only when you allow this optional tag.
++        We do not sell, rent, or share your data with advertisers or third parties. We keep things clean, simple, and private.
+@@ -55 +50 @@
+-      <h2 className="mt-8 mb-4 text-xl font-medium text-white">Your rights & GDPR Deletion</h2>
++      <h2>Your rights & GDPR Deletion</h2>
+@@ -60,2 +55,2 @@
+-      <p className="mt-10 text-sm text-neutral-500">
+-        If you have any questions about this policy, drop us an email at <a href="mailto:hello@planetsorted.com" className="text-[#FFBA2E] underline">hello@planetsorted.com</a>.
++      <p>
++        If you have any questions about this policy, drop us an email at <a href="mailto:hello@planetsorted.com">hello@planetsorted.com</a>.
+@@ -63 +58,2 @@
+-    </article>
++      </S7Text>
++    </S7Page>
+--- hub/planet/components/BiometricStateApp.tsx
++++ design/planet/components/BiometricStateApp.tsx
+@@ -160 +160 @@
+-  return <label htmlFor={htmlFor} className="block text-sm font-medium text-slate-300 mb-2">{children}</label>
++  return <label htmlFor={htmlFor} className="block text-sm font-medium text-white mb-2">{children}</label>
+@@ -167 +167 @@
+-      className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-[#FFBA2E] focus:ring-1 focus:ring-[#FFBA2E]/30 transition"
++      className="w-full rounded-xl border border-white bg-black px-4 py-3 text-sm text-white placeholder-white outline-none focus:border-[#FFBA2E] focus:ring-1 focus:ring-[#FFBA2E] transition"
+@@ -189 +189 @@
+-        style={{ background: `linear-gradient(to right, #FFBA2E ${((value - min) / (max - min)) * 100}%, rgba(255,255,255,0.1) ${((value - min) / (max - min)) * 100}%)` }}
++        style={{ background: `linear-gradient(to right, #FFBA2E ${((value - min) / (max - min)) * 100}%, #FFFFFF ${((value - min) / (max - min)) * 100}%)` }}
+@@ -204 +204 @@
+-      <circle cx="60" cy="60" r={r} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="10" />
++      <circle cx="60" cy="60" r={r} fill="none" stroke="#FFFFFF" strokeWidth="10" />
+@@ -220,3 +220,3 @@
+-  good: 'border-[#FFBA2E]/30 bg-[#FFBA2E]/10 text-[#FFBA2E]',
+-  warn: 'border-[#FFBA2E]/30 bg-[#FFBA2E]/10 text-[#FFBA2E]',
+-  bad:  'border-[#FFBA2E]/30 bg-[#FFBA2E]/10 text-[#FFBA2E]',
++  good: 'border-[#FFBA2E] bg-[#FFBA2E]/10 text-[#FFBA2E]',
++  warn: 'border-[#FFBA2E] bg-[#FFBA2E]/10 text-[#FFBA2E]',
++  bad:  'border-[#FFBA2E] bg-[#FFBA2E]/10 text-[#FFBA2E]',
+@@ -259 +258,0 @@
+-  const [historyError, setHistoryError] = useState<string | null>(null)
+@@ -278,3 +277 @@
+-    setHistoryError(null)
+-    try {
+-    const { data, error } = await supabase
++    const { data } = await supabase
+@@ -286 +282,0 @@
+-    if (error) throw error
+@@ -288,2 +284 @@
+-    } catch { setHistoryError('Could not load your saved history. Your existing entries are unchanged. Please try Refresh.') }
+-    finally { setHistoryLoading(false) }
++    setHistoryLoading(false)
+@@ -295 +290 @@
+-    Promise.resolve(supabase
++    supabase
+@@ -300,2 +295,2 @@
+-      .limit(30))
+-      .then(({ data, error }) => {
++      .limit(30)
++      .then(({ data }) => {
+@@ -303,2 +298 @@
+-          if (error) setHistoryError('Could not load your saved history. Please try Refresh.')
+-          else setHistory((data as HistoryEntry[]) ?? [])
++          setHistory((data as HistoryEntry[]) ?? [])
+@@ -306 +300 @@
+-      }).catch(() => { if (!ignore) setHistoryError('Could not load your saved history. Please try Refresh.') })
++      })
+@@ -374 +368 @@
+-        .glass { background: #000000; border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px); }
++        .glass { background: #000000; border: 1px solid #FFFFFF; backdrop-filter: blur(12px); }
+@@ -389 +383 @@
+-            <div>
++            <div data-s7-hero>
+@@ -392 +386 @@
+-                ✨ AI-Powered Insights
++                Tech · Tool
+@@ -401 +395 @@
+-              <p className="mt-5 text-lg text-slate-400 max-w-lg">
++              <p className="mt-5 text-lg text-white max-w-lg">
+@@ -405,2 +399,2 @@
+-              <div className="mt-10 flex items-center gap-10 text-sm text-slate-500">
+-                <div><span className="block text-2xl font-medium text-slate-100">{history.length || '—'}</span>Entries Logged</div>
++              <div className="mt-10 flex items-center gap-10 text-sm text-white">
++                <div><span className="block text-2xl font-medium text-white">{history.length || '—'}</span>Entries Logged</div>
+@@ -410 +404 @@
+-                  return <div><span className="block text-2xl font-medium text-slate-100">{avg}</span>Avg. Score</div>
++                  return <div><span className="block text-2xl font-medium text-white">{avg}</span>Avg. Score</div>
+@@ -417 +411 @@
+-              <p className="text-xs uppercase tracking-widest text-slate-400 font-medium">Today&apos;s Snapshot</p>
++              <p className="text-xs uppercase tracking-widest text-white font-medium">Today&apos;s Snapshot</p>
+@@ -420 +414 @@
+-                  <div className="flex h-32 items-center justify-center text-slate-600 text-sm">
++                  <div className="flex h-32 items-center justify-center text-black text-sm">
+@@ -429 +423 @@
+-                    <p className="text-xs text-slate-400 mt-1">Hydration Target</p>
++                    <p className="text-xs text-white mt-1">Hydration Target</p>
+@@ -433 +427 @@
+-                    <p className="text-xs text-slate-400 mt-1">Mood</p>
++                    <p className="text-xs text-white mt-1">Mood</p>
+@@ -441 +435 @@
+-          <section className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++          <section className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
+@@ -445 +439 @@
+-              <p className="mt-3 text-slate-400 max-w-lg mx-auto">Fill in what you know — the engine calculates your personalized hydration target and biometric score instantly.</p>
++              <p className="mt-3 text-white max-w-lg mx-auto">Fill in what you know — the engine calculates your personalized hydration target and biometric score instantly.</p>
+@@ -466 +460 @@
+-                <p className="mt-1 text-xs text-slate-500">1 espresso ≈ 63mg · 1 coffee ≈ 95mg · 1 energy drink ≈ 80mg</p>
++                <p className="mt-1 text-xs text-white">1 espresso ≈ 63mg · 1 coffee ≈ 95mg · 1 energy drink ≈ 80mg</p>
+@@ -474 +468 @@
+-                <p className="mt-1 text-xs text-slate-500">1 unit ≈ 1 small glass of wine or 1 beer</p>
++                <p className="mt-1 text-xs text-white">1 unit ≈ 1 small glass of wine or 1 beer</p>
+@@ -520 +514 @@
+-                  className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E] transition"
++                  className="w-full rounded-xl border border-white bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E] transition"
+@@ -537 +531 @@
+-                  className="w-full resize-none rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-[#FFBA2E] transition"
++                  className="w-full resize-none rounded-xl border border-white bg-black px-4 py-3 text-sm text-white placeholder-white outline-none focus:border-[#FFBA2E] transition"
+@@ -545 +539 @@
+-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-medium text-slate-900 shadow-lg transition hover:opacity-90 active:scale-95 disabled:opacity-60"
++                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-medium text-black shadow-lg transition hover:opacity-90 active:scale-95 disabled:opacity-60"
+@@ -551 +545 @@
+-                  <p className="text-xs text-slate-500">
++                  <p className="text-xs text-white">
+@@ -562 +556 @@
+-            <section ref={resultsRef} className="py-14 border-t bst-fade" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++            <section ref={resultsRef} className="py-14 border-t bst-fade" style={{ borderColor: '#FFFFFF' }}>
+@@ -571 +565 @@
+-                  <p className="text-xs uppercase tracking-widest text-slate-400 font-medium mb-4">Biometric State Score</p>
++                  <p className="text-xs uppercase tracking-widest text-white font-medium mb-4">Biometric State Score</p>
+@@ -573 +567 @@
+-                  <p className="mt-2 text-sm font-medium text-slate-300">{scoreLabel(result.score)}</p>
++                  <p className="mt-2 text-sm font-medium text-white">{scoreLabel(result.score)}</p>
+@@ -576 +570 @@
+-                  <p className="text-xs uppercase tracking-widest text-slate-400 font-medium mb-4">Personalized Hydration</p>
++                  <p className="text-xs uppercase tracking-widest text-white font-medium mb-4">Personalized Hydration</p>
+@@ -578 +572 @@
+-                  <p className="mt-2 text-sm font-medium text-slate-300">ml / day</p>
++                  <p className="mt-2 text-sm font-medium text-white">ml / day</p>
+@@ -581 +575 @@
+-                  <p className="text-xs uppercase tracking-widest text-slate-400 font-medium mb-4">Hydration Progress</p>
++                  <p className="text-xs uppercase tracking-widest text-white font-medium mb-4">Hydration Progress</p>
+@@ -583 +577 @@
+-                  <p className="mt-2 text-sm font-medium text-slate-300">of daily target reached</p>
++                  <p className="mt-2 text-sm font-medium text-white">of daily target reached</p>
+@@ -604 +598 @@
+-            <section className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++            <section className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
+@@ -610,5 +604,3 @@
+-                <button onClick={fetchHistory} className="text-xs text-slate-500 hover:text-white transition">↻ Refresh</button>
+-              </div>
+-
+-              {historyError && <p role="alert" className="text-sm text-[#FFBA2E]">{historyError}</p>}
+-              {saveError && <p role="alert" className="text-sm text-[#FFBA2E]">{saveError}</p>}
++                <button onClick={fetchHistory} className="text-xs text-white hover:text-white transition">↻ Refresh</button>
++              </div>
++
+@@ -616,3 +608,3 @@
+-                <p className="text-sm text-slate-500">Loading…</p>
+-              ) : historyError && history.length === 0 ? (<p className="text-sm text-slate-400">Saved history is temporarily unavailable.</p>) : history.length === 0 ? (
+-                <p className="glass rounded-none p-6 text-sm text-slate-500">No check-ins yet — log your first one above.</p>
++                <p className="text-sm text-white">Loading…</p>
++              ) : history.length === 0 ? (
++                <p className="glass rounded-none p-6 text-sm text-white">No check-ins yet — log your first one above.</p>
+@@ -632 +624 @@
+-                          <span className="text-slate-500 shrink-0">
++                          <span className="text-white shrink-0">
+@@ -636,2 +628,2 @@
+-                          <span className="text-slate-400 hidden sm:block">Hydration: {hydration}</span>
+-                          <span className="text-slate-400 hidden md:block">Mood: {mood}</span>
++                          <span className="text-white hidden sm:block">Hydration: {hydration}</span>
++                          <span className="text-white hidden md:block">Mood: {mood}</span>
+@@ -642 +634 @@
+-                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-slate-500 transition hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E]"
++                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-white transition hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E]"
+@@ -655 +647 @@
+-          <section className="py-14 border-t grid md:grid-cols-3 gap-8 text-center" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++          <section className="py-14 border-t grid md:grid-cols-3 gap-8 text-center" style={{ borderColor: '#FFFFFF' }}>
+@@ -664 +656 @@
+-                <p className="text-sm text-slate-400">{body}</p>
++                <p className="text-sm text-white">{body}</p>
+@@ -670,2 +662,2 @@
+-          <footer className="border-t py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-600"
+-            style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++          <footer className="border-t py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-black"
++            style={{ borderColor: '#FFFFFF' }}>
+@@ -673 +665 @@
+-            <Link href="/" target="_top" className="hover:text-slate-400 transition">← Back to PLANET SOR7ED</Link>
++            <Link href="/" target="_top" className="hover:text-white transition">← Back to PLANET SOR7ED</Link>
+--- hub/planet/components/BrainDumpSorterApp.tsx
++++ design/planet/components/BrainDumpSorterApp.tsx
+@@ -31 +30,0 @@
+-  const [historyError, setHistoryError] = useState<string | null>(null)
+@@ -44,3 +43 @@
+-    setHistoryError(null)
+-    try {
+-    const { data, error } = await supabase
++    const { data } = await supabase
+@@ -52 +48,0 @@
+-    if (error) throw error
+@@ -54,2 +50 @@
+-    } catch { setHistoryError('Could not load your saved history. Your existing entries are unchanged. Please try Refresh.') }
+-    finally { setHistoryLoading(false) }
++    setHistoryLoading(false)
+@@ -61 +56 @@
+-    Promise.resolve(supabase
++    supabase
+@@ -66,2 +61,2 @@
+-      .limit(30))
+-      .then(({ data, error }) => {
++      .limit(30)
++      .then(({ data }) => {
+@@ -69,2 +64 @@
+-          if (error) setHistoryError('Could not load your saved history. Please try Refresh.')
+-          else setHistory((data as JournalEntry[]) ?? [])
++          setHistory((data as JournalEntry[]) ?? [])
+@@ -72 +66 @@
+-      }).catch(() => { if (!ignore) setHistoryError('Could not load your saved history. Please try Refresh.') })
++      })
+@@ -148 +142 @@
+-        .glass { background: #000000; border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px); }
++        .glass { background: #000000; border: 1px solid #FFFFFF; backdrop-filter: blur(12px); }
+@@ -162 +156 @@
+-            <div>
++            <div data-s7-hero>
+@@ -165 +159 @@
+-                ✨ Thought Sorter
++                Mind · Tool
+@@ -173 +167 @@
+-              <p className="mt-5 text-lg text-slate-400 max-w-lg">
++              <p className="mt-5 text-lg text-white max-w-lg">
+@@ -176,2 +170,2 @@
+-              <div className="mt-8 flex items-center gap-4 text-xs font-mono text-slate-400">
+-                <span className="rounded-full bg-black border border-white/10 px-3 py-1 text-[#FFBA2E]">Sorts in your browser</span>
++              <div className="mt-8 flex items-center gap-4 text-xs font-mono text-white">
++                <span className="rounded-full bg-black border border-white px-3 py-1 text-[#FFBA2E]">Sorts in your browser</span>
+@@ -183 +177 @@
+-              <p className="text-xs uppercase tracking-widest text-slate-400 font-medium mb-2">Classifier Preview</p>
++              <p className="text-xs uppercase tracking-widest text-white font-medium mb-2">Classifier Preview</p>
+@@ -185 +179 @@
+-                <div className="rounded-xl border border-[#FFBA2E]/30 bg-[#FFBA2E]/10 py-3 text-[#FFBA2E]">
++                <div className="rounded-xl border border-[#FFBA2E] bg-[#FFBA2E]/10 py-3 text-[#FFBA2E]">
+@@ -188 +182 @@
+-                <div className="rounded-xl border border-[#FFBA2E]/30 bg-[#FFBA2E]/10 py-3 text-[#FFBA2E]">
++                <div className="rounded-xl border border-[#FFBA2E] bg-[#FFBA2E]/10 py-3 text-[#FFBA2E]">
+@@ -191 +185 @@
+-                <div className="rounded-xl border border-[#FFBA2E]/30 bg-[#FFBA2E]/10 py-3 text-[#FFBA2E]">
++                <div className="rounded-xl border border-[#FFBA2E] bg-[#FFBA2E]/10 py-3 text-[#FFBA2E]">
+@@ -195 +189 @@
+-              <p className="text-xs text-slate-400 text-center">
++              <p className="text-xs text-white text-center">
+@@ -202 +196 @@
+-          <section id="sorter" className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++          <section id="sorter" className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
+@@ -206 +200 @@
+-              <p className="mt-2 text-slate-400 max-w-lg mx-auto">Type or paste your raw stream-of-consciousness thoughts below.</p>
++              <p className="mt-2 text-white max-w-lg mx-auto">Type or paste your raw stream-of-consciousness thoughts below.</p>
+@@ -211 +205 @@
+-                <label htmlFor="brain-dump-input" className="block text-xs font-medium text-slate-300 mb-2">Raw Brain Dump Input</label>
++                <label htmlFor="brain-dump-input" className="block text-xs font-medium text-white mb-2">Raw Brain Dump Input</label>
+@@ -218 +212 @@
+-                  className="w-full resize-none rounded-none border border-white/10 bg-black p-4 text-sm text-white placeholder-slate-500 outline-none focus:border-[#FFBA2E] transition"
++                  className="w-full resize-none rounded-none border border-white bg-black p-4 text-sm text-white placeholder-white outline-none focus:border-[#FFBA2E] transition"
+@@ -227 +221 @@
+-                  className="w-full sm:w-auto rounded-full px-8 py-3.5 font-medium text-slate-900 shadow-lg transition hover:opacity-90 active:scale-95 disabled:opacity-50"
++                  className="w-full sm:w-auto rounded-full px-8 py-3.5 font-medium text-black shadow-lg transition hover:opacity-90 active:scale-95 disabled:opacity-50"
+@@ -241 +235 @@
+-                <div className="glass rounded-none p-6 space-y-4 border-t border-white/15">
++                <div className="glass rounded-none p-6 space-y-4 border-t border-white">
+@@ -246 +240 @@
+-                    <p className="text-xs text-slate-500">No task items detected.</p>
++                    <p className="text-xs text-white">No task items detected.</p>
+@@ -250 +244 @@
+-                        <li key={idx} className="rounded-xl border border-white/10 bg-black p-3 text-xs text-slate-200 leading-relaxed">
++                        <li key={idx} className="rounded-xl border border-white bg-black p-3 text-xs text-white leading-relaxed">
+@@ -256,2 +250,2 @@
+-                  {sorted.tasks.length ? <div className="space-y-2 border-t border-white/15 pt-4">
+-                    <p className="text-sm text-slate-200">Pick one task above as your next step.</p>
++                  {sorted.tasks.length ? <div className="space-y-2 border-t border-white pt-4">
++                    <p className="text-sm text-white">Pick one task above as your next step.</p>
+@@ -262 +256 @@
+-                    <p role="status" className="text-sm text-slate-300">{copyStatus}</p>
++                    <p role="status" className="text-sm text-white">{copyStatus}</p>
+@@ -267 +261 @@
+-                <div className="glass rounded-none p-6 space-y-4 border-t border-white/15">
++                <div className="glass rounded-none p-6 space-y-4 border-t border-white">
+@@ -272 +266 @@
+-                    <p className="text-xs text-slate-500">No idea items detected.</p>
++                    <p className="text-xs text-white">No idea items detected.</p>
+@@ -276 +270 @@
+-                        <li key={idx} className="rounded-xl border border-white/10 bg-black p-3 text-xs text-slate-200 leading-relaxed">
++                        <li key={idx} className="rounded-xl border border-white bg-black p-3 text-xs text-white leading-relaxed">
+@@ -285 +279 @@
+-                <div className="glass rounded-none p-6 space-y-4 border-t border-white/15">
++                <div className="glass rounded-none p-6 space-y-4 border-t border-white">
+@@ -290 +284 @@
+-                    <p className="text-xs text-slate-500">No emotion items detected.</p>
++                    <p className="text-xs text-white">No emotion items detected.</p>
+@@ -294 +288 @@
+-                        <li key={idx} className="rounded-xl border border-white/10 bg-black p-3 text-xs text-slate-200 leading-relaxed">
++                        <li key={idx} className="rounded-xl border border-white bg-black p-3 text-xs text-white leading-relaxed">
+@@ -306 +300 @@
+-          <section id="how" className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++          <section id="how" className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
+@@ -315 +309 @@
+-                <p className="text-xs text-slate-400">Put whatever is on your mind into the box above. Separate thoughts with sentences or new lines.</p>
++                <p className="text-xs text-white">Put whatever is on your mind into the box above. Separate thoughts with sentences or new lines.</p>
+@@ -320 +314 @@
+-                <p className="text-xs text-slate-400">The tool uses keywords to group thoughts as tasks, ideas, or emotions. Review the buckets before acting.</p>
++                <p className="text-xs text-white">The tool uses keywords to group thoughts as tasks, ideas, or emotions. Review the buckets before acting.</p>
+@@ -325 +319 @@
+-                <p className="text-xs text-slate-400">Pick one manageable task to start. Copy your sorted thoughts if you want to keep these results.</p>
++                <p className="text-xs text-white">Pick one manageable task to start. Copy your sorted thoughts if you want to keep these results.</p>
+@@ -332 +326 @@
+-            <section id="history" className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++            <section id="history" className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
+@@ -338,5 +332,3 @@
+-                <button onClick={fetchHistory} className="text-xs text-slate-500 hover:text-white transition">↻ Refresh</button>
+-              </div>
+-
+-              {historyError && <p role="alert" className="text-sm text-[#FFBA2E]">{historyError}</p>}
+-              {saveError && <p role="alert" className="text-sm text-[#FFBA2E]">{saveError}</p>}
++                <button onClick={fetchHistory} className="text-xs text-white hover:text-white transition">↻ Refresh</button>
++              </div>
++
+@@ -344,3 +336,3 @@
+-                <p className="text-sm text-slate-500">Loading…</p>
+-              ) : historyError && history.length === 0 ? (<p className="text-sm text-slate-400">Saved history is temporarily unavailable.</p>) : history.length === 0 ? (
+-                <p className="glass rounded-none p-6 text-sm text-slate-500">No brain dumps saved yet — sort a dump above.</p>
++                <p className="text-sm text-white">Loading…</p>
++              ) : history.length === 0 ? (
++                <p className="glass rounded-none p-6 text-sm text-white">No brain dumps saved yet — sort a dump above.</p>
+@@ -361 +353 @@
+-                          <span className="text-slate-500 shrink-0">
++                          <span className="text-white shrink-0">
+@@ -371 +363 @@
+-                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-slate-500 hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E] transition"
++                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-white hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E] transition"
+@@ -384 +376 @@
+-          <footer className="border-t py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-600" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++          <footer className="border-t py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-black" style={{ borderColor: '#FFFFFF' }}>
+@@ -386 +378 @@
+-            <Link href="/" target="_top" className="hover:text-slate-400 transition">← Back to PLANET SOR7ED</Link>
++            <Link href="/" target="_top" className="hover:text-white transition">← Back to PLANET SOR7ED</Link>
+--- hub/planet/components/CatalogBrowser.tsx
++++ design/planet/components/CatalogBrowser.tsx
+@@ -3 +3 @@
+-import { useEffect, useRef, useState } from 'react'
++import { useState } from 'react'
+@@ -6 +6,2 @@
+-import { ContentCard } from '@/components/ContentCard'
++import { PreviewCard } from '@/components/page/PreviewCard'
++import { PreviewCardMotion } from '@/components/page/PreviewCardMotion'
+@@ -12,18 +12,0 @@
+-  const grid = useRef<HTMLDivElement>(null)
+-  useEffect(() => {
+-    const touch = matchMedia('(hover: none)')
+-    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+-    let observer: IntersectionObserver | undefined
+-    const update = () => {
+-      observer?.disconnect()
+-      const cards = grid.current?.querySelectorAll('.sorted-art-card')
+-      cards?.forEach(card => card.classList.remove('is-on'))
+-      if (!touch.matches || reduced.matches || !('IntersectionObserver' in window)) return
+-      observer = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('is-on', entry.intersectionRatio > .6)), { threshold: [0, .6, 1] })
+-      cards?.forEach(card => observer?.observe(card))
+-    }
+-    update()
+-    touch.addEventListener('change', update)
+-    reduced.addEventListener('change', update)
+-    return () => { observer?.disconnect(); touch.removeEventListener('change', update); reduced.removeEventListener('change', update) }
+-  }, [category, items])
+@@ -37,3 +20,4 @@
+-    {shown.length ? <div className="sorted-guide-grid" ref={grid}>
+-      {shown.map(item => <ContentCard key={item.slug} href={`${route}/${item.slug}`} title={item.title}
+-        summary={(type === 'Article' ? item.excerpt || item.summary : item.summary || item.excerpt) || undefined} category={item.category} coverImage={item.cover_image} layout="book" />)}
++    {shown.length ? <div className="s7p-grid">
++      <PreviewCardMotion />
++      {shown.map(item => <PreviewCard key={item.slug} slug={item.slug} href={`${route}/${item.slug}`} kind={type === 'Tool' ? 'tool' : 'guide'} title={item.title}
++        intro={(type === 'Article' ? item.excerpt || item.summary : item.summary || item.excerpt) || undefined} category={item.category} />)}
+--- hub/planet/components/CollectionCatalog.tsx
++++ design/planet/components/CollectionCatalog.tsx
+@@ -61 +61 @@
+-  const label = type === 'Tool' ? 'tools' : 'guides'
++  const label = type === 'Tool' ? 'tools' : 'guidebooks'
+@@ -66,3 +66,3 @@
+-      <header className="mb-8 text-center">
+-        <h2 id="collection-heading" className="font-bebas text-4xl uppercase text-white sm:text-5xl">
+-          {heading ?? (type === 'Tool' ? 'The free tools' : 'Library of guides')}
++      <header>
++        <h2 id="collection-heading" className="s7g-h">
++          {heading ?? (type === 'Tool' ? <>The free <span className="s7g-hl">tools</span></> : <>Library of <span className="s7g-hl">guides</span></>)}
+@@ -70 +70 @@
+-        {description ? <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">{description}</p> : null}
++        {description ? <p>{description}</p> : null}
+@@ -74,2 +74,3 @@
+-        <div className="border border-white/15 p-6 sm:p-8">
+-          <p role="alert" className="text-base text-neutral-300">We couldn’t load the {label} right now. Please try again.</p>
++        <div className="s7g-tldr">
++          <p className="s7g-lab">Something went wrong</p>
++          <p role="alert">We couldn’t load the {label} right now. Please try again.</p>
+@@ -78 +79 @@
+-          <a href={route} className="mt-5 inline-flex min-h-12 items-center justify-center bg-white px-6 text-base font-medium text-black hover:bg-[#FFBA2E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFBA2E]">
++          <a href={route} className="s7g-btn">
+@@ -83 +84 @@
+-        <p className="border border-white/15 p-6 text-base text-neutral-300">No {label} have been published yet. Please check back soon.</p>
++        <div className="s7g-tldr"><p className="s7g-lab">Coming soon</p><p>No {label} have been published yet. Please check back soon.</p></div>
+--- hub/planet/components/DecisionParalysisApp.tsx
++++ design/planet/components/DecisionParalysisApp.tsx
+@@ -197 +196,0 @@
+-  const [historyError, setHistoryError] = useState<string | null>(null)
+@@ -211,3 +210 @@
+-    setHistoryError(null)
+-    try {
+-    const { data, error } = await supabase
++    const { data } = await supabase
+@@ -219 +215,0 @@
+-    if (error) throw error
+@@ -221,2 +217 @@
+-    } catch { setHistoryError('Could not load your saved history. Your existing entries are unchanged. Please try Refresh.') }
+-    finally { setJournalLoading(false) }
++    setJournalLoading(false)
+@@ -228 +223 @@
+-    Promise.resolve(supabase
++    supabase
+@@ -233,2 +228,2 @@
+-      .limit(30))
+-      .then(({ data, error }) => {
++      .limit(30)
++      .then(({ data }) => {
+@@ -236,2 +231 @@
+-          if (error) setHistoryError('Could not load your saved history. Please try Refresh.')
+-          else setJournal((data as JournalEntry[]) ?? [])
++          setJournal((data as JournalEntry[]) ?? [])
+@@ -239 +233 @@
+-      }).catch(() => { if (!ignore) setHistoryError('Could not load your saved history. Please try Refresh.') })
++      })
+@@ -366 +360 @@
+-        .glass { background: #000000; border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px); }
++        .glass { background: #000000; border: 1px solid #FFFFFF; backdrop-filter: blur(12px); }
+@@ -380 +374 @@
+-            <div>
++            <div data-s7-hero>
+@@ -383 +377 @@
+-                ✨ Decision Science Engine
++                Mind · Tool
+@@ -391 +385 @@
+-              <p className="mt-5 text-lg text-slate-400 max-w-lg">
++              <p className="mt-5 text-lg text-white max-w-lg">
+@@ -395 +389 @@
+-                <a href="#assessment" className="rounded-full px-6 py-3 font-medium text-slate-900 shadow-lg transition hover:opacity-90" style={{ background: '#FFBA2E' }}>
++                <a href="#assessment" className="rounded-full px-6 py-3 font-medium text-black shadow-lg transition hover:opacity-90" style={{ background: '#FFBA2E' }}>
+@@ -398 +392 @@
+-                <a href="#quick" className="rounded-full border border-white/20 px-6 py-3 font-medium text-white hover:bg-[#0A0A0A]/5 transition">
++                <a href="#quick" className="rounded-full border border-white px-6 py-3 font-medium text-white hover:bg-[#000000]/5 transition">
+@@ -405 +399 @@
+-              <p className="text-xs uppercase tracking-widest text-slate-400 font-medium mb-4">Decision Readiness Score</p>
++              <p className="text-xs uppercase tracking-widest text-white font-medium mb-4">Decision Readiness Score</p>
+@@ -416 +410 @@
+-                <div className="py-12 text-slate-500 text-sm">
++                <div className="py-12 text-white text-sm">
+@@ -424 +418 @@
+-          <section id="assessment" className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++          <section id="assessment" className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
+@@ -428 +422 @@
+-              <p className="mt-2 text-slate-400">Answer 4 quick signals to calculate your Decision Confidence Score.</p>
++              <p className="mt-2 text-white">Answer 4 quick signals to calculate your Decision Confidence Score.</p>
+@@ -434 +428 @@
+-                  <label htmlFor="dps-topic" className="block text-sm font-medium text-slate-300 mb-2">What decision are you facing?</label>
++                  <label htmlFor="dps-topic" className="block text-sm font-medium text-white mb-2">What decision are you facing?</label>
+@@ -441 +435 @@
+-                    className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-[#FFBA2E] transition"
++                    className="w-full rounded-xl border border-white bg-black px-4 py-3 text-sm text-white placeholder-white outline-none focus:border-[#FFBA2E] transition"
+@@ -446 +440 @@
+-                  <label htmlFor="dps-category" className="block text-sm font-medium text-slate-300 mb-2">Category</label>
++                  <label htmlFor="dps-category" className="block text-sm font-medium text-white mb-2">Category</label>
+@@ -451 +445 @@
+-                    className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E] transition"
++                    className="w-full rounded-xl border border-white bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E] transition"
+@@ -462 +456 @@
+-                    <label htmlFor="dps-risk" className="text-slate-300">🔥 Risk Tolerance</label>
++                    <label htmlFor="dps-risk" className="text-white">🔥 Risk Tolerance</label>
+@@ -470 +464 @@
+-                    style={{ background: `linear-gradient(to right, #FFBA2E ${((assessment.risk_tolerance - 1) / 9) * 100}%, rgba(255,255,255,0.1) ${((assessment.risk_tolerance - 1) / 9) * 100}%)` }}
++                    style={{ background: `linear-gradient(to right, #FFBA2E ${((assessment.risk_tolerance - 1) / 9) * 100}%, #FFFFFF ${((assessment.risk_tolerance - 1) / 9) * 100}%)` }}
+@@ -477 +471 @@
+-                    <label htmlFor="dps-impact" className="text-slate-300">💥 Potential Impact</label>
++                    <label htmlFor="dps-impact" className="text-white">💥 Potential Impact</label>
+@@ -485 +479 @@
+-                    style={{ background: `linear-gradient(to right, #FFBA2E ${((assessment.impact_magnitude - 1) / 9) * 100}%, rgba(255,255,255,0.1) ${((assessment.impact_magnitude - 1) / 9) * 100}%)` }}
++                    style={{ background: `linear-gradient(to right, #FFBA2E ${((assessment.impact_magnitude - 1) / 9) * 100}%, #FFFFFF ${((assessment.impact_magnitude - 1) / 9) * 100}%)` }}
+@@ -492 +486 @@
+-                    <label htmlFor="dps-information" className="text-slate-300">📊 Information Sufficiency</label>
++                    <label htmlFor="dps-information" className="text-white">📊 Information Sufficiency</label>
+@@ -500 +494 @@
+-                    style={{ background: `linear-gradient(to right, #FFBA2E ${((assessment.information_sufficiency - 1) / 9) * 100}%, rgba(255,255,255,0.1) ${((assessment.information_sufficiency - 1) / 9) * 100}%)` }}
++                    style={{ background: `linear-gradient(to right, #FFBA2E ${((assessment.information_sufficiency - 1) / 9) * 100}%, #FFFFFF ${((assessment.information_sufficiency - 1) / 9) * 100}%)` }}
+@@ -505 +499 @@
+-                <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black p-4">
++                <div className="flex items-center justify-between rounded-xl border border-white bg-black p-4">
+@@ -508 +502 @@
+-                    <p className="text-xs text-slate-400">Can you undo it later without major cost?</p>
++                    <p className="text-xs text-white">Can you undo it later without major cost?</p>
+@@ -515 +509 @@
+-                    className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${assessment.reversibility ? 'bg-[#FFBA2E]/20 text-[#FFBA2E] border border-[#FFBA2E]/40' : 'bg-[#FFBA2E]/20 text-[#FFBA2E] border border-[#FFBA2E]/40'}`}
++                    className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${assessment.reversibility ? 'bg-[#FFBA2E]/20 text-[#FFBA2E] border border-[#FFBA2E]' : 'bg-[#FFBA2E]/20 text-[#FFBA2E] border border-[#FFBA2E]'}`}
+@@ -523 +517 @@
+-                  className="w-full rounded-full py-4 font-medium text-slate-900 shadow-lg transition hover:opacity-90 active:scale-95"
++                  className="w-full rounded-full py-4 font-medium text-black shadow-lg transition hover:opacity-90 active:scale-95"
+@@ -535 +529 @@
+-                      <p className="text-xs uppercase tracking-widest text-slate-400 font-medium mb-1">Score Result</p>
++                      <p className="text-xs uppercase tracking-widest text-white font-medium mb-1">Score Result</p>
+@@ -539 +533 @@
+-                      <p className="mt-2 text-sm text-slate-300">{assessmentResult.verdict.desc}</p>
++                      <p className="mt-2 text-sm text-white">{assessmentResult.verdict.desc}</p>
+@@ -543 +537 @@
+-                      <p className="text-xs font-medium uppercase tracking-wider text-slate-400">Action Plan</p>
++                      <p className="text-xs font-medium uppercase tracking-wider text-white">Action Plan</p>
+@@ -545 +539 @@
+-                        <div key={idx} className="flex items-start gap-3 rounded-xl border border-white/10 bg-black p-3 text-sm text-slate-200">
++                        <div key={idx} className="flex items-start gap-3 rounded-xl border border-white bg-black p-3 text-sm text-white">
+@@ -556 +550 @@
+-                        className="w-full rounded-full border border-[#FFBA2E]/40 bg-[#FFBA2E]/10 py-3 text-sm font-medium text-[#FFBA2E] hover:bg-[#FFBA2E]/20 transition disabled:opacity-50"
++                        className="w-full rounded-full border border-[#FFBA2E] bg-[#FFBA2E]/10 py-3 text-sm font-medium text-[#FFBA2E] hover:bg-[#FFBA2E]/20 transition disabled:opacity-50"
+@@ -564 +558 @@
+-                  <div className="my-auto text-center text-slate-500 py-12">
++                  <div className="my-auto text-center text-white py-12">
+@@ -573 +567 @@
+-          <section id="compare" className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++          <section id="compare" className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
+@@ -577 +571 @@
+-              <p className="mt-2 text-slate-400">Stuck between choices? Weigh your criteria and let the math rank your options.</p>
++              <p className="mt-2 text-white">Stuck between choices? Weigh your criteria and let the math rank your options.</p>
+@@ -584 +578 @@
+-                  <label className="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-3">Options</label>
++                  <label className="block text-xs font-medium uppercase tracking-wider text-white mb-3">Options</label>
+@@ -587 +581 @@
+-                      <span key={opt.id} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black px-3.5 py-1 text-xs font-medium text-white">
++                      <span key={opt.id} className="inline-flex items-center gap-2 rounded-full border border-white bg-black px-3.5 py-1 text-xs font-medium text-white">
+@@ -593 +587 @@
+-                            className="text-slate-500 hover:text-[#FFBA2E]"
++                            className="text-white hover:text-[#FFBA2E]"
+@@ -608 +602 @@
+-                      className="flex-1 rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-[#FFBA2E]"
++                      className="flex-1 rounded-xl border border-white bg-black px-3 py-2 text-xs text-white placeholder-white outline-none focus:border-[#FFBA2E]"
+@@ -616 +610 @@
+-                      className="rounded-xl px-4 py-2 text-xs font-medium text-slate-900 bg-[#FFBA2E] hover:bg-[#FFBA2E]"
++                      className="rounded-xl px-4 py-2 text-xs font-medium text-black bg-[#FFBA2E] hover:bg-[#FFBA2E]"
+@@ -624 +618 @@
+-                  <label className="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-3">Criteria &amp; Weights (1-5)</label>
++                  <label className="block text-xs font-medium uppercase tracking-wider text-white mb-3">Criteria &amp; Weights (1-5)</label>
+@@ -627 +621 @@
+-                      <div key={crit.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-black px-3 py-1.5 text-xs text-white">
++                      <div key={crit.id} className="flex items-center justify-between rounded-xl border border-white bg-black px-3 py-1.5 text-xs text-white">
+@@ -637 +631 @@
+-                            className="w-12 rounded border border-white/10 bg-black px-2 py-1 text-center text-xs text-[#FFBA2E]"
++                            className="w-12 rounded border border-white bg-black px-2 py-1 text-center text-xs text-[#FFBA2E]"
+@@ -640 +634 @@
+-                            <button aria-label={`Remove ${crit.name}`} onClick={() => setCriteria(criteria.filter((c) => c.id !== crit.id))} className="text-slate-500 hover:text-[#FFBA2E]">
++                            <button aria-label={`Remove ${crit.name}`} onClick={() => setCriteria(criteria.filter((c) => c.id !== crit.id))} className="text-white hover:text-[#FFBA2E]">
+@@ -655 +649 @@
+-                      className="flex-1 rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-[#FFBA2E]"
++                      className="flex-1 rounded-xl border border-white bg-black px-3 py-2 text-xs text-white placeholder-white outline-none focus:border-[#FFBA2E]"
+@@ -663 +657 @@
+-                      className="rounded-xl px-4 py-2 text-xs font-medium text-slate-900 bg-[#FFBA2E] hover:bg-[#FFBA2E]"
++                      className="rounded-xl px-4 py-2 text-xs font-medium text-black bg-[#FFBA2E] hover:bg-[#FFBA2E]"
+@@ -672,3 +666,3 @@
+-              <div className="pt-6 border-t border-white/10 overflow-x-auto">
+-                <label className="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-3">Option Ratings per Criterion (1-5)</label>
+-                <p className="mb-3 text-sm text-slate-300">Example options and ratings — replace them with your own before comparing.</p>
++              <div className="pt-6 border-t border-white overflow-x-auto">
++                <label className="block text-xs font-medium uppercase tracking-wider text-white mb-3">Option Ratings per Criterion (1-5)</label>
++                <p className="mb-3 text-sm text-white">Example options and ratings — replace them with your own before comparing.</p>
+@@ -677 +671 @@
+-                    <tr className="border-b border-white/10 text-slate-400">
++                    <tr className="border-b border-white text-white">
+@@ -686 +680 @@
+-                      <tr key={opt.id} className="border-b border-white/5">
++                      <tr key={opt.id} className="border-b border-white">
+@@ -700 +694 @@
+-                                className="w-12 rounded border border-white/10 bg-black px-2 py-1 text-center text-xs text-[#FFBA2E]"
++                                className="w-12 rounded border border-white bg-black px-2 py-1 text-center text-xs text-[#FFBA2E]"
+@@ -713,2 +707,2 @@
+-                <div className="pt-6 border-t border-white/10 space-y-4">
+-                  <p className="text-xs uppercase tracking-widest text-slate-400 font-medium">Front-Runner Ranking</p>
++                <div className="pt-6 border-t border-white space-y-4">
++                  <p className="text-xs uppercase tracking-widest text-white font-medium">Front-Runner Ranking</p>
+@@ -717 +711 @@
+-                      <div key={res.option.id} className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-black p-4">
++                      <div key={res.option.id} className="flex items-center justify-between gap-4 rounded-xl border border-white bg-black p-4">
+@@ -719 +713 @@
+-                          <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-medium ${idx === 0 ? 'bg-[#FFBA2E] text-slate-900' : 'bg-black text-slate-300'}`}>
++                          <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-medium ${idx === 0 ? 'bg-[#FFBA2E] text-black' : 'bg-black text-white'}`}>
+@@ -736 +730 @@
+-          <section id="quick" className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++          <section id="quick" className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
+@@ -740 +734 @@
+-              <p className="mt-2 text-slate-400">For lower stakes or quick mental unblocking.</p>
++              <p className="mt-2 text-white">For lower stakes or quick mental unblocking.</p>
+@@ -747 +741 @@
+-                <p className="text-xs text-slate-400">Can&apos;t pick between two options? Flip the coin — pay attention to how you feel while it is in the air.</p>
++                <p className="text-xs text-white">Can&apos;t pick between two options? Flip the coin — pay attention to how you feel while it is in the air.</p>
+@@ -753 +747 @@
+-                    className="rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-white outline-none focus:border-[#FFBA2E]"
++                    className="rounded-xl border border-white bg-black px-3 py-2 text-xs text-white outline-none focus:border-[#FFBA2E]"
+@@ -759 +753 @@
+-                    className="rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-white outline-none focus:border-[#FFBA2E]"
++                    className="rounded-xl border border-white bg-black px-3 py-2 text-xs text-white outline-none focus:border-[#FFBA2E]"
+@@ -765 +759 @@
+-                  className="w-full rounded-xl bg-[#FFBA2E] py-3 text-xs font-medium text-slate-900 hover:bg-[#FFBA2E] transition"
++                  className="w-full rounded-xl bg-[#FFBA2E] py-3 text-xs font-medium text-black hover:bg-[#FFBA2E] transition"
+@@ -779 +773 @@
+-                <p className="text-xs text-slate-400">How will you feel about this choice in 10 minutes, 10 months, and 10 years?</p>
++                <p className="text-xs text-white">How will you feel about this choice in 10 minutes, 10 months, and 10 years?</p>
+@@ -784 +778 @@
+-                  className="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-white outline-none focus:border-[#FFBA2E]"
++                  className="w-full rounded-xl border border-white bg-black px-3 py-2 text-xs text-white outline-none focus:border-[#FFBA2E]"
+@@ -791 +785 @@
+-                    className="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-slate-200 outline-none"
++                    className="w-full rounded-xl border border-white bg-black px-3 py-2 text-xs text-white outline-none"
+@@ -797 +791 @@
+-                    className="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-slate-200 outline-none"
++                    className="w-full rounded-xl border border-white bg-black px-3 py-2 text-xs text-white outline-none"
+@@ -803 +797 @@
+-                    className="w-full rounded-xl border border-white/10 bg-black px-3 py-2 text-xs text-slate-200 outline-none"
++                    className="w-full rounded-xl border border-white bg-black px-3 py-2 text-xs text-white outline-none"
+@@ -806 +800 @@
+-                {t10_10_10_decision.trim() && t10m.trim() && t10mo.trim() && t10y.trim() ? <div className="border border-white/20 p-4 text-sm text-slate-200" role="status">
++                {t10_10_10_decision.trim() && t10m.trim() && t10mo.trim() && t10y.trim() ? <div className="border border-white p-4 text-sm text-white" role="status">
+@@ -817 +811 @@
+-            <section id="journal" className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++            <section id="journal" className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
+@@ -823 +817 @@
+-                <button onClick={fetchJournal} className="text-xs text-slate-500 hover:text-white transition">↻ Refresh</button>
++                <button onClick={fetchJournal} className="text-xs text-white hover:text-white transition">↻ Refresh</button>
+@@ -826,2 +819,0 @@
+-              {historyError && <p role="alert" className="text-sm text-[#FFBA2E]">{historyError}</p>}
+-              {saveError && <p role="alert" className="text-sm text-[#FFBA2E]">{saveError}</p>}
+@@ -829,3 +821,3 @@
+-                <p className="text-sm text-slate-500">Loading…</p>
+-              ) : historyError && journal.length === 0 ? (<p className="text-sm text-slate-400">Saved history is temporarily unavailable.</p>) : journal.length === 0 ? (
+-                <p className="glass rounded-none p-6 text-sm text-slate-500">No decisions saved yet — calculate an assessment and tap &quot;Save to Journal&quot;.</p>
++                <p className="text-sm text-white">Loading…</p>
++              ) : journal.length === 0 ? (
++                <p className="glass rounded-none p-6 text-sm text-white">No decisions saved yet — calculate an assessment and tap &quot;Save to Journal&quot;.</p>
+@@ -845 +837 @@
+-                          <span className="text-slate-500 shrink-0">
++                          <span className="text-white shrink-0">
+@@ -850 +842 @@
+-                          <span className="text-slate-400 text-xs hidden md:inline truncate">{verdict}</span>
++                          <span className="text-white text-xs hidden md:inline truncate">{verdict}</span>
+@@ -854 +846 @@
+-                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-slate-500 hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E] transition"
++                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-white hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E] transition"
+@@ -867 +859 @@
+-          <footer className="border-t py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-600" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++          <footer className="border-t py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-black" style={{ borderColor: '#FFFFFF' }}>
+@@ -869 +861 @@
+-            <Link href="/" target="_top" className="hover:text-slate-400 transition">← Back to PLANET SOR7ED</Link>
++            <Link href="/" target="_top" className="hover:text-white transition">← Back to PLANET SOR7ED</Link>
+--- hub/planet/components/FinancialAutopilotApp.tsx
++++ design/planet/components/FinancialAutopilotApp.tsx
+@@ -149 +148,0 @@
+-  const [historyError, setHistoryError] = useState<string | null>(null)
+@@ -162,3 +161 @@
+-    setHistoryError(null)
+-    try {
+-    const { data, error } = await supabase
++    const { data } = await supabase
+@@ -170 +166,0 @@
+-    if (error) throw error
+@@ -172,2 +168 @@
+-    } catch { setHistoryError('Could not load your saved history. Your existing entries are unchanged. Please try Refresh.') }
+-    finally { setHistoryLoading(false) }
++    setHistoryLoading(false)
+@@ -179 +174 @@
+-    Promise.resolve(supabase
++    supabase
+@@ -184,2 +179,2 @@
+-      .limit(30))
+-      .then(({ data, error }) => {
++      .limit(30)
++      .then(({ data }) => {
+@@ -187,2 +182 @@
+-          if (error) setHistoryError('Could not load your saved history. Please try Refresh.')
+-          else setHistory((data as JournalEntry[]) ?? [])
++          setHistory((data as JournalEntry[]) ?? [])
+@@ -190 +184 @@
+-      }).catch(() => { if (!ignore) setHistoryError('Could not load your saved history. Please try Refresh.') })
++      })
+@@ -269 +263 @@
+-        .glass { background: #000000; border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px); }
++        .glass { background: #000000; border: 1px solid #FFFFFF; backdrop-filter: blur(12px); }
+@@ -283 +277 @@
+-            <div>
++            <div data-s7-hero>
+@@ -286 +280 @@
+-                ✨ Automated Finance Engine
++                Wealth · Tool
+@@ -294 +288 @@
+-              <p className="mt-5 text-lg text-slate-400 max-w-lg">
++              <p className="mt-5 text-lg text-white max-w-lg">
+@@ -298 +292 @@
+-                <a href="#inputs" className="rounded-full px-6 py-3 font-medium text-slate-900 shadow-lg transition hover:opacity-90" style={{ background: '#FFBA2E' }}>
++                <a href="#inputs" className="rounded-full px-6 py-3 font-medium text-black shadow-lg transition hover:opacity-90" style={{ background: '#FFBA2E' }}>
+@@ -305 +299 @@
+-              <p className="text-xs uppercase tracking-widest text-slate-400 font-medium mb-4">Autopilot Snapshot</p>
++              <p className="text-xs uppercase tracking-widest text-white font-medium mb-4">Autopilot Snapshot</p>
+@@ -311 +305 @@
+-                  <p className="text-sm font-medium text-slate-300">
++                  <p className="text-sm font-medium text-white">
+@@ -316 +310 @@
+-                <div className="py-12 text-slate-500 text-sm">
++                <div className="py-12 text-white text-sm">
+@@ -324 +318 @@
+-          <section id="inputs" className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++          <section id="inputs" className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
+@@ -328 +322 @@
+-              <p className="mt-2 text-slate-400">Enter your figures — calculated instantly in this session.</p>
++              <p className="mt-2 text-white">Enter your figures — calculated instantly in this session.</p>
+@@ -335 +329 @@
+-                  <label htmlFor="fa-income" className="block text-xs font-medium text-slate-300 mb-1.5">Monthly Income (after taxes)</label>
++                  <label htmlFor="fa-income" className="block text-xs font-medium text-white mb-1.5">Monthly Income (after taxes)</label>
+@@ -341 +335 @@
+-                    className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E]"
++                    className="w-full rounded-xl border border-white bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E]"
+@@ -347 +341 @@
+-                  <label htmlFor="fa-expenses" className="block text-xs font-medium text-slate-300 mb-1.5">Monthly Expenses</label>
++                  <label htmlFor="fa-expenses" className="block text-xs font-medium text-white mb-1.5">Monthly Expenses</label>
+@@ -353 +347 @@
+-                    className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E]"
++                    className="w-full rounded-xl border border-white bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E]"
+@@ -359 +353 @@
+-                  <label htmlFor="fa-savings" className="block text-xs font-medium text-slate-300 mb-1.5">Current Total Savings</label>
++                  <label htmlFor="fa-savings" className="block text-xs font-medium text-white mb-1.5">Current Total Savings</label>
+@@ -365 +359 @@
+-                    className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E]"
++                    className="w-full rounded-xl border border-white bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E]"
+@@ -371 +365 @@
+-                  <label htmlFor="fa-debt" className="block text-xs font-medium text-slate-300 mb-1.5">Total Debt Amount</label>
++                  <label htmlFor="fa-debt" className="block text-xs font-medium text-white mb-1.5">Total Debt Amount</label>
+@@ -377 +371 @@
+-                    className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E]"
++                    className="w-full rounded-xl border border-white bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E]"
+@@ -383 +377 @@
+-                  <label htmlFor="fa-retirement" className="block text-xs font-medium text-slate-300 mb-1.5">Years Until Retirement</label>
++                  <label htmlFor="fa-retirement" className="block text-xs font-medium text-white mb-1.5">Years Until Retirement</label>
+@@ -389 +383 @@
+-                    className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E]"
++                    className="w-full rounded-xl border border-white bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FFBA2E]"
+@@ -400 +394 @@
+-                      <label htmlFor="fa-risk" className="text-slate-300">Risk Tolerance</label>
++                      <label htmlFor="fa-risk" className="text-white">Risk Tolerance</label>
+@@ -408 +402 @@
+-                      style={{ background: `linear-gradient(to right, #FFBA2E ${((inputs.risk_tolerance - 1) / 4) * 100}%, rgba(255,255,255,0.1) ${((inputs.risk_tolerance - 1) / 4) * 100}%)` }}
++                      style={{ background: `linear-gradient(to right, #FFBA2E ${((inputs.risk_tolerance - 1) / 4) * 100}%, #FFFFFF ${((inputs.risk_tolerance - 1) / 4) * 100}%)` }}
+@@ -412 +406 @@
+-                  <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black p-4">
++                  <div className="flex items-center justify-between rounded-xl border border-white bg-black p-4">
+@@ -415 +409 @@
+-                      <p className="text-xs text-slate-400">Auto-route surplus into investments monthly.</p>
++                      <p className="text-xs text-white">Auto-route surplus into investments monthly.</p>
+@@ -422 +416 @@
+-                      className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${inputs.automate_investments ? 'bg-[#FFBA2E]/20 text-[#FFBA2E] border border-[#FFBA2E]/40' : 'bg-black text-slate-500 border border-slate-700'}`}
++                      className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${inputs.automate_investments ? 'bg-[#FFBA2E]/20 text-[#FFBA2E] border border-[#FFBA2E]' : 'bg-black text-white border border-white'}`}
+@@ -433 +427 @@
+-                    className="w-full rounded-full py-4 font-medium text-slate-900 shadow-lg transition hover:opacity-90 active:scale-95 disabled:opacity-50"
++                    className="w-full rounded-full py-4 font-medium text-black shadow-lg transition hover:opacity-90 active:scale-95 disabled:opacity-50"
+@@ -447 +441 @@
+-            <section id="results" className="py-14 border-t fa-fade" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++            <section id="results" className="py-14 border-t fa-fade" style={{ borderColor: '#FFFFFF' }}>
+@@ -456 +450 @@
+-                  <p className="text-xs font-medium uppercase text-slate-400 mb-1">Savings Rate</p>
++                  <p className="text-xs font-medium uppercase text-white mb-1">Savings Rate</p>
+@@ -458 +452 @@
+-                  <p className="text-xs text-slate-400 mt-1">of monthly income</p>
++                  <p className="text-xs text-white mt-1">of monthly income</p>
+@@ -461 +455 @@
+-                  <p className="text-xs font-medium uppercase text-slate-400 mb-1">Monthly Surplus</p>
++                  <p className="text-xs font-medium uppercase text-white mb-1">Monthly Surplus</p>
+@@ -463 +457 @@
+-                  <p className="text-xs text-slate-400 mt-1">available to automate</p>
++                  <p className="text-xs text-white mt-1">available to automate</p>
+@@ -466 +460 @@
+-                  <p className="text-xs font-medium uppercase text-slate-400 mb-1">Debt-to-Income</p>
++                  <p className="text-xs font-medium uppercase text-white mb-1">Debt-to-Income</p>
+@@ -468 +462 @@
+-                  <p className="text-xs text-slate-400 mt-1">annual ratio</p>
++                  <p className="text-xs text-white mt-1">annual ratio</p>
+@@ -471 +465 @@
+-                  <p className="text-xs font-medium uppercase text-slate-400 mb-1">Retirement Target</p>
++                  <p className="text-xs font-medium uppercase text-white mb-1">Retirement Target</p>
+@@ -473 +467 @@
+-                  <p className="text-xs text-slate-400 mt-1">per month</p>
++                  <p className="text-xs text-white mt-1">per month</p>
+@@ -482,2 +476,2 @@
+-                    <div className="flex justify-between text-sm py-2 border-b border-white/10">
+-                      <span className="text-slate-300">Investments ({Math.round(plan.investment_allocation * 100)}%)</span>
++                    <div className="flex justify-between text-sm py-2 border-b border-white">
++                      <span className="text-white">Investments ({Math.round(plan.investment_allocation * 100)}%)</span>
+@@ -487,2 +481,2 @@
+-                      <div className="flex justify-between text-sm py-2 border-b border-white/10">
+-                        <span className="text-slate-300">Auto Debt Payment</span>
++                      <div className="flex justify-between text-sm py-2 border-b border-white">
++                        <span className="text-white">Auto Debt Payment</span>
+@@ -493 +487 @@
+-                      <span className="text-slate-300">Emergency &amp; Liquid Savings</span>
++                      <span className="text-white">Emergency &amp; Liquid Savings</span>
+@@ -504 +498 @@
+-                        <span className="text-slate-300">Emergency Fund Target ({fmtUSD(plan.emergency_target)})</span>
++                        <span className="text-white">Emergency Fund Target ({fmtUSD(plan.emergency_target)})</span>
+@@ -513,3 +507,3 @@
+-                      <div className="pt-2 border-t border-white/10">
+-                        <p className="text-xs text-slate-400">Total Debt: <span className="text-white font-medium">{fmtUSD(inputs.debt_amount)}</span></p>
+-                        <p className="text-xs text-slate-400 mt-1">Est. Payoff Time: <span className="text-[#FFBA2E] font-medium">{plan.payoffMonths ? `${plan.payoffMonths} months` : '—'}</span></p>
++                      <div className="pt-2 border-t border-white">
++                        <p className="text-xs text-white">Total Debt: <span className="text-white font-medium">{fmtUSD(inputs.debt_amount)}</span></p>
++                        <p className="text-xs text-white mt-1">Est. Payoff Time: <span className="text-[#FFBA2E] font-medium">{plan.payoffMonths ? `${plan.payoffMonths} months` : '—'}</span></p>
+@@ -526 +520 @@
+-            <section id="history" className="py-14 border-t" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++            <section id="history" className="py-14 border-t" style={{ borderColor: '#FFFFFF' }}>
+@@ -532,5 +526,3 @@
+-                <button onClick={fetchHistory} className="text-xs text-slate-500 hover:text-white transition">↻ Refresh</button>
+-              </div>
+-
+-              {historyError && <p role="alert" className="text-sm text-[#FFBA2E]">{historyError}</p>}
+-              {saveError && <p role="alert" className="text-sm text-[#FFBA2E]">{saveError}</p>}
++                <button onClick={fetchHistory} className="text-xs text-white hover:text-white transition">↻ Refresh</button>
++              </div>
++
+@@ -538,3 +530,3 @@
+-                <p className="text-sm text-slate-500">Loading…</p>
+-              ) : historyError && history.length === 0 ? (<p className="text-sm text-slate-400">Saved history is temporarily unavailable.</p>) : history.length === 0 ? (
+-                <p className="glass rounded-none p-6 text-sm text-slate-500">No plans saved yet — generate a plan above.</p>
++                <p className="text-sm text-white">Loading…</p>
++              ) : history.length === 0 ? (
++                <p className="glass rounded-none p-6 text-sm text-white">No plans saved yet — generate a plan above.</p>
+@@ -554 +546 @@
+-                          <span className="text-slate-500 shrink-0">
++                          <span className="text-white shrink-0">
+@@ -559 +551 @@
+-                          <span className="text-slate-400 text-xs hidden md:inline">Rate: {savings_rate}</span>
++                          <span className="text-white text-xs hidden md:inline">Rate: {savings_rate}</span>
+@@ -563 +555 @@
+-                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-slate-500 hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E] transition"
++                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-white hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E] transition"
+@@ -576 +568 @@
+-          <footer className="border-t py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-600" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
++          <footer className="border-t py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-black" style={{ borderColor: '#FFFFFF' }}>
+@@ -578 +570 @@
+-            <Link href="/" target="_top" className="hover:text-slate-400 transition">← Back to PLANET SOR7ED</Link>
++            <Link href="/" target="_top" className="hover:text-white transition">← Back to PLANET SOR7ED</Link>
+--- hub/planet/components/GammaCollectionPage.tsx
++++ design/planet/components/GammaCollectionPage.tsx
+@@ -0,0 +1 @@
++import Link from 'next/link'
+@@ -3 +4,2 @@
+-import styles from './GammaCollectionPage.module.css'
++import { PreviewCard } from '@/components/page/PreviewCard'
++import { S7Page, S7Cover, S7Text, S7Summary, S7ActionCard } from '@/components/page/ContentPage'
+@@ -4,0 +7 @@
++/** The Guides and Tools lists, on the shared page frame. */
+@@ -10,6 +13,2 @@
+-    <div className={styles.page}>
+-      <header className={`${styles.panel} ${styles.introduction}`}>
+-        <p className={styles.eyebrow}>{guidebook ? 'Guides · Read at your pace' : 'Toolbox · One clear next step'}</p>
+-        <h1>{copy.title}</h1>
+-        <p>{copy.description}</p>
+-      </header>
++    <S7Page wide>
++      <S7Cover title={copy.title} eyebrow={guidebook ? 'Workshop · Guides' : 'Workshop · Tools'} lede={copy.description} />
+@@ -17 +16 @@
+-      <div className={`${styles.panel} ${styles.catalog}`}>
++      <div className="s7g-catalog">
+@@ -21,10 +20,7 @@
+-      {guidebook ? (
+-        <section className={`${styles.panel} ${styles.yellow}`} aria-labelledby="collection-journey-heading">
+-          <p className={styles.eyebrow}>From reading to doing</p>
+-          <h2 id="collection-journey-heading">Read it here. Keep it handy.</h2>
+-          <p>Read every guide for free. If you want its practical protocol in your WhatsApp thread, the SOR7ED button is there when you need it.</p>
+-          <ol className={styles.steps}>
+-            <li><span aria-hidden="true">01</span><h3>Choose a guide</h3><p>Pick the topic that fits today. No account is needed to read.</p></li>
+-            <li><span aria-hidden="true">02</span><h3>Take a next step</h3><p>Read the guide and use what helps, at your own pace.</p></li>
+-            <li><span aria-hidden="true">03</span><h3>Keep the protocol</h3><p>Tap the SOR7ED mark below the guide. Your separate Button account keeps the protocol in your library and sends it to WhatsApp.</p></li>
+-          </ol>
++      {!guidebook ? (
++        <section className="s7g-catalog" aria-labelledby="money-reset-heading">
++          <h2 id="money-reset-heading" className="s7g-h">Money <span className="s7g-hl">Reset</span></h2>
++          <div className="s7p-grid">
++            <PreviewCard href="/adhd-money-reset" slug="adhd-money-reset" kind="tool" title="The ADHD Money Reset"
++              intro="Bring income, bills and money leaks together into a practical plan." category="Wealth" />
++          </div>
+@@ -34,2 +30,12 @@
+-      <section className={`${styles.panel} ${!guidebook ? styles.yellow : ''}`} aria-labelledby="collection-features-heading">
+-        <p className={styles.eyebrow}>{guidebook ? 'Understand your brain' : 'How it works'}</p>
++      <S7Text>
++        {guidebook ? (
++          <S7Summary label="From reading to doing">
++            <p>Read it here. Keep it handy.</p>
++            <p>Read every guide for free. If you want its practical protocol in your WhatsApp thread, the SOR7ED button is there when you need it.</p>
++            <ul>
++              <li><strong>Choose a guide.</strong> Pick the topic that fits today. No account is needed to read.</li>
++              <li><strong>Take a next step.</strong> Read the guide and use what helps, at your own pace.</li>
++              <li><strong>Keep the protocol.</strong> Tap the SOR7ED mark below the guide. Your separate Button account keeps the protocol in your library and sends it to WhatsApp.</li>
++            </ul>
++          </S7Summary>
++        ) : null}
+@@ -37,10 +43,7 @@
+-        <div className={styles.features}>
+-          {copy.features.map(feature => (
+-            <article key={feature.title}>
+-              <h3>{feature.title}</h3>
+-              <p>{feature.description}</p>
+-            </article>
+-          ))}
+-        </div>
+-      </section>
+-    </div>
++        <ul>{copy.features.map(feature => <li key={feature.title}><strong>{feature.title}.</strong> {feature.description}</li>)}</ul>
++      </S7Text>
++
++      <S7ActionCard tag="Not sure where to start?" heading="Try the Brain Sorter">
++        <Link href="/brain-type" className="s7g-btn">Find my starting point</Link>
++      </S7ActionCard>
++    </S7Page>
+--- hub/planet/components/SmartNav.tsx
++++ design/planet/components/SmartNav.tsx
+@@ -18 +18 @@
+-    { label: 'Toolbox', href: '/tools' },
++    { label: 'Tools', href: '/tools' },
+--- hub/planet/components/TaskBreakdownWizardClient.tsx
++++ design/planet/components/TaskBreakdownWizardClient.tsx
+@@ -26 +25,0 @@
+-  const [copyError, setCopyError] = useState('')
+@@ -98 +96,0 @@
+-    setCopyError('')
+@@ -105 +103 @@
+-      setCopyError('Could not copy. Select your result and copy it manually.')
++      // silent
+@@ -112,2 +110 @@
+-      {copyError && <p role="alert">{copyError}</p>}
+-      <header className="sorted-tool-task-heading"><h1>Task Breakdown Wizard</h1><p>Turn big ideas into clear, actionable plans.</p></header>
++      <header data-s7-hero className="sorted-tool-task-heading"><p>Mind · Tool</p><h1>Task Breakdown Wizard</h1><p>Turn big ideas into clear, actionable plans.</p></header>
+@@ -132 +129 @@
+-              className="w-full resize-none rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-neutral-500 focus:border-[#FFBA2E]/60 focus:outline-none focus:ring-1 focus:ring-[#FFBA2E]/40"
++              className="w-full resize-none rounded-lg border border-white bg-black px-4 py-3 text-sm text-white placeholder-white focus:border-[#FFBA2E] focus:outline-none focus:ring-1 focus:ring-[#FFBA2E]"
+@@ -139 +136 @@
+-              className="mb-2 block text-sm font-medium uppercase tracking-widest text-neutral-400"
++              className="mb-2 block text-sm font-medium uppercase tracking-widest text-white"
+@@ -142 +139 @@
+-              <span className="normal-case font-normal tracking-normal text-neutral-500">
++              <span className="normal-case font-normal tracking-normal text-white">
+@@ -153 +150 @@
+-              className="w-full resize-none rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-neutral-500 focus:border-[#FFBA2E]/60 focus:outline-none focus:ring-1 focus:ring-[#FFBA2E]/40"
++              className="w-full resize-none rounded-lg border border-white bg-black px-4 py-3 text-sm text-white placeholder-white focus:border-[#FFBA2E] focus:outline-none focus:ring-1 focus:ring-[#FFBA2E]"
+@@ -170 +167 @@
+-          <p className="text-xs leading-relaxed text-neutral-500">
++          <p className="text-xs leading-relaxed text-white">
+@@ -176 +173 @@
+-          <p className="text-xs leading-relaxed text-neutral-600">
++          <p className="text-xs leading-relaxed text-white">
+@@ -179 +176 @@
+-            <Link href="/privacy" className="underline underline-offset-2 hover:text-neutral-400">
++            <Link href="/privacy" className="underline underline-offset-2 hover:text-white">
+@@ -196,2 +193,2 @@
+-          <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-[#FFBA2E]" />
+-          <p className="text-sm text-neutral-400">Working on your next step&hellip;</p>
++          <div className="h-10 w-10 animate-spin rounded-full border-2 border-white border-t-[#FFBA2E]" />
++          <p className="text-sm text-white">Working on your next step&hellip;</p>
+@@ -221 +218 @@
+-              <p className="mt-1 text-sm text-neutral-400">
++              <p className="mt-1 text-sm text-white">
+@@ -232 +229 @@
+-          <div className="rounded-lg border border-[#FFBA2E]/25 bg-white/4 p-6">
++          <div className="rounded-lg border border-[#FFBA2E] bg-black p-6">
+@@ -245 +242 @@
+-              className="rounded-lg border border-white/20 px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:border-white/40"
++              className="rounded-lg border border-white px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:border-white"
+@@ -251 +248 @@
+-              className="rounded-lg border border-[#FFBA2E]/30 px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-[#FFBA2E] transition-colors hover:border-[#FFBA2E]/60"
++              className="rounded-lg border border-[#FFBA2E] px-5 py-2.5 text-xs font-medium uppercase tracking-widest text-[#FFBA2E] transition-colors hover:border-[#FFBA2E]"
+--- hub/planet/components/WeeklyWinsApp.tsx
++++ design/planet/components/WeeklyWinsApp.tsx
+@@ -131 +131 @@
+-        <label htmlFor={id} className="text-sm font-medium text-neutral-200">
++        <label htmlFor={id} className="text-sm font-medium text-white">
+@@ -150 +150 @@
+-      <p className="text-xs text-neutral-500">{sublabel}</p>
++      <p className="text-xs text-white">{sublabel}</p>
+@@ -183 +182,0 @@
+-  const [historyError, setHistoryError] = useState<string | null>(null)
+@@ -199,3 +198 @@
+-    setHistoryError(null)
+-    try {
+-    const { data, error } = await supabase
++    const { data } = await supabase
+@@ -207 +203,0 @@
+-    if (error) throw error
+@@ -209,2 +205 @@
+-    } catch { setHistoryError('Could not load your saved history. Your existing entries are unchanged. Please try Refresh.') }
+-    finally { setHistoryLoading(false) }
++    setHistoryLoading(false)
+@@ -216 +211 @@
+-    Promise.resolve(supabase
++    supabase
+@@ -221,2 +216,2 @@
+-      .limit(20))
+-      .then(({ data, error }) => {
++      .limit(20)
++      .then(({ data }) => {
+@@ -224,2 +219 @@
+-          if (error) setHistoryError('Could not load your saved history. Please try Refresh.')
+-          else setHistory((data as HistoryRow[]) ?? [])
++          setHistory((data as HistoryRow[]) ?? [])
+@@ -227 +221 @@
+-      }).catch(() => { if (!ignore) setHistoryError('Could not load your saved history. Please try Refresh.') })
++      })
+@@ -357 +351 @@
+-          <header className="rounded-none border border-white/10 bg-black p-8 shadow-2xl backdrop-blur">
++          <header data-s7-hero className="rounded-none border border-white bg-black p-8 shadow-2xl backdrop-blur">
+@@ -359 +353 @@
+-              PLANET SOR7ED LAB — Body
++              Body · Tool
+@@ -367 +361 @@
+-            <p className="mt-4 max-w-2xl text-lg text-neutral-300">
++            <p className="mt-4 max-w-2xl text-lg text-white">
+@@ -372 +366 @@
+-            <div className="mt-6 inline-flex items-center gap-4 rounded-none border border-white/10 bg-black px-6 py-4">
++            <div className="mt-6 inline-flex items-center gap-4 rounded-none border border-white bg-black px-6 py-4">
+@@ -374 +368 @@
+-                <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">Live win score</p>
++                <p className="text-xs font-medium uppercase tracking-widest text-white">Live win score</p>
+@@ -393 +387 @@
+-            <section className="rounded-none border border-white/10 bg-black p-6 shadow-xl backdrop-blur space-y-8">
++            <section className="rounded-none border border-white bg-black p-6 shadow-xl backdrop-blur space-y-8">
+@@ -398 +392 @@
+-                <label htmlFor="week-label" className="text-sm font-medium text-neutral-200">
++                <label htmlFor="week-label" className="text-sm font-medium text-white">
+@@ -406 +400 @@
+-                  className="w-full rounded-xl border border-white/10 bg-black px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none focus:border-[#FFBA2E]"
++                  className="w-full rounded-xl border border-white bg-black px-4 py-2.5 text-sm text-white placeholder-white outline-none focus:border-[#FFBA2E]"
+@@ -442 +436 @@
+-                <label htmlFor="hard-thing" className="text-sm font-medium text-neutral-200">
++                <label htmlFor="hard-thing" className="text-sm font-medium text-white">
+@@ -444 +438 @@
+-                  <span className="text-neutral-500">(optional)</span>
++                  <span className="text-white">(optional)</span>
+@@ -452 +446 @@
+-                  className="w-full resize-none rounded-xl border border-white/10 bg-black px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none focus:border-[#FFBA2E]"
++                  className="w-full resize-none rounded-xl border border-white bg-black px-4 py-2.5 text-sm text-white placeholder-white outline-none focus:border-[#FFBA2E]"
+@@ -454 +448 @@
+-                <p className="text-right text-xs text-neutral-500">{hardThing.length}/280</p>
++                <p className="text-right text-xs text-white">{hardThing.length}/280</p>
+@@ -460 +454 @@
+-              <div className="rounded-none border border-white/10 bg-black p-6 shadow-xl backdrop-blur">
++              <div className="rounded-none border border-white bg-black p-6 shadow-xl backdrop-blur">
+@@ -462 +456 @@
+-                <p className="mt-1 text-sm text-neutral-400">How do you want to frame this week?</p>
++                <p className="mt-1 text-sm text-white">How do you want to frame this week?</p>
+@@ -477 +471 @@
+-                          : 'border-white/10 bg-black text-neutral-300 hover:border-white/20 hover:bg-[#0A0A0A]/10'
++                          : 'border-white bg-black text-white hover:border-white hover:bg-[#000000]/10'
+@@ -482 +476 @@
+-                          tone === t.value ? 'border-[#FFBA2E] bg-[#FFBA2E]' : 'border-neutral-500'
++                          tone === t.value ? 'border-[#FFBA2E] bg-[#FFBA2E]' : 'border-white'
+@@ -487 +481 @@
+-                        <span className="ml-2 text-xs text-neutral-400">{t.desc}</span>
++                        <span className="ml-2 text-xs text-white">{t.desc}</span>
+@@ -495,2 +489,2 @@
+-              <div className="rounded-none border border-white/10 bg-black p-6 shadow-xl backdrop-blur">
+-                <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">Score breakdown</p>
++              <div className="rounded-none border border-white bg-black p-6 shadow-xl backdrop-blur">
++                <p className="text-xs font-medium uppercase tracking-widest text-white">Score breakdown</p>
+@@ -504 +498 @@
+-                      <span className="text-neutral-400">{row.label}</span>
++                      <span className="text-white">{row.label}</span>
+@@ -508 +502 @@
+-                  <div className="mt-3 border-t border-white/10 pt-3 flex items-center justify-between font-medium">
++                  <div className="mt-3 border-t border-white pt-3 flex items-center justify-between font-medium">
+@@ -530 +524 @@
+-                <p className="rounded-xl border border-white/10 bg-black px-4 py-3 text-xs text-neutral-400">
++                <p className="rounded-xl border border-white bg-black px-4 py-3 text-xs text-white">
+@@ -539 +533 @@
+-            <section className="rounded-none border border-[#FFBA2E]/40 bg-[#FFBA2E]/10 p-6 shadow-2xl backdrop-blur space-y-4">
++            <section className="rounded-none border border-[#FFBA2E] bg-[#FFBA2E]/10 p-6 shadow-2xl backdrop-blur space-y-4">
+@@ -558,3 +552,3 @@
+-              <p className="text-sm italic text-neutral-400">{draft.meta}</p>
+-
+-              <p className="text-base leading-relaxed text-neutral-200">{draft.summary}</p>
++              <p className="text-sm italic text-white">{draft.meta}</p>
++
++              <p className="text-base leading-relaxed text-white">{draft.summary}</p>
+@@ -566 +560 @@
+-                  className="rounded-xl border border-white/20 bg-black px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#0A0A0A]/20 active:scale-95"
++                  className="rounded-xl border border-white bg-black px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#000000]/20 active:scale-95"
+@@ -593 +587 @@
+-                  className="text-xs text-neutral-500 hover:text-white transition"
++                  className="text-xs text-white hover:text-white transition"
+@@ -599,2 +592,0 @@
+-              {historyError && <p role="alert" className="text-sm text-[#FFBA2E]">{historyError}</p>}
+-              {saveError && <p role="alert" className="text-sm text-[#FFBA2E]">{saveError}</p>}
+@@ -602,3 +594,3 @@
+-                <p className="text-sm text-neutral-500">Loading…</p>
+-              ) : historyError && history.length === 0 ? (<p className="text-sm text-slate-400">Saved history is temporarily unavailable.</p>) : history.length === 0 ? (
+-                <p className="rounded-none border border-white/10 bg-black p-6 text-sm text-neutral-500">
++                <p className="text-sm text-white">Loading…</p>
++              ) : history.length === 0 ? (
++                <p className="rounded-none border border-white bg-black p-6 text-sm text-white">
+@@ -614 +606 @@
+-                        className="flex items-start justify-between gap-4 rounded-none border border-white/10 bg-black px-5 py-4 backdrop-blur"
++                        className="flex items-start justify-between gap-4 rounded-none border border-white bg-black px-5 py-4 backdrop-blur"
+@@ -617,2 +609,2 @@
+-                          <p className="text-xs text-neutral-500">{formatDate(row.created_at)}</p>
+-                          <p className="mt-1 truncate text-sm text-neutral-200">{firstLine}.</p>
++                          <p className="text-xs text-white">{formatDate(row.created_at)}</p>
++                          <p className="mt-1 truncate text-sm text-white">{firstLine}.</p>
+@@ -623 +615 @@
+-                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-neutral-500 transition hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E]"
++                          className="shrink-0 rounded-lg px-3 py-1.5 text-xs text-white transition hover:bg-[#FFBA2E]/10 hover:text-[#FFBA2E]"
+--- hub/planet/docs/planet-sorted-master.md
++++ design/planet/docs/planet-sorted-master.md
+@@ -35,8 +35,5 @@
+-**6 December 2026 — integrated tool/guide previews:** the three published tools and sixteen guides use borderless yellow artwork cards with live titles and one or two sentences from the existing Notion summary/excerpt. Keep the original wide 1200×750 (8:5) poster proportions, with compact line-clamped preview copy. The supplied poster's illustration is cropped into the right side; its baked category label and duplicated headline/action are not displayed. Real text sits under the headline within the artwork, with Try it / Read it at the bottom-right. Black-on-yellow contrast, white hover/focus shadows, subtle artwork/arrow motion and phone scroll activation honor reduced motion. Preserve the cover fallback, filters and published-source checks. Remove the separate Money Reset preview and the Brain Sorter promotion below the catalogues; public routes remain available.
+-
+-
+-**6 December 2026 — supplied card previews:** the owner’s `planet-sorted-previews.zip` replaces matching card artwork for 16 guides and 3 tools. The slug allowlist resolves local small previews; unknown/new items and failed local images retain synced Notion covers. Published-content filtering, Notion cover records, canonical URLs and delivery remain unchanged. Full-size originals are retained alongside the small card exports.
+-
+-
+-**6 December 2026 — Workshop:** the public customer-facing label is **Guides** (formerly Guidebooks). Existing `/guidebooks` URLs, Notion collection keys and database values remain unchanged. The SOR7ED Workshop at `https://www.sor7ed.com/workshop` has separate Guides and Tools sections and the Planet explainer video; quizzes remain on the main SOR7ED hub.
+-
++**14 December 2026 — native Guide pages (owner decision; supersedes the 2 November Gamma-only guidebook reader):** `/guidebooks/[slug]` renders the Notion **Blog Post** text natively from `protocols.problem` (parser `lib/guidePost.ts`, UI `components/guide/`). The Blog Post opens with `## Summary: ...` (shown as the summary panel); `##` headings get a white/yellow split (a `*starred*` phrase, else the last words); `- ` lists, `> ` quotes, `>> ` pull quotes, a `[LOOP: Label]` diagram and `**bold**`/`*italic*`/links are supported. The cover image is the visible title. Below it, a white deep dive player plays the Notion **Deep Dive Audio** file, copied by the content sync to the `deep-dive-audio` Storage bucket (`protocols.deep_dive_audio_url`, migration `20261214221500`); with no file, no player shows. This makes the audio deep dive public on Guide pages (owner request), replacing the earlier rule that kept it behind the WhatsApp access token. The page ends with a white protocol card holding the shared WhatsApp control labelled “Get the protocol · on WhatsApp”; the sitewide bottom button is not repeated on Guides. The private **Protocol Gamma** is never queried on the page and is still sent only through WhatsApp. Guides no longer use a public blog Gamma. Colours are high contrast: white or yellow on black, black on white or yellow, no grey text.
++
++**15 December 2026 — shared page frame (owner decision):** the Guide layout is the basic layout for the whole site. `components/page/ContentPage.tsx` exports the frame — `S7Page` (black ground, centred 680px column, Roboto Light body, back link and yellow scroll bar), `S7Cover` (cover image as the title, or a yellow title card), `AudioPlayer` (white card, plays the Notion **Deep Dive Audio** link), `S7Summary`, `S7Heading` (white then yellow phrase), `S7Body`/`S7Text` and `S7ActionCard` (white closing card). Tool pages now use it like Guides: cover, audio, Blog Post text and a white “Get the tool · on WhatsApp” card (no public Gamma). Quizzes, info pages, lists and the homepage move onto the same frame in later steps.
++
++**15 December 2026 — whole site on the frame, new logo, no “Lab” (owner decisions):** every visible page now uses the frame, including 404/error, install, sounds, sign-in messages, Plus upgrade pages and all seven WhatsApp tools (`StandaloneToolShell` wraps them; each tool's opening block, marked `data-s7-hero`, becomes the yellow title card). `components/page/S7Frame.tsx` is the client-safe frame. The header wordmark is the new logo (white letters, yellow scribble O) at `public/images/sor7ed-logo.png`; print keeps the old one-colour mask. Do not use “Lab”, “SOR7ED Lab” or “Sorted Lab” in visible copy: guides and tools live in the **Workshop**. Menu labels are **Tools** and **Guides**.
+@@ -435,2 +432,3 @@
+-- Owner update, 6 December 2026: use the exact supplied `brand/sor7ed-master.svg` artwork: thin white lettering and a black scribble in a solid yellow O. Do not recreate its lettering or apply a monochrome CSS mask to the wordmark.
+-- The generated wordmark is `public/images/sor7ed-logo-white.png`; square icons use the O cropped directly from the same source. `scripts/build-brand-assets.mjs` exports all active brand assets.
++- **Wordmark:** `SOR7ED` — the **O** is the tangle mark, the **7** is the cut where the **T** was. Real asset: `public/images/sor7ed-logo-white.png` (white) / `sor7ed-logo.png` (dark).
++- **Mark:** the tangle — overlapping hand-drawn thin rings forming a knot/rose. Real asset: `public/images/sorted-button/tangle.png` (used as favicon, `app/icon.png`). White for structural use; gold only when it carries the accent (never both in one lockup).
++- **Motif:** a loose grey scribble resolving into the clean tangle = "chaos → clarity." Use sparingly — hero, section breaks, the article gate.
+--- hub/planet/lib/seo.ts
++++ design/planet/lib/seo.ts
+@@ -49 +49 @@
+-        { '@type': 'ListItem', position: 2, name: type === 'Tool' ? 'Toolbox' : 'Guides', item: `${SEO_SITE}/${type === 'Tool' ? 'tools' : 'guidebooks'}` },
++        { '@type': 'ListItem', position: 2, name: type === 'Tool' ? 'Tools' : 'Guides', item: `${SEO_SITE}/${type === 'Tool' ? 'tools' : 'guidebooks'}` },
