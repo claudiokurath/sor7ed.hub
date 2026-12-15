@@ -9,19 +9,20 @@ three destinations. Reserve “Live your life. The SOR7ED way.” for the video.
 Headings use normal responsive sizes and natural wrapping, with no forced line
 break. The earlier experiment with oversized titles was withdrawn.
 
-The owner explicitly chose **16:9 for all videos and navigation, quiz, tool and
-guide preview cards**. This supersedes the supplied portrait/8:5 card sizing.
-Keep existing illustrations, destinations and motion, with reduced-motion
-handling. Landscape cards place copy left, illustrations right and actions below.
-Navigation cards are black on yellow; quiz and Workshop cards are yellow on white.
-Only published Workshop entries appear, with Tools and Guides kept separate.
+Only **videos** use 16:9. Restore the original portrait navigation and quiz
+cards and the supplied 8:5 Workshop tool/guide cards, including their original
+artwork placement, copy sizing and animated action buttons. Video aspect-ratio
+requests must not change card or image shapes. Keep existing illustrations,
+destinations, motion and reduced-motion handling. Navigation cards are black on
+yellow; quiz and Workshop cards are yellow on white. Only published Workshop
+entries appear, with Tools and Guides kept separate.
 
 Home, Links and Workshop share a 1240px content rail with 28px gutters (1296px
 outer frame) for section containers and grids. Videos use a compact, centered
 16:9 player up to 480px wide inside that frame, with the landscape MP4 at every
 screen size. Preserve full frames and the subtle play/sound controls. Background
-bands may span the viewport. The desktop header stays visible; phones retain
-idle hiding and reveal on scroll. Account/auth and lean behavior are unchanged.
+bands may span the viewport. The sticky header stays visible at all times on desktop and mobile, including
+after inactivity and scrolling. Remove idle-hiding timers and styles. Account/auth and lean behavior are unchanged.
 
 The publisher maker links prominently to the demo and explains default-off,
 limited return signals. Account and publisher dashboard show current allowances
