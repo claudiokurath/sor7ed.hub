@@ -2,6 +2,8 @@ import { publicPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { S7Page, S7Cover, S7Text, S7ActionCard } from '@/components/page/ContentPage'
+import { getCmsPage } from '@/lib/cms/pages'
+import { CmsPage } from '@/components/page/CmsPage'
 
 export const metadata: Metadata = publicPageMetadata({
   "title": "Frequently asked questions",
@@ -9,7 +11,9 @@ export const metadata: Metadata = publicPageMetadata({
   "path": "/faq"
 })
 
-export default function FAQPage() {
+export default async function FAQPage() {
+  const cms = await getCmsPage('faq')
+  if (cms) return <CmsPage page={cms} />
   const faqs = [
     {
       q: 'What is PLANET SOR7ED?',

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { S7Page, S7Cover, S7Text, S7ActionCard } from '@/components/page/ContentPage'
+import { getCmsPage } from '@/lib/cms/pages'
+import { CmsPage } from '@/components/page/CmsPage'
 
 export const metadata: Metadata = {
   title: 'Start Here — Planet Sorted',
@@ -36,7 +38,9 @@ const CARDS = [
   // },
 ] as const
 
-export default function StartHerePage() {
+export default async function StartHerePage() {
+  const cms = await getCmsPage('start')
+  if (cms) return <CmsPage page={cms} />
   return (
     <S7Page>
       <S7Cover title="What would help right now?" eyebrow="Start here" lede="Choose the closest match. You can change direction whenever you need to." />

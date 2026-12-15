@@ -2,6 +2,8 @@ import { publicPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { S7Page, S7Cover, S7Text, S7ActionCard } from '@/components/page/ContentPage'
+import { getCmsPage } from '@/lib/cms/pages'
+import { CmsPage } from '@/components/page/CmsPage'
 
 export const metadata: Metadata = publicPageMetadata({
   "title": "Contact SOR7ED",
@@ -9,7 +11,9 @@ export const metadata: Metadata = publicPageMetadata({
   "path": "/contact"
 })
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const cms = await getCmsPage('contact')
+  if (cms) return <CmsPage page={cms} />
   return (
     <S7Page>
       <S7Cover title="Contact us" eyebrow="SOR7ED" lede="Questions, feedback or help with your account." />

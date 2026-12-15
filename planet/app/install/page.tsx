@@ -1,10 +1,14 @@
 import Link from 'next/link'
 import { AppInstall } from '@/components/AppInstall'
 import { publicPageMetadata } from '@/lib/seo'
+import { getCmsPage } from '@/lib/cms/pages'
+import { CmsPage } from '@/components/page/CmsPage'
 
 export const metadata = publicPageMetadata({ title: 'SOR7ED on your phone', path: '/install', description: 'Add SOR7ED to your iPhone or Android home screen for quick access to tools and guides.' })
 
-export default function InstallPage() {
+export default async function InstallPage() {
+  const cms = await getCmsPage('install')
+  if (cms) return <CmsPage page={cms} />
   return <section className="mx-auto max-w-3xl px-6 py-16 text-center text-white">
     <p className="text-sm uppercase tracking-widest text-[#FFBA2E]">SOR7ED on your phone</p>
     <h1 className="mt-5 font-bebas text-5xl sm:text-6xl">One tap. One clear next step.</h1>
