@@ -12,6 +12,8 @@ export function SitewideSortedButton() {
   const standaloneSlug = Object.entries(STANDALONE_ROUTES).find(([, route]) => route === pathname.replace(/\/$/, ''))?.[0]
   const slug = content?.[2] || standaloneSlug
   if (!slug) return null
+  // Guide and Tool pages carry their own action card with this same control.
+  if (content?.[1] === 'guidebooks' || content?.[1] === 'tools') return null
   return (
     <aside id="get-sor7ed" data-content-slug={slug ?? undefined} className={`sorted-sitewide-save print:hidden${isStandaloneToolRoute(pathname) ? ' sorted-sitewide-save--standalone' : ''}`} aria-label="Continue with SOR7ED on WhatsApp">
       <ToolWhatsAppCta slug={slug} returnPath={pathname} context={content?.[1] === 'guidebooks' || content?.[1] === 'protocols' ? 'article' : 'tool'} />

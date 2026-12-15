@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createBrowserClient } from '@/lib/supabase/client'
 import { safeNext } from '@/lib/safeNext'
+import { S7Frame } from '@/components/page/S7Frame'
 
 // Fallback for the implicit flow only: the magic link came back with the
 // session tokens in the URL hash (#access_token=…&refresh_token=…), which the
@@ -37,7 +38,7 @@ function AuthConfirm() {
   }, [router, searchParams])
 
   return (
-    <p style={{ color: expired ? '#b45309' : '#6b7280', textAlign: 'center', padding: '2rem' }}>
+    <p className="s7g-titlecard-lede" role="status">
       {expired
         ? 'That sign-in link has expired — taking you back to request a new one.'
         : 'Signing you in…'}
@@ -47,10 +48,14 @@ function AuthConfirm() {
 
 export default function AuthConfirmPage() {
   return (
-    <main style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', fontFamily: 'sans-serif' }}>
-      <Suspense fallback={<p style={{ color: '#6b7280' }}>Loading…</p>}>
-        <AuthConfirm />
-      </Suspense>
-    </main>
+    <S7Frame>
+      <div className="s7g-titlecard">
+        <p className="s7g-titlecard-tag">SOR7ED</p>
+        <h1>Sign in</h1>
+        <Suspense fallback={<p className="s7g-titlecard-lede">Loading…</p>}>
+          <AuthConfirm />
+        </Suspense>
+      </div>
+    </S7Frame>
   )
 }

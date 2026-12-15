@@ -47,10 +47,10 @@ function ScoreGauge({ score, label, size = 220, thickness = 14 }) {
         position: 'absolute', inset: 0, display: 'flex',
         flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
       }}>
-        <div style={{ fontSize: size * 0.28, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1, fontFamily: 'var(--font-jetbrains-mono), monospace', color: '#f0f0f2' }}>
+        <div style={{ fontSize: size * 0.28, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1, fontFamily: 'var(--font-jetbrains-mono), monospace', color: '#FFFFFF' }}>
           {score}
         </div>
-        <div style={{ fontSize: 11, color: '#a3a3a3', marginTop: 4, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 500 }}>
+        <div style={{ fontSize: 11, color: '#FFFFFF', marginTop: 4, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 500 }}>
           out of 100
         </div>
       </div>
@@ -61,7 +61,7 @@ function ScoreGauge({ score, label, size = 220, thickness = 14 }) {
 // Small pill badge
 function Pill({ children, color = 'default', style = {} }) {
   const colors = {
-    default: { bg: 'rgba(255,255,255,0.05)', fg: '#b5b5b5', border: 'rgba(255,255,255,0.08)' },
+    default: { bg: 'rgba(255,255,255,0.05)', fg: '#b5b5b5', border: '#FFFFFF' },
     gold:    { bg: 'rgba(255,186,46,0.10)', fg: '#FFBA2E', border: 'rgba(255,186,46,0.24)' },
     purple:  { bg: 'rgba(255,186,46,0.12)', fg: '#FFBA2E', border: 'rgba(255,186,46,0.28)' },
     green:   { bg: 'rgba(34,197,94,0.10)', fg: '#4ade80', border: 'rgba(34,197,94,0.24)' },
@@ -86,18 +86,18 @@ function AppHeader({setView}) { return <div className="money-app-header"><a href
 function FooterDisclaimer() {
   return (
     <footer style={{
-      borderTop: '1px solid rgba(255,255,255,0.06)',
+      borderTop: '1px solid #FFFFFF',
       marginTop: 80, padding: '32px 24px 40px',
-      background: '#0a0b0e',
+      background: '#000000',
     }}>
       <div style={{ maxWidth: 720, margin: '0 auto', textAlign: 'center' }}>
-        <p style={{ fontSize: 12, color: '#a3a3a3', lineHeight: 1.7, margin: 0, textWrap: 'pretty' }}>
+        <p style={{ fontSize: 12, color: '#FFFFFF', lineHeight: 1.7, margin: 0, textWrap: 'pretty' }}>
           This tool is for organisation and education only. It is not financial advice.
           For debt crisis or regulated advice, contact a qualified adviser or debt charity.
         </p>
         <div style={{
           display: 'flex', justifyContent: 'center', gap: 20, marginTop: 16,
-          fontSize: 11, color: '#a3a3a3', letterSpacing: '0.02em',
+          fontSize: 11, color: '#FFFFFF', letterSpacing: '0.02em',
         }}>
           <span>StepChange · 0800 138 1111</span>
           <span style={{ opacity: 0.4 }}>·</span>
@@ -114,20 +114,20 @@ function FooterDisclaimer() {
 function FieldGroup({ label, hint, children, prefix, suffix, style = {} }) {
   return (
     <label style={{ display: 'flex', flexDirection: 'column', gap: 6, ...style }}>
-      <span style={{ fontSize: 13, color: '#f0f0f2', fontWeight: 500 }}>{label}</span>
-      {hint && <span style={{ fontSize: 12, color: '#b5b5b5', lineHeight: 1.5, marginBottom: 2 }}>{hint}</span>}
+      <span style={{ fontSize: 13, color: '#FFFFFF', fontWeight: 500 }}>{label}</span>
+      {hint && <span style={{ fontSize: 12, color: '#FFFFFF', lineHeight: 1.5, marginBottom: 2 }}>{hint}</span>}
       <div style={{
         display: 'flex', alignItems: 'center',
-        background: '#141414', border: '1px solid rgba(255,255,255,0.08)',
+        background: '#000000', border: '1px solid #FFFFFF',
         borderRadius: 10, padding: '0 14px',
         transition: 'border-color 160ms',
       }}
       onFocusCapture={(e) => e.currentTarget.style.borderColor = 'rgba(255,186,46,0.5)'}
       onBlurCapture={(e) => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'}
       >
-        {prefix && <span style={{ color: '#b5b5b5', fontSize: 14, marginRight: 4, fontFamily: 'var(--font-jetbrains-mono), monospace' }}>{prefix}</span>}
+        {prefix && <span style={{ color: '#FFFFFF', fontSize: 14, marginRight: 4, fontFamily: 'var(--font-jetbrains-mono), monospace' }}>{prefix}</span>}
         {children}
-        {suffix && <span style={{ color: '#a3a3a3', fontSize: 12, marginLeft: 8 }}>{suffix}</span>}
+        {suffix && <span style={{ color: '#FFFFFF', fontSize: 12, marginLeft: 8 }}>{suffix}</span>}
       </div>
     </label>
   );
@@ -135,7 +135,7 @@ function FieldGroup({ label, hint, children, prefix, suffix, style = {} }) {
 
 const inputStyle = {
   background: 'transparent', border: 0, outline: 'none',
-  color: '#f0f0f2', fontSize: 15, padding: '13px 0',
+  color: '#FFFFFF', fontSize: 15, padding: '13px 0',
   flex: 1, width: '100%', minWidth: 0,
   fontFamily: 'var(--font-jetbrains-mono), monospace',
 };
@@ -208,11 +208,11 @@ function Slider({ value, onChange, min = 1, max = 10, leftLabel, rightLabel }) {
       <div style={{
         display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 10,
       }}>
-        <span style={{ fontSize: 12, color: '#b5b5b5' }}>{leftLabel}</span>
+        <span style={{ fontSize: 12, color: '#FFFFFF' }}>{leftLabel}</span>
         <span style={{ fontSize: 28, fontWeight: 700, color: '#FFBA2E', fontFamily: 'var(--font-jetbrains-mono), monospace', letterSpacing: '-0.02em' }}>
-          {value}<span style={{ fontSize: 14, color: '#a3a3a3', fontWeight: 400 }}>/{max}</span>
+          {value}<span style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 400 }}>/{max}</span>
         </span>
-        <span style={{ fontSize: 12, color: '#b5b5b5' }}>{rightLabel}</span>
+        <span style={{ fontSize: 12, color: '#FFFFFF' }}>{rightLabel}</span>
       </div>
       <input type="range" min={min} max={max} value={value}
         onChange={e => onChange(Number(e.target.value))}
@@ -230,8 +230,8 @@ function Toggle({ value, onChange, label, hint }) {
   return (
     <label style={{
       display: 'flex', alignItems: 'flex-start', gap: 14, cursor: 'pointer',
-      padding: '14px 16px', background: '#141414',
-      border: '1px solid rgba(255,255,255,0.08)', borderRadius: 10,
+      padding: '14px 16px', background: '#000000',
+      border: '1px solid #FFFFFF', borderRadius: 10,
     }}>
       <button
         type="button"
@@ -251,8 +251,8 @@ function Toggle({ value, onChange, label, hint }) {
         }} />
       </button>
       <div style={{ flex: 1 }}>
-        <div style={{ fontSize: 13, color: '#f0f0f2', fontWeight: 500 }}>{label}</div>
-        {hint && <div style={{ fontSize: 12, color: '#b5b5b5', marginTop: 2, lineHeight: 1.5 }}>{hint}</div>}
+        <div style={{ fontSize: 13, color: '#FFFFFF', fontWeight: 500 }}>{label}</div>
+        {hint && <div style={{ fontSize: 12, color: '#FFFFFF', marginTop: 2, lineHeight: 1.5 }}>{hint}</div>}
       </div>
     </label>
   );
@@ -282,8 +282,8 @@ function SecondaryButton({ children, onClick, style = {} }) {
   return (
     <button type="button" onClick={onClick} style={{
       padding: '14px 28px', borderRadius: 999,
-      background: 'transparent', color: '#f0f0f2',
-      border: '1px solid rgba(255,255,255,0.14)',
+      background: 'transparent', color: '#FFFFFF',
+      border: '1px solid #FFFFFF',
       cursor: 'pointer', fontSize: 14, fontWeight: 500,
       transition: 'border-color 160ms, background 160ms',
       ...style,
@@ -302,7 +302,7 @@ function SecondaryButton({ children, onClick, style = {} }) {
 
 function LandingPage({ onStart, onLoadSample }) {
   return (
-    <div style={{ background: '#000000', color: '#f0f0f2' }}>
+    <div style={{ background: '#000000', color: '#FFFFFF' }}>
       {/* Subtle top nav — logo + tiny disclaimer link */}
       <div style={{
         maxWidth: 1200, margin: '0 auto',
@@ -318,7 +318,7 @@ function LandingPage({ onStart, onLoadSample }) {
           }}>R</div>
           <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: '-0.01em' }}>ADHD Money Reset</span>
         </div>
-        <div style={{ fontSize: 12, color: '#a3a3a3' }}>
+        <div style={{ fontSize: 12, color: '#FFFFFF' }}>
           Organisation tool · Not financial advice
         </div>
       </div>
@@ -350,13 +350,13 @@ function LandingPage({ onStart, onLoadSample }) {
             }}>
               You're not bad<br />with money.
               <br />
-              <span style={{ color: '#b5b5b5' }}>The system wasn't</span>
+              <span style={{ color: '#FFFFFF' }}>The system wasn't</span>
               <br />
-              <span style={{ color: '#b5b5b5' }}>built for your brain.</span>
+              <span style={{ color: '#FFFFFF' }}>built for your brain.</span>
             </h1>
 
             <p style={{
-              fontSize: 18, color: '#b5b5b5', lineHeight: 1.55, textWrap: 'pretty',
+              fontSize: 18, color: '#FFFFFF', lineHeight: 1.55, textWrap: 'pretty',
               margin: '0 0 40px', maxWidth: 480,
             }}>
               Answer six honest questions. Get a Money Pressure Score, a payday
@@ -371,7 +371,7 @@ function LandingPage({ onStart, onLoadSample }) {
 
             <div style={{
               display: 'flex', gap: 24, marginTop: 40, flexWrap: 'wrap',
-              fontSize: 12, color: '#a3a3a3',
+              fontSize: 12, color: '#FFFFFF',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#22c55e' }} />
@@ -390,17 +390,17 @@ function LandingPage({ onStart, onLoadSample }) {
 
           {/* Right — pressure gauge preview */}
           <div style={{
-            background: 'linear-gradient(180deg, #141414 0%, #0b0b0b 100%)',
-            border: '1px solid rgba(255,255,255,0.06)',
+            background: 'linear-gradient(180deg, #000000 0%, #000000 100%)',
+            border: '1px solid #FFFFFF',
             borderRadius: 20, padding: 36,
             boxShadow: '0 24px 72px rgba(0,0,0,0.35)',
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
               <div>
-                <div style={{ fontSize: 11, color: '#a3a3a3', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 500 }}>
+                <div style={{ fontSize: 11, color: '#FFFFFF', letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 500 }}>
                   Money Pressure Score
                 </div>
-                <div style={{ fontSize: 13, color: '#b5b5b5', marginTop: 4 }}>Sample: Sarah, £2,400/mo</div>
+                <div style={{ fontSize: 13, color: '#FFFFFF', marginTop: 4 }}>Sample: Sarah, £2,400/mo</div>
               </div>
               <Pill color="orange">Stretched</Pill>
             </div>
@@ -410,9 +410,9 @@ function LandingPage({ onStart, onLoadSample }) {
             </div>
 
             <div style={{
-              padding: 16, background: 'rgba(255,255,255,0.02)', borderRadius: 12,
-              border: '1px solid rgba(255,255,255,0.04)',
-              fontSize: 12, color: '#b5b5b5', lineHeight: 1.6, textWrap: 'pretty',
+              padding: 16, background: '#000000', borderRadius: 12,
+              border: '1px solid #FFFFFF',
+              fontSize: 12, color: '#FFFFFF', lineHeight: 1.6, textWrap: 'pretty',
             }}>
               "Your bills and debt minimums are putting real pressure on your income.
               This is common and fixable — we'll stabilise first, then shrink leaks."
@@ -428,11 +428,11 @@ function LandingPage({ onStart, onLoadSample }) {
                 { label: 'Urgency flags', v: 5, max: 15 },
               ].map(row => (
                 <div key={row.label} style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
-                  <div style={{ flex: 1, fontSize: 11, color: '#b5b5b5' }}>{row.label}</div>
+                  <div style={{ flex: 1, fontSize: 11, color: '#FFFFFF' }}>{row.label}</div>
                   <div style={{ width: 100, height: 3, background: 'rgba(255,255,255,0.06)', borderRadius: 999, overflow: 'hidden' }}>
                     <div style={{ width: `${(row.v/row.max)*100}%`, height: '100%', background: '#FFBA2E' }} />
                   </div>
-                  <div style={{ fontSize: 11, color: '#a3a3a3', fontFamily: 'var(--font-jetbrains-mono), monospace', width: 36, textAlign: 'right' }}>
+                  <div style={{ fontSize: 11, color: '#FFFFFF', fontFamily: 'var(--font-jetbrains-mono), monospace', width: 36, textAlign: 'right' }}>
                     {row.v}/{row.max}
                   </div>
                 </div>
@@ -452,7 +452,7 @@ function LandingPage({ onStart, onLoadSample }) {
           marginBottom: 40, gap: 24, flexWrap: 'wrap',
         }}>
           <div>
-            <div style={{ fontSize: 11, color: '#a3a3a3', letterSpacing: '0.10em', textTransform: 'uppercase', fontWeight: 500, marginBottom: 12 }}>
+            <div style={{ fontSize: 11, color: '#FFFFFF', letterSpacing: '0.10em', textTransform: 'uppercase', fontWeight: 500, marginBottom: 12 }}>
               How the reset works
             </div>
             <h2 style={{ fontSize: 34, fontWeight: 600, letterSpacing: '-0.025em', margin: 0, lineHeight: 1.15 }}>
@@ -481,7 +481,7 @@ function LandingPage({ onStart, onLoadSample }) {
           ].map(step => (
             <div key={step.n} style={{
               padding: 28, borderRadius: 16,
-              background: '#141414', border: '1px solid rgba(255,255,255,0.06)',
+              background: '#000000', border: '1px solid #FFFFFF',
             }}>
               <div style={{
                 fontSize: 11, color: '#FFBA2E', letterSpacing: '0.08em', fontFamily: 'var(--font-jetbrains-mono), monospace',
@@ -490,7 +490,7 @@ function LandingPage({ onStart, onLoadSample }) {
               <h3 style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.01em', margin: '0 0 10px', lineHeight: 1.25 }}>
                 {step.title}
               </h3>
-              <p style={{ fontSize: 14, color: '#b5b5b5', lineHeight: 1.6, margin: 0, textWrap: 'pretty' }}>
+              <p style={{ fontSize: 14, color: '#FFFFFF', lineHeight: 1.6, margin: 0, textWrap: 'pretty' }}>
                 {step.body}
               </p>
             </div>
@@ -504,19 +504,19 @@ function LandingPage({ onStart, onLoadSample }) {
         padding: '40px 24px 80px',
       }}>
         <div style={{
-          background: 'linear-gradient(180deg, #0b0b0b 0%, #000000 100%)',
-          border: '1px solid rgba(255,255,255,0.06)',
+          background: 'linear-gradient(180deg, #000000 0%, #000000 100%)',
+          border: '1px solid #FFFFFF',
           borderRadius: 20, padding: 40,
           display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.6fr)', gap: 48, alignItems: 'start',
         }}>
           <div>
-            <div style={{ fontSize: 11, color: '#a3a3a3', letterSpacing: '0.10em', textTransform: 'uppercase', fontWeight: 500, marginBottom: 12 }}>
+            <div style={{ fontSize: 11, color: '#FFFFFF', letterSpacing: '0.10em', textTransform: 'uppercase', fontWeight: 500, marginBottom: 12 }}>
               What lands in your dashboard
             </div>
             <h3 style={{ fontSize: 26, fontWeight: 600, letterSpacing: '-0.02em', margin: '0 0 12px', lineHeight: 1.2 }}>
               Every module built around one principle: no willpower required.
             </h3>
-            <p style={{ fontSize: 14, color: '#b5b5b5', lineHeight: 1.6, margin: 0, textWrap: 'pretty' }}>
+            <p style={{ fontSize: 14, color: '#FFFFFF', lineHeight: 1.6, margin: 0, textWrap: 'pretty' }}>
               Free view unlocks the score, the snapshot and your top two leaks.
               Premium unlocks the full payday split, debt priority, plans, rules and scripts.
             </p>
@@ -535,13 +535,13 @@ function LandingPage({ onStart, onLoadSample }) {
             ].map(f => (
               <div key={f.title} style={{
                 padding: '18px 20px', borderRadius: 12,
-                background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)',
+                background: '#000000', border: '1px solid #FFFFFF',
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginBottom: 6 }}>
-                  <div style={{ fontSize: 14, color: '#f0f0f2', fontWeight: 500, letterSpacing: '-0.005em' }}>{f.title}</div>
+                  <div style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 500, letterSpacing: '-0.005em' }}>{f.title}</div>
                   <Pill color={f.pill.startsWith('Premium') ? 'gold' : 'default'}>{f.pill}</Pill>
                 </div>
-                <div style={{ fontSize: 12, color: '#b5b5b5', lineHeight: 1.5 }}>{f.body}</div>
+                <div style={{ fontSize: 12, color: '#FFFFFF', lineHeight: 1.5 }}>{f.body}</div>
               </div>
             ))}
           </div>
@@ -589,7 +589,7 @@ function StepShell({ step, total, meta, children, onBack, onNext, nextLabel = 'C
         fontSize: 40, fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1.08,
         margin: '0 0 12px',
       }}>{meta.title}</h1>
-      <p style={{ fontSize: 16, color: '#b5b5b5', margin: '0 0 40px', lineHeight: 1.55, textWrap: 'pretty' }}>
+      <p style={{ fontSize: 16, color: '#FFFFFF', margin: '0 0 40px', lineHeight: 1.55, textWrap: 'pretty' }}>
         {meta.hint}
       </p>
 
@@ -600,11 +600,11 @@ function StepShell({ step, total, meta, children, onBack, onNext, nextLabel = 'C
       {/* Sticky bottom actions */}
       <div style={{
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        marginTop: 48, paddingTop: 24, borderTop: '1px solid rgba(255,255,255,0.06)',
+        marginTop: 48, paddingTop: 24, borderTop: '1px solid #FFFFFF',
         gap: 16, flexWrap: 'wrap',
       }}>
         <button onClick={onBack} style={{
-          background: 'none', border: 0, color: '#b5b5b5', cursor: 'pointer',
+          background: 'none', border: 0, color: '#FFFFFF', cursor: 'pointer',
           fontSize: 14, padding: '10px 0', fontWeight: 500,
         }}>← Back</button>
         <PrimaryButton onClick={onNext} disabled={!canContinue}>
@@ -630,7 +630,7 @@ function StepIncome({ inputs, setInputs, onBack, onNext }) {
       </FieldGroup>
 
       <div>
-        <div style={{ fontSize: 13, color: '#f0f0f2', fontWeight: 500, marginBottom: 8 }}>How often are you paid?</div>
+        <div style={{ fontSize: 13, color: '#FFFFFF', fontWeight: 500, marginBottom: 8 }}>How often are you paid?</div>
         <Segmented
           value={inputs.incomeFrequency}
           onChange={v => set({ incomeFrequency: v })}
@@ -818,8 +818,8 @@ function StepLeaks({ inputs, setInputs, onBack, onNext }) {
       />
 
       <div style={{
-        padding: '20px 22px', background: '#141414',
-        border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12,
+        padding: '20px 22px', background: '#000000',
+        border: '1px solid #FFFFFF', borderRadius: 12,
       }}>
         <Slider
           value={inputs.avoidanceLevel}
@@ -828,7 +828,7 @@ function StepLeaks({ inputs, setInputs, onBack, onNext }) {
           leftLabel="I check often"
           rightLabel="I avoid completely"
         />
-        <div style={{ fontSize: 12, color: '#a3a3a3', marginTop: 12, textAlign: 'center' }}>
+        <div style={{ fontSize: 12, color: '#FFFFFF', marginTop: 12, textAlign: 'center' }}>
           How much do you avoid opening bank apps and letters?
         </div>
       </div>
@@ -843,7 +843,7 @@ function StepGoals({ inputs, setInputs, onBack, onNext }) {
   return (
     <StepShell step={6} total={6} meta={STEP_META[5]} onBack={onBack} onNext={onNext} nextLabel="See my reset →">
       <div>
-        <div style={{ fontSize: 13, color: '#f0f0f2', fontWeight: 500, marginBottom: 10 }}>
+        <div style={{ fontSize: 13, color: '#FFFFFF', fontWeight: 500, marginBottom: 10 }}>
           What's the main thing you want from this?
         </div>
         <Segmented wrap
@@ -861,7 +861,7 @@ function StepGoals({ inputs, setInputs, onBack, onNext }) {
       </div>
 
       <div>
-        <div style={{ fontSize: 13, color: '#f0f0f2', fontWeight: 500, marginBottom: 10 }}>
+        <div style={{ fontSize: 13, color: '#FFFFFF', fontWeight: 500, marginBottom: 10 }}>
           What plan style feels right?
         </div>
         <Segmented
@@ -876,8 +876,8 @@ function StepGoals({ inputs, setInputs, onBack, onNext }) {
       </div>
 
       <div style={{
-        padding: '20px 22px', background: '#141414',
-        border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12,
+        padding: '20px 22px', background: '#000000',
+        border: '1px solid #FFFFFF', borderRadius: 12,
       }}>
         <Slider
           value={inputs.stressLevel}
@@ -886,7 +886,7 @@ function StepGoals({ inputs, setInputs, onBack, onNext }) {
           leftLabel="Calm"
           rightLabel="Crisis"
         />
-        <div style={{ fontSize: 12, color: '#a3a3a3', marginTop: 12, textAlign: 'center' }}>
+        <div style={{ fontSize: 12, color: '#FFFFFF', marginTop: 12, textAlign: 'center' }}>
           How stressful does money feel right now?
         </div>
       </div>
@@ -962,7 +962,7 @@ function Card({ children, title, subtitle, actions, tone = 'default', style = {}
         }}>
           <div>
             {subtitle && (
-              <div style={{ fontSize: 11, color: '#a3a3a3', letterSpacing: '0.10em', textTransform: 'uppercase', fontWeight: 500, marginBottom: 6 }}>
+              <div style={{ fontSize: 11, color: '#FFFFFF', letterSpacing: '0.10em', textTransform: 'uppercase', fontWeight: 500, marginBottom: 6 }}>
                 {subtitle}
               </div>
             )}
@@ -1003,10 +1003,10 @@ function LockedModule({ title, oneLine, onUpgrade, children, height }) {
             <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#FFBA2E" strokeWidth="1.6"/>
           </svg>
         </div>
-        <div style={{ fontSize: 15, fontWeight: 600, color: '#f0f0f2', marginBottom: 6, letterSpacing: '-0.01em' }}>
+        <div style={{ fontSize: 15, fontWeight: 600, color: '#FFFFFF', marginBottom: 6, letterSpacing: '-0.01em' }}>
           {title}
         </div>
-        <div style={{ fontSize: 13, color: '#b5b5b5', maxWidth: 320, lineHeight: 1.55, marginBottom: 18, textWrap: 'pretty' }}>
+        <div style={{ fontSize: 13, color: '#FFFFFF', maxWidth: 320, lineHeight: 1.55, marginBottom: 18, textWrap: 'pretty' }}>
           {oneLine}
         </div>
         <PrimaryButton onClick={onUpgrade} style={{ padding: '10px 22px', fontSize: 13 }}>
@@ -1044,7 +1044,7 @@ function HeroResult({ pressure, inputs }) {
 
         <div>
           <p style={{
-            fontSize: 17, color: '#f0f0f2', lineHeight: 1.5, margin: '0 0 20px',
+            fontSize: 17, color: '#FFFFFF', lineHeight: 1.5, margin: '0 0 20px',
             textWrap: 'pretty', letterSpacing: '-0.005em',
           }}>
             {pressure.explanation}
@@ -1058,8 +1058,8 @@ function HeroResult({ pressure, inputs }) {
                 padding: '8px 0',
               }}>
                 <div>
-                  <div style={{ fontSize: 12, color: '#f0f0f2', fontWeight: 500 }}>{f.name}</div>
-                  <div style={{ fontSize: 10, color: '#a3a3a3' }}>{f.short}</div>
+                  <div style={{ fontSize: 12, color: '#FFFFFF', fontWeight: 500 }}>{f.name}</div>
+                  <div style={{ fontSize: 10, color: '#FFFFFF' }}>{f.short}</div>
                 </div>
                 <div style={{ height: 4, background: 'rgba(255,255,255,0.05)', borderRadius: 999, overflow: 'hidden' }}>
                   <div style={{
@@ -1068,8 +1068,8 @@ function HeroResult({ pressure, inputs }) {
                     transition: 'width 700ms cubic-bezier(0.4, 0, 0.2, 1)',
                   }} />
                 </div>
-                <div style={{ fontSize: 12, color: '#b5b5b5', fontFamily: 'var(--font-jetbrains-mono), monospace', textAlign: 'right' }}>
-                  {f.v}<span style={{ color: '#a3a3a3' }}>/{f.max}</span>
+                <div style={{ fontSize: 12, color: '#FFFFFF', fontFamily: 'var(--font-jetbrains-mono), monospace', textAlign: 'right' }}>
+                  {f.v}<span style={{ color: '#FFFFFF' }}>/{f.max}</span>
                 </div>
               </div>
             ))}
@@ -1097,9 +1097,9 @@ function MonthlySnapshot({ snapshot }) {
         {rows.map(r => (
           <div key={r.label} style={{
             padding: '16px 18px', borderRadius: 12,
-            background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)',
+            background: '#000000', border: '1px solid #FFFFFF',
           }}>
-            <div style={{ fontSize: 11, color: '#a3a3a3', letterSpacing: '0.02em', marginBottom: 6 }}>
+            <div style={{ fontSize: 11, color: '#FFFFFF', letterSpacing: '0.02em', marginBottom: 6 }}>
               {r.label}
             </div>
             <div style={{
@@ -1117,7 +1117,7 @@ function MonthlySnapshot({ snapshot }) {
       <div style={{
         display: 'grid', gridTemplateColumns: `${snapshot.totalFixedBills}fr ${snapshot.totalDebtMinimums}fr ${snapshot.totalLeaksEstimated}fr ${Math.max(0, snapshot.surplusOrShortfall)}fr`.replace(/(^| )0fr/g, '$10.0001fr'),
         height: 12, borderRadius: 999, overflow: 'hidden',
-        border: '1px solid rgba(255,255,255,0.05)',
+        border: '1px solid #FFFFFF',
         marginBottom: 8,
       }}>
         <div style={{ background: '#FFBA2E' }} title="Fixed bills" />
@@ -1132,7 +1132,7 @@ function MonthlySnapshot({ snapshot }) {
           { c: '#f97316', l: 'Leaks' },
           { c: surplusPositive ? '#22c55e' : '#ef4444', l: surplusPositive ? 'Surplus' : 'Shortfall' },
         ].map(x => (
-          <div key={x.l} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#b5b5b5' }}>
+          <div key={x.l} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#FFFFFF' }}>
             <span style={{ width: 8, height: 8, borderRadius: 2, background: x.c }} />
             {x.l}
           </div>
@@ -1184,15 +1184,15 @@ function LeakMap({ leaks, isPaid, onUpgrade }) {
         {visible.map(leak => (
           <div key={leak.key} style={{
             padding: '14px 16px', borderRadius: 12,
-            background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)',
+            background: '#000000', border: '1px solid #FFFFFF',
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <div style={{ fontSize: 14, color: '#f0f0f2', fontWeight: 500 }}>{leak.label}</div>
+              <div style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 500 }}>{leak.label}</div>
               <div style={{ display: 'flex', gap: 12, alignItems: 'baseline' }}>
                 <span style={{ fontSize: 16, fontWeight: 600, color: '#FFBA2E', fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
-                  {fmtGBP(leak.monthly)}<span style={{ fontSize: 11, color: '#a3a3a3' }}>/mo</span>
+                  {fmtGBP(leak.monthly)}<span style={{ fontSize: 11, color: '#FFFFFF' }}>/mo</span>
                 </span>
-                <span style={{ fontSize: 12, color: '#b5b5b5', fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
+                <span style={{ fontSize: 12, color: '#FFFFFF', fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
                   ({fmtGBP(leak.annual)}/yr)
                 </span>
               </div>
@@ -1219,10 +1219,10 @@ function LeakMap({ leaks, isPaid, onUpgrade }) {
               {hidden.map(leak => (
                 <div key={leak.key} style={{
                   padding: '14px 16px', borderRadius: 12,
-                  background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)',
+                  background: '#000000', border: '1px solid #FFFFFF',
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div style={{ fontSize: 14, color: '#f0f0f2' }}>{leak.label}</div>
+                    <div style={{ fontSize: 14, color: '#FFFFFF' }}>{leak.label}</div>
                     <div style={{ fontSize: 16, color: '#FFBA2E', fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
                       {fmtGBP(leak.monthly)}/mo
                     </div>
@@ -1246,7 +1246,7 @@ function PaydaySplit({ split, isPaid, onUpgrade, paydayDate }) {
         return (
           <div key={row.bucket} style={{
             padding: '18px 20px', borderRadius: 14,
-            background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)',
+            background: '#000000', border: '1px solid #FFFFFF',
             display: 'grid', gridTemplateColumns: '32px 1fr auto', gap: 16, alignItems: 'center',
           }}>
             <div style={{
@@ -1256,11 +1256,11 @@ function PaydaySplit({ split, isPaid, onUpgrade, paydayDate }) {
               color: toneColor, fontSize: 12, fontWeight: 700, fontFamily: 'var(--font-jetbrains-mono), monospace',
             }}>{String(i + 1).padStart(2, '0')}</div>
             <div>
-              <div style={{ fontSize: 15, color: '#f0f0f2', fontWeight: 500, letterSpacing: '-0.005em', marginBottom: 3 }}>
+              <div style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 500, letterSpacing: '-0.005em', marginBottom: 3 }}>
                 {row.bucket}
               </div>
-              <div style={{ fontSize: 12, color: '#b5b5b5', lineHeight: 1.55, marginBottom: 4 }}>{row.why}</div>
-              <div style={{ fontSize: 11, color: '#a3a3a3', letterSpacing: '0.02em' }}>{row.when}</div>
+              <div style={{ fontSize: 12, color: '#FFFFFF', lineHeight: 1.55, marginBottom: 4 }}>{row.why}</div>
+              <div style={{ fontSize: 11, color: '#FFFFFF', letterSpacing: '0.02em' }}>{row.when}</div>
             </div>
             <div style={{
               fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em',
@@ -1299,18 +1299,18 @@ function DebtPriority({ debtPlan, isPaid, onUpgrade }) {
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
         <Pill color="purple" style={{ fontSize: 12 }}>Strategy</Pill>
-        <span style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.015em', color: '#f0f0f2' }}>
+        <span style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.015em', color: '#FFFFFF' }}>
           {debtPlan.strategy}
         </span>
       </div>
-      <p style={{ fontSize: 14, color: '#b5b5b5', lineHeight: 1.6, margin: '0 0 20px', textWrap: 'pretty' }}>
+      <p style={{ fontSize: 14, color: '#FFFFFF', lineHeight: 1.6, margin: '0 0 20px', textWrap: 'pretty' }}>
         {debtPlan.reason}
       </p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {debtPlan.firstThree.map((task, i) => (
           <div key={i} style={{
             display: 'flex', gap: 14, padding: '14px 16px', borderRadius: 10,
-            background: 'rgba(255,186,46,0.05)', border: '1px solid rgba(255,186,46,0.14)',
+            background: 'rgba(255,186,46,0.05)', border: '1px solid #FFBA2E',
           }}>
             <div style={{
               width: 24, height: 24, borderRadius: '50%',
@@ -1319,7 +1319,7 @@ function DebtPriority({ debtPlan, isPaid, onUpgrade }) {
               fontSize: 12, fontWeight: 700, flexShrink: 0,
               fontFamily: 'var(--font-jetbrains-mono), monospace',
             }}>{i + 1}</div>
-            <div style={{ fontSize: 14, color: '#f0f0f2', lineHeight: 1.5 }}>{task}</div>
+            <div style={{ fontSize: 14, color: '#FFFFFF', lineHeight: 1.5 }}>{task}</div>
           </div>
         ))}
       </div>
@@ -1354,7 +1354,7 @@ function ActionPlan({ sevenDay, thirtyDay, isPaid, onUpgrade }) {
           {visibleSevenDay.map((action, i) => (
             <div key={i} style={{
               display: 'flex', gap: 14, padding: '14px 16px', borderRadius: 10,
-              background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)',
+              background: '#000000', border: '1px solid #FFFFFF',
             }}>
               <div style={{
                 width: 24, height: 24, borderRadius: 6,
@@ -1363,7 +1363,7 @@ function ActionPlan({ sevenDay, thirtyDay, isPaid, onUpgrade }) {
                 fontSize: 11, fontWeight: 700, flexShrink: 0,
                 fontFamily: 'var(--font-jetbrains-mono), monospace',
               }}>D{i + 1}</div>
-              <div style={{ fontSize: 14, color: '#f0f0f2', lineHeight: 1.55 }}>{action}</div>
+              <div style={{ fontSize: 14, color: '#FFFFFF', lineHeight: 1.55 }}>{action}</div>
             </div>
           ))}
         </div>
@@ -1380,9 +1380,9 @@ function ActionPlan({ sevenDay, thirtyDay, isPaid, onUpgrade }) {
                 {hiddenSevenDay.map((action, i) => (
                   <div key={i} style={{
                     padding: '14px 16px', borderRadius: 10,
-                    background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.04)',
+                    background: '#000000', border: '1px solid #FFFFFF',
                   }}>
-                    <span style={{ color: '#f0f0f2' }}>{action}</span>
+                    <span style={{ color: '#FFFFFF' }}>{action}</span>
                   </div>
                 ))}
               </div>
@@ -1397,19 +1397,19 @@ function ActionPlan({ sevenDay, thirtyDay, isPaid, onUpgrade }) {
             {thirtyDay.map(week => (
               <div key={week.week} style={{
                 padding: 20, borderRadius: 14,
-                background: 'rgba(255,186,46,0.04)', border: '1px solid rgba(255,186,46,0.14)',
+                background: 'rgba(255,186,46,0.04)', border: '1px solid #FFBA2E',
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
                   <span style={{ fontSize: 11, color: '#FFBA2E', letterSpacing: '0.10em', textTransform: 'uppercase', fontWeight: 600 }}>
                     {week.week}
                   </span>
-                  <span style={{ fontSize: 15, color: '#f0f0f2', fontWeight: 600, letterSpacing: '-0.01em' }}>
+                  <span style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 600, letterSpacing: '-0.01em' }}>
                     {week.theme}
                   </span>
                 </div>
                 <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {week.tasks.map((t, i) => (
-                    <li key={i} style={{ display: 'flex', gap: 10, fontSize: 13, color: '#b5b5b5', lineHeight: 1.5 }}>
+                    <li key={i} style={{ display: 'flex', gap: 10, fontSize: 13, color: '#FFFFFF', lineHeight: 1.5 }}>
                       <span style={{ color: '#FFBA2E', flexShrink: 0 }}>◦</span>
                       <span>{t}</span>
                     </li>
@@ -1429,11 +1429,11 @@ function ActionPlan({ sevenDay, thirtyDay, isPaid, onUpgrade }) {
               {thirtyDay.map(week => (
                 <div key={week.week} style={{
                   padding: 20, borderRadius: 14,
-                  background: 'rgba(255,186,46,0.04)', border: '1px solid rgba(255,186,46,0.14)',
+                  background: 'rgba(255,186,46,0.04)', border: '1px solid #FFBA2E',
                   minHeight: 140,
                 }}>
                   <div style={{ fontSize: 11, color: '#FFBA2E', marginBottom: 8 }}>{week.week}</div>
-                  <div style={{ fontSize: 15, color: '#f0f0f2' }}>{week.theme}</div>
+                  <div style={{ fontSize: 15, color: '#FFFFFF' }}>{week.theme}</div>
                 </div>
               ))}
             </div>
@@ -1451,7 +1451,7 @@ function RulesList({ rules, isPaid, onUpgrade }) {
       {rules.map((rule, i) => (
         <div key={i} style={{
           padding: '16px 18px', borderRadius: 12,
-          background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)',
+          background: '#000000', border: '1px solid #FFFFFF',
           display: 'flex', gap: 12, alignItems: 'flex-start',
         }}>
           <div style={{
@@ -1461,7 +1461,7 @@ function RulesList({ rules, isPaid, onUpgrade }) {
             fontSize: 11, fontWeight: 700, flexShrink: 0, marginTop: 1,
             fontFamily: 'var(--font-jetbrains-mono), monospace',
           }}>{String(i + 1).padStart(2, '0')}</div>
-          <div style={{ fontSize: 14, color: '#f0f0f2', lineHeight: 1.55, textWrap: 'pretty' }}>{rule}</div>
+          <div style={{ fontSize: 14, color: '#FFFFFF', lineHeight: 1.55, textWrap: 'pretty' }}>{rule}</div>
         </div>
       ))}
     </div>
@@ -1515,10 +1515,10 @@ function ScriptsPack({ scripts, isPaid, onUpgrade }) {
 
       <div style={{
         padding: 20, borderRadius: 12,
-        background: '#000000', border: '1px solid rgba(255,255,255,0.06)',
+        background: '#000000', border: '1px solid #FFFFFF',
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-          <span style={{ fontSize: 12, color: '#b5b5b5', textWrap: 'pretty' }}>{scripts[openIdx].when}</span>
+          <span style={{ fontSize: 12, color: '#FFFFFF', textWrap: 'pretty' }}>{scripts[openIdx].when}</span>
           <button onClick={() => copy(openIdx)} style={{
             padding: '6px 12px', borderRadius: 999, cursor: 'pointer',
             background: copied === openIdx ? 'rgba(34,197,94,0.16)' : 'rgba(255,186,46,0.10)',
@@ -1530,7 +1530,7 @@ function ScriptsPack({ scripts, isPaid, onUpgrade }) {
         <pre style={{
           margin: 0, whiteSpace: 'pre-wrap', wordWrap: 'break-word',
           fontFamily: 'var(--font-jetbrains-mono), monospace', fontSize: 13, lineHeight: 1.7,
-          color: '#f0f0f2',
+          color: '#FFFFFF',
         }}>{scripts[openIdx].body}</pre>
       </div>
     </div>
@@ -1589,7 +1589,7 @@ function ResultsDashboard({ inputs, setView, planView, setPlanView }) {
           padding: '0 4px', marginBottom: 8, flexWrap: 'wrap',
         }}>
           <div>
-            <div style={{ fontSize: 11, color: '#a3a3a3', letterSpacing: '0.10em', textTransform: 'uppercase', fontWeight: 500, marginBottom: 6 }}>
+            <div style={{ fontSize: 11, color: '#FFFFFF', letterSpacing: '0.10em', textTransform: 'uppercase', fontWeight: 500, marginBottom: 6 }}>
               Your money reset
             </div>
             <h1 style={{ fontSize: 34, fontWeight: 600, letterSpacing: '-0.03em', margin: 0, lineHeight: 1.15 }}>
@@ -1611,7 +1611,7 @@ function ResultsDashboard({ inputs, setView, planView, setPlanView }) {
           </div>
         </div>
 
-        <p style={{ color:'#a3a3a3', fontSize:14 }}>An illustrative planning indicator based on your answers, not a diagnosis, credit score or financial assessment.</p>
+        <p style={{ color:'#FFFFFF', fontSize:14 }}>An illustrative planning indicator based on your answers, not a diagnosis, credit score or financial assessment.</p>
         {snapshot.surplusOrShortfall < 0 ? <p role="status" style={{ borderLeft:'2px solid #FFBA2E', padding:16 }}>Your stated commitments and estimated leaks exceed your income. The amounts below show the gap; they are not all affordable transfers. If you are struggling with bills or debt, contact MoneyHelper or a free debt adviser before setting up a payment plan.</p> : null}
         <HeroResult pressure={pressure} inputs={inputs} />
 
@@ -1698,7 +1698,7 @@ function ExportPage({ inputs, setView }) {
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
       }}>
         <button onClick={() => setView('results')} style={{
-          background: 'none', border: 0, color: '#b5b5b5', cursor: 'pointer',
+          background: 'none', border: 0, color: '#000000', cursor: 'pointer',
           fontSize: 13, fontWeight: 500,
         }}>← Back to dashboard</button>
         <div style={{ display: 'flex', gap: 10 }}>
@@ -1713,22 +1713,22 @@ function ExportPage({ inputs, setView }) {
           {/* Header */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 32 }}>
             <div>
-              <div style={{ fontSize: 11, color: '#999', letterSpacing: '0.10em', textTransform: 'uppercase', fontWeight: 500, marginBottom: 6 }}>
+              <div style={{ fontSize: 11, color: '#000000', letterSpacing: '0.10em', textTransform: 'uppercase', fontWeight: 500, marginBottom: 6 }}>
                 ADHD Money Reset
               </div>
               <h1>Your reset plan</h1>
-              <div style={{ fontSize: 12, color: '#666', marginTop: 4 }}>
+              <div style={{ fontSize: 12, color: '#000000', marginTop: 4 }}>
                 Generated {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
               </div>
             </div>
             <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: 11, color: '#999', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 500 }}>
+              <div style={{ fontSize: 11, color: '#000000', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 500 }}>
                 Money Pressure
               </div>
-              <div className="mono" style={{ fontSize: 44, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1, marginTop: 4, color: '#111' }}>
-                {pressure.score}<span style={{ fontSize: 16, color: '#999' }}>/100</span>
+              <div className="mono" style={{ fontSize: 44, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1, marginTop: 4, color: '#000000' }}>
+                {pressure.score}<span style={{ fontSize: 16, color: '#000000' }}>/100</span>
               </div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: '#111', marginTop: 2 }}>{bandName}</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: '#000000', marginTop: 2 }}>{bandName}</div>
             </div>
           </div>
 
@@ -1738,10 +1738,10 @@ function ExportPage({ inputs, setView }) {
           <h2>Monthly snapshot</h2>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
             <tbody>
-              <tr><td style={{ padding: '8px 0', color: '#666' }}>Total monthly income</td><td className="mono" style={{ textAlign: 'right', fontWeight: 600 }}>{fmtGBP(snapshot.totalIncome)}</td></tr>
-              <tr><td style={{ padding: '8px 0', color: '#666' }}>Fixed bills</td><td className="mono" style={{ textAlign: 'right' }}>−{fmtGBP(snapshot.totalFixedBills)}</td></tr>
-              <tr><td style={{ padding: '8px 0', color: '#666' }}>Debt minimums</td><td className="mono" style={{ textAlign: 'right' }}>−{fmtGBP(snapshot.totalDebtMinimums)}</td></tr>
-              <tr><td style={{ padding: '8px 0', color: '#666' }}>Estimated leaks</td><td className="mono" style={{ textAlign: 'right' }}>−{fmtGBP(snapshot.totalLeaksEstimated)}</td></tr>
+              <tr><td style={{ padding: '8px 0', color: '#000000' }}>Total monthly income</td><td className="mono" style={{ textAlign: 'right', fontWeight: 600 }}>{fmtGBP(snapshot.totalIncome)}</td></tr>
+              <tr><td style={{ padding: '8px 0', color: '#000000' }}>Fixed bills</td><td className="mono" style={{ textAlign: 'right' }}>−{fmtGBP(snapshot.totalFixedBills)}</td></tr>
+              <tr><td style={{ padding: '8px 0', color: '#000000' }}>Debt minimums</td><td className="mono" style={{ textAlign: 'right' }}>−{fmtGBP(snapshot.totalDebtMinimums)}</td></tr>
+              <tr><td style={{ padding: '8px 0', color: '#000000' }}>Estimated leaks</td><td className="mono" style={{ textAlign: 'right' }}>−{fmtGBP(snapshot.totalLeaksEstimated)}</td></tr>
               <tr style={{ borderTop: '2px solid #111' }}><td style={{ padding: '10px 0', fontWeight: 600 }}>Surplus / shortfall after leaks</td><td className="mono" style={{ textAlign: 'right', fontWeight: 700 }}>{snapshot.surplusOrShortfall >= 0 ? '+' : '−'}{fmtGBP(Math.abs(snapshot.surplusOrShortfall))}</td></tr>
             </tbody>
           </table>
@@ -1750,20 +1750,20 @@ function ExportPage({ inputs, setView }) {
           <h2>Payday split (Day {inputs.paydayDate})</h2>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid #ddd' }}>
-                <th style={{ textAlign: 'left', padding: '10px 0', color: '#666', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Bucket</th>
-                <th style={{ textAlign: 'left', padding: '10px 0', color: '#666', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em' }}>When</th>
-                <th style={{ textAlign: 'right', padding: '10px 0', color: '#666', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Amount</th>
+              <tr style={{ borderBottom: '1px solid #000000' }}>
+                <th style={{ textAlign: 'left', padding: '10px 0', color: '#000000', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Bucket</th>
+                <th style={{ textAlign: 'left', padding: '10px 0', color: '#000000', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em' }}>When</th>
+                <th style={{ textAlign: 'right', padding: '10px 0', color: '#000000', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Amount</th>
               </tr>
             </thead>
             <tbody>
               {split.map(row => (
-                <tr key={row.bucket} style={{ borderBottom: '1px solid #f0f0f0' }}>
+                <tr key={row.bucket} style={{ borderBottom: '1px solid #000000' }}>
                   <td style={{ padding: '12px 0', fontWeight: 500 }}>
                     {row.bucket}
-                    <div style={{ fontSize: 11, color: '#888', marginTop: 2 }}>{row.why}</div>
+                    <div style={{ fontSize: 11, color: '#000000', marginTop: 2 }}>{row.why}</div>
                   </td>
-                  <td style={{ padding: '12px 8px', fontSize: 12, color: '#666' }}>{row.when}</td>
+                  <td style={{ padding: '12px 8px', fontSize: 12, color: '#000000' }}>{row.when}</td>
                   <td className="mono" style={{ textAlign: 'right', padding: '12px 0', fontWeight: 600 }}>{fmtGBP(row.amount)}</td>
                 </tr>
               ))}
@@ -1805,18 +1805,18 @@ function ExportPage({ inputs, setView }) {
           <h2>Leak map</h2>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid #ddd' }}>
-                <th style={{ textAlign: 'left', padding: '10px 0', color: '#666', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Category</th>
-                <th style={{ textAlign: 'right', padding: '10px 0', color: '#666', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Monthly</th>
-                <th style={{ textAlign: 'right', padding: '10px 0', color: '#666', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Annual</th>
+              <tr style={{ borderBottom: '1px solid #000000' }}>
+                <th style={{ textAlign: 'left', padding: '10px 0', color: '#000000', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Category</th>
+                <th style={{ textAlign: 'right', padding: '10px 0', color: '#000000', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Monthly</th>
+                <th style={{ textAlign: 'right', padding: '10px 0', color: '#000000', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Annual</th>
               </tr>
             </thead>
             <tbody>
               {leaks.map(l => (
-                <tr key={l.key} style={{ borderBottom: '1px solid #f0f0f0' }}>
+                <tr key={l.key} style={{ borderBottom: '1px solid #000000' }}>
                   <td style={{ padding: '10px 0' }}>{l.label}</td>
                   <td className="mono" style={{ textAlign: 'right', padding: '10px 0' }}>{fmtGBP(l.monthly)}</td>
-                  <td className="mono" style={{ textAlign: 'right', padding: '10px 0', color: '#666' }}>{fmtGBP(l.annual)}</td>
+                  <td className="mono" style={{ textAlign: 'right', padding: '10px 0', color: '#000000' }}>{fmtGBP(l.annual)}</td>
                 </tr>
               ))}
             </tbody>
@@ -1824,7 +1824,7 @@ function ExportPage({ inputs, setView }) {
 
           {/* Disclaimer */}
           <div style={{ marginTop: 48, paddingTop: 20, borderTop: '1px solid #e5e5e5' }}>
-            <p style={{ fontSize: 11, color: '#888', fontStyle: 'italic', lineHeight: 1.6, margin: 0 }}>
+            <p style={{ fontSize: 11, color: '#000000', fontStyle: 'italic', lineHeight: 1.6, margin: 0 }}>
               This plan is for organisation and education only. It is not financial advice.
               For debt crisis or regulated advice, contact a qualified adviser or debt charity
               (StepChange 0800 138 1111, Citizens Advice 0800 144 8848, National Debtline 0808 808 4000).

@@ -22,7 +22,7 @@ const ACCENT = 'var(--deck-accent, #FFBA2E)'
 const ACCENT_DARK = '#000000'
 const ACCENT_SOFT = 'rgba(255,186,46, 0.14)'
 const CARD = '#000000'
-const CARD_BORDER = "rgba(255,255,255,0.12)"
+const CARD_BORDER = "#FFFFFF"
 const MUTED = "#8A8A8A"
 
 function renderInline(text: string) {
@@ -113,7 +113,7 @@ function Blocks({ blocks }: { blocks: DeckBlock[] }) {
           return (
             <p
               key={i}
-              className="max-w-4xl text-[15px] leading-relaxed text-neutral-300 sm:text-base md:text-lg whitespace-pre-line"
+              className="max-w-4xl text-[15px] leading-relaxed text-white sm:text-base md:text-lg whitespace-pre-line"
             >
               {renderInline(block.text)}
             </p>
@@ -128,7 +128,7 @@ function Blocks({ blocks }: { blocks: DeckBlock[] }) {
             return (
               <blockquote
                 key={i}
-                className="border-l-[3px] pl-5 py-1 text-base leading-relaxed text-neutral-200 sm:text-lg"
+                className="border-l-[3px] pl-5 py-1 text-base leading-relaxed text-white sm:text-lg"
                 style={{ borderColor: ACCENT }}
               >
                 {renderInline(block.text)}
@@ -207,7 +207,7 @@ function Blocks({ blocks }: { blocks: DeckBlock[] }) {
                     {stat.label}
                   </p>
                   {stat.detail ? (
-                    <p className="mt-1 text-xs leading-[1.2] text-neutral-400">{stat.detail}</p>
+                    <p className="mt-1 text-xs leading-[1.2] text-white">{stat.detail}</p>
                   ) : null}
                 </div>
               ))}
@@ -234,7 +234,7 @@ function Blocks({ blocks }: { blocks: DeckBlock[] }) {
             <div key={i} className="deck-timeline relative mx-auto max-w-3xl py-2">
               <div
                 className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 max-sm:left-3 max-sm:translate-x-0"
-                style={{ backgroundColor: '#333' }}
+                style={{ backgroundColor: '#000000' }}
                 aria-hidden
               />
               <ul className="space-y-8">
@@ -251,7 +251,7 @@ function Blocks({ blocks }: { blocks: DeckBlock[] }) {
                           {card.title}
                         </h3>
                         {card.body ? (
-                          <p className="mt-1.5 text-sm leading-relaxed text-neutral-400 sm:text-[15px]">
+                          <p className="mt-1.5 text-sm leading-relaxed text-white sm:text-[15px]">
                             {card.body}
                           </p>
                         ) : null}
@@ -305,7 +305,7 @@ function Blocks({ blocks }: { blocks: DeckBlock[] }) {
                     {card.title}
                   </h3>
                   {card.body ? (
-                    <p className="mt-2.5 text-sm leading-relaxed text-neutral-400 sm:text-[15px]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-white sm:text-[15px]">
                       {card.body}
                     </p>
                   ) : null}
@@ -344,7 +344,7 @@ function SlideCard({ slide, index }: { slide: DeckSlide; index: number }) {
       <h2 className="font-bebas mt-5 max-w-5xl text-3xl uppercase leading-[1.1] tracking-normal text-white sm:text-5xl lg:text-6xl">
         {slide.title}
         {slide.titleMuted ? (
-          <span className="text-neutral-500"> {slide.titleMuted}</span>
+          <span className="text-white"> {slide.titleMuted}</span>
         ) : null}
       </h2>
 
@@ -380,7 +380,7 @@ export function ProtocolDeck({
         </h1>
 
         {deck.lede ? (
-          <p className="relative z-10 mt-8 max-w-2xl text-sm leading-relaxed text-neutral-300 sm:mt-10 sm:text-base">
+          <p className="relative z-10 mt-8 max-w-2xl text-sm leading-relaxed text-white sm:mt-10 sm:text-base">
             {deck.lede}
           </p>
         ) : null}
@@ -390,7 +390,7 @@ export function ProtocolDeck({
             {categoryStyle ? (
               <Link
                 href={`/category/${categoryStyle.slug}`}
-                className="rounded-full border border-neutral-700 bg-black px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-neutral-300 transition-colors hover:border-neutral-500 hover:text-white"
+                className="rounded-full border border-white bg-black px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-white transition-colors hover:border-white hover:text-white"
               >
                 {categoryStyle.label}
               </Link>
@@ -398,7 +398,7 @@ export function ProtocolDeck({
             {chips.map((chip) => (
               <span
                 key={chip}
-                className="rounded-full border border-neutral-700 bg-black px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-neutral-300"
+                className="rounded-full border border-white bg-black px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-white"
               >
                 {chip}
               </span>

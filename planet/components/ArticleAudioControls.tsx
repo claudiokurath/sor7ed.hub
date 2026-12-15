@@ -77,16 +77,16 @@ export function ArticleAudioControls({ bodyText, deepDiveUrl, isSubscriber = fal
     )
 
   return (
-    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-none border border-white/10 bg-black px-5 py-4">
+    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-none border border-white bg-black px-5 py-4">
 
       {/* TTS controls — always available */}
       <div className="flex items-center gap-3 shrink-0">
-        <span className="text-xs font-medium uppercase tracking-widest text-neutral-500">Read aloud</span>
+        <span className="text-xs font-medium uppercase tracking-widest text-white">Read aloud</span>
         <button
           onClick={handleTTS}
           disabled={ttsState === 'unsupported'}
           aria-label={ttsLabel}
-          className="flex items-center gap-2 rounded-full border border-neutral-700 bg-black px-4 py-1.5 text-xs font-medium text-white transition hover:border-neutral-500 hover:bg-neutral-800 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"
+          className="flex items-center gap-2 rounded-full border border-white bg-black px-4 py-1.5 text-xs font-medium text-white transition hover:border-white hover:bg-[#FFBA2E]/15 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"
         >
           {ttsIcon}
           {ttsLabel}
@@ -95,7 +95,7 @@ export function ArticleAudioControls({ bodyText, deepDiveUrl, isSubscriber = fal
           <button
             onClick={handleStop}
             aria-label="Stop reading"
-            className="rounded-full border border-neutral-700 bg-black px-3 py-1.5 text-xs font-medium text-neutral-400 transition hover:border-neutral-500 hover:text-white active:scale-95"
+            className="rounded-full border border-white bg-black px-3 py-1.5 text-xs font-medium text-white transition hover:border-white hover:text-white active:scale-95"
           >
             Stop
           </button>
@@ -129,7 +129,7 @@ export function ArticleAudioControls({ bodyText, deepDiveUrl, isSubscriber = fal
               Your browser does not support audio.
             </audio>
           ) : (
-            <span className="flex items-center gap-2 text-xs text-neutral-500">
+            <span className="flex items-center gap-2 text-xs text-white">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="shrink-0">
                 <path d="M17 11V7A5 5 0 0 0 7 7v4H5v10h14V11h-2Zm-5 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3-6H9V7a3 3 0 0 1 6 0v4Z"/>
               </svg>

@@ -7,13 +7,13 @@
 
 .self-perception-app{
   --paper:#000000;
-  --paper-2:#111111;
-  --paper-3:#1c1c1c;
+  --paper-2:#000000;
+  --paper-3:#000000;
   --ink:#ffffff;
-  --ink-2:#d4d4d4;
-  --ink-3:#b5b5b5;
-  --rule:rgba(255,255,255,.18);
-  --rule-2:rgba(255,255,255,.4);
+  --ink-2:#FFFFFF;
+  --ink-3:#FFFFFF;
+  --rule:#FFFFFF;
+  --rule-2:#FFFFFF;
   --oxide:var(--sor7ed-gold, #FFBA2E);
   --oxide-wash:rgba(255,186,46,.12);
   --p-oxide:#B4402A;
@@ -174,7 +174,7 @@
 .self-perception-app .marginnote p{font-size:14px;line-height:1.55;color:var(--ink-2)}
 
 /* ---------- card ---------- */
-.self-perception-app .panel{border:1px solid var(--rule-2);background:rgba(255,255,255,.24)}
+.self-perception-app .panel{border:1px solid var(--rule-2);background:#000000}
 .self-perception-app .panel-pad{padding:clamp(18px,4.6vw,26px)}
 
 /* ---------- predict / dial ---------- */
@@ -261,12 +261,12 @@
 .self-perception-app .gridstudy{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .self-perception-app .cell-glyph{
   aspect-ratio:1;display:grid;place-items:center;
-  border:1px solid var(--rule);background:rgba(255,255,255,.3);
+  border:1px solid var(--rule);background:#FFFFFF;
   color:var(--ink);transition:background .15s,border-color .15s,color .15s;
 }
 .self-perception-app .cell-glyph svg{width:58%;height:58%;display:block}
 .self-perception-app button.cell-glyph{cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
-.self-perception-app button.cell-glyph:hover{border-color:var(--rule-2);background:rgba(255,255,255,.55)}
+.self-perception-app button.cell-glyph:hover{border-color:var(--rule-2);background:#FFFFFF}
 .self-perception-app button.cell-glyph.sel{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .self-perception-app button.cell-glyph:focus-visible{outline:2px solid var(--oxide);outline-offset:2px}
 .self-perception-app .timerbar{height:2px;background:var(--rule);overflow:hidden}
@@ -282,12 +282,12 @@
 }
 .self-perception-app .seg button:first-child{border-left:0}
 .self-perception-app .seg button.on{background:var(--ink);color:var(--paper)}
-.self-perception-app .seg button:not(.on):hover{background:rgba(22,20,15,.04);color:var(--ink)}
+.self-perception-app .seg button:not(.on):hover{background:#000000;color:var(--ink);box-shadow:inset 0 0 0 2px var(--oxide)}
 .self-perception-app .gridchange{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
 @media (max-width:520px){.self-perception-app .gridchange{grid-template-columns:repeat(4,1fr);gap:6px}}
 .self-perception-app .cell-ch{
   position:relative;aspect-ratio:1;display:grid;place-items:center;
-  border:1px solid var(--rule);background:rgba(255,255,255,.28);
+  border:1px solid var(--rule);background:#FFFFFF;
   cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;
   transition:border-color .13s,background .13s;
 }
@@ -307,22 +307,22 @@
   transition:background .2s,color .2s;
 }
 .self-perception-app .cue.flip{background:var(--ink);color:var(--paper)}
-.self-perception-app .cue.flip .cuek{color:rgba(242,239,231,.6)}
+.self-perception-app .cue.flip .cuek{color:#000000}
 .self-perception-app .cuek{font-size:9px;color:var(--ink-3);letter-spacing:.16em}
 .self-perception-app .rulecard{
   display:grid;place-items:center;border:1px solid var(--rule-2);
-  background:rgba(255,255,255,.32);height:clamp(120px,32vw,150px);
+  background:#FFFFFF;height:clamp(120px,32vw,150px);
 }
 .self-perception-app .rulecard svg{width:58px;height:58px;display:block}
 .self-perception-app .optgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .self-perception-app .opt{
   display:grid;place-items:center;height:clamp(92px,24vw,110px);
-  border:1px solid var(--rule-2);background:rgba(255,255,255,.28);cursor:pointer;
+  border:1px solid var(--rule-2);background:#FFFFFF;cursor:pointer;
   transition:border-color .13s,background .13s,transform .1s;
   -webkit-tap-highlight-color:transparent;
 }
 .self-perception-app .opt svg{width:44px;height:44px;display:block}
-.self-perception-app .opt:hover{border-color:var(--ink);background:rgba(255,255,255,.6)}
+.self-perception-app .opt:hover{border-color:var(--ink);background:#FFFFFF}
 .self-perception-app .opt:active{transform:translateY(1px)}
 .self-perception-app .opt.correct{border-color:#5A6B4E;background:rgba(90,107,78,.14)}
 .self-perception-app .opt.wrong{border-color:var(--oxide);background:var(--oxide-wash)}
@@ -364,7 +364,7 @@
 .self-perception-app .sharewrap{display:flex;justify-content:center}
 .self-perception-app .sharecard{
   width:min(100%,356px);aspect-ratio:4/5;position:relative;
-  background:#16140F;color:#F2EFE7;padding:26px 24px 22px;
+  background:#000000;color:#FFFFFF;padding:26px 24px 22px;
   display:flex;flex-direction:column;justify-content:space-between;
   box-shadow:0 18px 40px -22px rgba(22,20,15,.5);
   overflow:hidden;
@@ -408,14 +408,24 @@
 /* Shared SOR7ED surfaces. Neutral stimulus boards retain the original glyph colours. */
 .self-perception-app .topbar { background:#000; }
 .self-perception-app .taskrow .nm { text-transform:uppercase; }
-.self-perception-app .sharecard { background:#141414; color:#fff; border:1px solid var(--rule-2); }
+.self-perception-app .sharecard { background:#000000; color:#fff; border:1px solid var(--rule-2); }
 .self-perception-app .sharecard .quote em { font-style:normal; color:var(--oxide); }
 .self-perception-app .sc-nums .v.ox { color:var(--oxide); }
-.self-perception-app .cell-glyph { background:#f2efe7; border-color:#777; color:#16140f; }
+.self-perception-app .cell-glyph { background:#FFFFFF; border-color:#000000; color:#000000; }
 .self-perception-app button.cell-glyph:hover { background:#fff; border-color:var(--oxide); }
-.self-perception-app button.cell-glyph.sel { background:#fff; border:3px solid var(--oxide); color:#16140f; }
-.self-perception-app :is(.cell-ch,.rulecard,.opt) { background:#f2efe7; color:#16140f; }
-.self-perception-app .cell-ch.flag { background:#f2efe7; border:3px solid var(--oxide); }
+.self-perception-app button.cell-glyph.sel { background:#fff; border:3px solid var(--oxide); color:#000000; }
+.self-perception-app :is(.cell-ch,.rulecard,.opt) { background:#FFFFFF; color:#000000; }
+.self-perception-app .cell-ch.flag { background:#FFFFFF; border:3px solid var(--oxide); }
 .self-perception-app .opt:hover { background:#fff; }
-.self-perception-app :is(.readout,.prevcell,.finding) { background:#141414; }
-@media print { .self-perception-app { --paper:#fff; --paper-2:#eee; --paper-3:#ddd; --ink:#000; --ink-2:#222; --ink-3:#444; --rule:#bbb; --rule-2:#888; } }
+.self-perception-app :is(.readout,.prevcell,.finding) { background:#000000; }
+@media print { .self-perception-app { --paper:#fff; --paper-2:#FFFFFF; --paper-3:#FFFFFF; --ink:#000; --ink-2:#000000; --ink-3:#000000; --rule:#000000; --rule-2:#000000; } }
+
+/* Shared SOR7ED page frame (15 Dec 2026): Roboto Light body, Anton buttons,
+   rounded white cards. Same values as components/page/s7.css. */
+.self-perception-app{ --sans:var(--font-guide-body),'Roboto',system-ui,sans-serif; font-size:17px; font-weight:300 }
+.self-perception-app .btn{ border-radius:10px; font-family:var(--serif); font-size:20px; letter-spacing:.02em; font-weight:400 }
+.self-perception-app .btn:hover{ background:#fff }
+.self-perception-app .btn-ghost{ border-radius:10px; border-color:#fff }
+.self-perception-app .btn-ghost:hover{ background:#000; box-shadow:inset 0 0 0 2px var(--oxide); border-color:var(--oxide) }
+.self-perception-app :is(.panel,.readout,.prevcell,.finding,.sharecard,.cell-ch,.cell-glyph,.rulecard,.opt,.cue){ border-radius:14px }
+.self-perception-app .opt:hover,.self-perception-app button.cell-glyph:hover{ background:var(--oxide); border-color:var(--oxide); color:#000 }

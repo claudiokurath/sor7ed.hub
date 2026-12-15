@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
-import { BrandLogo } from '@/components/BrandLogo'
+import { guideBody } from '@/components/page/fonts'
+import '@/components/page/s7.css'
+import { ReadingProgress } from '@/components/page/ReadingProgress'
 
 interface StandaloneToolShellProps {
   title: string
@@ -7,15 +9,12 @@ interface StandaloneToolShellProps {
   children: ReactNode
 }
 
-export function StandaloneToolShell({ title, category, children }: StandaloneToolShellProps) {
+/** Every WhatsApp tool sits in the shared SOR7ED frame. The tool's own opening block (data-s7-hero) becomes the yellow title card. */
+export function StandaloneToolShell({ children }: StandaloneToolShellProps) {
   return (
-    <div className="sorted-tool-app">
-      <header className="sorted-tool-masthead">
-        <a href="/" target="_top" aria-label="SOR7ED home" className="sorted-tool-brand"><BrandLogo className="h-8 w-auto" /></a>
-        <div className="sorted-tool-identity"><span>{category} / SOR7ED Lab</span><p>{title}</p></div>
-        <a className="sorted-tool-back" href="/tools" target="_top">Toolbox <span aria-hidden="true">↗</span></a>
-      </header>
-      {children}
+    <div className={`s7g s7g-tool ${guideBody.variable}`}>
+      <ReadingProgress backHref="/tools" backLabel="Tools" />
+      <div className="sorted-tool-app">{children}</div>
     </div>
   )
 }

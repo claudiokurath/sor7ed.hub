@@ -98,6 +98,7 @@ function fixture({ users = [], profiles = [], sendFailure = false, emailFailure 
         },
       }
       if (id === '@/lib/safeNext') return { safeNext }
+      if (id === '@/components/page/ContentPage') { const h = require('react').createElement; return { S7Page: ({ children }) => h('div', null, children), S7Cover: ({ title, eyebrow, lede }) => h('div', null, eyebrow, h('h1', null, title), h('p', null, lede)), S7ActionCard: ({ heading, children }) => h('section', null, h('h2', null, heading), children) } }
       if (id === '@/lib/siteUrl') return { websiteSiteUrl: () => site }
       if (id === '@/lib/notion/syncCrmAccount') return { scheduleCrmSync: id => state.syncs.push(id) }
       if (id === '@supabase/supabase-js') return { createClient: () => ({ auth: { signInWithOtp: async attributes => { state.emails.push(attributes); if(emailThrow)throw new Error('fixture offline'); return { error: emailFailure ? {message:'fixture rejection'} : null } } } }) }

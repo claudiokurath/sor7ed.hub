@@ -4,6 +4,7 @@ import { LiveContentRefresh } from '@/components/LiveContentRefresh'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BrainTypeProfiler } from '@/components/BrainTypeProfiler'
+import { S7Page } from '@/components/page/ContentPage'
 
 export const metadata: Metadata = publicPageMetadata({
   "title": "Brain Sorter reflection: find your starting point",
@@ -16,13 +17,10 @@ export const dynamic = 'force-dynamic'
 export default async function BrainTypePage() {
   const snapshot = await getLiveContent('Tool').catch(() => null)
   return (
-    <div>
+    <S7Page backHref="https://www.sor7ed.com/#quizzes" backLabel="SOR7ED hub">
       <LiveContentRefresh />
       <BrainTypeProfiler publishedToolSlugs={snapshot?.tools ?? []} toolsAvailable={snapshot !== null} />
-      <nav aria-label="Explore SOR7ED" className="mx-auto flex max-w-[840px] flex-wrap gap-4 px-6 pb-8 text-sm text-neutral-300 print:hidden">
-        <Link href="/" className="inline-flex min-h-12 items-center underline hover:text-white">Back to home</Link>
-        <Link href="/tools" className="inline-flex min-h-12 items-center underline hover:text-white">Explore Toolbox</Link>
-      </nav>
-    </div>
+      <p className="s7g-back print:hidden"><Link href="/tools">Explore the toolbox →</Link></p>
+    </S7Page>
   )
 }

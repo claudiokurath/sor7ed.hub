@@ -21,7 +21,7 @@ export function FormRenderer({
   disabled = false,
 }: FormRendererProps) {
   return (
-    <section className="rounded-none border border-white/10 bg-black p-6 shadow-2xl">
+    <section className="rounded-none border border-white bg-black p-6 shadow-2xl">
       <h2 className="text-2xl font-medium">Your inputs</h2>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {config.inputs.map((field) => {
@@ -32,7 +32,7 @@ export function FormRenderer({
 
           return (
             <div key={field.name} className="flex flex-col gap-2">
-              <label htmlFor={field.name} className="flex items-center gap-2 text-sm font-medium text-slate-200">
+              <label htmlFor={field.name} className="flex items-center gap-2 text-sm font-medium text-white">
                 {field.label}
                 {isRequired && <span className="text-red-400">*</span>}
               </label>
@@ -49,7 +49,7 @@ export function FormRenderer({
                   max={field.max}
                   step={field.step}
                   disabled={disabled}
-                  className="rounded-none border border-white/10 bg-black px-4 py-3 text-white outline-none transition focus:border-[#FFBA2E] disabled:opacity-50"
+                  className="rounded-none border border-white bg-black px-4 py-3 text-white outline-none transition focus:border-[#FFBA2E] disabled:opacity-50"
                 />
               )}
 
@@ -62,7 +62,7 @@ export function FormRenderer({
                   placeholder={field.placeholder}
                   rows={4}
                   disabled={disabled}
-                  className="rounded-none border border-white/10 bg-black px-4 py-3 text-white outline-none transition focus:border-[#FFBA2E] disabled:opacity-50"
+                  className="rounded-none border border-white bg-black px-4 py-3 text-white outline-none transition focus:border-[#FFBA2E] disabled:opacity-50"
                 />
               )}
 
@@ -93,9 +93,9 @@ export function FormRenderer({
                     checked={rawValue === true || rawValue === 'true'}
                     onChange={(e) => onInputChange(field.name, e.target.checked)}
                     disabled={disabled}
-                    className="h-4 w-4 rounded border-white/10 bg-black"
+                    className="h-4 w-4 rounded border-white bg-black"
                   />
-                  <span className="text-sm text-slate-300">{field.label}</span>
+                  <span className="text-sm text-white">{field.label}</span>
                 </label>
               )}
 
@@ -106,7 +106,7 @@ export function FormRenderer({
                   value={textOrNumValue}
                   onChange={(e) => onInputChange(field.name, e.target.value)}
                   disabled={disabled}
-                  className="rounded-none border border-white/10 bg-black px-4 py-3 text-white outline-none transition focus:border-[#FFBA2E] disabled:opacity-50"
+                  className="rounded-none border border-white bg-black px-4 py-3 text-white outline-none transition focus:border-[#FFBA2E] disabled:opacity-50"
                 >
                   <option value="">Select an option...</option>
                   {field.options.map((option) => (
@@ -118,7 +118,7 @@ export function FormRenderer({
               )}
 
               {/* Help text */}
-              {helpText && <p className="text-xs text-slate-400">{helpText}</p>}
+              {helpText && <p className="text-xs text-white">{helpText}</p>}
             </div>
           )
         })}
@@ -145,7 +145,7 @@ export function ResultsRenderer({
   isSaving = false,
 }: ResultsRendererProps) {
   return (
-    <section className="rounded-none border border-[#FFBA2E]/30 bg-[#FFBA2E]/10 p-6 shadow-2xl">
+    <section className="rounded-none border border-[#FFBA2E] bg-[#FFBA2E]/10 p-6 shadow-2xl">
       {/* Headline */}
       {config.output.headline && (
         <>
@@ -163,7 +163,7 @@ export function ResultsRenderer({
 
       {/* Subheading */}
       {config.output.subheading && (
-        <p className="mt-2 text-slate-200">
+        <p className="mt-2 text-white">
           {interpolateTemplate(config.output.subheading.label, result)}
         </p>
       )}
@@ -191,7 +191,7 @@ export function ResultsRenderer({
 
             {/* Text section (plain text) */}
             {section.type === 'text' && (
-              <p className="text-slate-200">{getValueByPath(result, section.data)}</p>
+              <p className="text-white">{getValueByPath(result, section.data)}</p>
             )}
           </div>
         ))}
@@ -202,7 +202,7 @@ export function ResultsRenderer({
         <button
           onClick={onSave}
           disabled={isSaving}
-          className="mt-6 w-full rounded-none border border-white/10 bg-black px-4 py-3 font-medium text-[#FFBA2E] transition hover:border-[#FFBA2E] disabled:opacity-50"
+          className="mt-6 w-full rounded-none border border-white bg-black px-4 py-3 font-medium text-[#FFBA2E] transition hover:border-[#FFBA2E] disabled:opacity-50"
         >
           {isSaving ? 'Saving...' : 'Save Result'}
         </button>
@@ -226,8 +226,8 @@ function BreakdownSection({
   return (
     <div className="space-y-3">
       {Object.entries(data).map(([key, value]) => (
-        <div key={key} className="flex items-center justify-between rounded-none border border-white/10 bg-black px-4 py-3 text-sm">
-          <span className="text-slate-300">{humanizeKey(key)}</span>
+        <div key={key} className="flex items-center justify-between rounded-none border border-white bg-black px-4 py-3 text-sm">
+          <span className="text-white">{humanizeKey(key)}</span>
           <span className="font-medium text-white">{formatValue(value, format)}</span>
         </div>
       ))}
@@ -246,7 +246,7 @@ function ActionListSection({ data }: { data: string[] | undefined }) {
       {data.map((step, idx) => (
         <li key={idx} className="flex gap-3">
           <span className="mt-0.5 text-[#FFBA2E]">•</span>
-          <span className="text-sm text-slate-300">{step}</span>
+          <span className="text-sm text-white">{step}</span>
         </li>
       ))}
     </ul>
@@ -262,7 +262,7 @@ function CategorizedListSection({ data }: { data: string[] | undefined }) {
   return (
     <div className="space-y-2">
       {data.map((item, idx) => (
-        <div key={idx} className="rounded-none border border-white/10 bg-black p-3 text-xs text-slate-200">
+        <div key={idx} className="rounded-none border border-white bg-black p-3 text-xs text-white">
           {item}
         </div>
       ))}

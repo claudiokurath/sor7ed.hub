@@ -37,7 +37,7 @@ export function PageHeader({
           </h1>
 
           {description ? (
-            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-neutral-400 sm:text-base">
+            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-white sm:text-base">
               {description}
             </p>
           ) : null}

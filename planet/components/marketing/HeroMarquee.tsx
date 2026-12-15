@@ -11,7 +11,7 @@ export function HeroMarquee() {
         {PILLARS.map((p, i) => (
           <span key={p} className="contents">
             <span>{p}</span>
-            {i < PILLARS.length - 1 ? <span className="text-neutral-700">/</span> : null}
+            {i < PILLARS.length - 1 ? <span className="text-black">/</span> : null}
           </span>
         ))}
       </div>

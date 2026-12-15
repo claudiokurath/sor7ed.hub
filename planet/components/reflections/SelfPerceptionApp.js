@@ -164,7 +164,7 @@ function MemoryChallenge({ round, onComplete }) {
     const boardKeys = shuffled(order, rnd);
 
     return {
-      study: studyKeys.map((k, i) => ({ k: GLYPH_KEYS[k], color: '#16140F' })),
+      study: studyKeys.map((k, i) => ({ k: GLYPH_KEYS[k], color: '#000000' })),
       board: boardKeys.map(k => ({ gi: k, k: GLYPH_KEYS[k] })),
       answer: new Set(studyKeys),
     };
@@ -246,7 +246,7 @@ function buildGrid(round) {
   const pool = shuffled(Array.from({ length: 16 }, (_, i) => i), rnd);
   const cells = Array.from({ length: 24 }, (_, i) => {
     const gi = pool[i % 16];
-    return { ki: gi, k: GLYPH_KEYS[gi], color: '#16140F', rot: 0, scale: 1, solid: 0 };
+    return { ki: gi, k: GLYPH_KEYS[gi], color: '#000000', rot: 0, scale: 1, solid: 0 };
   });
   const idx = shuffled(Array.from({ length: 24 }, (_, i) => i), rnd).slice(0, 6);
 

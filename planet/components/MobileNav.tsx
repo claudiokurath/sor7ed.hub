@@ -80,7 +80,7 @@ export function MobileNav() {
     },
     {
       href: '/tools',
-      label: 'Toolbox',
+      label: 'Tools',
       match: (p: string) => p === '/tools' || p.startsWith('/tools/'),
       icon: ICONS.toolbox,
     },

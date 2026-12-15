@@ -143,14 +143,14 @@ export function ConnectWhatsAppForm({ nextPath, slug, context, alreadyConnected 
   }
 
   return (
-    <div className="w-full max-w-lg rounded-none border border-white/10 bg-black p-6 shadow-2xl sm:p-10" aria-busy={loading}>
+    <div className="w-full max-w-lg rounded-none border border-white bg-black p-6 shadow-2xl sm:p-10" aria-busy={loading}>
       <p className="text-[10px] font-normal uppercase tracking-[0.22em] text-[#FFBA2E]">
         {alreadyConnected ? 'Ready for WhatsApp' : 'One-time connection'}
       </p>
       <h1 id="connect-title" className="font-bebas mt-4 text-4xl uppercase leading-[1.15] text-white sm:text-5xl">
         {hasRequestedItem ? 'Get it sorted.' : 'Connect WhatsApp.'}
       </h1>
-      <p className="mt-5 max-w-md text-sm leading-6 text-neutral-400 sm:text-base">
+      <p className="mt-5 max-w-md text-sm leading-6 text-white sm:text-base">
         {alreadyConnected ? 'Your number is connected. Request your item below and SOR7ED will send it to WhatsApp automatically.' : 'Your requested tools and protocols arrive as private WhatsApp links. Verify your number once, then the SOR7ED button sends your chosen item automatically.'}
       </p>
 
@@ -163,7 +163,7 @@ export function ConnectWhatsAppForm({ nextPath, slug, context, alreadyConnected 
       {phase === 'phone' ? (
         <form onSubmit={sendCode} className="mt-8 space-y-4">
           <div>
-            <label htmlFor="whatsapp-number" className="mb-2 block text-xs font-medium uppercase tracking-wider text-neutral-300">
+            <label htmlFor="whatsapp-number" className="mb-2 block text-xs font-medium uppercase tracking-wider text-white">
               WhatsApp number
             </label>
             <div className="grid grid-cols-[132px_minmax(0,1fr)] gap-2">
@@ -172,7 +172,7 @@ export function ConnectWhatsAppForm({ nextPath, slug, context, alreadyConnected 
                 id="connect-country-code"
                 value={countryCode}
                 onChange={(event) => setCountryCode(event.target.value)}
-                className="min-h-14 rounded-none border border-white/10 bg-black px-3 text-sm text-white outline-none focus:border-[#FFBA2E]"
+                className="min-h-14 rounded-none border border-white bg-black px-3 text-sm text-white outline-none focus:border-[#FFBA2E]"
               >
                 <option value="44">UK (+44)</option>
                 <option value="1">US / Canada (+1)</option>
@@ -194,10 +194,10 @@ export function ConnectWhatsAppForm({ nextPath, slug, context, alreadyConnected 
                 value={phone}
                 onChange={(event) => setPhone(event.target.value.replace(/\D/g, ''))}
                 placeholder="7700 900123"
-                className="min-h-14 min-w-0 rounded-none border border-white/10 bg-black px-4 font-mono text-base text-white outline-none transition-colors placeholder:text-neutral-600 focus:border-[#FFBA2E]"
+                className="min-h-14 min-w-0 rounded-none border border-white bg-black px-4 font-mono text-base text-white outline-none transition-colors placeholder:text-black focus:border-[#FFBA2E]"
               />
             </div>
-            <p className="mt-2 text-xs text-neutral-500">Choose the code, then enter the number without its first zero.</p>
+            <p className="mt-2 text-xs text-white">Choose the code, then enter the number without its first zero.</p>
           </div>
           {error ? <p className="text-sm text-red-400" role="alert">{error}</p> : null}
           <button
@@ -212,9 +212,9 @@ export function ConnectWhatsAppForm({ nextPath, slug, context, alreadyConnected 
 
       {phase === 'code' ? (
         <form onSubmit={verifyCode} className="mt-8 space-y-4">
-          <p className="text-sm text-neutral-300">Keep this screen open. Read the code in WhatsApp, then return here to enter it.</p>
+          <p className="text-sm text-white">Keep this screen open. Read the code in WhatsApp, then return here to enter it.</p>
           <div>
-            <label htmlFor="whatsapp-code" className="mb-2 block text-xs font-medium uppercase tracking-wider text-neutral-300">
+            <label htmlFor="whatsapp-code" className="mb-2 block text-xs font-medium uppercase tracking-wider text-white">
               Six-digit code
             </label>
             <input
@@ -227,7 +227,7 @@ export function ConnectWhatsAppForm({ nextPath, slug, context, alreadyConnected 
               value={code}
               onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))}
               placeholder="000000"
-              className="min-h-14 w-full rounded-none border border-white/10 bg-black px-4 text-center font-mono text-2xl tracking-[0.35em] text-white outline-none transition-colors placeholder:text-neutral-700 focus:border-[#FFBA2E]"
+              className="min-h-14 w-full rounded-none border border-white bg-black px-4 text-center font-mono text-2xl tracking-[0.35em] text-white outline-none transition-colors placeholder:text-black focus:border-[#FFBA2E]"
             />
           </div>
           {error ? <p className="text-sm text-red-400" role="alert">{error}</p> : null}
@@ -242,7 +242,7 @@ export function ConnectWhatsAppForm({ nextPath, slug, context, alreadyConnected 
             type="button"
             disabled={loading}
             onClick={() => { if (!verificationRef.current && !codeRequestRef.current) { setPhase('phone'); setCode(''); setError('') } }}
-            className="w-full py-2 text-xs font-medium text-neutral-500 underline underline-offset-4 hover:text-white"
+            className="w-full py-2 text-xs font-medium text-white underline underline-offset-4 hover:text-white"
           >
             Change number
           </button>
@@ -250,14 +250,14 @@ export function ConnectWhatsAppForm({ nextPath, slug, context, alreadyConnected 
       ) : null}
 
       {phase === 'finishing' ? (
-        <div className="mt-8 rounded-none border border-[#FFBA2E]/25 bg-[#FFBA2E]/5 p-5 text-sm font-medium text-[#FFBA2E]" role="status">
+        <div className="mt-8 rounded-none border border-[#FFBA2E] bg-[#FFBA2E]/5 p-5 text-sm font-medium text-[#FFBA2E]" role="status">
           {hasRequestedItem ? 'Connected. Sending your requested item…' : 'Connected. Returning to the website…'}
         </div>
       ) : null}
 
       {phase === 'delivery-status' ? (
         <div className="mt-8 space-y-4">
-          <p className="text-sm leading-6 text-neutral-300" role={error ? 'alert' : 'status'}>
+          <p className="text-sm leading-6 text-white" role={error ? 'alert' : 'status'}>
             {error || (delivery ? deliveryStatusMessage(delivery) : 'Your WhatsApp is connected. Check the status of your previous request before sending again.')}
           </p>
           <button type="button" onClick={() => void finishConnection()} disabled={loading} className="min-h-14 w-full bg-white px-6 text-sm font-medium uppercase tracking-wider text-black disabled:opacity-50">
@@ -269,7 +269,7 @@ export function ConnectWhatsAppForm({ nextPath, slug, context, alreadyConnected 
         </div>
       ) : null}
 
-      <Link href={nextPath} className="mt-7 flex min-h-11 items-center justify-center text-center text-sm text-neutral-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFBA2E]">
+      <Link href={nextPath} className="mt-7 flex min-h-11 items-center justify-center text-center text-sm text-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFBA2E]">
         Not now — return to browsing
       </Link>
     </div>

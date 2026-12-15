@@ -311,9 +311,9 @@ export function DashboardClient() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div role="status" className="flex items-center gap-3 rounded-none border border-gray-800 bg-black px-6 py-4">
+        <div role="status" className="flex items-center gap-3 rounded-none border border-white bg-black px-6 py-4">
           <span aria-hidden="true" className="h-3 w-3 rounded-full bg-[#FFBA2E] motion-safe:animate-ping" />
-          <span className="text-sm font-medium text-gray-300">Loading your account...</span>
+          <span className="text-sm font-medium text-white">Loading your account...</span>
         </div>
       </div>
     )
@@ -354,7 +354,7 @@ export function DashboardClient() {
       </header>
 
       {profileError && (
-        <div role="alert" className="mb-6 space-y-3 border border-white/20 p-5 text-base text-neutral-300">
+        <div role="alert" className="mb-6 space-y-3 border border-white p-5 text-base text-white">
           <p>{profileError}</p>
           <button type="button" onClick={() => void fetchProfile()} disabled={profileLoading} className="sorted-account-action">
             {profileLoading ? 'Loading settings…' : 'Try again'}
@@ -372,11 +372,11 @@ export function DashboardClient() {
           className={`pb-4 text-sm font-medium border-b-2 transition-all flex items-center gap-2 ${
             activeTab === 'library'
               ? 'border-[#FFBA2E] text-[#FFBA2E]'
-              : 'border-transparent text-neutral-400 hover:text-gray-200'
+              : 'border-transparent text-white hover:text-white'
           }`}
         >
           <span>Your library</span>
-          <span className="rounded-full bg-black px-2 py-0.5 text-xs text-gray-300">
+          <span className="rounded-full bg-black px-2 py-0.5 text-xs text-white">
             {savedItems.length}
           </span>
         </button>
@@ -389,7 +389,7 @@ export function DashboardClient() {
           className={`pb-4 text-sm font-medium border-b-2 transition-all ${
             activeTab === 'settings'
               ? 'border-[#FFBA2E] text-[#FFBA2E]'
-              : 'border-transparent text-neutral-400 hover:text-gray-200'
+              : 'border-transparent text-white hover:text-white'
           }`}
         >
           Edit profile
@@ -402,7 +402,7 @@ export function DashboardClient() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <h2 id="account-library-title" className="text-xl font-medium text-white">Your saved library</h2>
-              <p className="text-sm text-neutral-400 mt-1">A backup of the tools and protocols you have saved.</p>
+              <p className="text-sm text-white mt-1">A backup of the tools and protocols you have saved.</p>
             </div>
 
             <label htmlFor="library-search" className="sr-only">Search your saved library</label>
@@ -412,23 +412,23 @@ export function DashboardClient() {
               placeholder="Search library items..."
               value={libraryFilter}
               onChange={(e) => setLibraryFilter(e.target.value)}
-              className="w-full sm:w-64 rounded-xl border border-gray-800 bg-black px-4 py-2 text-sm text-white placeholder-gray-500 focus:border-[#FFBA2E] focus:outline-none"
+              className="w-full sm:w-64 rounded-xl border border-white bg-black px-4 py-2 text-sm text-white placeholder-white focus:border-[#FFBA2E] focus:outline-none"
             />
           </div>
 
           {itemsLoading ? (
-            <div role="status" className="sorted-account-library-state text-neutral-300 text-base">
+            <div role="status" className="sorted-account-library-state text-white text-base">
               Loading your saved items...
             </div>
           ) : itemsError ? (
-            <div role="alert" className="sorted-account-library-state text-neutral-300">
+            <div role="alert" className="sorted-account-library-state text-white">
               <p className="mb-4 text-base">{itemsError}</p>
               <button type="button" onClick={() => void fetchSavedItems()} className="sorted-account-action">Try again</button>
             </div>
           ) : filteredLibrary.length === 0 ? (
-            <div role="status" className="sorted-account-library-state text-neutral-300">
-              <p className="text-base font-medium text-gray-300 mb-2">{savedItems.length ? 'No saved items match your search' : 'Your library is currently empty'}</p>
-              <p className="text-base text-neutral-400 max-w-md mx-auto leading-relaxed">
+            <div role="status" className="sorted-account-library-state text-white">
+              <p className="text-base font-medium text-white mb-2">{savedItems.length ? 'No saved items match your search' : 'Your library is currently empty'}</p>
+              <p className="text-base text-white max-w-md mx-auto leading-relaxed">
                 {savedItems.length ? 'Try another title or category, or clear the search to see your saved items.' : 'Items appear here after you save them. You have not saved any items yet.'}
               </p>
               {savedItems.length > 0 && <button type="button" onClick={() => setLibraryFilter('')} className="sorted-account-action mt-4">Clear search</button>}
@@ -439,7 +439,7 @@ export function DashboardClient() {
                 <div key={item.id} className="glass-card glass-card-hover sorted-account-library-card">
                   <div>
                     {item.category ? (
-                      <p className="text-xs font-medium uppercase tracking-widest text-[#FFBA2E]/80 mb-2">
+                      <p className="text-xs font-medium uppercase tracking-widest text-[#FFBA2E] mb-2">
                         {item.category}
                       </p>
                     ) : null}
@@ -459,7 +459,7 @@ export function DashboardClient() {
                   >
                     <span>Open saved item<span className="sr-only">: {item.title || 'Saved item'} (opens in a new tab)</span></span>
                     <span aria-hidden="true">&rarr;</span>
-                  </a> : <p className="mt-3 text-sm text-neutral-400">This saved link is unavailable.</p>}
+                  </a> : <p className="mt-3 text-sm text-white">This saved link is unavailable.</p>}
                 </div>
               ))}
             </div>
@@ -472,12 +472,12 @@ export function DashboardClient() {
         <section id="account-settings" aria-label="Account settings" className="sorted-account-settings">
           {/* Profile Form */}
           <div className="glass-card rounded-none p-6 sm:p-8 space-y-6">
-            <h2 className="text-lg font-medium text-white border-b border-gray-800/80 pb-3">Profile Preferences</h2>
+            <h2 className="text-lg font-medium text-white border-b border-white pb-3">Profile Preferences</h2>
             
             <form onSubmit={handleProfileSave} className="space-y-4">
               <fieldset disabled={Boolean(profileError) || profileLoading} className="space-y-4">
               <div>
-                <label htmlFor="firstName" className="block text-sm font-medium text-gray-300 mb-1.5">
+                <label htmlFor="firstName" className="block text-sm font-medium text-white mb-1.5">
                   First Name
                 </label>
                 <input
@@ -487,7 +487,7 @@ export function DashboardClient() {
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder="e.g. Claudio"
-                  className="w-full rounded-xl border border-gray-800 bg-black px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:border-[#FFBA2E] focus:outline-none"
+                  className="w-full rounded-xl border border-white bg-black px-4 py-2.5 text-sm text-white placeholder-black focus:border-[#FFBA2E] focus:outline-none"
                 />
               </div>
 
@@ -497,11 +497,11 @@ export function DashboardClient() {
                     type="checkbox"
                     checked={weeklyOptedIn}
                     onChange={(e) => setWeeklyOptedIn(e.target.checked)}
-                    className="mt-1 h-4 w-4 rounded border-gray-800 bg-black text-[#FFBA2E] focus:ring-[#FFBA2E]"
+                    className="mt-1 h-4 w-4 rounded border-white bg-black text-[#FFBA2E] focus:ring-[#FFBA2E]"
                   />
                   <div>
-                    <span className="block text-sm font-medium text-gray-200">Weekly Broadcast</span>
-                    <span className="block text-sm text-neutral-400 leading-normal mt-0.5">
+                    <span className="block text-sm font-medium text-white">Weekly Broadcast</span>
+                    <span className="block text-sm text-white leading-normal mt-0.5">
                       Receive one practical neurodivergent nudge on WhatsApp each week.
                     </span>
                   </div>
@@ -515,7 +515,7 @@ export function DashboardClient() {
               <button
                 type="submit"
                 disabled={profileSaving}
-                className="glow-button rounded-xl px-6 py-2.5 text-sm font-medium text-gray-950 disabled:opacity-50"
+                className="glow-button rounded-xl px-6 py-2.5 text-sm font-medium text-black disabled:opacity-50"
               >
                 {profileSaving ? 'Saving…' : 'Save Changes'}
               </button>
@@ -525,8 +525,8 @@ export function DashboardClient() {
 
           {/* WhatsApp Verification Widget */}
           <div className="glass-card rounded-none p-6 sm:p-8 space-y-6" aria-busy={whatsappLoading}>
-            <h2 className="text-lg font-medium text-white border-b border-gray-800/80 pb-3">WhatsApp Link</h2>
-            <p className="text-sm text-neutral-400 leading-relaxed">
+            <h2 className="text-lg font-medium text-white border-b border-white pb-3">WhatsApp Link</h2>
+            <p className="text-sm text-white leading-relaxed">
               Verify your WhatsApp number to enable direct Save-to-Phone capabilities from web tools and articles.
             </p>
 
@@ -541,14 +541,14 @@ export function DashboardClient() {
 
             {verifyState === 'verified' && (
               <div className="space-y-4">
-                <div className="rounded-xl border border-[#FFBA2E]/30 bg-[#FFBA2E]/10 px-4 py-3 text-sm text-[#FFBA2E] flex items-center justify-between">
+                <div className="rounded-xl border border-[#FFBA2E] bg-[#FFBA2E]/10 px-4 py-3 text-sm text-[#FFBA2E] flex items-center justify-between">
                   <span>Linked Phone Number: <strong>+{profile?.whatsapp_number}</strong></span>
-                  <span className="font-medium text-xs bg-[#FFBA2E] text-gray-950 px-2 py-0.5 rounded-full uppercase">Verified</span>
+                  <span className="font-medium text-xs bg-[#FFBA2E] text-black px-2 py-0.5 rounded-full uppercase">Verified</span>
                 </div>
                 <button
                   disabled={whatsappLoading}
                   onClick={() => { if (!whatsappRequestRef.current) setVerifyState('unverified') }}
-                  className="text-sm text-neutral-400 hover:text-white underline"
+                  className="text-sm text-white hover:text-white underline"
                 >
                   Change linked phone number
                 </button>
@@ -558,7 +558,7 @@ export function DashboardClient() {
             {verifyState === 'unverified' && (
               <form onSubmit={handleSendOtp} className="space-y-4">
                 <div>
-                  <label htmlFor="whatsapp" className="block text-sm font-medium text-gray-300 mb-1.5">
+                  <label htmlFor="whatsapp" className="block text-sm font-medium text-white mb-1.5">
                     WhatsApp Phone Number (Digits only, starting with country code)
                   </label>
                   <input
@@ -573,9 +573,9 @@ export function DashboardClient() {
                     value={whatsappNumber}
                     onChange={(e) => setWhatsappNumber(e.target.value.replace(/\D/g, ''))}
                     placeholder="e.g. 447591922247"
-                    className="w-full rounded-xl border border-gray-800 bg-black px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:border-[#FFBA2E] focus:outline-none font-mono"
+                    className="w-full rounded-xl border border-white bg-black px-4 py-2.5 text-sm text-white placeholder-black focus:border-[#FFBA2E] focus:outline-none font-mono"
                   />
-                  <p id="whatsapp-number-format" className="mt-2 text-sm text-neutral-400">
+                  <p id="whatsapp-number-format" className="mt-2 text-sm text-white">
                     Format: Country code + phone number (e.g. 44 for UK, 1 for US). No plus signs or spaces.
                   </p>
                 </div>
@@ -586,7 +586,7 @@ export function DashboardClient() {
                 <button
                   type="submit"
                   disabled={whatsappLoading}
-                  className="glow-button rounded-xl px-6 py-2.5 text-sm font-medium text-gray-950 disabled:opacity-50"
+                  className="glow-button rounded-xl px-6 py-2.5 text-sm font-medium text-black disabled:opacity-50"
                 >
                   {whatsappLoading ? 'Sending…' : 'Send Verification Code'}
                 </button>
@@ -596,7 +596,7 @@ export function DashboardClient() {
             {verifyState === 'otp_sent' && (
               <form onSubmit={handleVerifyOtp} className="space-y-4">
                 <div>
-                  <label htmlFor="otp" className="block text-sm font-medium text-gray-300 mb-1.5">
+                  <label htmlFor="otp" className="block text-sm font-medium text-white mb-1.5">
                     Enter Verification Code
                   </label>
                   <input
@@ -610,7 +610,7 @@ export function DashboardClient() {
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
                     placeholder="6-digit code"
-                    className="w-full rounded-xl border border-gray-800 bg-black px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:border-[#FFBA2E] focus:outline-none font-mono"
+                    className="w-full rounded-xl border border-white bg-black px-4 py-2.5 text-sm text-white placeholder-black focus:border-[#FFBA2E] focus:outline-none font-mono"
                   />
                 </div>
 
@@ -621,7 +621,7 @@ export function DashboardClient() {
                   <button
                     type="submit"
                     disabled={whatsappLoading}
-                    className="glow-button rounded-xl px-6 py-2.5 text-sm font-medium text-gray-950 disabled:opacity-50"
+                    className="glow-button rounded-xl px-6 py-2.5 text-sm font-medium text-black disabled:opacity-50"
                   >
                     {whatsappLoading ? 'Verifying…' : 'Verify Code'}
                   </button>
@@ -634,7 +634,7 @@ export function DashboardClient() {
                       setWhatsappError('')
                       setWhatsappSuccess('')
                     }}
-                    className="rounded-xl border border-gray-800 px-4 py-2.5 text-sm font-medium text-neutral-400 hover:text-white"
+                    className="rounded-xl border border-white px-4 py-2.5 text-sm font-medium text-white hover:text-white"
                   >
                     Back
                   </button>
@@ -646,7 +646,7 @@ export function DashboardClient() {
           {/* Account Deletion */}
           <div className="glass-card sorted-account-delete rounded-none p-6 sm:p-8 space-y-4 border-red-500/20">
             <h2 className="text-base font-medium text-red-400">Delete Account (GDPR)</h2>
-            <p className="text-sm text-neutral-400 leading-relaxed">
+            <p className="text-sm text-white leading-relaxed">
               Permanently erase all saved articles, tool history, credits, and profiles. This operation cannot be reversed.
             </p>
             <button

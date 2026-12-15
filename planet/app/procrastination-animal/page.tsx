@@ -1,5 +1,6 @@
 import { publicPageMetadata } from '@/lib/seo'
 import ProcrastinationAnimalApp from '@/components/reflections/ProcrastinationAnimalApp'
+import { S7Page } from '@/components/page/ContentPage'
 
 export const metadata = publicPageMetadata({
   title: "What's your procrastination animal?",
@@ -7,4 +8,4 @@ export const metadata = publicPageMetadata({
   path: '/procrastination-animal',
 })
 
-export default function Page() { return <ProcrastinationAnimalApp /> }
+export default function Page() { return <S7Page backHref="https://www.sor7ed.com/#quizzes" backLabel="SOR7ED hub"><ProcrastinationAnimalApp /></S7Page> }

@@ -1,7 +1,7 @@
 import { publicPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PageHeader } from '@/components/PageHeader'
+import { S7Page, S7Cover, S7Text, S7ActionCard } from '@/components/page/ContentPage'
 
 export const metadata: Metadata = publicPageMetadata({
   "title": "Frequently asked questions",
@@ -38,23 +38,14 @@ export default function FAQPage() {
   ]
 
   return (
-    <div className="sorted-faq-page min-h-screen bg-black text-white">
-      <div className="mx-auto max-w-3xl px-6 py-16">
-        <PageHeader eyebrow="SOR7ED" title="Frequently asked questions" description="The useful answers, without the small print." />
-        <div className="mt-8 space-y-6">
-          {faqs.map((faq, idx) => (
-            <div key={idx} className="space-y-2 rounded-none border border-white/[0.12] bg-black p-6">
-              <h2 className="text-2xl sm:text-3xl font-normal uppercase text-white" style={{ fontFamily: "var(--font-anton), Oswald, sans-serif" }}>
-                {faq.q}
-              </h2>
-              <p className="text-base sm:text-lg leading-relaxed text-neutral-300">
-                {faq.a}
-              </p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-10 text-base leading-relaxed text-neutral-300">Still need help? <Link href="/contact" className="inline-flex min-h-11 items-center text-[#FFBA2E] underline">Contact SOR7ED</Link>.</p>
-      </div>
-    </div>
+    <S7Page>
+      <S7Cover title="Frequently asked questions" eyebrow="SOR7ED" lede="The useful answers, without the small print." />
+      <S7Text>
+        {faqs.map(faq => <div key={faq.q} className="sorted-faq-item"><h2>{faq.q}</h2><p>{faq.a}</p></div>)}
+      </S7Text>
+      <S7ActionCard tag="Still need help?" heading="Get in touch">
+        <Link href="/contact" className="s7g-btn">Contact SOR7ED</Link>
+      </S7ActionCard>
+    </S7Page>
   )
 }

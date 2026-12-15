@@ -4,7 +4,7 @@ import { LiveContentRefresh } from '@/components/LiveContentRefresh'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { createServerClient } from '@/lib/supabase/server'
-import { GammaReader } from '@/components/GammaReader'
+import { ContentPage } from '@/components/page/ContentPage'
 import type { Protocol } from '@/lib/types/database'
 
 interface Props {
@@ -44,7 +44,7 @@ export default async function ArticlePage({ params }: Props) {
 
   const { data: rawProtocol } = await supabase
     .from('protocols')
-    .select('title, summary, category, cover_image, excerpt, meta_description, slug, blog_gamma_url')
+    .select('title, summary, category, cover_image, excerpt, meta_description, slug, problem')
     .eq('slug', slug)
     .eq('type', 'Article')
     .eq('status', 'Published')
@@ -54,11 +54,23 @@ export default async function ArticlePage({ params }: Props) {
   if (!item) notFound()
 
   const description = item.excerpt?.trim() || item.summary?.trim() || item.meta_description?.trim()
-  // Blog Post Gamma is the public guidebook. Never substitute Blog Post text,
-  // a bundled deck, or the private Protocol Gamma field.
+
+  // Read separately so the page still renders before the deep dive column exists.
+  const { data: audioRow } = await supabase
+    .from('protocols')
+    .select('deep_dive_audio_url')
+    .eq('slug', slug)
+    .eq('type', 'Article')
+    .eq('status', 'Published')
+    .maybeSingle()
+  const audioUrl = (audioRow as Pick<Protocol, 'deep_dive_audio_url'> | null)?.deep_dive_audio_url ?? null
+
+  // 14 Dec 2026 (owner decision): the public guide is the Notion "Blog Post"
+  // text rendered natively. The private Protocol Gamma is never queried here;
+  // it is only sent through the WhatsApp button.
   return <>
     <LiveContentRefresh />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson(contentStructuredData(item.title, description || '', `/guidebooks/${slug}`, 'Article', item.cover_image)) }} />
-    <GammaReader title={item.title} source={item.blog_gamma_url} collection="article" />
+    <ContentPage kind="guide" slug={slug} title={item.title} body={item.problem ?? null} coverImage={item.cover_image} audioUrl={audioUrl} />
   </>
 }

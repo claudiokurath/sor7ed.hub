@@ -36,6 +36,10 @@ interface Props {
   copy?: { lead: string; trail: string }
   compact?: boolean
   resumeActionId?: string
+  /** Button words at rest. Defaults to GET SOR7ED. */
+  label?: string
+  /** Small trailing text inside the button, such as "on WhatsApp". */
+  badge?: string
 }
 
 /**
@@ -57,6 +61,8 @@ export function SortedSaveButton({
   copy: restCopy = COPY.rest,
   compact = false,
   resumeActionId,
+  label = 'GET SOR7ED',
+  badge,
 }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const rafRef = useRef<number | null>(null)
@@ -230,7 +236,7 @@ export function SortedSaveButton({
 
       {href ? (
         <Link href={href} target="_top" className="sb__btn" aria-label={`${copy.lead} — SOR7ED`}>
-          {mark}<span className="sb__text">GET SOR7ED</span>
+          {mark}<span className="sb__text">{label}</span>{badge ? <span className="sb__badge">{badge}</span> : null}
         </Link>
       ) : (
         <button
@@ -240,7 +246,7 @@ export function SortedSaveButton({
           onClick={() => void handleClick()}
           disabled={disabled || sending}
         >
-          {mark}<span className="sb__text">{sending ? 'Preparing…' : 'GET SOR7ED'}</span>
+          {mark}<span className="sb__text">{sending ? 'Preparing…' : label}</span>{badge && !sending ? <span className="sb__badge">{badge}</span> : null}
         </button>
       )}
 

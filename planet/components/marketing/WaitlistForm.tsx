@@ -37,7 +37,7 @@ export function WaitlistForm({ endpoint = '/api/waitlist' }: { endpoint?: string
 
   if (state === 'done') {
     return (
-      <p className="mt-10 border-t border-[#FFBA2E]/40 pt-6 text-[15px] text-white">
+      <p className="mt-10 border-t border-[#FFBA2E] pt-6 text-[15px] text-white">
         You're on the list. We'll email once — the day your slot opens.
       </p>
     )
@@ -47,7 +47,7 @@ export function WaitlistForm({ endpoint = '/api/waitlist' }: { endpoint?: string
     <>
       <form
         onSubmit={submit}
-        className="mt-10 grid gap-3 sm:grid-cols-[1fr_auto] sm:gap-0 sm:border-b sm:border-white/20"
+        className="mt-10 grid gap-3 sm:grid-cols-[1fr_auto] sm:gap-0 sm:border-b sm:border-white"
       >
         <input
           type="email"
@@ -57,7 +57,7 @@ export function WaitlistForm({ endpoint = '/api/waitlist' }: { endpoint?: string
           placeholder="you@yourbrain.com"
           aria-label="Your email address"
           disabled={state === 'sending'}
-          className="border border-white/20 bg-transparent px-4 py-4 text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#FFBA2E] sm:border-0 sm:border-b-0 disabled:opacity-60"
+          className="border border-white bg-transparent px-4 py-4 text-white placeholder:text-white focus:outline-none focus:border-[#FFBA2E] sm:border-0 sm:border-b-0 disabled:opacity-60"
         />
         <button
           type="submit"

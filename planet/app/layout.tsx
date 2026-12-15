@@ -54,7 +54,7 @@ export default function RootLayout({
     '@graph': [
       { '@type': 'Organization', '@id': `${SEO_SITE}/#organization`, name: SEO_BRAND,
         legalName: 'SOR7ED LIMITED', alternateName: ['Planet Sorted', 'SOR7ED', 'Sorted'], url: SEO_SITE,
-        logo: { '@type': 'ImageObject', url: `${SEO_SITE}/images/sor7ed-logo-white.png`, width: 1832, height: 430 } },
+        logo: { '@type': 'ImageObject', url: `${SEO_SITE}/images/sor7ed-logo.png`, width: 2196, height: 494 } },
       { '@type': 'WebSite', '@id': `${SEO_SITE}/#website`, url: SEO_SITE, name: SEO_BRAND,
         alternateName: ['Planet Sorted', 'SOR7ED'], inLanguage: 'en-GB', publisher: { '@id': `${SEO_SITE}/#organization` } },
     ],

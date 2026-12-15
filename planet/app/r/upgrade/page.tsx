@@ -1,6 +1,7 @@
 import { websiteSiteUrl } from '@/lib/siteUrl'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
+import { S7Page, S7Cover, S7Text, S7ActionCard } from '@/components/page/ContentPage'
 import { createSessionClient } from '@/lib/supabase/server'
 import { stripe } from '@/lib/stripe'
 
@@ -78,69 +79,35 @@ export default async function UpgradePage() {
   // State 1: No active session
   if (!authUser) {
     return (
-      <div className="mx-auto max-w-lg px-6 py-16 text-center space-y-8">
-        <div className="space-y-3">
-          <span className="sor7ed-pill">SOR7ED Plus</span>
-          <h1 className="font-bebas text-4xl uppercase text-white sm:text-5xl">Sign in to review Plus</h1>
-          <p className="text-base leading-relaxed text-neutral-300">
-            Sign in with your email to continue. No password needed.
-          </p>
-        </div>
-
-        <Link
-          href="/signup?next=%2Fr%2Fupgrade"
-          className="inline-flex min-h-12 w-full items-center justify-center bg-white px-5 py-3 text-base font-medium text-black transition-colors hover:bg-[#FFBA2E]"
-        >
-          Sign in or create a free account
-        </Link>
-
-        <Link href="/membership" className="inline-flex min-h-11 items-center text-base text-[#FFBA2E] underline">Back to membership</Link>
-        <p className="text-sm text-neutral-400 leading-relaxed text-left border-t border-white/10 pt-6">
-          {disclaimer}
-        </p>
-      </div>
+      <S7Page>
+        <S7Cover title="Sign in to review Plus" eyebrow="SOR7ED Plus" lede="Sign in with your email to continue. No password needed." />
+        <S7Text><p className="s7g-fine">{disclaimer}</p></S7Text>
+        <S7ActionCard tag="SOR7ED Plus" heading="Sign in first" note={<Link href="/membership" className="s7g-btn-quiet">Back to membership</Link>}>
+          <Link href="/signup?next=%2Fr%2Fupgrade" className="s7g-btn">Sign in or create a free account</Link>
+        </S7ActionCard>
+      </S7Page>
     )
   }
 
   // State 2: Active session
   return (
-    <div className="mx-auto max-w-lg px-6 py-16 space-y-8">
-      <div className="text-center space-y-2">
-        <span className="sor7ed-pill">Membership</span>
-        <h1 className="font-bebas text-4xl uppercase text-white sm:text-5xl">PLANET SOR7ED Plus</h1>
-        <p className="text-2xl text-[#FFBA2E]">£5.99 per month</p>
-      </div>
-
-      <div className="rounded-none border border-white/10 bg-black p-6 space-y-4">
-        <h2 className="font-bebas text-3xl uppercase text-white">Before you subscribe</h2>
-        <p className="text-base leading-relaxed text-neutral-300">Core tools, guidebook content and your saved library are available without a paid membership.</p>
-        <p className="text-base leading-relaxed text-neutral-300">Continue to checkout to review the subscription price and terms before confirming payment.</p>
-        <Link href="/contact" className="inline-flex min-h-11 items-center text-base text-[#FFBA2E] underline">Ask a membership question</Link>
-      </div>
-
-      <div className="space-y-4">
+    <S7Page>
+      <S7Cover title="PLANET SOR7ED Plus" eyebrow="Membership" lede="£5.99 per month" />
+      <S7Text>
+        <h2>Before you <span className="s7g-hl">subscribe</span></h2>
+        <p>Core tools, guidebook content and your saved library are available without a paid membership.</p>
+        <p>Continue to checkout to review the subscription price and terms before confirming payment.</p>
+        <p><Link href="/contact">Ask a membership question</Link></p>
+      </S7Text>
+      <S7Text>
+        <p>For membership or billing questions, contact <a href="mailto:hello@planetsorted.com">hello@planetsorted.com</a>.</p>
+        <p className="s7g-fine">{disclaimer}</p>
+      </S7Text>
+      <S7ActionCard tag="Plus" heading="£5.99 per month" note={<Link href="/membership" className="s7g-btn-quiet">Back to membership</Link>}>
         <form action={handleSubscribe}>
-          <button
-            type="submit"
-            className="min-h-12 w-full bg-white px-5 py-3 text-base font-medium text-black transition-colors hover:bg-[#FFBA2E]"
-          >
-            Continue to secure checkout
-          </button>
+          <button type="submit" className="s7g-btn">Continue to secure checkout</button>
         </form>
-
-        <p className="text-sm leading-relaxed text-center text-neutral-400">
-          For membership or billing questions, contact{' '}
-          <a href="mailto:hello@planetsorted.com" className="inline-flex min-h-11 items-center break-all text-[#FFBA2E] underline">
-            hello@planetsorted.com
-          </a>
-          .
-        </p>
-      </div>
-
-      <Link href="/membership" className="inline-flex min-h-11 items-center text-base text-[#FFBA2E] underline">Back to membership</Link>
-      <p className="text-sm text-neutral-400 leading-relaxed border-t border-white/10 pt-6">
-        {disclaimer}
-      </p>
-    </div>
+      </S7ActionCard>
+    </S7Page>
   )
 }

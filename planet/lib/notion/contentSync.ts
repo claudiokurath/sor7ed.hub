@@ -3,6 +3,7 @@ import { Client } from '@notionhq/client'
 import { createClient } from '@supabase/supabase-js'
 import type { Database } from '@/lib/types/database'
 import { buildVersionedCoverPath } from '@/lib/content/coverStorage'
+import { DEEP_DIVE_BUCKET, audioContentType, audioExtension, deepDiveAudioPath } from '@/lib/content/audioStorage'
 import { getNotionProperty } from '@/lib/content/notionProperties'
 
 let _notion: Client | null = null
@@ -205,6 +206,11 @@ async function syncPageFromNotion(page: any, sourceType: 'Article' | 'Tool') {
     sharedRow.cover_image = coverImage
   }
 
+  {
+    const deepDiveAudio = await getDeepDiveAudio(slug, props['Deep Dive Audio'])
+    if (deepDiveAudio !== undefined) sharedRow.deep_dive_audio_url = deepDiveAudio
+  }
+
   const row: any = sourceType === 'Article'
     ? {
         ...sharedRow,
@@ -277,6 +283,49 @@ async function syncCoverImage(slug: string, notionUrl: string): Promise<string> 
 
   if (error) throw error
   return getSupabase().storage.from('public').getPublicUrl(path).data.publicUrl
+}
+
+/**
+ * The Guide deep dive: a file uploaded to Notion is copied once to the
+ * deep-dive-audio bucket; a direct external audio link is used as it is.
+ * undefined keeps the stored value when a download fails, like covers.
+ */
+async function getDeepDiveAudio(slug: string, prop: any): Promise<string | null | undefined> {
+  const file = prop?.files?.[0]
+  if (!file) return null
+  if (file.type === 'external') return /^https:\/\//i.test(file.external?.url ?? '') ? file.external.url : null
+  if (file.type !== 'file') return null
+  try {
+    const notionUrl: string = file.file.url
+    const named = audioExtension('', file.name ?? new URL(notionUrl).pathname)
+    if (named) {
+      const path = deepDiveAudioPath(slug, notionUrl, named)
+      const folder = path.slice(0, path.lastIndexOf('/'))
+      const { data: existing } = await getSupabase().storage.from(DEEP_DIVE_BUCKET).list(folder, { search: path.slice(folder.length + 1) })
+      if (existing?.some(item => `${folder}/${item.name}` === path)) {
+        return getSupabase().storage.from(DEEP_DIVE_BUCKET).getPublicUrl(path).data.publicUrl
+      }
+    }
+    const response = await fetch(notionUrl)
+    if (!response.ok) throw new Error(`Could not download the Notion deep dive for ${slug}.`)
+    const extension = audioExtension(response.headers.get('content-type') ?? '', file.name ?? '')
+    if (!extension) {
+      console.warn(`[Notion sync] Deep Dive Audio for "${slug}" is not an audio file; skipped.`)
+      return null
+    }
+    const bytes = new Uint8Array(await response.arrayBuffer())
+    const path = deepDiveAudioPath(slug, notionUrl, extension)
+    const { error } = await getSupabase().storage.from(DEEP_DIVE_BUCKET).upload(path, bytes, {
+      contentType: audioContentType(extension),
+      cacheControl: '31536000',
+      upsert: true,
+    })
+    if (error) throw error
+    return getSupabase().storage.from(DEEP_DIVE_BUCKET).getPublicUrl(path).data.publicUrl
+  } catch (err) {
+    console.warn(`[Notion sync] Deep dive audio copy failed for "${slug}":`, err)
+    return undefined
+  }
 }
 
 // Applied to Articles and Tools alike: a retired descriptive name left on any

@@ -60,7 +60,7 @@ test('Notion publication reconciliation reads tools and guidebooks from the one 
    then:resolve=>{const data=[...rows.values()].filter(row=>filters.every(f=>f(row)));if(update)data.forEach(row=>Object.assign(row,update));return Promise.resolve({data,error:null}).then(resolve)}
   };return q
  }}
- const sync=load('./contentSync.ts',{'@notionhq/client':{Client:Notion},'@supabase/supabase-js':{createClient:()=>db},'@/lib/content/coverStorage':{},'@/lib/content/notionProperties':{getNotionProperty:(p,n)=>p[n]}})
+ const sync=load('./contentSync.ts',{'@notionhq/client':{Client:Notion},'@supabase/supabase-js':{createClient:()=>db},'@/lib/content/coverStorage':{},'@/lib/content/audioStorage':{},'@/lib/content/notionProperties':{getNotionProperty:(p,n)=>p[n]}})
  const first=await sync.syncPublishedContent()
  assert.deepEqual(first.tools,['one','new']);assert.deepEqual(first.articles,['other'])
  assert.equal(rows.get('one').status,'Published');assert.equal(rows.get('one').title,'Republished');assert.equal(rows.get('new').type,'Tool')
