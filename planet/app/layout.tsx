@@ -1,10 +1,12 @@
 import { publicPageMetadata, SEO_SITE, SEO_BRAND, SEO_DESCRIPTION, structuredDataJson } from '@/lib/seo'
 import type { Metadata, Viewport } from 'next'
+import { Suspense } from 'react'
 import { Anton, Jost, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { SmartNav } from '@/components/SmartNav'
 import { SitewideSortedButton } from '@/components/SitewideSortedButton'
 import { SiteFooter } from '@/components/SiteFooter'
+import { GoogleAnalytics } from '@/components/GoogleAnalytics'
 
 // Display face — heavy condensed grotesque, matches the customer-facing
 // protocol deck. See docs/planet-sorted-master.md "Visual Identity".
@@ -72,6 +74,7 @@ export default function RootLayout({
         <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
         <SitewideSortedButton />
         <SiteFooter />
+        <Suspense fallback={null}><GoogleAnalytics /></Suspense>
       </body>
     </html>
   )

@@ -1,22 +1,66 @@
-/* Card shape, grid, colours, controls and motion come from quiz-cards.css. */
-.wc-catalogue{color:#111;padding-top:8px;padding-bottom:24px}
-.wc-intro{color:#333;font-size:17px;line-height:1.6;text-align:center;max-width:660px;margin:0 auto 24px}
-.wc-section-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:0 auto 40px}
-.wc-section-nav a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:10px 22px;border:2px solid #111;border-radius:30px;background:#111;color:#fff;text-decoration:none;font-size:17px;font-weight:600}
-.wc-section-nav a span{color:#FFBA2E}
-.wc-section-nav a:hover{background:#333}
-.wc-section-nav a:focus-visible{outline:3px solid #111;outline-offset:4px}
-.wc-group+.wc-group{margin-top:64px;padding-top:48px;border-top:2px solid #111}
-.wc-heading{text-align:center;margin:0 auto 24px;color:#111;scroll-margin-top:160px}
-.wc-card{aspect-ratio:auto;overflow:visible}
-.wc-tag{margin:0;text-align:center;text-transform:uppercase}
-.qh-card .wc-art{flex:0 0 140px;min-height:140px;height:140px}
-.wc-art svg{width:140px;height:140px;max-width:100%;animation:none}
-.wc-card .wc-title{font-size:clamp(26px,2.5vw,34px);line-height:1.08}
-.wc-copy{margin:16px 0 0;min-width:0}
-.wc-copy>p{margin:0;font-size:16px;line-height:1.5}
-.wc-copy .wc-subtitle{font-weight:500;margin-bottom:10px}
-.wc-footer{margin-top:auto;padding-top:20px}
-.wc-note{font-size:14px;line-height:1.4;color:#242424}
-@media(max-width:767px){.wc-heading{scroll-margin-top:96px}}
-@media(max-width:600px){.wc-card .wc-title{font-size:32px}.wc-group+.wc-group{margin-top:48px;padding-top:36px}}
+/* Owner-supplied landscape sizing: 8:5, 1240px grid, 520px minimum tracks, 22px gaps. */
+.wc-catalogue{--wc-yellow:#FFBA2E;--wc-black:#141414;width:100%;max-width:1296px;margin:0 auto;padding:0 28px;color:#141414}
+.wc-lede{margin:0 0 22px;font:400 18px/1.5 Jost,sans-serif;color:#333}
+.wc-section-nav{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.wc-section-nav a{border:2px solid #141414;border-radius:30px;padding:10px 18px;color:#141414;font:600 16px Jost;text-decoration:none}
+.wc-section-nav span{margin-left:8px}
+.wc-group+.wc-group{margin-top:48px}
+.wc-heading{color:#141414;margin:0 0 18px;font:400 32px/1 Anton,sans-serif;text-transform:uppercase;scroll-margin-top:100px}
+.wc-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:22px}
+.wc-card{position:relative;display:block;aspect-ratio:8/5;container-type:inline-size;background:var(--wc-yellow);color:var(--wc-black);
+  text-decoration:none;overflow:hidden;border-radius:6px;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.wc-card:hover,.wc-card.is-on{transform:translateY(-4px);box-shadow:0 18px 40px rgba(253,186,47,.18)}
+.wc-card:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.wc-tag{position:absolute;left:6.6cqw;top:6.6cqw;background:var(--wc-black);color:var(--wc-yellow);font:600 1.8cqw/1 Jost;letter-spacing:.14em;padding:1.1cqw 1.7cqw}
+.wc-title{position:absolute;left:6.6cqw;top:13.4cqw;width:49cqw;font:400 var(--h,8.6cqw)/.98 Anton;text-transform:uppercase;
+  transition:font-size .4s cubic-bezier(.2,.8,.2,1)}
+.wc-sub,.wc-intro{position:absolute;left:6.6cqw;width:50cqw;font:300 2.5cqw/1.35 Jost}
+.wc-sub{top:var(--subTop,40cqw);transition:opacity .25s,transform .35s}
+.wc-intro{top:var(--introTop,34cqw);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;opacity:0;transform:translateY(2cqw);font-size:2.3cqw;transition:opacity .35s .08s,transform .45s .08s}
+.wc-cta{position:absolute;left:6.6cqw;bottom:5.8cqw;display:flex;align-items:center;gap:2.8cqw}
+.wc-pill{background:var(--wc-black);color:#fff;font:400 2.8cqw/1 Anton;padding:1.75cqw 2.8cqw;border-radius:4cqw;display:flex;gap:1.7cqw;align-items:center}
+.wc-pill b{color:var(--wc-yellow);font:500 2.5cqw/1 Jost;display:inline-block;transition:transform .35s}
+.wc-aside{font:400 1.85cqw Jost;color:#333;transition:opacity .3s}
+.wc-art{position:absolute;right:-2.5cqw;top:9cqw;width:45cqw;height:45cqw;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.wc-art svg{width:100%;height:100%;overflow:visible}
+.wc-art svg>*{transform-box:view-box;transform-origin:250px 250px}
+
+/* hover / in view: headline tightens, intro rises in, icon wakes up */
+.wc-card:hover .wc-title,.wc-card.is-on .wc-title{font-size:var(--hh,6.4cqw)}
+.wc-card:hover .wc-sub,.wc-card.is-on .wc-sub{opacity:0;transform:translateY(-1.5cqw)}
+.wc-card:hover .wc-intro,.wc-card.is-on .wc-intro{opacity:1;transform:none}
+.wc-card:hover .wc-pill b,.wc-card.is-on .wc-pill b{transform:translateX(.9cqw)}
+.wc-card:hover .wc-aside,.wc-card.is-on .wc-aside{opacity:.0}
+.wc-card:hover .wc-art,.wc-card.is-on .wc-art{transform:scale(1.06) rotate(-2deg)}
+
+/* idle motion (slow), then a livelier version on hover */
+.wc-art svg{animation:var(--anim) 6s ease-in-out infinite}
+.wc-card:hover .wc-art svg,.wc-card.is-on .wc-art svg{animation-duration:1.6s}
+.wc-m-bob{--anim:wc-bob}.wc-m-shake{--anim:wc-shake}.wc-m-spin{--anim:wc-spin}.wc-m-tilt{--anim:wc-tilt}.wc-m-pulse{--anim:wc-pulse}
+.wc-m-blink{--anim:wc-blink}.wc-m-flip{--anim:wc-flip}.wc-m-wobble{--anim:wc-wobble}.wc-m-swing{--anim:wc-swing}.wc-m-drop{--anim:wc-drop}.wc-m-shuffle{--anim:wc-shuffle}
+@keyframes wc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}
+@keyframes wc-shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}85%{transform:rotate(-4deg)}90%{transform:rotate(3deg)}}
+@keyframes wc-spin{0%,60%{transform:rotate(0)}100%{transform:rotate(-12deg)}}
+@keyframes wc-tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes wc-pulse{0%,100%{transform:scale(1)}15%{transform:scale(1.07)}30%{transform:scale(.98)}45%{transform:scale(1.04)}}
+@keyframes wc-blink{0%,100%{opacity:1}45%{opacity:1}50%{opacity:.35}55%{opacity:1}60%{opacity:.35}65%{opacity:1}}
+@keyframes wc-flip{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(180deg)}}
+@keyframes wc-wobble{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3%) rotate(-4deg)}75%{transform:translateX(3%) rotate(4deg)}}
+@keyframes wc-swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes wc-drop{0%{transform:translateY(-6%)}40%{transform:translateY(2%)}55%{transform:translateY(-1%)}70%,100%{transform:translateY(0)}}
+@keyframes wc-shuffle{0%,100%{transform:rotate(0) translateX(0)}30%{transform:rotate(-3deg) translateX(-2%)}60%{transform:rotate(2deg) translateX(2%)}}
+.wc-m-tone svg,.wc-card:hover .wc-m-tone svg,.wc-card.is-on .wc-m-tone svg{animation:none}
+.wc-m-tone .wc-tb1{transform-origin:320px 160px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.wc-m-tone .wc-tpz{transform-origin:210px 307px}
+.wc-card:hover .wc-m-tone .wc-tb1,.wc-card.is-on .wc-m-tone .wc-tb1{transform:translate(12px,-12px) rotate(3deg)}
+.wc-card:hover .wc-m-tone .wc-tpz,.wc-card.is-on .wc-m-tone .wc-tpz{animation:wc-tpulse 1.2s ease-in-out infinite}
+@keyframes wc-tpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+
+.wc-card{background:#FFBA2E;border:3px solid #141414;width:100%;min-width:0}
+.wc-card:hover,.wc-card.is-on{transform:translate(-4px,-6px);box-shadow:10px 12px 0 #141414}
+.wc-catalogue .wc-grid .wc-card:focus-visible{outline:3px solid #141414;outline-offset:5px}
+.wc-catalogue .wc-section-nav a:focus-visible{outline:3px solid #141414;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.wc-catalogue *,.wc-catalogue *::before,.wc-catalogue *::after{animation:none!important;transition:none!important}.wc-card:hover,.wc-card.is-on{transform:none}}
+
+.wc-card :is(h3,p){margin:0}

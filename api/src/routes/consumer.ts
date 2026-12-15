@@ -2,7 +2,7 @@ import { databaseErrorMetadata } from "../lib/database-error.js";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
 import net from "node:net";
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, sql, type SQL } from "drizzle-orm";
 import {
   db,
   users,
@@ -186,21 +186,39 @@ export async function consumerRoutes(app: FastifyInstance) {
         z
           .object({
             displayName: z.string().trim().max(80),
-            paused: z.boolean(),
+            paused: z.boolean().optional(),
+            // The pause state the page showed when the person changed it.
+            pausedWas: z.boolean().optional(),
           })
           .strict(),
         req.body,
         reply,
       );
       if (!body) return;
-      await db
+      // WhatsApp consent changes only on an explicit toggle made against the
+      // current state, never as a side effect of saving a name: a page opened
+      // before a WhatsApp STOP must not silently resume messages. Pausing
+      // keeps the original opt-out time. A request without pausedWas (an
+      // older page) can pause but never resume.
+      const optedOut = sql`${users.whatsappOptedOutAt} IS NOT NULL`;
+      const pause = sql`coalesce(${users.whatsappOptedOutAt}, now())`;
+      let consent: { whatsappOptedOutAt?: SQL | null } = {};
+      let precondition: SQL | undefined;
+      if (body.paused === true) consent = { whatsappOptedOutAt: pause };
+      else if (body.paused === false && body.pausedWas !== undefined) consent = { whatsappOptedOutAt: null };
+      if (body.paused !== undefined && body.pausedWas !== undefined)
+        precondition = body.pausedWas ? optedOut : sql`NOT (${optedOut})`;
+      const updated = await db
         .update(users)
-        .set({
-          displayName: body.displayName,
-          whatsappOptedOutAt: body.paused ? new Date() : null,
-        })
-        .where(eq(users.id, req.userId!));
-      return { ok: true };
+        .set({ displayName: body.displayName, ...consent })
+        .where(precondition ? and(eq(users.id, req.userId!), precondition) : eq(users.id, req.userId!))
+        .returning({ paused: optedOut });
+      if (!updated.length && !precondition) return reply.code(401).send({ error: "Sign in again." });
+      if (!updated.length)
+        return reply.code(409).send({
+          error: "Your WhatsApp message setting changed in WhatsApp. Reload this page to see it, then try again.",
+        });
+      return { ok: true, paused: updated[0]!.paused };
     },
   );
   // Sign-up asks "What should we call you?" once the number is verified.

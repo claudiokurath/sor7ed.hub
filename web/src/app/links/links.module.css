@@ -50,3 +50,32 @@
 @media(max-width:767px){.hero{padding:20px}.stepsSection{padding-inline:20px}.steps{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}.steps li{padding:24px}.steps h3{font-size:28px}.installSection,.demoSection{margin-inline:20px;margin-bottom:48px;padding:28px 20px}.details{padding:0 20px 48px}.questions{margin-top:32px}.questions details{padding-inline:18px}.questions summary{font-size:17px;min-height:64px}.primary{font-size:17px;min-height:52px}.requirements{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.primary{transition:none}.primary:hover{transform:none}}
 @media(max-width:767px){.demoSection{width:calc(100% - 40px)}}
+
+/* Yellow information bands contrast with the black video and demo areas. */
+.stepsSection{background:var(--yellow);color:#000}
+.stepsSection .eyebrow{color:#141414}
+.stepsSection h2::before,.details h2::before{background:#000}
+.steps li{color:#fff;border-color:#141414}
+.details{max-width:none;background:var(--yellow);color:#000;padding:clamp(40px,6vw,72px) 24px}
+.details p,.details .eyebrow{color:#141414}
+.details .secondary{background:#000;border-color:#000;color:var(--yellow)}
+.details .secondary:hover{background:#141414;border-color:#141414}
+.questions{color:#fff}
+.questions p{color:#d4d4d4}
+.stepsSection :is(a,button,summary):focus-visible,.details :is(a,button,summary):focus-visible{outline-color:#000}
+.questions summary:focus-visible{outline-color:var(--yellow)}
+@media(max-width:767px){.details{padding-inline:20px}}
+
+/* Match the homepage video: no content-width cap or surrounding gutters. */
+.hero.videoHero{max-width:none;margin:0;padding:0}
+
+.page .details .secondary:focus-visible{outline-color:#000}
+
+/* Match the shared Home/Workshop rail without cropping the video. */
+.page{--s7-content-width:1240px;--s7-frame-width:1296px;--s7-gutter:28px}
+.page .hero.videoHero{max-width:var(--s7-frame-width);margin-inline:auto;padding-inline:var(--s7-gutter)}
+.page .stepsSection,.page .details{padding-inline:var(--s7-gutter)}
+.page .inner,.page .questions{max-width:var(--s7-content-width)}
+.page .installSection,.page .demoSection{width:calc(100% - 56px);max-width:var(--s7-content-width);margin-inline:auto}
+
+.page .hero.videoHero{padding-block:24px}

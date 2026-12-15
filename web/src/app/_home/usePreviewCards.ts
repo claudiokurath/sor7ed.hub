@@ -3,14 +3,14 @@
 import { useEffect, type RefObject } from "react";
 
 /** One activation behaviour for quiz, tool and guide preview cards. */
-export function usePreviewCards(root: RefObject<HTMLDivElement>) {
+export function usePreviewCards(root: RefObject<HTMLDivElement>, selector = ".qh-card") {
   useEffect(() => {
     const touch = window.matchMedia("(hover: none)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let observer: IntersectionObserver | undefined;
     const update = () => {
       observer?.disconnect();
-      const cards = root.current?.querySelectorAll(".qh-card");
+      const cards = root.current?.querySelectorAll(selector);
       cards?.forEach(card => card.classList.remove("is-on"));
       if (!touch.matches || reduced.matches || !("IntersectionObserver" in window)) return;
       observer = new IntersectionObserver(entries => {
@@ -26,5 +26,5 @@ export function usePreviewCards(root: RefObject<HTMLDivElement>) {
       touch.removeEventListener("change", update);
       reduced.removeEventListener("change", update);
     };
-  }, [root]);
+  }, [root, selector]);
 }

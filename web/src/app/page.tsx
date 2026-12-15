@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import FeaturedQuizzes from "./_home/FeaturedQuizzes";
 import HomeNav from "./_home/HomeNav";
 import HeroVideo from "./_home/HeroVideo";
+import HomeEntrances from "./_home/HomeEntrances";
 import { Footer } from "./_home/Sections";
 import "./_home/home.css";
 
@@ -26,8 +27,8 @@ export const metadata: Metadata = {
 };
 
 /*
- * Hub order (owner update, 11 December 2026):
- * mission → quizzes on white → footer.
+ * Hub order (owner update, 14 December 2026):
+ * Headline → Account/Workshop/Links cards → video → quizzes → footer.
  * Workshop and Links stay in the shared navigation menu.
  * Copy describes only what is live. Availability is not end-to-end delivery:
  * never imply that signing in or requesting confirms arrival in WhatsApp.
@@ -39,19 +40,15 @@ export default function HomePage() {
         <HomeNav />
 
         <main id="main">
-          <section className="s7-wrap s7-hero" aria-labelledby="hero-title">
-            <HeroVideo />
-            <div className="s7-hero-copy">
-              <h1 id="hero-title" className="s7-h1">
-                <span className="s7-hero-line">Live your life</span>{" "}
-                <span className="s7-hero-line">The <em>SOR7ED</em> way.</span>
-              </h1>
-              <p className="s7-lede">
-                Practical support for brains that work differently. Clear tools, useful information and less pressure in everyday life.
-              </p>
-
-
+          <section className="s7-home-intro" aria-labelledby="hero-title">
+            <div className="s7-content-frame">
+              <h1 id="hero-title">Find help. <em>Keep what matters.</em></h1>
+              <p>Explore Workshop, keep useful pages with Links, or return to your account.</p>
             </div>
+          </section>
+          <HomeEntrances />
+          <section className="s7-wrap s7-hero" aria-label="SOR7ED welcome video">
+            <HeroVideo />
           </section>
 
           <div className="s7-band--white s7-quiz-band">

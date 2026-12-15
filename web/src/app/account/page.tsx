@@ -64,14 +64,44 @@ export default function AccountPage() {
     event.preventDefault();
     setBusy(true);
     setError("");
+    // Send the WhatsApp setting only when it was toggled here, together with
+    // the state this page showed, so saving a name never undoes a STOP sent
+    // in WhatsApp after the page loaded.
+    const shown = !!data?.profile.pausedAt;
+    const toggled = paused !== shown;
     try {
-      await request("/api/account/profile", {
+      const result = await request<{ paused?: boolean }>("/api/account/profile", {
         method: "POST",
-        body: JSON.stringify({ displayName: name, paused }),
+        body: JSON.stringify(
+          toggled ? { displayName: name, paused, pausedWas: shown } : { displayName: name },
+        ),
       });
+      const nowPaused = result.paused ?? paused;
+      setPaused(nowPaused);
+      setData((d) =>
+        d
+          ? {
+              ...d,
+              profile: {
+                ...d.profile,
+                pausedAt: nowPaused ? (d.profile.pausedAt ?? new Date().toISOString()) : null,
+              },
+            }
+          : d,
+      );
       setNotice("Profile updated.");
     } catch (e) {
       setError((e as Error).message);
+      if (e instanceof ApiError && e.status === 409) {
+        // Show the setting as it is now; keep the name being edited.
+        try {
+          const d = await request<Account>("/api/account");
+          setData(d);
+          setPaused(!!d.profile.pausedAt);
+        } catch {
+          /* The message above already asks for a reload. */
+        }
+      }
     } finally {
       setBusy(false);
     }

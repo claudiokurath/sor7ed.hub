@@ -40,8 +40,6 @@
 /* Shared public-site header: centred logo, icon-only burger, no label. */
 .s7-nav { position:sticky; top:0; z-index:50; display:flex; flex-direction:column; align-items:center; gap:4px; padding:14px 20px 8px; border-bottom:1px solid #ffffff20; background:#000; color:#fff; }
 .s7-nav--shared { transition:transform .2s ease,opacity .2s ease; }
-.s7-nav--idle { transform:translateY(-100%); opacity:0; pointer-events:none; }
-.s7-nav--idle:focus-within { transform:none; opacity:1; pointer-events:auto; }
 @media(prefers-reduced-motion:reduce) { .s7-nav--shared { transition:none; } }
 .s7-brand { display:inline-flex; align-items:center; justify-content:center; min-height:44px; text-decoration:none; }
 .s7-nav .s7-brand img { width:auto; height:56px; }
@@ -698,13 +696,36 @@ html:has(.s7--hub) { scroll-behavior:smooth; }
 .s7-video-hero-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:10px;border:0;border-radius:50%;background:#0009;color:#fff;cursor:pointer}
 .s7-video-hero-toggle:hover{background:#000d;color:#FFBA2E}
 .s7-video-hero-toggle:focus-visible{outline:2px solid #FFBA2E;outline-offset:3px}
-.s7-workshop-hero{width:100%;padding:0}
+.s7-workshop-hero{width:100%;max-width:none;margin:0;padding:0}
 .s7-video-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.s7--hub .s7-hero-copy{position:static;width:100%;max-width:1000px;padding:clamp(28px,5vw,64px) 24px;margin:auto;overflow:visible;white-space:normal}
-.s7--hub .s7-hero-copy .s7-h1{font-size:clamp(38px,5vw,72px)}
+.s7--hub .s7-hero-copy{position:static;width:100%;max-width:none;padding:clamp(28px,4vw,56px) 24px;margin:0;background:var(--sor7ed-yellow);color:#000;overflow:visible;white-space:normal}
+.s7--hub .s7-hero-copy .s7-h1{font-size:clamp(38px,5vw,72px);color:#000}
+.s7--hub .s7-hero-copy .s7-h1 em{color:#000}
+.s7--hub .s7-hero-copy .s7-lede{max-width:70ch;color:#141414}
 .s7--hub .s7-hero-copy .s7-hero-detail{color:#d4d4d4}
 .s7--hub .s7-hero-copy .s7-ctas{flex-direction:row;gap:16px}
 .s7--hub .s7-hero-copy .s7-btn{min-height:48px;padding:14px 20px;font-size:20px}
 @media(max-width:767px){
   .s7-video-hero{aspect-ratio:9/16;max-height:calc(100svh - 69px)}
 }
+
+/* One public-page content rail: 1240px content with matching 28px gutters. */
+.s7,.s7-links-page{--s7-content-width:1240px;--s7-frame-width:1296px;--s7-gutter:28px}
+.s7 .s7-content-frame,.s7--hub .s7-quiz-section,.s7 .s7-footer-inner{
+  box-sizing:border-box;width:100%;max-width:var(--s7-frame-width);padding-inline:var(--s7-gutter);margin-inline:auto;
+}
+.s7--hub .s7-hero,.s7 .s7-workshop-hero{
+  box-sizing:border-box;width:100%;max-width:var(--s7-frame-width);padding:0 var(--s7-gutter);margin-inline:auto;
+}
+.s7--hub .s7-home-intro{padding-block:clamp(28px,4vw,48px);background:#000;text-align:center}
+.s7--hub .s7-home-intro h1{margin:0;font:400 clamp(38px,6vw,72px)/1.08 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;text-wrap:balance}
+.s7--hub .s7-home-intro h1 em{color:#FFBA2E;font-style:normal}
+.s7--hub .s7-home-intro p{margin:18px 0 0;color:#fff;font:400 clamp(16px,1.5vw,20px)/1.5 Jost,system-ui,sans-serif}
+.s7--hub .s7-quiz-section .qh-quiz{max-width:none;padding-inline:0}
+@media(max-width:600px){.s7--hub .s7-quiz-section .qh-quiz{max-width:none}}
+
+/* Consistent landscape presentation; titles wrap naturally at normal sizes. */
+.s7--hub .s7-home-intro h1{font-size:clamp(32px,5vw,64px);line-height:1.08;text-wrap:normal}
+.s7--hub .s7-quiz-section .s7-h2{max-width:none;font-size:clamp(32px,4vw,56px);line-height:1.1}
+.s7 .s7-video-hero{width:100%;max-width:480px;margin-inline:auto;aspect-ratio:16/9;max-height:none}
+.s7--hub .s7-hero,.s7 .s7-workshop-hero{padding-block:24px}

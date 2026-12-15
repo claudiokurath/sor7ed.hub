@@ -139,6 +139,31 @@ describe.skipIf(!testUrl)("save actions against disposable Postgres", () => {
     expect(await persistedCounts()).toEqual({ items: 0, quota: 0 });
   });
 
+  it("runs the DNS ownership check without holding a database connection", async () => {
+    let checkedOut = -1;
+    verifyDomain.mockImplementationOnce(async () => {
+      checkedOut = pool!.totalCount - pool!.idleCount;
+      return true;
+    });
+    expect((await claimSaveAction(action())).created).toBe(true);
+    expect(checkedOut).toBe(0);
+  });
+
+  it("re-checks a key rotated or a domain removed during the DNS check, without consuming quota", async () => {
+    verifyDomain.mockImplementationOnce(async () => {
+      await pool!.query("UPDATE partners SET api_key = 'rotated-key' WHERE id = $1", [partnerId]);
+      return true;
+    });
+    await expect(claimSaveAction(action())).rejects.toMatchObject({ statusCode: 403, message: "Invalid partner API key" });
+    await pool!.query("UPDATE partners SET api_key = $2 WHERE id = $1", [partnerId, apiKey]);
+    verifyDomain.mockImplementationOnce(async () => {
+      await pool!.query("UPDATE partners SET allowed_domains = '{other.example}' WHERE id = $1", [partnerId]);
+      return true;
+    });
+    await expect(claimSaveAction(action())).rejects.toMatchObject({ statusCode: 403, message: "This URL's domain is not registered to this partner account" });
+    expect(await persistedCounts()).toEqual({ items: 0, quota: 0 });
+  });
+
   it("rejects invalid partner, foreign domain and missing user before consuming quota", async () => {
     await expect(claimSaveAction(action({ partnerApiKey: "unknown-key" }))).rejects.toMatchObject({ statusCode: 403 });
     await expect(claimSaveAction(action({ url: "https://foreign.example/guide" }))).rejects.toMatchObject({ statusCode: 403 });
