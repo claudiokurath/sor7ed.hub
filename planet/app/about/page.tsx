@@ -3,6 +3,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ABOUT_COPY } from '@/lib/content/aboutCopy'
 import { S7Page, S7Cover, S7Text, S7Summary, S7ActionCard } from '@/components/page/ContentPage'
+import { getCmsPage } from '@/lib/cms/pages'
+import { CmsPage } from '@/components/page/CmsPage'
 
 export const metadata: Metadata = publicPageMetadata({
   "title": "About SOR7ED and Planet Sorted",
@@ -10,7 +12,9 @@ export const metadata: Metadata = publicPageMetadata({
   "path": "/about"
 })
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const cms = await getCmsPage('about')
+  if (cms) return <CmsPage page={cms} />
   const { story, differences, branches } = ABOUT_COPY
   return (
     <S7Page>

@@ -1,7 +1,7 @@
 /* Native Guide page (design handoff, 14 Dec 2026). High contrast only:
    white or yellow on black, black on white or yellow. No grey text. */
 .s7g {
-  --y: var(--sor7ed-gold, #FFBA2E);
+  --y: var(--sor7ed-gold, #FDBA2F);
   --display: var(--font-anton), 'Anton', Impact, sans-serif;
   --body: var(--font-guide-body), 'Roboto', system-ui, sans-serif;
   --mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -285,7 +285,7 @@
 .s7g-tool .sorted-tool-app p a { display: inline !important; min-height: 0 !important; }
 .s7g-tool [data-s7-hero] .bg-black { background: #000 !important; border-color: #000 !important; border-radius: 10px; }
 .s7g-tool [data-s7-hero] .bg-black, .s7g-tool [data-s7-hero] .bg-black * { color: #fff !important; }
-.s7g-tool [data-s7-hero] .bg-black :is(.text-5xl, .text-\[\#FFBA2E\]) { color: var(--y) !important; }
+.s7g-tool [data-s7-hero] .bg-black :is(.text-5xl, .text-\[\#FDBA2F\]) { color: var(--y) !important; }
 .s7g-tool [data-s7-hero] .bg-black > .bg-black { background: #fff !important; }
 
 /* Tool title cards follow the template: tag, title, lede. Extra hero bits are hidden. */

@@ -2,6 +2,8 @@ import { publicPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { S7Page, S7Cover, S7Text, S7ActionCard } from '@/components/page/ContentPage'
+import { getCmsPage } from '@/lib/cms/pages'
+import { CmsPage } from '@/components/page/CmsPage'
 
 const KLOUDAI_URL = 'https://kloudai-music.rare-pearl-4148.chatgpt.site'
 
@@ -12,7 +14,9 @@ export const metadata: Metadata = publicPageMetadata({
   "noIndex": true
 })
 
-export default function SoundsPage() {
+export default async function SoundsPage() {
+  const cms = await getCmsPage('sounds')
+  if (cms) return <CmsPage page={cms} />
   return (
     <S7Page>
       <S7Cover title="Sounds" eyebrow="PLANET SOR7ED PRESENTS" lede="New artists. Big feeling. No background noise." />

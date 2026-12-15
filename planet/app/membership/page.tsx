@@ -2,6 +2,8 @@ import { publicPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { S7Page, S7Cover, S7Text, S7Summary, S7ActionCard } from '@/components/page/ContentPage'
+import { getCmsPage } from '@/lib/cms/pages'
+import { CmsPage } from '@/components/page/CmsPage'
 
 export const metadata: Metadata = publicPageMetadata({
   "title": "Membership and free access",
@@ -28,7 +30,9 @@ const QUESTIONS = [
   },
 ]
 
-export default function MembershipPage() {
+export default async function MembershipPage() {
+  const cms = await getCmsPage('membership')
+  if (cms) return <CmsPage page={cms} />
   return (
     <S7Page>
       <S7Cover title="Start with what helps" eyebrow="SOR7ED" lede="Core help is available without a paid membership." />
