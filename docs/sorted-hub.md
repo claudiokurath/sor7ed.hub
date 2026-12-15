@@ -9,7 +9,9 @@ black-on-yellow labels/buttons, and the owner-supplied illustrations and
 motion, with local fonts and existing internal destinations. The homepage now
 opens with “Find help. Keep what matters.” on black and a short line introducing
 Workshop, Links and Account. Keep “Live your life. The SOR7ED way.” in the video
-instead of repeating it above the navigation cards. Home, Links and Workshop share a 1240px content rail with 28px gutters
+instead of repeating it above the navigation cards. Keep the video at the shared
+content width and use larger responsive homepage/quiz section titles; never crop
+or enlarge the video to establish the type hierarchy. Home, Links and Workshop share a 1240px content rail with 28px gutters
 (1296px outer frame). Align card grids, videos and main section containers;
 background bands can span the viewport. Videos remain uncropped. This latest
 owner request supersedes the previous full-viewport video sizing. Links
