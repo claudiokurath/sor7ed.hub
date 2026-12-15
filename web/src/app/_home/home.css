@@ -729,3 +729,9 @@ html:has(.s7--hub) { scroll-behavior:smooth; }
 .s7--hub .s7-home-intro p{margin:18px 0 0;color:#fff;font:400 clamp(16px,1.5vw,20px)/1.5 Jost,system-ui,sans-serif}
 .s7--hub .s7-quiz-section .qh-quiz{max-width:none;padding-inline:0}
 @media(max-width:600px){.s7--hub .s7-quiz-section .qh-quiz{max-width:none}}
+
+/* Consistent landscape presentation; titles wrap naturally at normal sizes. */
+.s7--hub .s7-home-intro h1{font-size:clamp(32px,5vw,64px);line-height:1.08;text-wrap:normal}
+.s7--hub .s7-quiz-section .s7-h2{max-width:none;font-size:clamp(32px,4vw,56px);line-height:1.1}
+.s7 .s7-video-hero{width:100%;max-width:480px;margin-inline:auto;aspect-ratio:16/9;max-height:none}
+.s7--hub .s7-hero,.s7 .s7-workshop-hero{padding-block:24px}

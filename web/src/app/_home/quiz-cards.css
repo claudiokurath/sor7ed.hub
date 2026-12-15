@@ -59,3 +59,15 @@
 .qh-art>svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .qh-card:is(:hover,:focus-visible,.is-on) .qh-art>svg{transform:translateY(-4px)}
 @media(prefers-reduced-motion:reduce){.qh-card:is(:hover,:focus-visible,.is-on) .qh-art>svg{transform:none}}
+
+/* Match the navigation cards' 16:9 landscape format. */
+.s7--hub .qh-quiz{grid-template-columns:repeat(2,minmax(0,1fr))}
+.s7--hub .qh-card{display:block;container-type:inline-size;aspect-ratio:16/9;min-height:0;padding:0}
+.s7--hub .qh-card .qh-tag{position:absolute;left:5cqw;top:5cqw;padding:1.4cqw 2cqw;font-size:clamp(10px,2cqw,12px);letter-spacing:.1em}
+.s7--hub .qh-card .qh-art{position:absolute;right:1cqw;top:14cqw;width:40cqw;height:28cqw;min-height:0;margin:0}
+.s7--hub .qh-card .qh-art svg{max-height:none}
+.s7--hub .qh-card .qh-q{position:absolute;left:5cqw;top:19cqw;width:55cqw;font-size:clamp(16px,5.8cqw,36px);line-height:1.02}
+.s7--hub .qh-card .qh-foot{position:absolute;left:5cqw;right:5cqw;bottom:4cqw;flex-direction:row;align-items:center;gap:2cqw;margin:0;font-size:clamp(12px,2.5cqw,15px);line-height:1.25}
+.s7--hub .qh-card .qh-go,.s7--hub .qh-card:is(:hover,:focus-visible,.is-on) .qh-go{width:clamp(28px,9.5cqw,52px);height:clamp(28px,9.5cqw,52px);border-radius:50%;gap:0}
+.s7--hub .qh-card .qh-go span{display:none}
+@media(max-width:600px){.s7--hub .qh-quiz{grid-template-columns:minmax(0,1fr)}}

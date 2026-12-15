@@ -3,26 +3,25 @@
 ## Current direction — 15 December 2026
 
 This section supersedes the historical layout notes below. The homepage order is
-header/logo → visible headline → Account, Workshop and Links cards → HeroVideo → quizzes.
-The three pure-black cards on yellow use white headings and supporting text,
-black-on-yellow labels/buttons, and the owner-supplied illustrations and
-motion, with local fonts and existing internal destinations. The homepage now
-opens with “Live your life. The SOR7ED way.” on black and a short practical-support
-line. Home, Links and Workshop share a 1240px content rail with 28px gutters
-(1296px outer frame). Align card grids, videos and main section containers;
-background bands can span the viewport. Videos remain uncropped. This latest
-owner request supersedes the previous full-viewport video sizing. Links
-information sections use #FFBA2E backgrounds and charcoal cards. Workshop uses
-the latest owner HTML: a white catalogue, yellow cards with black borders and
-black hover shadows. Preserve the 8:5 card ratio, 1240px maximum grid, 520px
-minimum tracks, 22px gaps and 28px side gutters. Only published entries appear.
-Workshop keeps Tools and Guides separate, with the supplied black illustrations
-and animations. Reduced-motion preferences disable animation. Existing live
-destinations and the Tone Check availability notice remain unchanged.
-The new three-card homepage navigation replaces the earlier navigation-only
-product entrances. The centered header stays visible on desktop (768px and up);
-phone headers retain idle hiding and reveal on scroll. Icon video controls,
-black video sides and reduced-motion rules remain.
+header/logo → “Find help. Keep what matters.” introduction → Account, Workshop
+and Links cards → compact video → quizzes. The supporting line introduces the
+three destinations. Reserve “Live your life. The SOR7ED way.” for the video.
+Headings use normal responsive sizes and natural wrapping, with no forced line
+break. The earlier experiment with oversized titles was withdrawn.
+
+The owner explicitly chose **16:9 for all videos and navigation, quiz, tool and
+guide preview cards**. This supersedes the supplied portrait/8:5 card sizing.
+Keep existing illustrations, destinations and motion, with reduced-motion
+handling. Landscape cards place copy left, illustrations right and actions below.
+Navigation cards are black on yellow; quiz and Workshop cards are yellow on white.
+Only published Workshop entries appear, with Tools and Guides kept separate.
+
+Home, Links and Workshop share a 1240px content rail with 28px gutters (1296px
+outer frame) for section containers and grids. Videos use a compact, centered
+16:9 player up to 480px wide inside that frame, with the landscape MP4 at every
+screen size. Preserve full frames and the subtle play/sound controls. Background
+bands may span the viewport. The desktop header stays visible; phones retain
+idle hiding and reveal on scroll. Account/auth and lean behavior are unchanged.
 
 The publisher maker links prominently to the demo and explains default-off,
 limited return signals. Account and publisher dashboard show current allowances
