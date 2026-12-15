@@ -6,7 +6,7 @@ import { WorkshopIntro } from '@/components/page/WorkshopIntro'
 
 export function GammaCollectionPage({ collection }: { collection: 'guidebook' | 'toolbox' }) {
   const guides = collection === 'guidebook'
-  return <S7Page wide>
+  return <S7Page wide workshop>
     <WorkshopIntro />
     <S7TitleCard tag={`Workshop · ${guides ? 'Guides' : 'Tools'}`}
       title={guides ? 'Guides for brains that work differently' : 'Where do you even start?'}

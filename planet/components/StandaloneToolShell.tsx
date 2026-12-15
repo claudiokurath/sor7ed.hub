@@ -13,8 +13,8 @@ interface StandaloneToolShellProps {
 /** Every WhatsApp tool sits in the shared SOR7ED frame. The tool's own opening block (data-s7-hero) becomes the yellow title card. */
 export function StandaloneToolShell({ children }: StandaloneToolShellProps) {
   return (
-    <div className={`s7g s7g-tool ${guideBody.variable}`}>
-      <ReadingProgress backHref="/tools" backLabel="Tools" />
+    <div className={`s7g s7g-tool s7g-workshop ${guideBody.variable}`}>
+      <ReadingProgress workshop backHref="/tools" backLabel="Tools" />
       <div className="sorted-tool-app">{children}</div>
     </div>
   )

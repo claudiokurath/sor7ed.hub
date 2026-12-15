@@ -90,10 +90,10 @@ function Block({ block }: { block: GuideBlock }) {
 
 /** The shared SOR7ED page frame: black ground, one centred column, Roboto Light body. */
 /** wide: list pages put the bar, title card and card grid on the wide 1240px rail. */
-export function S7Page({ children, backHref, backLabel, minutes, wide }: { children: ReactNode; backHref?: string; backLabel?: string; minutes?: number; wide?: boolean }) {
+export function S7Page({ children, backHref, backLabel, minutes, wide, workshop = false }: { children: ReactNode; backHref?: string; backLabel?: string; minutes?: number; wide?: boolean; workshop?: boolean }) {
   return (
-    <div className={`s7g${wide ? ' s7g-wide' : ''} ${guideBody.variable}`}>
-      <ReadingProgress minutes={minutes} backHref={backHref ?? 'https://www.sor7ed.com/'} backLabel={backLabel ?? (backHref ? 'Back' : 'SOR7ED hub')} />
+    <div className={`s7g${wide ? ' s7g-wide' : ''}${workshop ? ' s7g-workshop' : ''} ${guideBody.variable}`}>
+      <ReadingProgress workshop={workshop} minutes={minutes} backHref={backHref ?? 'https://www.sor7ed.com/'} backLabel={backLabel ?? (backHref ? 'Back' : 'SOR7ED hub')} />
       {children}
     </div>
   )
@@ -169,13 +169,13 @@ const KINDS = {
     base: '/guidebooks', back: 'Guides', all: '← All guides', context: 'article' as const,
     tag: 'The protocol', heading: <>There is a <span className="s7g-nowrap">step-by-step</span> fix for this</>,
     text: 'The guide explains why it happens. The protocol walks you through what to do, one small step at a time, sent straight to your WhatsApp.',
-    label: 'Get the protocol', note: 'Tap the button and we send it to your WhatsApp thread.',
+    label: 'Get the protocol on WhatsApp', note: 'Tap the button and we send it to your WhatsApp thread.',
   },
   tool: {
     base: '/tools', back: 'Tools', all: '← All tools', context: 'tool' as const,
     tag: 'The tool', heading: <>Use it on your phone</>,
     text: 'This page explains what the tool does. The tool itself opens from your WhatsApp, so it is there whenever you need it.',
-    label: 'Get the tool', note: 'Tap the button and we send it to your WhatsApp thread.',
+    label: 'Get the tool on WhatsApp', note: 'Tap the button and we send it to your WhatsApp thread.',
   },
 }
 
@@ -185,12 +185,12 @@ export function ContentPage({ kind, slug, title, body, coverImage, audioUrl }: {
   const { blocks, minutes } = parseGuidePost(body)
   const audio = audioSource(audioUrl)
   return (
-    <S7Page backHref={k.base} backLabel={k.back} minutes={minutes}>
+    <S7Page workshop backHref={k.base} backLabel={k.back} minutes={minutes}>
       {kind === 'guide' ? <><WorkshopIntro /><S7TitleCard tag="Workshop · Guides" title={title} /></> : <S7Cover src={coverImage} title={title} eyebrow="Tool" />}
       {audio ? <AudioPlayer src={audio} title={title} /> : null}
       <S7Body blocks={blocks} />
       <S7ActionCard id="get-sor7ed" tag={k.tag} heading={k.heading} text={k.text} note={k.note}>
-        <ToolWhatsAppCta slug={slug} returnPath={`${k.base}/${slug}`} context={k.context} label={k.label} badge="on WhatsApp" />
+        <ToolWhatsAppCta slug={slug} returnPath={`${k.base}/${slug}`} context={k.context} label={k.label} />
       </S7ActionCard>
       <p className="s7g-back"><Link href={k.base}>{k.all}</Link></p>
     </S7Page>
