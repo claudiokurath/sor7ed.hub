@@ -6,6 +6,8 @@ import './globals.css'
 import { SmartNav } from '@/components/SmartNav'
 import { SitewideSortedButton } from '@/components/SitewideSortedButton'
 import { SiteFooter } from '@/components/SiteFooter'
+import { isStage1Review } from '@/lib/preview/stage1Review'
+import { Stage1ReviewNotice } from '@/components/Stage1ReviewNotice'
 import { GoogleAnalytics } from '@/components/GoogleAnalytics'
 
 // Display face — heavy condensed grotesque, matches the customer-facing
@@ -70,6 +72,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <a href="#main-content" className="sorted-skip-link">Skip to content</a>
+        {isStage1Review() ? <Stage1ReviewNotice /> : null}
         <SmartNav />
         <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
         <SitewideSortedButton />

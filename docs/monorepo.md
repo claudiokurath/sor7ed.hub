@@ -4,6 +4,20 @@
 (`claudiokurath/sor7ed-button`) is the home; Planet Sorted was imported into
 `planet/` with its full git history.
 
+## Verified status — 15 December 2026
+
+Vercel production for both Planet domains already uses `claudiokurath/sor7ed.hub`
+(project `planet`, hub main snapshot `9c99409`, deployment
+`dpl_DNZBqpksfAbTxZ87tnj7uB64Fcpq`). The Git-source part of the historical cutover
+instructions below has already happened. Do not re-point it again based on the
+old wording. This does **not** establish that identity-bound jobs or repository
+archival have been migrated.
+
+Stage 1 consolidation is on `planet-merge` for review only. Source commits,
+conflicts, locked-file decisions and preview isolation are recorded in
+[the Stage 1 report](reviews/planet-stage1/README.md). No production promotion,
+migration, job switch or archival is authorized by that review branch.
+
 ## What lives where
 
 | Path | What | Live at | Deploys |
@@ -13,7 +27,7 @@
 | `core/`, `types/`, `worker/` | Shared button code | — | (worker optional) |
 | `extension/` | SOR7ED Links Chrome extension | Chrome Web Store | manual store upload |
 | `mobile/` | Mobile app | — | `mobile.yml` checks |
-| `planet/` | Planet Sorted: guidebooks, tools, quizzes | www.planetsorted.com | Vercel project (root `planet`) — **after cutover** |
+| `planet/` | Planet Sorted: guidebooks, tools, quizzes | www.planetsorted.com | Vercel project (root `planet`) — **hub source verified 15 Dec** |
 
 `planet/` is **not** an npm workspace of the root. It keeps its own
 `package-lock.json`, `npm ci`, tests and rules (`planet/AGENTS.md`).

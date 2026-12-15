@@ -1,4 +1,5 @@
 import 'server-only'
+import { isStage1Review, reviewPublishedSnapshot } from '@/lib/preview/stage1Review'
 import { Client } from '@notionhq/client'
 import { createClient } from '@supabase/supabase-js'
 import type { Database } from '@/lib/types/database'
@@ -49,6 +50,10 @@ export async function syncPublishedContent(type?: SyncSource['type']): Promise<{
   const databaseId = contentDatabaseId()
   if (!process.env.NOTION_SECRET) throw new Error('Notion content is not configured')
   if (!databaseId) throw new Error('Notion content is not configured')
+  if (isStage1Review()) return reviewPublishedSnapshot(type, async sourceType => {
+    const pages = await queryAllPublishedPages(databaseId, sourceType)
+    return pages.map(page => getText(page.properties['Slug']))
+  })
   if (type === 'Tool') {
     const result = await reconcilePublishedContent({ databaseId, type })
     return { tools: result.slugs, articles: [] }
