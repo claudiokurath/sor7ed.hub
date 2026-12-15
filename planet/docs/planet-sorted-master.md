@@ -32,6 +32,8 @@
 
 ## Executive Summary
 
+**15 December 2026 — site-wide reference clarification:** the owner confirmed that the supplied page is the visual master for the entire website, including exact scale and spacing. Hub public pages, account shell and Planet frames now share the 680px/24px rail, supplied fonts, 18px body, reference title/heading/button sizes and always-visible 64px centred-logo header. Original portrait and 8:5 card artwork stays proportional. This supersedes the older 1240px marketing rail and guide-only scope. Preview only; no live promotion.
+
 **15 December 2026 — corrected guide-reader preview:** the owner supplied `SOR7ED-Design-System.zip` and its single-file MD reference after rejecting the live Workshop result. The canonical guide article is `reference-blog-post.html`: yellow title card (no article intro video), 680px outer reading column with 24px padding, 18px/1.65 Roboto body, supplied local fonts, summary box, two-colour headings, optional single problem diagram, fixed brand sign-off and one white WhatsApp next-step card. No homepage design is included in this pack; do not infer a homepage redesign or change catalogue/card proportions. Work is preview-only until owner approval. Real public CMS fields and delivery behavior remain authoritative.
 
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { ReferenceHeading } from "../_brand/ReferenceSite";
 import { usePreviewCards } from "./usePreviewCards";
 import "./quiz-cards.css";
 
@@ -10,7 +11,7 @@ export default function FeaturedQuizzes() {
 
   return <section id="quizzes" className="s7-wrap s7-quiz-section" aria-labelledby="featured-quizzes-heading">
     <p className="s7-eyebrow">Optional · A little curiosity, no pressure</p>
-    <h2 className="s7-h2" id="featured-quizzes-heading">Quizzes. At your pace.</h2>
+    <h2 className="s7-h2" id="featured-quizzes-heading"><ReferenceHeading>Quizzes. At your pace.</ReferenceHeading></h2>
     <div className="qh-quiz" ref={grid} role="region" aria-label="Quiz previews">
 
   <a className="qh-card" href="https://www.planetsorted.com/brain-type">

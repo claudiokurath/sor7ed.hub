@@ -1,6 +1,5 @@
-import { BrandLogo } from "../_brand/BrandLogo";
+import { ReferenceSite, ReferenceTitle } from "../_brand/ReferenceSite";
 import type { Metadata } from "next";
-import "../_home/home.css";
 
 export const metadata: Metadata = {
   title: "Privacy policy — SOR7ED and Links by SOR7ED",
@@ -10,12 +9,9 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <div className="s7">
-      <a className="s7-skip" href="#main">Skip to privacy policy</a>
-      <header className="s7-nav"><div className="s7-wrap s7-nav-inner"><a className="s7-brand" href="/" aria-label="SOR7ED home"><BrandLogo /></a></div></header>
-      <main className="s7-wrap s7-policy" id="main">
-        <p className="s7-eyebrow">Updated 11 December 2026</p>
-        <h1 className="s7-h1">SOR7ED privacy policy</h1>
+    <ReferenceSite>
+      <ReferenceTitle tag="Updated 11 December 2026" title="SOR7ED privacy policy" />
+      <section className="ref-column ref-policy">
         <p className="s7-prose">SORTED LIMITED operates the SOR7ED Button at sor7ed.com. This notice covers the Button, its partner widget, the central account, and the Links by SOR7ED browser extension and mobile app. PlanetSorted is a separate content website with its own privacy notice. Account saving and WhatsApp delivery use the service described below. The public Button demonstration is a simulation that runs locally in your browser and does not send or save a message.</p>
 
 <h2 className="s7-h2">The Tone Check</h2>
@@ -62,7 +58,7 @@ export default function PrivacyPolicy() {
         <p className="s7-prose">Your account controls let you remove saved history, edit supported profile details, pause messages and request account deletion. You can also request access, correction, erasure, restriction or portability of your personal data, object to processing based on legitimate interests and withdraw consent where it applies. We may need to verify your identity before acting. Contact SORTED LIMITED through the <a href="https://www.planetsorted.com/contact">contact page</a>, stating that your request concerns the Button. You can complain to the UK's <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
         <p className="s7-prose">We use essential session cookies to maintain sign-in. The public Button demo does not require an account. This service is intended for adults. Changes to this notice will be published here with an updated date.</p>
         <p className="s7-prose"><a href="/">← Back to SOR7ED</a></p>
-      </main>
-    </div>
+      </section>
+    </ReferenceSite>
   );
 }

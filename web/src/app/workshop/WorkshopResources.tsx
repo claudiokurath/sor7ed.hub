@@ -55,7 +55,7 @@ export default function WorkshopResources() {
       </nav>
       {(["tool", "guide"] as const).map(kind => (
         <section className="wc-group" aria-labelledby={`workshop-${kind}s`} key={kind}>
-          <h2 className="wc-heading" id={`workshop-${kind}s`}>The {kind}s</h2>
+          <h2 className="wc-heading" id={`workshop-${kind}s`}>The <span className="ref-highlight">{kind}s</span></h2>
           <div className="wc-grid">
             {workshopResources.filter(resource => resource.kind === kind).map(resource => (
               <a className="wc-card" href={resource.href} key={resource.href}>
