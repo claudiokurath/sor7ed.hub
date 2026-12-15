@@ -14,10 +14,53 @@ function canonical(value: unknown): unknown {
 export class WebhookBusyError extends Error {}
 export class WebhookConflictError extends Error {}
 
+// Each event in flight holds one pooled connection for its row lock and its
+// handler needs at most one more at a time (client.ts sets max: 10). Without
+// a bound, enough simultaneous events take every connection for their locks
+// and then wait forever for one for their handlers. Four events use at most
+// eight connections, leaving the rest of the API room. Keep this below half
+// the pool size if the pool changes. A wait that runs out returns busy, which
+// the routes answer with 503 so the provider retries; nothing is consumed.
+const MAX_EVENTS_IN_FLIGHT = 4;
+const SLOT_WAIT_MS = 2_000;
+let eventsInFlight = 0;
+const slotWaiters: Array<() => void> = [];
+
+function releaseSlot() {
+  eventsInFlight--;
+  slotWaiters.shift()?.();
+}
+
+function acquireSlot(): Promise<boolean> {
+  if (eventsInFlight < MAX_EVENTS_IN_FLIGHT) {
+    eventsInFlight++;
+    return Promise.resolve(true);
+  }
+  return new Promise(resolve => {
+    const waiter = () => { clearTimeout(timer); eventsInFlight++; resolve(true); };
+    const timer = setTimeout(() => {
+      const index = slotWaiters.indexOf(waiter);
+      if (index >= 0) slotWaiters.splice(index, 1);
+      resolve(false);
+    }, SLOT_WAIT_MS);
+    slotWaiters.push(waiter);
+  });
+}
+
 /** Acknowledge only after processing and its receipt commit. PostgreSQL's row
  * lock serializes duplicate deliveries across instances; no in-memory claims,
- * expiring leases or early HTTP acknowledgement can consume a failed event. */
+ * expiring leases or early HTTP acknowledgement can consume a failed event.
+ * The in-process slot below only bounds connection use; it decides nothing. */
 export async function processWebhookEvent(providerId: string, payload: unknown, process: () => Promise<void>): Promise<{ duplicate: boolean }> {
+  if (!await acquireSlot()) throw new WebhookBusyError('Too many webhook events in flight');
+  try {
+    return await processWithSlot(providerId, payload, process);
+  } finally {
+    releaseSlot();
+  }
+}
+
+async function processWithSlot(providerId: string, payload: unknown, process: () => Promise<void>): Promise<{ duplicate: boolean }> {
   const eventKey = createHash('sha256').update(`whatsapp:${providerId}`).digest('hex');
   const payloadHash = createHash('sha256').update(JSON.stringify(canonical(payload))).digest('hex');
   // Probe without a lock first. Duplicates must not occupy pool connections
