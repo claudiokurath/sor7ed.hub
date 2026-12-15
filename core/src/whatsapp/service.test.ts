@@ -36,9 +36,9 @@ describe('save-card outcome and consent', () => {
   it.each(['lean', 'full'])('sends one consistent image card with the original Open URL in %s mode', async (mode) => {
     vi.stubEnv('BUTTON_MODE', mode);
     await sendSaveCard('user', '440000000000', {
-      ...item, title: 'Search the register', aiSummary: 'An extra summary that should stay out of the message.',
+      ...item, title: 'Search the register', aiSummary: 'An existing summary.',
     }, 'Example publisher');
-    expect(mock.card).toHaveBeenCalledWith('440000000000', { title: expect.any(String), url: item.url, imageUrl: expect.stringMatching(/^https:\/\/api\.sor7ed\.com\/api\/card-images\/abc123def456\?signature=[a-f0-9]{64}$/) });
+    expect(mock.card).toHaveBeenCalledWith('440000000000', { title: expect.any(String), description: 'An existing summary.', url: item.url, imageUrl: expect.stringMatching(/^https:\/\/api\.sor7ed\.com\/api\/card-images\/abc123def456\?signature=[a-f0-9]{64}$/) });
     expect(mock.text).not.toHaveBeenCalled();
     expect(mock.card).toHaveBeenCalledTimes(1);
     expect(mock.template).not.toHaveBeenCalled();

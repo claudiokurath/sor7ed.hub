@@ -3,8 +3,10 @@ import { and, eq, gte, sql } from "drizzle-orm";
 import { db } from "./client.js";
 import { savedItems, users, saveResendActions } from "./schema.js";
 import { SaveActionError, saveActionRequestHash, saveActionItemFields } from "./save-actions.js";
+import { savedItemContext } from "./schema.js";
+import { contextValues, type SaveContext } from "./save-context.js";
 
-type PersonalInput = {
+type PersonalInput = SaveContext & {
   userId: string;
   idempotencyKey: string;
   url: string;
@@ -50,7 +52,7 @@ export async function claimPersonalSave(input: PersonalInput) {
       if (existing.requestHash !== hash)
         throw new SaveActionError(
           409,
-          "This action belongs to a different page.",
+          "This save has different content. Start a new save to change the page, note or result.",
         );
       return { item: existing, user, created: false };
     }
@@ -82,6 +84,7 @@ export async function claimPersonalSave(input: PersonalInput) {
       })
       .returning(saveActionItemFields);
     if (!item) throw new Error("Could not claim save");
+    if (input.note || input.toolResult) await tx.insert(savedItemContext).values(contextValues(item.id, input));
     return { item, user, created: true };
   });
 }

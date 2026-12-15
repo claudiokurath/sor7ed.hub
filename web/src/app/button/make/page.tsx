@@ -20,6 +20,8 @@ export default function MakeButtonPage() {
         <p style={{ fontSize: 19, lineHeight: 1.5, color: "#c9c9c9", maxWidth: 640, margin: "0 0 40px" }}>
           Pick a style, your colours and your words. Whatever you choose, the scribble still winds itself into a tick when the save lands.
         </p>
+        <p>Readers can keep your page in the chat they already open instead of losing it. Return signals are optional and off by default.</p>
+        <p><a href="/links#demo" style={{ color: "#FFBA2E", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Try the interactive demo →</a></p>
         <ButtonMaker />
       </section>
     </Shell>

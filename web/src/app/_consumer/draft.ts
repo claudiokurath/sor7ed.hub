@@ -1,4 +1,7 @@
 export type Draft = {
+  note?: string;
+  attempted?: boolean;
+  toolResult?: { slug: "adhd-tax-calculator" | "decision-paralysis-solver"; text: string };
   flowId: string;
   url: string;
   title: string;
@@ -46,6 +49,10 @@ export function captureDraft(
         ? { imageUrl: String(raw.imageUrl).slice(0, 2000) }
         : {}),
     };
+    if (raw.toolResult) {
+      if (!["adhd-tax-calculator", "decision-paralysis-solver"].includes(raw.toolResult.slug) || typeof raw.toolResult.text !== "string" || !raw.toolResult.text.trim() || raw.toolResult.text.length > 2000) throw Error("This tool result could not be kept. Return to the tool and try again.");
+      draft.toolResult = { slug: raw.toolResult.slug, text: raw.toolResult.text.trim() };
+    }
     storage.setItem(`sor7ed:draft:${draft.flowId}`, JSON.stringify(draft));
     return draft;
   }

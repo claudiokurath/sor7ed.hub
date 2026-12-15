@@ -23,6 +23,8 @@ outer frame) for section containers and grids. Videos use a compact, centered
 screen size. Preserve full frames and the subtle play/sound controls. Background
 bands may span the viewport. The sticky header stays visible at all times on desktop and mobile, including
 after inactivity and scrolling. Remove idle-hiding timers and styles. Account/auth and lean behavior are unchanged.
+Links keeps its video-first layout and gains in-product library guidance below
+it (see `docs/product-library.md`).
 
 The publisher maker links prominently to the demo and explains default-off,
 limited return signals. Account and publisher dashboard show current allowances
@@ -46,8 +48,7 @@ verified command behaviour and current versus future features.
   content routes stay intact, and Notion publication is unchanged.
 - Members can request supported protocols and keep links/protocols in WhatsApp
   and their saved library. Public guide reading and tool explanations stay open.
-- Saved interactive tool results were suggested as a possible future member
-  perk. They are not advertised as available or implemented by this change.
+- Earlier interactive-result proposals remain historical. The current private text-snapshot scope is documented in `product-library.md`; these do not restore interactive inputs.
 
 The interactive Button demo is available on the Links page, alongside the extension information.
 The extension source and upload-ready v0.2.7 package are in `extension/`; its

@@ -88,7 +88,7 @@ export default async function DashboardPage() {
   return (
     <div style={{background:"#000",color:"#fff",minHeight:"100vh"}}><main style={{ fontFamily: "system-ui,sans-serif", maxWidth: 900, margin: "0 auto", padding: "40px 24px", overflowWrap:"anywhere" }}>
       <h1 style={{ margin: "0 0 24px" }}>{partner.brandName ?? partner.name}</h1>
-      <p>Give readers a personal WhatsApp library and a route back to your pages. Return signals are optional and off by default.</p>
+      <p>Readers can keep your page in the chat they already open instead of losing it. Return signals are optional and off by default.</p>
       <p><a href="/links#demo" style={{color:"#FFBA2E",display:"inline-flex",alignItems:"center",minHeight:44}}>Try the interactive demo →</a></p>
 
       {partner.allowedDomains.length === 0 && (

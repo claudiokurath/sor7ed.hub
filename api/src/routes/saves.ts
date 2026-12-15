@@ -48,6 +48,7 @@ export async function saveRoutes(app: FastifyInstance) {
         title: body.title,
         ...(body.description !== undefined ? { description: body.description } : {}),
         ...(body.imageUrl !== undefined ? { imageUrl: body.imageUrl } : {}),
+        ...(body.note ? { note: body.note } : {}),
         userId: req.userId!,
         idempotencyKey: body.idempotencyKey ?? randomUUID(),
       });
@@ -73,7 +74,7 @@ export async function saveRoutes(app: FastifyInstance) {
     if (user.whatsappVerified && user.whatsappNumber) {
       try {
         const outcome = await sendSaveCard(
-          req.userId!, user.whatsappNumber, item, new URL(item.url).hostname
+          req.userId!, user.whatsappNumber, item, new URL(item.url).hostname, { note: body.note }
         );
         status = outcome.status;
         reason = outcome.reason;

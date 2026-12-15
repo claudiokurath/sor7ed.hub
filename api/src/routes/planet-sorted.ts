@@ -4,12 +4,13 @@ import { eq } from 'drizzle-orm';
 import { db, users, claimPersonalSave, sendSaveCard, updateSaveDelivery, SaveActionError, WhatsAppSendError } from '@sor7ed/core';
 import { parseBody } from '../schemas/validate.js';
 import { resolvePlanetResource } from '../lib/planet-resource.js';
+import { personalNoteSchema } from '../schemas/saves.js';
 
 const resourceSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]{1,100}$/),
   context: z.enum(['article', 'tool']),
 }).strict();
-const saveSchema = resourceSchema.extend({ idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,100}$/) });
+const saveSchema = resourceSchema.extend({ idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,100}$/), note: personalNoteSchema });
 
 export async function planetSortedRoutes(app: FastifyInstance) {
   app.addHook('onRequest', async (_req, reply) => { reply.header('Cache-Control', 'private, no-store'); });
@@ -34,7 +35,7 @@ export async function planetSortedRoutes(app: FastifyInstance) {
       // Use the existing personal library, atomic quota and action receipt. No
       // Planet Sorted account, matching-by-email, or second member record is created.
       const resource = await resolvePlanetResource(body.slug, body.context);
-      const action = await claimPersonalSave({ userId: req.userId!, idempotencyKey: body.idempotencyKey, url: resource.url, title: resource.title });
+      const action = await claimPersonalSave({ userId: req.userId!, idempotencyKey: body.idempotencyKey, url: resource.url, title: resource.title, note: body.note });
       let status = action.item.deliveryStatus;
       let reason = action.item.deliveryReason;
       if (action.created) {
@@ -42,7 +43,7 @@ export async function planetSortedRoutes(app: FastifyInstance) {
         let messageId: string | undefined;
         if (action.user.whatsappVerified && action.user.whatsappNumber) {
           try {
-            const outcome = await sendSaveCard(req.userId!, action.user.whatsappNumber, action.item, 'Planet Sorted');
+            const outcome = await sendSaveCard(req.userId!, action.user.whatsappNumber, action.item, 'Planet Sorted', { note: body.note });
             status = outcome.status; reason = outcome.reason;
             if (outcome.status === 'accepted') messageId = outcome.messageId;
           } catch (error) {

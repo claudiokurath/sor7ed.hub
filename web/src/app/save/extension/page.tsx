@@ -7,6 +7,7 @@ import { captureDraft, type Draft } from "../../_consumer/draft";
 import { hasExtensionApproval } from "../../_consumer/extension-approval";
 import { WhatsAppWindowLink } from "../../_consumer/WhatsAppWindowLink";
 import { SaveCardPreview } from "../../_library/SaveCardPreview";
+import { PersonalNoteField } from "../../_library/PersonalNoteField";
 type Receipt = { shortId: string; deliveryStatus: string; deliveryReason?: string | null };
 type Connection = { reviewMode?: boolean; whatsappVerified: boolean; whatsappSessionOpen: boolean };
 export default function ExtensionSave() {
@@ -28,6 +29,9 @@ export default function ExtensionSave() {
     setBusy(true);
     setError("");
     try {
+      const selected: Draft = d.attempted ? d : { ...d, note: (d.note ?? "").trim(), attempted: true };
+      setDraft(selected);
+      sessionStorage.setItem(`sor7ed:draft:${d.flowId}`, JSON.stringify(selected));
       const me = await request<Connection>("/api/auth/me", { signal: AbortSignal.timeout(15_000) });
       setReviewMode(!!me.reviewMode);
       if (!me.reviewMode && (!me.whatsappVerified || !me.whatsappSessionOpen)) {
@@ -39,6 +43,7 @@ export default function ExtensionSave() {
       const result = await request<Receipt>("/api/personal-saves", {
         method: "POST", signal: AbortSignal.timeout(30_000),
         body: JSON.stringify({ url: d.url, title: d.title, idempotencyKey: d.idempotencyKey,
+          ...(selected.note ? { note: selected.note } : {}), ...(d.toolResult ? { toolResult: d.toolResult } : {}),
           ...(d.description ? { description: d.description } : {}), ...(d.imageUrl ? { imageUrl: d.imageUrl } : {}),
         }),
       });
@@ -79,18 +84,6 @@ export default function ExtensionSave() {
   }, []);
 
   useEffect(() => {
-    if (!draft || receipt) return;
-    const begin = () => {
-      if (hasExtensionApproval(sessionStorage, draft)) void save(draft, true);
-    };
-    // A crafted capture URL never passes this check. Only the extension's
-    // isolated script can approve a selected page in this first-party tab.
-    window.addEventListener('sor7ed:extension-save', begin);
-    begin();
-    return () => window.removeEventListener('sor7ed:extension-save', begin);
-  }, [draft, receipt, save]);
-
-  useEffect(() => {
     if (!waiting || !draft || receipt) return;
     let cancelled = false, checking = false;
     const refresh = async () => {
@@ -123,8 +116,9 @@ export default function ExtensionSave() {
   return (
     <Shell>
       <p className={s.accent}>SOR7ED</p>
-      <h1>{busy ? 'Saving your page…' : receipt ? 'Your saved page.' : 'Save to WhatsApp'}</h1>
-      {draft ? <SaveCardPreview title={draft.title} description={draft.description ?? ""} url={draft.url} image={draft.imageUrl ?? null} /> : null}
+      <h1>{busy ? 'Saving your page…' : receipt ? 'Your saved page.' : 'Keep the useful bit close.'}</h1>
+      <p>Return to it when you’re ready. Less hunting, less pressure.</p>
+      {draft ? <SaveCardPreview title={draft.title} note={draft.note} result={draft.toolResult?.text} description={draft.description ?? ""} url={draft.url} image={draft.imageUrl ?? null} /> : null}
       {reviewMode ? <p role="status">App review account: saves are stored in your review history. No WhatsApp messages are sent.</p> : null}
       <section className={s.panel}>
         {receipt ? <>
@@ -132,11 +126,16 @@ export default function ExtensionSave() {
           <button onClick={check} disabled={busy}>Check status</button>
           <a className={s.button} href="/account">Open your history</a>
         </> : draft ? <>
+          <PersonalNoteField note={draft.note ?? ""} locked={!!draft.attempted} onChange={note => {
+            const next = { ...draft, note }; setDraft(next);
+            try { sessionStorage.setItem(`sor7ed:draft:${draft.flowId}`, JSON.stringify(next)); }
+            catch { setError("Your browser could not keep this draft. Allow session storage and try again."); }
+          }} />
           {reopen ? <>
             <WhatsAppWindowLink url={reopen} className={s.button} />
             <p>Your selected page is still here. Send the ready-made message in WhatsApp, then return to this window. This connects your chat the first time, or reopens it after a break. Your selected page saves automatically once your conversation is active.</p>
           </> : null}
-          {busy ? <p role="status">Sending your selected page…</p> : !waiting ? <button onClick={() => void save(draft)} disabled={busy}>Save to WhatsApp</button> : <p role="status">Waiting for your WhatsApp connection…</p>}
+          {busy ? <p role="status">Sending your selected page…</p> : !waiting ? <button onClick={() => void save(draft, hasExtensionApproval(sessionStorage, draft))} disabled={busy}>{draft.toolResult ? "Keep this result" : "Keep in my library"}</button> : <p role="status">Waiting for your WhatsApp connection…</p>}
         </> : null}
         {error ? <p role="alert" className={s.error}>{error}</p> : null}
       </section>

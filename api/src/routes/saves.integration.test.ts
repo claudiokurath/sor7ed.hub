@@ -76,6 +76,18 @@ describe.skipIf(!testUrl)('save API through real disposable Postgres', () => {
     expect(send).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps a private note atomically and rejects changed context on replay', async () => {
+    const payload = { ...body(), note: 'For Saturday' };
+    const replies = await Promise.all(Array.from({ length: 8 }, () => app.inject({ method: 'POST', url: '/api/saves', headers: { 'x-test-user': userId }, payload })));
+    expect(replies.filter(r => r.statusCode === 201)).toHaveLength(1);
+    expect((await pool!.query('SELECT note FROM saved_item_context')).rows).toEqual([{ note: 'For Saturday' }]);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send.mock.calls[0]?.[4]).toEqual({ note: 'For Saturday' });
+    const changed = await app.inject({ method: 'POST', url: '/api/saves', headers: { 'x-test-user': userId }, payload: { ...payload, note: 'For Sunday' } });
+    expect(changed.statusCode).toBe(409);
+    expect((await pool!.query('SELECT saves_this_month FROM partners WHERE id=$1', [partnerId])).rows[0].saves_this_month).toBe(1);
+  });
+
   it('failed and uncertain sends stay saved and replays cannot send again', async () => {
     send.mockRejectedValue(new WhatsAppSendError('Test uncertain send', 'unknown'));
     const first = await request();

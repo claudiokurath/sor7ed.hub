@@ -1,5 +1,6 @@
 'use client'
 
+import { KeepToolResult } from "./KeepToolResult"
 import { StandaloneToolShell } from '@/components/StandaloneToolShell'
 
 import { useMemo, useState } from 'react'
@@ -90,6 +91,11 @@ export function StandaloneAdhdTaxApp() {
                 ))}
               </ul>
             </div>
+            <KeepToolResult slug="adhd-tax-calculator" text={`ADHD Tax Calculator estimate
+Cash costs: £${result.cashMonthlyTotal.toFixed(2)} per month (£${(result.cashMonthlyTotal * 12).toFixed(2)} per year).
+Estimated time and missed opportunities: £${result.opportunityMonthlyTotal.toFixed(2)} per month, separate from cash spent.
+Next steps:
+${result.actionPlan.join("\n")}`} />
           </section>
         </div>
       </div>

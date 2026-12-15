@@ -5,3 +5,5 @@
 .copy{padding:16px}.copy h2{font:400 23px/1.2 SOR7EDAnton,Anton,Impact,sans-serif;text-transform:uppercase;margin:8px 0}
 .host,.destination,.note{font-size:12px;line-height:1.5;color:#d4d4d4}.description{font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .destination{word-break:break-word}.note{margin:8px 0}
+.noteField{margin:20px 0;text-align:left}.noteField label{display:block;font-weight:600;margin-bottom:8px}.noteField label span,.noteField p{color:#d4d4d4;font-size:13px}
+.noteField input{width:100%;box-sizing:border-box;background:#141414;border:1px solid #777;padding:12px;color:#fff;font:inherit;min-height:48px}.noteField input:focus-visible{outline:2px solid #FFBA2E;outline-offset:3px}.noteField input:disabled{opacity:.75}

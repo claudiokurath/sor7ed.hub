@@ -115,3 +115,18 @@ verification, refresh/expiry, legacy duplicate tokens and uncertain sends.
 Personal and partner saves and explicit resends use `saveActionInsertTable` and `saveActionItemFields`. Drizzle otherwise includes every modeled column in INSERT, SELECT and RETURNING, including optional analytics columns. Production can still be on the pre-analytics schema; missing `opened_at`, `reopen_delay_ms` or `reopened_within_7d` must not prevent a save. The narrow write contract addresses the existing `saved_items` table; it creates no new table and is not part of migration generation. Account/action ownership, transaction locks, request hashes and atomic partner quotas remain authoritative.
 
 The lean integration regression removes those three columns only from its disposable test database, then checks one mock-provider message for a new save, the same receipt without an extra send on retry, and a separately confirmed resend. Unexpected database failures log SQLSTATE/constraint metadata without query text, parameters or saved content.
+
+## Optional private context — 14 December 2026
+
+Save requests accept a trimmed single-line `note` of up to 160 characters.
+Personal saves also accept an allowlisted `toolResult: { slug, text }`, up to 2,000
+characters, for the ADHD tax calculator and decision helper. The API derives tool
+URLs and titles from its allowlist. Migration 0013 stores context in a companion
+table inside the same save transaction. Context participates in request identity;
+no-context hashes retain deployed compatibility. Replays do not update context,
+reserve quota or send another card. Public lookup and image/OG cards exclude it.
+The owner’s account and explicit WhatsApp send/resend can include it.
+
+Both popup surfaces review before first save; sign-in/reopening preserve the draft.
+Existing source descriptions enrich body copy without an AI job. All session
+checks remain in the WhatsApp service; no scheduled messages are enabled.

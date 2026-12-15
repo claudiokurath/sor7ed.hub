@@ -1,4 +1,5 @@
 import { z } from "zod";
+export const personalNoteSchema = z.string().trim().max(160).regex(/^[^\u0000-\u001f\u007f]*$/, "Keep your note to one line.").optional();
 
 // Length caps matter beyond "don't store megabytes per row" — title/
 // description eventually get interpolated into WhatsApp template
@@ -14,6 +15,7 @@ export const saveBodySchema = z.object({
   url: z.string().url().max(2000),
   title: z.string().trim().min(1).max(500),
   description: z.string().trim().max(2000).optional(),
+  note: personalNoteSchema,
   imageUrl: z.preprocess(value => value === '' ? undefined : value, z.string().url().max(2000).optional()),
 });
 

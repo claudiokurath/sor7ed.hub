@@ -5,6 +5,7 @@ import { isWhatsAppSessionOpen, isWhatsAppOptedOut } from "../queries.js";
 import { savedCardImageUrl } from "./card-images.js";
 import { partnerReturnUrl } from "../partner-returns.js";
 import { isLeanMode } from "../mode.js";
+import type { SaveContext } from "../save-context.js";
 
 // Deliberately narrower than the shared SavedItem DTO (@sor7ed/types),
 // which models the JSON-over-the-wire shape consumed by the web app
@@ -16,6 +17,7 @@ interface SaveCardItem {
   shortId: string;
   url: string;
   title: string;
+  description?: string | null;
   aiSummary: string | null;
   cachedImageUrl: string | null;
 }
@@ -53,7 +55,8 @@ export async function sendSaveCard(
   userId: string,
   userPhone: string,
   item: SaveCardItem,
-  _partnerName: string
+  _partnerName: string,
+  context: SaveContext = {},
 ): Promise<SaveCardOutcome> {
   // Checked first and unconditionally — an opted-out user gets nothing
   // sent regardless of session-window state, which only affects *how*
@@ -66,7 +69,8 @@ export async function sendSaveCard(
 
   // Only the presentation changes. Open still goes directly to the source URL.
   const url = await partnerReturnUrl(item.shortId, originalPageUrl(item.url), item.partnerId);
-  return acceptedOutcome(await sendLinkCard(userPhone, { title: item.title, url, imageUrl: savedCardImageUrl(item.shortId) }));
+  return acceptedOutcome(await sendLinkCard(userPhone, { title: item.title, url, imageUrl: savedCardImageUrl(item.shortId),
+    ...(item.aiSummary || item.description ? { description: item.aiSummary || item.description } : {}), ...(context.note ? { note: context.note } : {}), ...(context.toolResult ? { toolResult: context.toolResult.text } : {}) }));
 }
 
 const REMINDER_TEMPLATE = "sor7ed_reminder";

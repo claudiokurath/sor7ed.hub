@@ -1,5 +1,6 @@
 'use client'
 
+import { KeepToolResult } from "./KeepToolResult"
 import { StandaloneToolShell } from '@/components/StandaloneToolShell'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -549,6 +550,10 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                       ))}
                     </div>
 
+                    <KeepToolResult slug="decision-paralysis-solver" text={`Decision helper snapshot
+${assessmentResult.verdict.tier} — confidence ${assessmentResult.confidence}
+${assessmentResult.verdict.desc}
+${assessmentResult.advice.map(a => a.text).join("\n")}`} />
                     {authChecked && userId && (
                       <button
                         onClick={handleSaveToJournal}

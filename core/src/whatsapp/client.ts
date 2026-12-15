@@ -3,6 +3,7 @@
 // Meta expects the "to" field as E.164 without a leading "+" (e.g.
 // "447700900123", not "+447700900123") — this is a common gotcha.
 import { outboundRelayId } from './inbound-context.js';
+import { cardBody } from './card-copy.js';
 import { savedCardImageUrl } from './card-images.js';
 import { relaySignature } from '../relay-auth.js';
 
@@ -100,14 +101,12 @@ export async function sendText(to: string, body: string, options: { previewUrl?:
   return res.messages?.[0]?.id;
 }
 
-export async function sendLinkCard(to: string, card: { title: string; url: string; imageUrl: string }): Promise<string | undefined> {
-  const hostname = new URL(card.url).hostname.replace(/^www\./, '');
-  const title = card.title.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 500) || hostname;
+export async function sendLinkCard(to: string, card: { title: string; url: string; imageUrl: string; description?: string | null | undefined; note?: string | undefined; toolResult?: string | undefined }): Promise<string | undefined> {
   const res = await callMetaApi({
     messaging_product: 'whatsapp', recipient_type: 'individual', to, type: 'interactive',
     interactive: {
       type: 'cta_url', header: { type: 'image', image: { link: card.imageUrl } },
-      body: { text: `${title}\n\n${hostname}` },
+      body: { text: cardBody(card) },
       action: { name: 'cta_url', parameters: { display_text: 'Open', url: card.url } },
     },
   });

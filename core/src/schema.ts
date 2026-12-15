@@ -155,6 +155,18 @@ export const savedItems = pgTable(
   ]
 );
 
+// Owner-only context is separate from public saved-page/card projections.
+export const savedItemContext = pgTable("saved_item_context", {
+  savedItemId: uuid("saved_item_id").primaryKey().references(() => savedItems.id, { onDelete: "cascade" }),
+  note: text("note"),
+  toolSlug: text("tool_slug"),
+  toolResult: text("tool_result"),
+}, t => [
+  check("saved_context_note_length", sql`${t.note} IS NULL OR char_length(${t.note}) <= 160`),
+  check("saved_context_result_length", sql`${t.toolResult} IS NULL OR char_length(${t.toolResult}) <= 2000`),
+  check("saved_context_tool_pair", sql`(${t.toolSlug} IS NULL AND ${t.toolResult} IS NULL) OR (${t.toolSlug} IS NOT NULL AND ${t.toolSlug} IN ('adhd-tax-calculator','decision-paralysis-solver') AND ${t.toolResult} IS NOT NULL)`),
+]);
+
 // Drives the click-to-chat verification flow: generate a token, insert a
 // row, build a wa.me link pre-filled with CONNECT-<token>, and let the
 // inbound webhook match it and mark the user verified.

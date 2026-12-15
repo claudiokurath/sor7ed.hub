@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { saveActionRequestHash } from "./save-actions.js";
 
@@ -24,5 +25,20 @@ describe("save action payload identity", () => {
 
   it("keeps missing optional artwork stable across a retry", () => {
     expect(saveActionRequestHash(content)).toBe(saveActionRequestHash({ ...content, description: undefined, imageUrl: undefined }));
+  });
+});
+
+describe("private save context identity", () => {
+  const content = { url: "https://example.org/page", title: "Page" };
+  it("retains deployed hashes for captures without context", () => {
+    const old = createHash("sha256").update(JSON.stringify([content.url, content.title, null, null])).digest("hex");
+    expect(saveActionRequestHash(content)).toBe(old);
+    expect(saveActionRequestHash({ ...content, note: "" })).toBe(old);
+  });
+  it("rejects changed notes and snapshots on the same action", () => {
+    const a = { ...content, note: "For Saturday", toolResult: { slug: "adhd-tax-calculator" as const, text: "£10/month" } };
+    expect(saveActionRequestHash(a)).not.toBe(saveActionRequestHash({ ...a, note: "For Sunday" }));
+    expect(saveActionRequestHash(a)).not.toBe(saveActionRequestHash({ ...a, toolResult: { ...a.toolResult, text: "£20/month" } }));
+    expect(saveActionRequestHash(a)).not.toBe(saveActionRequestHash({ ...a, toolResult: { ...a.toolResult, slug: "decision-paralysis-solver" } }));
   });
 });

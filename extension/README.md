@@ -6,9 +6,9 @@ Chrome/Edge's extensions developer mode. Version 0.2.11 uses the original
 scribble on a yellow circular badge and a narrow host grant for `https://www.sor7ed.com/*`.
 
 Clicking the toolbar scribble or the context menu authorizes that selected page.
-A small first-party progress window saves automatically for a signed-in member
+A small first-party progress window reviews the page and an optional note for a signed-in member
 with an active WhatsApp conversation, then closes after provider acceptance.
-A crafted capture URL alone cannot authorize an automatic send. Sign-in or
+Saving starts only after the member confirms Keep. A crafted capture URL cannot authorize an automatic send. Sign-in or
 reconnection appears only when required; the same capture resumes afterward.
 Sending uses the original website URL, so WhatsApp resolves its native preview.
 A site's missing/private metadata can still prevent a thumbnail from appearing.
