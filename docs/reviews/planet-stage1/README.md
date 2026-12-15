@@ -66,7 +66,7 @@ Vercel exposes the Supabase credentials to production only. This preview therefo
 
 ## Stage boundaries
 
-This is Stage 1 only. The `Neat scale` block from the design branch is intentionally still present; its removal belongs to Stage 3. No Pages database, CMS table, schema migration, Notion content edit, repository archival, job cutover or hub-template rollout was performed. The `larger-videos` branch remains untouched.
+This is Stage 1 only. The `Neat scale` block from the design branch is intentionally still present; its removal belongs to Stage 3. No Pages database, CMS table, schema migration, Notion content edit, repository archival, job cutover or hub-template rollout was performed. The `larger-videos` branch remains untouched. The imported deep-dive-audio migration is not applied or trimmed; dependency/security upgrades remain a separate task.
 
 ## Verification
 
