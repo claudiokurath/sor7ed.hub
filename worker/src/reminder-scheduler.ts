@@ -1,7 +1,6 @@
 import { Queue, Worker } from "bullmq";
 import { Redis } from "ioredis";
-import { getPendingReminders, sendReminder, db, savedItems } from "@sor7ed/core";
-import { eq } from "drizzle-orm";
+import { processDueReminders } from "@sor7ed/core";
 
 const connection = new Redis(process.env["REDIS_URL"] ?? "redis://localhost:6379", {
   maxRetriesPerRequest: null,
@@ -14,31 +13,12 @@ const reminderQueue = new Queue("reminders", { connection });
 // create duplicate schedules.
 await reminderQueue.add("check-reminders", {}, { repeat: { pattern: "*/5 * * * *" }, jobId: "reminder-check-singleton" });
 
+// Claiming, retry and give-up rules live in core/src/reminders.ts.
 export const reminderWorker = new Worker(
   "reminders",
   async () => {
-    const pending = await getPendingReminders();
-
-    for (const item of pending) {
-      if (!item.userWhatsappVerified || !item.userPhone) {
-        // No verified number ever will exist for this row without a
-        // separate reconnection event — retrying won't help, so mark it
-        // sent to stop the noise rather than retrying forever.
-        await db.update(savedItems).set({ reminderSent: true }).where(eq(savedItems.id, item.id));
-        continue;
-      }
-
-      try {
-        await sendReminder(item.userId, item.userPhone, { title: item.title, shortId: item.shortId, url: item.url });
-        await db.update(savedItems).set({ reminderSent: true }).where(eq(savedItems.id, item.id));
-      } catch (err) {
-        // Deliberately left unmarked — retried on the next tick. A
-        // transient Meta outage self-heals; a permanently broken number
-        // retries forever until a bounded-attempts counter is added,
-        // which isn't worth solving before this ships.
-        console.error(`Failed to send reminder for item ${item.id}:`, err);
-      }
-    }
+    const summary = await processDueReminders();
+    if (summary.claimed) console.log("Reminder run", summary);
   },
   { connection }
 );

@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import crypto from "node:crypto";
 import { accountMessage, ACCOUNT_WELCOME_MESSAGE } from "./account-message.js";
+import { parseReminderOffset } from "../lib/reminder-time.js";
 import { eq, desc } from "drizzle-orm";
 import {
   db,
@@ -8,6 +9,7 @@ import {
   savedItems,
   updateLastInbound,
   verifyConnectionRequest,
+  WhatsAppNumberInUseError,
   getRecentSaves,
   searchSavedItems,
   sendText,
@@ -35,57 +37,6 @@ interface InboundMessage {
 interface WebhookPayload {
   object: string;
   entry?: Array<{ changes?: Array<{ value?: { messages?: InboundMessage[] } }> }>;
-}
-
-function parseReminderOffset(input: string): Date | null {
-  const now = new Date();
-
-  if (input === "tomorrow") {
-    const d = new Date(now);
-    d.setDate(d.getDate() + 1);
-    d.setHours(9, 0, 0, 0);
-    return d;
-  }
-
-  if (input === "this weekend" || input === "weekend") {
-    const d = new Date(now);
-    const daysUntilSat = (6 - d.getDay() + 7) % 7 || 7;
-    d.setDate(d.getDate() + daysUntilSat);
-    d.setHours(10, 0, 0, 0);
-    return d;
-  }
-
-  const hoursMatch = input.match(/^(\d+)\s*hours?$/);
-  if (hoursMatch) return new Date(now.getTime() + parseInt(hoursMatch[1]!) * 60 * 60 * 1000);
-
-  const daysMatch = input.match(/^(\d+)\s*days?$/);
-  if (daysMatch) {
-    const d = new Date(now);
-    d.setDate(d.getDate() + parseInt(daysMatch[1]!));
-    d.setHours(9, 0, 0, 0);
-    return d;
-  }
-
-  const dayNames = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
-  for (let i = 0; i < dayNames.length; i++) {
-    if (input.startsWith(dayNames[i]!)) {
-      const target = new Date(now);
-      const diff = (i - now.getDay() + 7) % 7 || 7;
-      target.setDate(target.getDate() + diff);
-      const timeMatch = input.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/);
-      if (timeMatch) {
-        let hour = parseInt(timeMatch[1]!);
-        const minute = parseInt(timeMatch[2] ?? "0");
-        if (timeMatch[3] === "pm" && hour < 12) hour += 12;
-        if (timeMatch[3] === "am" && hour === 12) hour = 0;
-        target.setHours(hour, minute, 0, 0);
-      } else {
-        target.setHours(9, 0, 0, 0);
-      }
-      return target;
-    }
-  }
-  return null;
 }
 
 // Confirms a payload genuinely came from Meta rather than an arbitrary
@@ -138,12 +89,13 @@ export async function webhookRoutes(app: FastifyInstance) {
   // application/x-www-form-urlencoded, which this isn't).
   app.get("/webhook/whatsapp", async (req, reply) => {
     const query = req.query as Record<string, string | undefined>;
-    const mode = query["hub.mode"];
-    const token = query["hub.verify_token"];
     const challenge = query["hub.challenge"];
-
-    if (mode === "subscribe" && token === process.env["META_WEBHOOK_VERIFY_TOKEN"]) {
-      return reply.code(200).send(challenge);
+    if (
+      query["hub.mode"] === "subscribe" &&
+      typeof challenge === "string" && challenge.length > 0 && challenge.length <= 256 &&
+      verifyTokenMatches(query["hub.verify_token"], process.env["META_WEBHOOK_VERIFY_TOKEN"])
+    ) {
+      return reply.code(200).type("text/plain; charset=utf-8").header("X-Content-Type-Options", "nosniff").send(challenge);
     }
     return reply.code(403).send("Forbidden");
   });
@@ -155,24 +107,34 @@ export async function webhookRoutes(app: FastifyInstance) {
 
     const body = req.body as WebhookPayload;
     if (body.object !== "whatsapp_business_account") return reply.code(200).send("OK");
-    try {
-      for (const entry of body.entry ?? []) {
-        for (const change of entry.changes ?? []) {
-          for (const message of change.value?.messages ?? []) {
-            if (message.type !== 'text') continue;
-            if (typeof message.id !== 'string' || !message.id || message.id.length > 512 ||
-                !/^\d{7,15}$/.test(message.from) || typeof message.text?.body !== 'string' || message.text.body.length > 4096)
-              return reply.code(400).send({ error: 'Invalid inbound message' });
+    // Meta redelivers the whole batch on any non-2xx. A malformed message can
+    // never become valid, so it is skipped rather than rejecting its batch.
+    // A failed valid message must not hold back the others either: every
+    // message is attempted, and processed ones are duplicates on retry.
+    let unacknowledged = 0;
+    for (const entry of body.entry ?? []) {
+      for (const change of entry.changes ?? []) {
+        for (const message of change.value?.messages ?? []) {
+          if (message.type !== 'text') continue;
+          if (typeof message.id !== 'string' || !message.id || message.id.length > 512 ||
+              !/^\d{7,15}$/.test(message.from) || typeof message.text?.body !== 'string' || message.text.body.length > 4096) {
+            app.log.warn('Skipped an invalid inbound WhatsApp message');
+            continue;
+          }
+          try {
             const result = await processWebhookEvent(message.id, message, () => handleInboundMessage(app, message));
             if ('replyUnconfirmed' in result) app.log.warn('Inbound command persisted; reply send is unconfirmed');
+          } catch {
+            unacknowledged++;
           }
         }
       }
-      return reply.code(200).send("OK");
-    } catch {
-      app.log.error('WhatsApp event not acknowledged; provider retry required');
+    }
+    if (unacknowledged) {
+      app.log.error({ unacknowledged }, 'WhatsApp event not acknowledged; provider retry required');
       return reply.code(503).send({ error: 'Please retry this event.' });
     }
+    return reply.code(200).send("OK");
   });
 }
 
@@ -199,7 +161,19 @@ async function handleInboundMessage(app: FastifyInstance, message: InboundMessag
 
   if (command.startsWith("CONNECT-")) {
     const token = command.slice("CONNECT-".length);
-    const userId = await verifyConnectionRequest(token, from);
+    let userId: string | null;
+    try {
+      userId = await verifyConnectionRequest(token, from);
+    } catch (error) {
+      if (!(error instanceof WhatsAppNumberInUseError)) throw error;
+      // Nothing changed and the link stays usable. Never merge or move a number.
+      await sendText(
+        from,
+        "This WhatsApp number already belongs to another SOR7ED account, so nothing was changed. To open that account, sign in with WhatsApp:\nhttps://www.sor7ed.com/account",
+        { previewUrl: false }
+      );
+      return;
+    }
     if (userId) {
       await sendText(
         from,
@@ -265,7 +239,7 @@ async function handleInboundMessage(app: FastifyInstance, message: InboundMessag
     const offset = command.slice("REMIND".length).trim().toLowerCase();
     const reminderAt = parseReminderOffset(offset);
     if (!reminderAt) {
-      await sendText(from, "I didn't understand that. Try: REMIND tomorrow, REMIND 2 hours, or REMIND friday 10am");
+      await sendText(from, "I didn't understand that. Try: REMIND tomorrow, REMIND 2 hours, REMIND 3 days or REMIND friday 10am (UK time, up to a year ahead).");
       return;
     }
 
@@ -309,4 +283,13 @@ async function handleInboundMessage(app: FastifyInstance, message: InboundMessag
   }
 
   app.log.info({ hasFrom: Boolean(from) }, "Unrecognised inbound WhatsApp message");
+}
+
+/** Meta's subscription check. With no token configured nothing passes:
+ *  otherwise a request without hub.verify_token would match undefined.
+ *  Hashing first gives equal-length inputs for a constant-time compare. */
+export function verifyTokenMatches(received: unknown, configured: string | undefined): boolean {
+  if (!configured || typeof received !== "string" || received.length === 0) return false;
+  const digest = (value: string) => crypto.createHash("sha256").update(value).digest();
+  return crypto.timingSafeEqual(digest(received), digest(configured));
 }

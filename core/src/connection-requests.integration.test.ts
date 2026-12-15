@@ -17,7 +17,7 @@ vi.mock("./client.js", () => ({
     },
   }),
 }));
-import { createOrReuseConnectionRequest, verifyConnectionRequest } from "./queries.js";
+import { createOrReuseConnectionRequest, verifyConnectionRequest, WhatsAppNumberInUseError } from "./queries.js";
 
 const connectionString = process.env["SOR7ED_CONNECTION_TEST_DATABASE_URL"];
 const suite = connectionString ? describe : describe.skip;
@@ -131,13 +131,40 @@ suite("connection requests with real PostgreSQL", () => {
     expect(rows.rows).toEqual([{ token: live.token }]);
   });
 
-  it("rolls back token consumption when another account owns the number", async () => {
-    await pool.query("INSERT INTO users (whatsapp_number, whatsapp_verified) VALUES ('440000000000', true)");
+  it("reports a number owned by another account and changes nothing", async () => {
+    const other = await pool.query<{ id: string }>("INSERT INTO users (whatsapp_number, whatsapp_verified) VALUES ('440000000000', true) RETURNING id");
     const request = await createOrReuseConnectionRequest(userId);
-    await expect(verifyConnectionRequest(request.token, "440000000000")).rejects.toMatchObject({ cause: { code: "23505" } });
+    await expect(verifyConnectionRequest(request.token, "440000000000")).rejects.toBeInstanceOf(WhatsAppNumberInUseError);
     const token = await pool.query("SELECT status, verified_at FROM whatsapp_connection_requests WHERE token = $1", [request.token]);
     expect(token.rows[0]).toEqual({ status: "pending", verified_at: null });
+    const accounts = await pool.query("SELECT id, whatsapp_number FROM users ORDER BY whatsapp_number NULLS FIRST");
+    expect(accounts.rows).toEqual([{ id: userId, whatsapp_number: null }, { id: other.rows[0]!.id, whatsapp_number: "440000000000" }]);
     expect(await verifyConnectionRequest(request.token, "441111111111")).toBe(userId);
+  });
+
+  it("reports the conflict when another account claims the number mid-verification", async () => {
+    const request = await createOrReuseConnectionRequest(userId);
+    const blocker = await pool.connect();
+    try {
+      await blocker.query("BEGIN");
+      await blocker.query("INSERT INTO users (whatsapp_number, whatsapp_verified) VALUES ('440000000000', true)");
+      const verification = verifyConnectionRequest(request.token, "440000000000");
+      const outcome = expect(verification).rejects.toBeInstanceOf(WhatsAppNumberInUseError);
+      await blocker.query("SELECT pg_sleep(0.2)");
+      await blocker.query("COMMIT");
+      await outcome;
+    } finally {
+      await blocker.query("ROLLBACK");
+      blocker.release();
+    }
+    const token = await pool.query("SELECT status FROM whatsapp_connection_requests WHERE token = $1", [request.token]);
+    expect(token.rows[0]!.status).toBe("pending");
+  });
+
+  it("re-verifying the number an account already holds is not a conflict", async () => {
+    await pool.query("UPDATE users SET whatsapp_number = '440000000000' WHERE id = $1", [userId]);
+    const request = await createOrReuseConnectionRequest(userId);
+    expect(await verifyConnectionRequest(request.token, "440000000000")).toBe(userId);
   });
 
   it("serializes a refresh racing verification without deadlocking", async () => {

@@ -2,7 +2,7 @@ import { safeAuthReturn } from "../lib/auth-return.js";
 import type { FastifyInstance } from "fastify";
 import oauthPlugin from "@fastify/oauth2";
 import { eq } from "drizzle-orm";
-import { db, users, isWhatsAppSessionOpen } from "@sor7ed/core";
+import { db, users, isWhatsAppSessionOpen, resolveGoogleSignin, type GoogleSigninResult } from "@sor7ed/core";
 
 // @fastify/oauth2's own type augmentation only covers the auto-derived
 // `oauth2<PascalName>` decorator key (via an index signature keyed on
@@ -97,30 +97,63 @@ export async function authRoutes(app: FastifyInstance) {
     }
   );
 
-  app.get("/api/auth/google/callback", async (req, reply) => {
+  app.get<{ Querystring: { error?: string } }>("/api/auth/google/callback", async (req, reply) => {
     if (!googleEnabled) return reply.code(503).send({ error: "Google sign-in is not configured. Use WhatsApp sign-in." });
-    const { token } = await app.googleOAuth2.getAccessTokenFromAuthorizationCodeFlow(req);
+    const origin = process.env["WEB_ORIGIN"] ?? "http://localhost:3000";
 
-    const profileRes = await fetch("https://www.googleapis.com/oauth2/v2/userinfo", {
-      headers: { Authorization: `Bearer ${token.access_token}` },
-    });
-    if (!profileRes.ok) return reply.code(502).send({ error: "Failed to fetch Google profile" });
-    const profile = (await profileRes.json()) as { id?: string; email?: string; verified_email?: boolean };
+    // The person chose Cancel (or Google refused) on Google's screen: back to
+    // sign-in, keeping where they were going.
+    if (typeof req.query.error === "string") {
+      const next = safeAuthReturn(req.cookies["returnTo"], origin);
+      reply.clearCookie("returnTo", cookieBase(0));
+      return reply.redirect(`${origin}/signin?next=${encodeURIComponent(next)}`);
+    }
+
+    let accessToken: string;
+    try {
+      ({ token: { access_token: accessToken } } = await app.googleOAuth2.getAccessTokenFromAuthorizationCodeFlow(req));
+    } catch (error) {
+      // A missing or mismatched state cookie (old tab, back button, another
+      // browser) or a code Google refuses (expired, already used) means the
+      // person must start again; anything else is Google being unreachable.
+      const kind = googleCallbackFailure(error);
+      req.log.warn({ kind }, "Google sign-in token exchange failed");
+      return kind === "restart"
+        ? reply.code(400).send({ error: "This Google sign-in has expired. Please start again.", signin: `${origin}/signin` })
+        : reply.code(502).send({ error: "Google did not respond. Please try again." });
+    }
+
+    let profile: { id?: string; email?: string; verified_email?: boolean };
+    try {
+      const profileRes = await fetch("https://www.googleapis.com/oauth2/v2/userinfo", {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      if (!profileRes.ok) return reply.code(502).send({ error: "Failed to fetch Google profile" });
+      profile = (await profileRes.json()) ?? {};
+    } catch {
+      return reply.code(502).send({ error: "Failed to fetch Google profile" });
+    }
     if (profile.verified_email !== true || typeof profile.id !== "string" || typeof profile.email !== "string" || !profile.email.includes("@")) return reply.code(403).send({ error: "Please verify your email with Google before signing in." });
 
-    // Single atomic statement — avoids a select-then-write race under
-    // concurrent first-time sign-ins with the same email.
-    const [user] = await db
-      .insert(users)
-      .values({ email: profile.email, googleId: profile.id })
-      .onConflictDoUpdate({ target: users.email, set: { googleId: profile.id } })
-      .returning({ id: users.id });
-    if (!user) return reply.code(500).send({ error: "Failed to upsert user" });
+    // Email alone never opens or links an existing account: an imported
+    // address may never have been verified by its owner. See google-identity.ts.
+    let result: GoogleSigninResult;
+    try {
+      result = await resolveGoogleSignin(profile.id, profile.email);
+    } catch {
+      return reply.code(503).send({ error: "Google sign-in could not finish. Please try again." });
+    }
+    if (result.status !== "signed_in") {
+      return reply.code(409).send({
+        error: result.status === "google_mismatch"
+          ? "This email is already linked to a different Google account. Sign in with that Google account or with WhatsApp."
+          : "This email is on an existing SOR7ED account that Google sign-in cannot open. Sign in with WhatsApp instead.",
+      });
+    }
 
-    const sessionToken = await reply.jwtSign({ sub: user.id }, { expiresIn: "30d" });
+    const sessionToken = await reply.jwtSign({ sub: result.userId }, { expiresIn: "30d" });
     reply.setCookie("sor7ed_session", sessionToken, cookieBase(60 * 60 * 24 * 30));
 
-    const origin = process.env["WEB_ORIGIN"] ?? "http://localhost:3000";
     const returnTo = new URL(safeAuthReturn(req.cookies["returnTo"], origin), origin).href;
     reply.clearCookie("returnTo", cookieBase(0));
     return reply.redirect(returnTo);
@@ -141,4 +174,14 @@ export async function authRoutes(app: FastifyInstance) {
     reply.clearCookie("sor7ed_session", cookieBase(0));
     return reply.send({ ok: true });
   });
+}
+
+/** Why the OAuth code exchange failed: "restart" when the sign-in itself is
+ *  stale (state check failed, or Google answered 4xx such as invalid_grant),
+ *  otherwise "unavailable" (network failure or a Google server error). */
+export function googleCallbackFailure(error: unknown): "restart" | "unavailable" {
+  if (error instanceof Error && /invalid state/i.test(error.message)) return "restart";
+  const status = (error as { output?: { statusCode?: unknown }; statusCode?: unknown } | null)?.output?.statusCode
+    ?? (error as { statusCode?: unknown } | null)?.statusCode;
+  return typeof status === "number" && status >= 400 && status < 500 ? "restart" : "unavailable";
 }
