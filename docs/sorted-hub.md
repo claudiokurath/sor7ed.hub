@@ -7,8 +7,9 @@ header/logo → visible headline → Account, Workshop and Links cards → HeroV
 The three pure-black cards on yellow use white headings and supporting text,
 black-on-yellow labels/buttons, and the owner-supplied illustrations and
 motion, with local fonts and existing internal destinations. The homepage now
-opens with “Live your life. The SOR7ED way.” on black and a short practical-support
-line. Home, Links and Workshop share a 1240px content rail with 28px gutters
+opens with “Find help. Keep what matters.” on black and a short line introducing
+Workshop, Links and Account. Keep “Live your life. The SOR7ED way.” in the video
+instead of repeating it above the navigation cards. Home, Links and Workshop share a 1240px content rail with 28px gutters
 (1296px outer frame). Align card grids, videos and main section containers;
 background bands can span the viewport. Videos remain uncropped. This latest
 owner request supersedes the previous full-viewport video sizing. Links
