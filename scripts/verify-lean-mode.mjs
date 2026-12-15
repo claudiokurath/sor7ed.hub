@@ -212,7 +212,7 @@ try {
   assert.equal((await post('/api/account/profile',{displayName:'Lean Person',paused:true})).status,200);
   const paused=await post('/api/personal-saves',{...draft,idempotencyKey:randomUUID()});assert.equal(paused.body.deliveryReason,'opted_out');
   assert.equal((await api(base,'/api/account',{headers:consumerHeaders})).body.profile.displayName,'Lean Person');
-  await post('/api/account/profile',{displayName:'Lean Person',paused:false});
+  await post('/api/account/profile',{displayName:'Lean Person',paused:false,pausedWas:true});
   assert.equal((await api(base,`/api/account/items/${personal.shortId}`,{method:'DELETE',headers:consumerHeaders})).status,204);
   assert.equal((await api(base,`/api/saves/status/${personal.shortId}`,{headers:consumerHeaders})).status,404);
   const owner=await pool.query('insert into users(email) values($1) returning id',['deletion@example.invalid']);
