@@ -1,17 +1,17 @@
 # SOR7ED hub
 
-## Current direction — 14 December 2026
+## Current direction — 15 December 2026
 
 This section supersedes the historical layout notes below. The homepage order is
-header/logo → Account, Workshop and Links cards → HeroVideo → quizzes.
+header/logo → visible headline → Account, Workshop and Links cards → HeroVideo → quizzes.
 The three pure-black cards on yellow use white headings and supporting text,
 black-on-yellow labels/buttons, and the owner-supplied illustrations and
-motion, with local fonts and existing internal destinations. The owner has
-removed the separate “Live your life /
-The SOR7ED way.” introduction and practical-support paragraph on yellow above
-the video. Retain a screen-reader heading without a visible introduction band.
-
-Links and Workshop retain full-width, uncropped video-first layouts. Links
+motion, with local fonts and existing internal destinations. The homepage now
+opens with “Live your life. The SOR7ED way.” on black and a short practical-support
+line. Home, Links and Workshop share a 1240px content rail with 28px gutters
+(1296px outer frame). Align card grids, videos and main section containers;
+background bands can span the viewport. Videos remain uncropped. This latest
+owner request supersedes the previous full-viewport video sizing. Links
 information sections use #FFBA2E backgrounds and charcoal cards. Workshop uses
 the latest owner HTML: a white catalogue, yellow cards with black borders and
 black hover shadows. Preserve the 8:5 card ratio, 1240px maximum grid, 520px

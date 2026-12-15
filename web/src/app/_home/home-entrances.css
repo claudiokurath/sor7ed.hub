@@ -39,3 +39,6 @@
 @media(max-width:900px){.hc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hc-card{min-height:420px}.hc-foot{flex-direction:column;align-items:flex-start}.hc-card .hc-question{font-size:34px}}
 @media(max-width:600px){.hc-grid{grid-template-columns:minmax(0,1fr);max-width:440px;padding-inline:24px}.hc-card{min-height:430px;aspect-ratio:auto}.hc-art{height:180px;flex-basis:180px}.hc-card .hc-question{font-size:36px}}
 @media(prefers-reduced-motion:reduce){.hc-grid *{transition:none!important;animation:none!important}.hc-card:is(:hover,:focus-visible,.is-on){transform:none}}
+
+/* Share the headline/video/quiz content edges, including on phones. */
+.s7--hub .hc-grid{max-width:var(--s7-frame-width);padding-inline:var(--s7-gutter)}

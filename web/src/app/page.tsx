@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 /*
  * Hub order (owner update, 14 December 2026):
- * Account/Workshop/Links cards → video → quizzes on white → footer.
+ * Headline → Account/Workshop/Links cards → video → quizzes → footer.
  * Workshop and Links stay in the shared navigation menu.
  * Copy describes only what is live. Availability is not end-to-end delivery:
  * never imply that signing in or requesting confirms arrival in WhatsApp.
@@ -40,7 +40,12 @@ export default function HomePage() {
         <HomeNav />
 
         <main id="main">
-          <h1 id="hero-title" className="s7-video-heading">SOR7ED — practical help, without shame</h1>
+          <section className="s7-home-intro" aria-labelledby="hero-title">
+            <div className="s7-content-frame">
+              <h1 id="hero-title">Live your life.<br />The <em>SOR7ED</em> way.</h1>
+              <p>Practical support for brains that work differently.</p>
+            </div>
+          </section>
           <HomeEntrances />
           <section className="s7-wrap s7-hero" aria-label="SOR7ED welcome video">
             <HeroVideo />

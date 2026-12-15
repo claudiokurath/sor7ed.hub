@@ -714,3 +714,18 @@ html:has(.s7--hub) { scroll-behavior:smooth; }
 @media(max-width:767px){
   .s7-video-hero{aspect-ratio:9/16;max-height:calc(100svh - 69px)}
 }
+
+/* One public-page content rail: 1240px content with matching 28px gutters. */
+.s7,.s7-links-page{--s7-content-width:1240px;--s7-frame-width:1296px;--s7-gutter:28px}
+.s7 .s7-content-frame,.s7--hub .s7-quiz-section,.s7 .s7-footer-inner{
+  box-sizing:border-box;width:100%;max-width:var(--s7-frame-width);padding-inline:var(--s7-gutter);margin-inline:auto;
+}
+.s7--hub .s7-hero,.s7 .s7-workshop-hero{
+  box-sizing:border-box;width:100%;max-width:var(--s7-frame-width);padding:0 var(--s7-gutter);margin-inline:auto;
+}
+.s7--hub .s7-home-intro{padding-block:clamp(28px,4vw,48px);background:#000;text-align:center}
+.s7--hub .s7-home-intro h1{margin:0;font:400 clamp(38px,6vw,72px)/1.08 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;text-wrap:balance}
+.s7--hub .s7-home-intro h1 em{color:#FFBA2E;font-style:normal}
+.s7--hub .s7-home-intro p{margin:18px 0 0;color:#fff;font:400 clamp(16px,1.5vw,20px)/1.5 Jost,system-ui,sans-serif}
+.s7--hub .s7-quiz-section .qh-quiz{max-width:none;padding-inline:0}
+@media(max-width:600px){.s7--hub .s7-quiz-section .qh-quiz{max-width:none}}
