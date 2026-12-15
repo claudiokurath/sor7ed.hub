@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" | "workshop" }) {
   const video = useRef<HTMLVideoElement>(null);
-  const [variant, setVariant] = useState<"mobile" | "desktop" | null>(null);
+  const [variant, setVariant] = useState<"desktop" | null>(null);
   const [paused, setPaused] = useState(true);
   const [autoplay, setAutoplay] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -17,18 +17,15 @@ export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" |
   }, [variant]);
 
   useEffect(() => {
-    const screen = window.matchMedia("(max-width: 767px)");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
-      setVariant(screen.matches ? "mobile" : "desktop");
+      setVariant("desktop");
       setAutoplay(!motion.matches);
       if (motion.matches) video.current?.pause();
     };
     update();
-    screen.addEventListener("change", update);
     motion.addEventListener("change", update);
     return () => {
-      screen.removeEventListener("change", update);
       motion.removeEventListener("change", update);
     };
   }, []);
@@ -39,8 +36,8 @@ export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" |
         <video
           key={variant}
           ref={video}
-          width={variant === "mobile" ? 1080 : 1920}
-          height={variant === "mobile" ? 1920 : 1080}
+          width={1920}
+          height={1080}
           src={`/media/${kind}-${variant}-music-${mediaVersion}.mp4`}
           poster={`/media/${kind}-${variant}-music-${mediaVersion}-poster.jpg`}
           autoPlay={autoplay}

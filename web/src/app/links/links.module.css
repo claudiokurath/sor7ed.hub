@@ -77,3 +77,5 @@
 .page .stepsSection,.page .details{padding-inline:var(--s7-gutter)}
 .page .inner,.page .questions{max-width:var(--s7-content-width)}
 .page .installSection,.page .demoSection{width:calc(100% - 56px);max-width:var(--s7-content-width);margin-inline:auto}
+
+.page .hero.videoHero{padding-block:24px}

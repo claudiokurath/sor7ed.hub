@@ -42,7 +42,7 @@ export default function HomePage() {
         <main id="main">
           <section className="s7-home-intro" aria-labelledby="hero-title">
             <div className="s7-content-frame">
-              <h1 id="hero-title">Find help.<br /><em>Keep what matters.</em></h1>
+              <h1 id="hero-title">Find help. <em>Keep what matters.</em></h1>
               <p>Explore Workshop, keep useful pages with Links, or return to your account.</p>
             </div>
           </section>
