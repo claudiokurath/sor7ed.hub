@@ -24,7 +24,7 @@ export default function WorkshopResources() {
         title.style.transition = "none";
         let size = 8.6;
         title.style.fontSize = `${size}cqw`;
-        while (size > 4.4 && (title.scrollHeight > 22 * unit || title.scrollWidth > title.clientWidth + 1)) {
+        while (size > 4.4 && (title.scrollHeight > 27 * unit || title.scrollWidth > title.clientWidth + 1)) {
           size -= .3;
           title.style.fontSize = `${size}cqw`;
         }

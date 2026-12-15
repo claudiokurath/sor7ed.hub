@@ -42,17 +42,3 @@
 
 /* Share the headline/video/quiz content edges, including on phones. */
 .s7--hub .hc-grid{max-width:var(--s7-frame-width);padding-inline:var(--s7-gutter)}
-
-/* Landscape navigation cards: artwork right, text left, action below. */
-.s7--hub .hc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.hc-grid .hc-card{display:block;container-type:inline-size;aspect-ratio:16/9;min-height:0;padding:0}
-.hc-card .hc-tag{position:absolute;left:5cqw;top:5cqw;padding:1.4cqw 2cqw;font-size:clamp(10px,2.5cqw,13px);letter-spacing:.1em}
-.hc-card .hc-art{position:absolute;right:1cqw;top:12cqw;width:40cqw;height:28cqw;min-height:0;flex:none}
-.hc-card .hc-art svg{max-height:none}
-.hc-grid .hc-card .hc-question{position:absolute;left:5cqw;top:18cqw;width:55cqw;font-size:clamp(16px,6cqw,32px);line-height:1.02}
-.hc-card .hc-foot{position:absolute;left:5cqw;right:5cqw;bottom:4cqw;flex-direction:row;align-items:center;margin:0;gap:2cqw;font-size:clamp(12px,2.5cqw,14px);line-height:1.25}
-.hc-card .hc-foot>span:first-child{flex:1}
-.hc-card .hc-go,.hc-card:is(:hover,:focus-visible,.is-on) .hc-go{width:clamp(28px,9.5cqw,52px);height:clamp(28px,9.5cqw,52px);border-radius:50%;gap:0}
-.hc-card .hc-go span{display:none}
-@media(max-width:1100px){.s7--hub .hc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.s7--hub .hc-grid{grid-template-columns:minmax(0,1fr)}}
