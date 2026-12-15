@@ -5,6 +5,7 @@ import HeroDemo from "../_home/HeroDemo";
 import HeroVideo from "../_home/HeroVideo";
 import "../_home/home.css";
 import styles from "./links.module.css";
+import StepCards from "./StepCards";
 
 const storeUrl =
   "https://chromewebstore.google.com/detail/plljajhlkagokdjdmajiichjcjhmnhef";
@@ -55,32 +56,7 @@ export default function LinksPage() {
               Keep the useful bit close.
             </p>
             <h2 id="how-heading">Three small steps.</h2>
-            <ol className={styles.steps}>
-              <li>
-                <span aria-hidden="true">01</span>
-                <h3>See something useful.</h3>
-                <p>
-                  An article, a video, a page you want to keep. Stay on the
-                  website you’re browsing.
-                </p>
-              </li>
-              <li>
-                <span aria-hidden="true">02</span>
-                <h3>Press the scribble.</h3>
-                <p>
-                  Click the extension or right-click the link. Sign in and
-                  connect WhatsApp when prompted.
-                </p>
-              </li>
-              <li>
-                <span aria-hidden="true">03</span>
-                <h3>Find it in your thread.</h3>
-                <p>
-                  Receive the link in WhatsApp. Your SOR7ED account keeps a
-                  backup history too.
-                </p>
-              </li>
-            </ol>
+            <StepCards />
           </div>
         </section>
 
