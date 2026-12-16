@@ -179,3 +179,10 @@
 
 /* Owner-supplied portrait films on phones; desktop keeps the landscape originals. */
 @media(max-width:600px){.s7-reference-site .s7-video-hero[data-responsive-video],.s7-reference-site .s7-video-hero[data-responsive-video] video{aspect-ratio:9/16}}
+
+/* Paint quiz text/vectors directly: whole-card filters soften their raster layer. */
+.s7-reference-site .qh-card{filter:none;--k:#000;-webkit-font-smoothing:auto;text-rendering:optimizeLegibility}
+.s7-reference-site .qh-card:is(:hover,:focus-visible,.is-on){transform:none}
+.s7-reference-site .qh-art svg{shape-rendering:geometricPrecision}
+.s7-reference-site .qh-card svg [stroke='#111']{stroke:#000}
+.s7-reference-site .qh-card svg [fill='#111']{fill:#000}
