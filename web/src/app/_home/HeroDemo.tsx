@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import "./HeroDemo.css";
 
   const IN = 620, OUT = 420, TICK_AT = 0.28;
   const ease = (p: number) => 1 - Math.pow(1 - p, 3.2); // ≈ cubic-bezier(.16,1,.3,1)

@@ -1,0 +1,111 @@
+/* SOR7ED — colours + type tokens (self-contained: local fonts, no network needed)
+   Canon: black / white / SOR7ED Yellow #FDBA2F ONLY. No grey text anywhere.
+   Fonts: Anton (headlines) · Roboto (body 300) · Jost (UI labels) · JetBrains Mono (eyebrows, meta). */
+
+@font-face { font-family: 'Anton'; src: url('fonts/Anton-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Roboto'; src: url('fonts/Roboto-Latin-300.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Roboto'; src: url('fonts/Roboto-Latin-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Roboto'; src: url('fonts/Roboto-Latin-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Roboto'; src: url('fonts/Roboto-Latin-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('fonts/Jost-Latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/JetBrainsMono-Variable.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+
+:root {
+  /* ---- Brand colour ---- */
+  --s7-black: #000000;          /* page background, every surface */
+  --s7-panel: #141414;          /* cards, panels, diagram blocks */
+  --s7-yellow: #FDBA2F;         /* THE one accent. "SOR7ED Yellow" */
+  --s7-white: #FFFFFF;          /* ALL text on black: headings, body, labels, meta */
+  --s7-ink: #111111;            /* near-black used on yellow cards/pills */
+
+  /* ---- Hairlines (white at alpha, never solid grey) ---- */
+  --s7-hairline: rgba(255,255,255,.12);          /* quiet rule */
+  --s7-line-wk: rgba(255,255,255,.20);           /* top bar, dividers, footer */
+  --s7-section-border: rgba(255,255,255,.24);   /* stronger rule */
+  --s7-yellow-line: rgba(253,186,47,.55);        /* yellow hairline / accent rule */
+
+  /* ---- Page parts (Workshop page system) ---- */
+  --wk-title-bg: #FDBA2F;       /* yellow title card */
+  --wk-title-fg: #000000;
+  --wk-next-bg: #FFFFFF;        /* the ONE white card at the end */
+  --wk-next-fg: #000000;
+  --wk-tag-bg: #000000;         /* tag chip on yellow: black chip, yellow label */
+  --wk-tag-fg: #FDBA2F;
+  --wk-tag-inv-fg: #FFFFFF;     /* tag chip on the white card: black chip, white label */
+  --cat-all: #FDBA2F;           /* every topic label is the one accent */
+
+  /* ---- Semantic ---- */
+  --bg: var(--s7-black);
+  --bg-panel: var(--s7-panel);
+  --fg1: var(--s7-white);
+  --fg2: var(--s7-white);       /* body copy is WHITE, not grey */
+  --fg3: var(--s7-white);       /* meta/labels are WHITE */
+  --accent: var(--s7-yellow);
+  --on-accent: var(--s7-black);
+  --border: var(--s7-line-wk);
+
+  /* ---- Type families ---- */
+  --font-display: 'Anton', 'Arial Narrow', sans-serif;    /* headlines ONLY, ALL CAPS */
+  --font-body: 'Roboto', system-ui, sans-serif;           /* Light 300 body; 500 buttons; 700 emphasis */
+  --font-ui: 'Jost', 'Roboto', system-ui, sans-serif;     /* labels, filters, small UI */
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace; /* eyebrows, counts, step numbers */
+
+  /* ---- Type scale ---- */
+  --fs-display: clamp(2.8rem, 6vw, 5.4rem);
+  --fs-h1: clamp(2.3rem, 4vw, 3.6rem);
+  --fs-h2: clamp(1.75rem, 3vw, 2.4rem);
+  --fs-h3: clamp(1.3rem, 2vw, 1.65rem);
+  --fs-lead: 1.125rem;
+  --fs-body: 1.0625rem;         /* 17–18px, never under 16px in Roboto Light */
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 11px;
+
+  /* ---- Spacing / radius / motion ---- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 88px;
+  --r-0: 0;                     /* buttons, filters, panels, menus are SQUARE */
+  --r-card: 14px;               /* title card, art cards, the white card */
+  --r-input: 12px;
+  --r-pill: 999px;              /* pill buttons, read-it pills */
+  --shadow-offset: 8px 10px 0 #FFFFFF;  /* card hover: hard white offset, no blur */
+  --shadow-menu: 0 16px 32px rgba(0,0,0,.6);
+  --ease: ease;
+  --ease-house: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur: 300ms;
+  --measure: 60ch;
+}
+
+/* ---- Semantic element styles ---- */
+body.s7 { background: var(--bg); color: var(--fg1); font: 300 var(--fs-body)/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+.s7-display { font: 400 var(--fs-display)/1.05 var(--font-display); text-transform: uppercase; text-wrap: balance; margin: 0; }
+.s7-h1 { font: 400 var(--fs-h1)/1.05 var(--font-display); text-transform: uppercase; text-wrap: balance; margin: 0; }
+.s7-h2 { font: 400 var(--fs-h2)/1.08 var(--font-display); text-transform: uppercase; text-wrap: balance; margin: 48px 0 14px; }
+.s7-h3 { font: 400 var(--fs-h3)/1.15 var(--font-display); text-transform: uppercase; margin: 0; }
+.s7-p { font: 300 18px/1.65 var(--font-body); color: var(--fg2); max-width: var(--measure); text-wrap: pretty; margin: 0 0 16px; }
+.s7-p strong { font-weight: 700; color: var(--fg1); }
+.s7-small { font: 400 var(--fs-small)/1.5 var(--font-body); color: var(--fg2); }
+.s7-eyebrow { font: 400 var(--fs-eyebrow)/1.5 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.s7-label { font: 600 12px/1 var(--font-ui); letter-spacing: .14em; text-transform: uppercase; }
+.s7-hl { color: var(--accent); }
+.s7-code { font: 400 .9em var(--font-mono); }
+.s7-quote { border-left: 2px solid var(--s7-yellow); padding-left: 20px; margin: 0 0 16px; }
+.s7-quote p { font-style: italic; }
+
+/* ---- Workshop page parts ---- */
+.s7-titlecard { background: var(--wk-title-bg); color: var(--wk-title-fg); border-radius: var(--r-card); padding: clamp(24px, 4.5vw, 40px); }
+.s7-titlecard h1 { font: 400 clamp(2.4rem, 6vw, 3.9rem)/1 var(--font-display); text-transform: uppercase; text-wrap: balance; margin: 20px 0 0; }
+.s7-titlecard p { font: 400 19px/1.45 var(--font-body); margin: 14px 0 0; max-width: 44ch; }
+.s7-tag { display: inline-block; background: var(--wk-tag-bg); color: var(--wk-tag-fg); padding: 8px 11px; }
+.s7-summary { border: 2px solid var(--s7-yellow); padding: 24px 26px 10px; margin: 32px 0 8px; }
+.s7-summary > .s7-label { color: var(--accent); margin: 0 0 14px; display: block; }
+.s7-summary p { margin: 0 0 14px; }
+.s7-summary p:first-of-type { font-size: 19px; line-height: 1.5; font-weight: 400; }
+.s7-nextcard { background: var(--wk-next-bg); color: var(--wk-next-fg); border-radius: var(--r-card); padding: clamp(24px, 4.5vw, 36px); margin: 56px 0 64px; }
+.s7-nextcard .s7-tag { color: var(--wk-tag-inv-fg); }
+.s7-nextcard h2 { font: 400 clamp(1.8rem, 3.6vw, 2.6rem)/1.02 var(--font-display); text-transform: uppercase; margin: 18px 0 10px; }
+.s7-nextcard p { font: 400 17px/1.5 var(--font-body); margin: 0 0 22px; max-width: 52ch; }
+.s7-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; border-radius: 999px; background: var(--s7-yellow); color: #000; border: 0; font: 500 16px var(--font-body); cursor: pointer; transition: transform .18s, box-shadow .18s; text-decoration: none; }
+.s7-btn:hover { box-shadow: 4px 5px 0 #000; transform: translate(-2px, -2px); }
+.s7-btn:active { transform: scale(.98); box-shadow: none; }
+.s7-pill { display: inline-flex; align-items: center; border: 1px solid var(--s7-yellow-line); border-radius: 999px; padding: 5px 13px; color: var(--accent); font: 400 10px/1 var(--font-ui); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }

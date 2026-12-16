@@ -1,3 +1,4 @@
+import { ReferenceSite } from "../_brand/ReferenceSite";
 import { FuturePlans } from "../_library/FuturePlans";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -86,7 +87,7 @@ export default async function DashboardPage() {
   const usagePercent = partner.monthlySaveLimit > 0 ? Math.min(100, Math.round((partner.savesThisMonth / partner.monthlySaveLimit) * 100)) : 0;
 
   return (
-    <div style={{background:"#000",color:"#fff",minHeight:"100vh"}}><main style={{ fontFamily: "system-ui,sans-serif", maxWidth: 900, margin: "0 auto", padding: "40px 24px", overflowWrap:"anywhere" }}>
+    <ReferenceSite mainId="dashboard-main"><div className="ref-column ref-dashboard">
       <h1 style={{ margin: "0 0 24px" }}>{partner.brandName ?? partner.name}</h1>
       <p>Readers can keep your page in the chat they already open instead of losing it. Return signals are optional and off by default.</p>
       <p><a href="/links#demo" style={{color:"#FFBA2E",display:"inline-flex",alignItems:"center",minHeight:44}}>Try the interactive demo →</a></p>
@@ -208,6 +209,6 @@ export default async function DashboardPage() {
         </p>
         <TeamPanel initialMembers={members} initialInvites={invites} currentUserId={me.data.id} />
       </div>
-    </main></div>
+    </div></ReferenceSite>
   );
 }

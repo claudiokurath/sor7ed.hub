@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financial avoidance: why facing money can feel unsafe · SOR7ED reference blog post</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:#fff;font:300 18px/1.65 var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block}
+:focus-visible{outline:2px solid var(--FDBA2F,#FDBA2F);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- 1 top bar ---- */
+.hd{position:sticky;top:0;z-index:50;background:#000;border-bottom:1px solid #ffffff33;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:8px 20px;min-height:64px}
+.hd .back{justify-self:start;font:400 15px var(--font-ui);color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:6px;transition:color 180ms;white-space:nowrap}
+.hd .back:hover{color:#FDBA2F}
+.hd .logo{display:flex;align-items:center;min-height:44px}
+.hd .logo img{height:34px;width:auto}
+.hd .time{justify-self:end;font:400 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;background:#FDBA2F;width:0}
+
+/* ---- column ---- */
+.col{max-width:680px;margin:0 auto;padding:0 24px}
+
+/* ---- 2 yellow title card ---- */
+.titlecard{background:#FDBA2F;color:#000;border-radius:14px;padding:clamp(24px,4vw,36px);margin-top:32px}
+.titlecard .tag{display:inline-block;background:#000;color:#FDBA2F;font:600 12px/1 var(--font-ui);letter-spacing:.14em;padding:8px 11px;text-transform:uppercase}
+.titlecard h1{font:400 clamp(2.1rem,5vw,3.5rem)/1 var(--font-display);text-transform:uppercase;text-wrap:balance;margin:18px 0 0}
+.titlecard p{font:400 19px/1.45 var(--font-body);margin:14px 0 0;max-width:46ch;text-wrap:pretty}
+.meta{font:400 11px/1.5 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:24px 0 0;padding:0 0 32px;border-bottom:1px solid #ffffff33}
+
+/* ---- 3 the text ---- */
+article{padding-bottom:8px}
+article p{font:300 18px/1.65 var(--font-body);color:#fff;max-width:60ch;margin:0 0 18px;text-wrap:pretty}
+article p.beat{font-weight:400}
+article h2{font:400 clamp(1.7rem,3.2vw,2.4rem)/1.08 var(--font-display);text-transform:uppercase;text-wrap:balance;color:#fff;margin:56px 0 20px}
+article h2 span{color:#FDBA2F}
+article ul{list-style:none;margin:0 0 18px;padding:0}
+article li{position:relative;padding-left:24px;font:300 18px/1.55 var(--font-body);color:#fff;margin-bottom:10px}
+article li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:#FDBA2F}
+.quote{border-left:2px solid #FDBA2F;padding-left:20px;margin:0 0 18px}
+.quote p{font-style:italic;margin:0}
+.pull{margin:32px 0;padding:24px 0;border-top:1px solid #ffffff1f;border-bottom:1px solid #ffffff1f}
+.pull p{font:400 clamp(2rem,4vw,3rem)/1.02 var(--font-display);text-transform:uppercase;color:#fff;margin:0;max-width:none}
+.pull span{color:#FDBA2F}
+.close{font-size:24px!important;line-height:1.4!important;color:#fff!important;margin-top:32px!important}
+.signoff{font:400 28px/1.1 var(--font-display);text-transform:uppercase;margin:48px 0 0;padding-top:28px;border-top:1px solid #ffffff33}
+.signoff span{color:#FDBA2F}
+
+/* ---- the ONE graphic: type-only loop diagram ---- */
+.loop{background:#141414;border-top:1px solid rgba(253,186,47,.55);margin:28px 0 8px;padding:24px 28px 22px}
+.lab-y{font:400 11px/1.5 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#FDBA2F;margin:0 0 12px}
+.loop .ring{--r:165px;position:relative;height:410px}
+.loop .circle{position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);border:1px dashed rgba(255,255,255,.24);border-radius:50%}
+.loop .node,.loop .tip{position:absolute;left:50%;top:50%;transform-origin:0 0}
+.loop .node{transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1*var(--a))) translate(-50%,-50%);background:#000;border:1px solid rgba(255,255,255,.24);padding:9px 14px;text-align:center;white-space:nowrap}
+.loop .node b{display:block;font:400 10px var(--font-mono);letter-spacing:.14em;color:#fff;opacity:.7;margin-bottom:3px}
+.loop .node span{font:400 18px/1 var(--font-display);text-transform:uppercase;color:#fff}
+.loop .node.hot{background:#FDBA2F;border-color:#FDBA2F}
+.loop .node.hot b,.loop .node.hot span{color:#000;opacity:1}
+.loop .tip{width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;transform:rotate(var(--a)) translateX(var(--r)) rotate(90deg) translate(-50%,-50%)}
+.loop .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font:400 26px/1 var(--font-display);text-transform:uppercase;color:#fff}
+.loop .mid small{display:block;font:400 10px var(--font-mono);letter-spacing:.14em;color:#fff;opacity:.7;margin-top:8px}
+.loop .cap{font:400 14px/1.5 var(--font-ui);color:#fff;text-align:center;margin:6px 0 0!important;max-width:none!important}
+@media(max-width:620px){.loop .ring{display:none}.loop .stack{display:flex}}
+
+/* ---- 4 white next-step card (the single white block) ---- */
+.next{background:#fff;color:#000;border-radius:14px;padding:clamp(24px,4.5vw,36px);margin:56px 0 64px}
+.next .tag{display:inline-block;background:#000;color:#fff;font:600 12px/1 var(--font-ui);letter-spacing:.14em;padding:8px 11px;text-transform:uppercase}
+.next h2{font:400 clamp(1.8rem,3.6vw,2.6rem)/1.02 var(--font-display);text-transform:uppercase;margin:18px 0 10px}
+.next p{font:400 17px/1.5 var(--font-body);margin:0 0 22px;max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border-radius:999px;background:#FDBA2F;color:#000;border:0;font:500 16px var(--font-body);cursor:pointer;transition:transform .18s,box-shadow .18s;text-decoration:none;white-space:nowrap}
+.btn img{width:30px;height:30px;margin-left:-8px}
+.btn:hover{box-shadow:4px 5px 0 #000;transform:translate(-2px,-2px)}
+.btn:active{transform:scale(.98);box-shadow:none}
+.next .done{font:400 14px/1.5 var(--font-body);margin:14px 0 0}
+
+/* ---- 5 footer ---- */
+footer{border-top:1px solid #ffffff33;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 24px;padding:12px 24px;font:400 13px var(--font-ui);color:#fff}
+footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+footer a:hover{color:#FDBA2F}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- 1 TOP BAR: back link left · logo centre · meta right · thin yellow progress line -->
+<header class="hd">
+  <a class="back" href="#">← Guides</a>
+  <a class="logo" href="#" aria-label="SOR7ED home"><img src="assets/sor7ed-logo-white.png" alt="SOR7ED"></a>
+  <span class="time">4 min read</span>
+  <span class="bar" id="bar"></span>
+</header>
+
+<main class="col">
+  <!-- 2 YELLOW TITLE CARD: tag chip, Anton headline (ALL CAPS), one plain sentence -->
+  <section class="titlecard" data-screen-label="Title card">
+    <span class="tag">Guide · Wealth</span>
+    <h1>Financial avoidance: why facing money can feel unsafe</h1>
+    <p>Why facing money can feel unsafe.</p>
+  </section>
+  <p class="meta">4 min read · Planet Sorted</p>
+
+  <article data-screen-label="Post">
+    <!-- 3 THE SHORT VERSION: 2px yellow outline on black -->
+    <aside class="s7-summary" data-screen-label="The short version">
+      <p class="s7-label">The short version</p>
+      <p>Financial stress can make opening a banking app feel unsafe before the balance has even loaded.</p>
+      <p>Avoidance is not always irresponsibility. It may be your nervous system trying to protect you from shame, panic, bad news, or the fear that one number will confirm every unkind thing you have ever believed about yourself and money.</p>
+    </aside>
+
+    <h2>When money <span>feels unsafe</span></h2>
+    <p>Ever opened your banking app and immediately thought, “Ah yes, the tiny digital portal where numbers come to judge my entire adulthood”?</p>
+    <p class="beat">Same.</p>
+    <p>The screen loads. Your chest tightens. Your stomach drops. You have not even seen the balance yet, and your nervous system is already preparing a strongly worded resignation letter.</p>
+    <p class="beat">Maybe you close the app.</p>
+    <p class="beat">Maybe you avoid the email.</p>
+    <p>Maybe you move the unopened letter somewhere extremely safe, which apparently means a drawer you will never willingly approach again.</p>
+    <p class="beat">Helpful.</p>
+    <p>You know ignoring money does not make it disappear. You also know that checking can trigger shame, panic, confusion or the immediate belief that you have ruined everything beyond repair.</p>
+    <p class="beat">It may feel like danger wearing a clean user interface.</p>
+    <p>No wonder you keep putting it off.</p>
+
+    <h2>Avoidance can be <span>self-protection</span></h2>
+    <p>Avoiding your finances does not always mean you do not care.</p>
+    <p>Sometimes it means you care so much that the possibility of bad news feels unbearable.</p>
+    <p>When financial information has previously led to panic, shame or consequences you could not control, your brain remembers. It stores the experience as a warning:</p>
+    <div class="quote"><p>“Last time we looked, it did not feel safe.”</p></div>
+    <p>So the next banking notification does not feel neutral. It feels loaded.</p>
+    <p>Avoidance can look like carelessness, but fear is often sitting underneath it, wearing a cheap disguise.</p>
+    <ul>
+      <li>Fear of bad news</li>
+      <li>Fear of not understanding</li>
+      <li>Fear of needing help</li>
+      <li>Fear of being judged for not handling it sooner</li>
+    </ul>
+
+    <!-- THE ONE GRAPHIC: type-only diagram of the problem, #141414 panel, white labels, yellow on the single key step -->
+    <figure class="loop" aria-label="The avoidance loop: a letter arrives, fear spikes, you avoid it, you feel short relief, the problem grows, and the next letter feels even worse.">
+      <p class="lab-y">The avoidance loop</p>
+      <div class="ring" aria-hidden="true">
+        <div class="circle"></div>
+        <div class="tip" style="--a:-54deg"></div>
+        <div class="tip" style="--a:18deg"></div>
+        <div class="tip" style="--a:90deg"></div>
+        <div class="tip" style="--a:162deg"></div>
+        <div class="tip" style="--a:234deg"></div>
+        <div class="node" style="--a:-90deg"><b>01</b><span>Letter arrives</span></div>
+        <div class="node" style="--a:-18deg"><b>02</b><span>Fear spikes</span></div>
+        <div class="node" style="--a:54deg"><b>03</b><span>You avoid it</span></div>
+        <div class="node hot" style="--a:126deg"><b>04</b><span>Short relief</span></div>
+        <div class="node" style="--a:198deg"><b>05</b><span>Problem grows</span></div>
+        <div class="mid">Round<br>again<small>Next time feels worse</small></div>
+      </div>
+      <div class="stack" style="display:none;flex-direction:column;gap:6px;text-align:center;font:400 18px/1 var(--font-display);text-transform:uppercase">
+        <div style="border:1px solid rgba(255,255,255,.24);padding:12px">Letter arrives</div>
+        <div style="border:1px solid rgba(255,255,255,.24);padding:12px">Fear spikes</div>
+        <div style="border:1px solid rgba(255,255,255,.24);padding:12px">You avoid it</div>
+        <div style="background:#FDBA2F;color:#000;padding:12px">Short relief</div>
+        <div style="border:1px solid rgba(255,255,255,.24);padding:12px">Problem grows</div>
+      </div>
+      <figcaption class="cap">The relief is real. That is exactly why the loop keeps going.</figcaption>
+    </figure>
+
+    <div class="pull"><p>That is not laziness. <span>That is self-protection.</span></p></div>
+
+    <h2>Your reaction <span>makes sense</span></h2>
+    <p>Money admin asks a lot from people.</p>
+    <p>It asks you to face uncertainty, remember passwords, understand unfamiliar language, make decisions and tolerate numbers that may affect your housing, food, transport or sense of safety.</p>
+    <p class="beat">Casual.</p>
+    <p>So when you open an app and feel tense, frozen, ashamed or desperate to escape, it may not be “just avoidance.” It may be your body remembering a time when money did not feel safe.</p>
+    <p>That does not mean you are broken.</p>
+    <p class="beat">Very human. Very inconvenient.</p>
+    <p class="close">Your finances are worth understanding. Spoiler: your worth was never the number on the screen.</p>
+    <p class="signoff">See it. Send it. <span>SOR7ED.</span></p>
+  </article>
+
+  <!-- 4 THE ONE WHITE CARD: one thing to do next, one yellow pill button -->
+  <section class="next" data-screen-label="Next step">
+    <span class="tag">Protocol · WhatsApp</span>
+    <h2>The protocol lands in your WhatsApp</h2>
+    <p>The step-by-step version is sent to your chat, so it is there when you need it.</p>
+    <button class="btn" id="sendBtn" disabled><img src="assets/tangle.png" alt="">Get the protocol on WhatsApp</button>
+    <p class="done" id="done" hidden>Opening WhatsApp. Send the message to get it in your chat.</p>
+  </section>
+</main>
+
+<!-- 5 FOOTER -->
+<footer>
+  <span>© 2026 SOR7ED LIMITED</span>
+  <a href="#">SOR7ED hub</a><a href="#">About</a><a href="#">FAQ</a><a href="#">Privacy</a><a href="#">Terms</a>
+</footer>
+
+
+</body>
+</html>

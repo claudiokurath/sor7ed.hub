@@ -1,6 +1,6 @@
 /** Deliberately limited to the owner-review branch and Vercel preview target. */
 export function isStage1Review(env: Record<string, string | undefined> = process.env): boolean {
-  return env.VERCEL_ENV === 'preview' && env.VERCEL_GIT_COMMIT_REF === 'planet-merge'
+  return env.VERCEL_ENV === 'preview' && ['planet-merge', 'design/supplied-guide-reference'].includes(env.VERCEL_GIT_COMMIT_REF ?? '')
 }
 
 export function blockStage1Request(method: string, pathname: string, env: Record<string, string | undefined> = process.env): boolean {

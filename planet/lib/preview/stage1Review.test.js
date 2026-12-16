@@ -23,3 +23,11 @@ test('review publication checks use only fresh requested-source reads and fail c
   assert.deepEqual(calls.sort(),['Article','Tool'])
   await assert.rejects(reviewPublishedSnapshot('Article',async()=>{throw Error('source unavailable')}),/source unavailable/)
 })
+
+test('supplied guide design preview is isolated from production', () => {
+  const env = { VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'design/supplied-guide-reference' }
+  assert.equal(isStage1Review(env), true)
+  assert.equal(blockStage1Request('POST', '/api/save-to-phone', env), true)
+  assert.equal(blockStage1Request('GET', '/api/cron/sync-notion', env), true)
+  assert.equal(isStage1Review({ ...env, VERCEL_ENV: 'production' }), false)
+})

@@ -72,7 +72,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <a href="#main-content" className="sorted-skip-link">Skip to content</a>
-        {isStage1Review() ? <Stage1ReviewNotice /> : null}
+        {isStage1Review() ? <Stage1ReviewNotice {...(process.env.VERCEL_GIT_COMMIT_REF === 'design/supplied-guide-reference' ? { title: 'DESIGN PREVIEW — NOT LIVE.', overview: '/design-preview' } : {})} /> : null}
         <SmartNav />
         <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
         <SitewideSortedButton />

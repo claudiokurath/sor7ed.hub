@@ -1,6 +1,5 @@
 import Image from 'next/image'
-import { WorkshopIntro } from './WorkshopIntro'
-import { S7TitleCard } from './S7Frame'
+import { GuideArticle } from './GuideArticle'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { parseGuidePost, parseInline, type GuideBlock } from '@/lib/guidePost'
@@ -8,6 +7,7 @@ import { ToolWhatsAppCta } from '@/components/ToolWhatsAppCta'
 import { AudioPlayer } from './AudioPlayer'
 import { ReadingProgress } from './ReadingProgress'
 import { guideBody } from './fonts'
+import { referenceFonts } from './referenceFonts'
 import './s7.css'
 import './workshop-handoff.css'
 
@@ -92,8 +92,8 @@ function Block({ block }: { block: GuideBlock }) {
 /** wide: list pages put the bar, title card and card grid on the wide 1240px rail. */
 export function S7Page({ children, backHref, backLabel, minutes, wide, workshop = true }: { children: ReactNode; backHref?: string; backLabel?: string; minutes?: number; wide?: boolean; workshop?: boolean }) {
   return (
-    <div className={`s7g${wide ? ' s7g-wide' : ''}${workshop ? ' s7g-workshop' : ''} ${guideBody.variable}`}>
-      <ReadingProgress workshop={workshop} minutes={minutes} backHref={backHref ?? 'https://www.sor7ed.com/'} backLabel={backLabel ?? (backHref ? 'Back' : 'SOR7ED hub')} />
+    <div className={`s7g${wide ? ' s7g-wide' : ''}${workshop ? ' s7g-workshop' : ''} ${guideBody.variable} ${referenceFonts}`}>
+      <ReadingProgress workshop minutes={minutes} backHref={backHref ?? 'https://www.sor7ed.com/'} backLabel={backLabel ?? (backHref ? 'Back' : 'SOR7ED hub')} />
       {children}
     </div>
   )
@@ -180,13 +180,21 @@ const KINDS = {
 }
 
 /** A Guide or Tool page built from its Notion row. */
-export function ContentPage({ kind, slug, title, body, coverImage, audioUrl }: { kind: keyof typeof KINDS; slug: string; title: string; body: string | null; coverImage: string | null; audioUrl: string | null }) {
+export function ContentPage({ kind, slug, title, body, coverImage, audioUrl, category, description }: { kind: keyof typeof KINDS; slug: string; title: string; body: string | null; coverImage: string | null; audioUrl: string | null; category?: string | null; description?: string | null }) {
   const k = KINDS[kind]
   const { blocks, minutes } = parseGuidePost(body)
   const audio = audioSource(audioUrl)
+  if (kind === 'guide') {
+    const firstDiagram = blocks.findIndex(block => block.kind === 'diagram')
+    const publicBlocks = blocks.filter((block, index) => block.kind !== 'diagram' || index === firstDiagram)
+      .map(block => block.kind === 'tldr' ? { ...block, label: 'The short version' } : block)
+    return <GuideArticle slug={slug} title={title} category={category} description={description} minutes={minutes} audio={audio}>
+      <S7Body blocks={publicBlocks} />
+    </GuideArticle>
+  }
   return (
     <S7Page workshop backHref={k.base} backLabel={k.back} minutes={minutes}>
-      {kind === 'guide' ? <><WorkshopIntro /><S7TitleCard tag="Workshop · Guides" title={title} /></> : <S7Cover src={coverImage} title={title} eyebrow="Tool" />}
+      <S7Cover src={coverImage} title={title} eyebrow="Tool" />
       {audio ? <AudioPlayer src={audio} title={title} /> : null}
       <S7Body blocks={blocks} />
       <S7ActionCard id="get-sor7ed" tag={k.tag} heading={k.heading} text={k.text} note={k.note}>

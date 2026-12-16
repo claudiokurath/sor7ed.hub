@@ -1,36 +1,16 @@
 # SOR7ED hub
 
-## Current direction — 15 December 2026
+## Current direction — 15 December 2026, supplied design system
 
-This section supersedes the historical layout notes below. The homepage order is
-header/logo → “Find help. Keep what matters.” introduction → Account, Workshop
-and Links cards → compact video → quizzes. The supporting line introduces the
-three destinations. Reserve “Live your life. The SOR7ED way.” for the video.
-Headings use normal responsive sizes and natural wrapping, with no forced line
-break. The earlier experiment with oversized titles was withdrawn.
+The owner clarified that the uploaded single-page reference is the visual master for the whole website: use its actual sizes and spacing, not merely its colours. Public pages share `ReferenceSite`, `ReferenceTitle` and one reference stylesheet. The content rail is 680px including 24px gutters; body copy is the supplied Roboto Light at 18px/1.65; display headings use the supplied Anton and reference clamps. Labels use Jost, meta uses JetBrains Mono. The sticky header is 64px with a 34px-high centred logo. Surfaces are black / #141414 with white text, one #FDBA2F accent, square functional panels and 14px title/action cards.
 
-Only **videos** use 16:9. Restore the original portrait navigation and quiz
-cards and the supplied 8:5 Workshop tool/guide cards, including their original
-artwork placement, copy sizing and animated action buttons. Video aspect-ratio
-requests must not change card or image shapes. Keep existing illustrations,
-destinations, motion and reduced-motion handling. Navigation cards are black on
-yellow; quiz and Workshop cards are yellow on white. Only published Workshop
-entries appear, with Tools and Guides kept separate.
+Homepage order (owner update, 16 December 2026): video → white introduction card → Account, Workshop and Links cards → optional quizzes. Cards, images and videos receive one modest saturation/contrast lift without changing dimensions or cropping. Navigation and quiz cards keep their original portrait proportions; Tools and Guides keep 8:5. Responsive grids fit within the shared rail without stretching art. Videos keep the owner's latest yellow 16:9 MP4s, up to 480px wide, uncropped, with subtle icon controls. Baked video captions are preserved as supplied.
 
-Home, Links and Workshop share a 1240px content rail with 28px gutters (1296px
-outer frame) for section containers and grids. Videos use a compact, centered
-16:9 player up to 480px wide inside that frame, with the landscape MP4 at every
-screen size. Preserve full frames and the subtle play/sound controls. Background
-bands may span the viewport. The sticky header stays visible at all times on desktop and mobile, including
-after inactivity and scrolling. Remove idle-hiding timers and styles. Account/auth and lean behavior are unchanged.
-Links keeps its video-first layout and gains in-product library guidance below
-it (see `docs/product-library.md`).
+Home, Links, Workshop, About, privacy, the consumer account/sign-in shell and publisher entry use the same system. Planet readers and shared tool/page frames use the same reference scale. Functional auth, saving, publisher options, demo behavior, quizzes, publication rules and lean mode remain unchanged. See [product-library.md](product-library.md) for usage, commands and current versus future features.
 
-The publisher maker links prominently to the demo and explains default-off,
-limited return signals. Account and publisher dashboard show current allowances
-and a clearly labelled future paid-plan concept, with no checkout or new feature
-entitlements. See [product-library.md](product-library.md) for exact scope,
-verified command behaviour and current versus future features.
+The dedicated review branch is read-only, has noindex headers and blocks writes, auth handoffs and external actions. No changes are promoted to production until the owner reviews the actual preview.
+
+Future content pages can use the existing Notion Website Pages CMS at `/pages/<slug>`; see [website-pages-cms.md](website-pages-cms.md). This does not replace existing homepage or account routes.
 
 ## Historical decisions — from 22 November 2026
 

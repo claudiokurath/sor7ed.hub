@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Shell from "../_consumer/Shell";
+import { ReferenceTitle } from "../_brand/ReferenceSite";
 import s from "../_consumer/consumer.module.css";
 import { request, ApiError, outcomeText } from "../_consumer/api";
 import { FuturePlans } from "../_library/FuturePlans";
@@ -197,13 +198,10 @@ export default function AccountPage() {
     : [];
   return (
     <Shell>
-      <p className={s.accent}>Your SOR7ED account</p>
+      <ReferenceTitle tag="Your SOR7ED account" title={name ? `Welcome back, ${name}.` : "All your useful things."}>
+        Your WhatsApp thread is the main home for your saves. This history is your backup.
+      </ReferenceTitle>
       {data?.reviewMode ? <p role="status">App review account. You can test sharing, history, profile changes and deletion. No WhatsApp messages are sent. Sign in again with the supplied review credentials after testing deletion.</p> : null}
-      <h1>{name ? `Welcome back, ${name}.` : "All your useful things."}</h1>
-      <p>
-        Your WhatsApp thread is the main home for your saves. This history is
-        your backup.
-      </p>
       {error ? (
         <p role="alert" className={s.error}>
           {error}

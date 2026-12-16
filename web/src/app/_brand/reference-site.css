@@ -1,0 +1,178 @@
+@font-face{font-family:ReferenceAnton;src:url('/design-system/fonts/Anton-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:ReferenceRoboto;src:url('/design-system/fonts/Roboto-Latin-300.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:ReferenceRoboto;src:url('/design-system/fonts/Roboto-Latin-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:ReferenceRoboto;src:url('/design-system/fonts/Roboto-Latin-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:ReferenceRoboto;src:url('/design-system/fonts/Roboto-Latin-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:ReferenceJost;src:url('/design-system/fonts/Jost-Latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:ReferenceMono;src:url('/design-system/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 800;font-display:swap}
+.s7-reference-site{--sor7ed-yellow:#FDBA2F;--s7-amber:#FDBA2F;--yellow:#FDBA2F;--s7-soft:#fff;--s7-muted:#fff;--ref-display:ReferenceAnton,Impact,sans-serif;--ref-body:ReferenceRoboto,system-ui,sans-serif;--ref-ui:ReferenceJost,system-ui,sans-serif;--ref-mono:ReferenceMono,monospace;min-height:100svh;background:#000;color:#fff;font:300 18px/1.65 var(--ref-body);text-align:left;-webkit-font-smoothing:antialiased}
+.s7-reference-site *, .s7-reference-site *::before,.s7-reference-site *::after{box-sizing:border-box}
+.s7-reference-site a{color:inherit;text-underline-offset:4px}
+.s7-reference-site :focus-visible{outline:2px solid #FDBA2F;outline-offset:4px}
+.s7-reference-site :is(h1,h2,h3){font-family:var(--ref-display);font-weight:400;text-transform:uppercase;text-wrap:balance;letter-spacing:normal}
+.s7-reference-site p{font:300 18px/1.65 var(--ref-body);margin:0 0 18px;text-wrap:pretty}
+.s7-reference-site strong{font-weight:700}
+.s7-reference-site .s7-skip{position:absolute;left:-9999px;z-index:100;padding:12px;background:#FDBA2F;color:#000}
+.s7-reference-site .s7-skip:focus{left:16px;top:16px}
+.s7-reference-site .ref-column,.s7-reference-site .s7-wrap,.s7-reference-site .s7-content-frame{width:100%;max-width:680px;padding:0 24px;margin-inline:auto}
+.s7-reference-site .ref-titlecard{margin-top:32px;border-radius:14px;background:#FDBA2F;color:#000;padding:clamp(24px,4vw,36px)}
+.s7-reference-site .ref-titlecard h1{font:400 clamp(2.1rem,5vw,3.5rem)/1 var(--ref-display);margin:18px 0 0;color:#000}
+.s7-reference-site .ref-titlecard p{font:400 19px/1.45 var(--ref-body);margin:14px 0 0;max-width:46ch;color:#000}
+.s7-reference-site .ref-tag{display:inline-block;padding:8px 11px;background:#000;color:#FDBA2F;font:600 12px/1 var(--ref-ui);letter-spacing:.14em;text-transform:uppercase}
+.s7-reference-site :is(.ref-heading,.s7-h2){font:400 clamp(1.7rem,3.2vw,2.4rem)/1.08 var(--ref-display);margin:56px 0 20px;color:#fff}
+.s7-reference-site .ref-highlight{color:#FDBA2F}
+.s7-reference-site .ref-section{margin:56px auto 0}
+.s7-reference-site .ref-note{font:400 14px/1.5 var(--ref-ui);color:#fff}
+/* The same 64px sticky header as the supplied reference. */
+.s7-reference-site .s7-nav{position:sticky;top:0;z-index:50;min-height:64px;padding:8px 20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:#000;color:#fff;border-bottom:1px solid #ffffff33}
+.s7-reference-site .s7-back{justify-self:start;font:400 15px var(--ref-ui);text-decoration:none;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+.s7-reference-site .s7-brand{display:flex;align-items:center;min-height:44px}
+.s7-reference-site .s7-brand img{height:34px;width:auto;display:block}
+.s7-reference-site .s7-menu{position:relative;justify-self:end;font:400 15px var(--ref-ui)}
+.s7-reference-site .s7-menu>summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.s7-reference-site .s7-menu>summary::-webkit-details-marker{display:none}
+.s7-reference-site .s7-menu-links{position:absolute;right:0;top:100%;min-width:240px;max-width:calc(100vw - 40px);padding:12px;background:#000;border:1px solid #ffffff33;box-shadow:0 16px 32px #0009;display:flex;flex-direction:column}
+.s7-reference-site .s7-menu-links a{display:flex;align-items:center;min-height:44px;padding:8px 12px;text-decoration:none}
+.s7-reference-site .s7-menu-links a:hover,.s7-reference-site .s7-back:hover{color:#FDBA2F}
+.s7-reference-site .s7-header-progress{position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#FDBA2F;transform:scaleX(0);transform-origin:left;pointer-events:none}
+/* Videos retain their approved uncropped landscape presentation. */
+.s7-reference-site .ref-video{padding-block:32px}
+.s7-reference-site .s7-video-hero{position:relative;width:100%;max-width:480px;margin:auto;aspect-ratio:16/9;background:#000}
+.s7-reference-site .s7-video-hero video{display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:16/9}
+.s7-reference-site .s7-video-hero-controls{position:absolute;bottom:12px;right:12px;display:flex;gap:8px}
+.s7-reference-site .s7-video-hero-toggle{width:44px;height:44px;display:grid;place-items:center;border:1px solid #fff;border-radius:50%;background:#000;color:#fff;cursor:pointer}
+/* Original portrait cards, using the supplied page's type and spacing scale. */
+.s7-reference-site .hc-surface{background:#000;color:#fff}
+.s7-reference-site .hc-grid{--y:#FDBA2F;--k:#111;max-width:680px;padding:32px 24px 0;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.s7-reference-site .hc-card{aspect-ratio:3/4;min-height:0;padding:20px;border:1px solid #ffffff33;border-radius:14px;transition:transform 300ms ease,box-shadow 300ms ease}
+.s7-reference-site .hc-card:is(:hover,:focus-visible,.is-on){transform:translate(-3px,-4px);box-shadow:8px 10px 0 #fff}
+.s7-reference-site .hc-tag{font:600 12px/1.2 var(--ref-ui);letter-spacing:.14em;padding:8px 11px;border-radius:0}
+.s7-reference-site .hc-art{min-height:0;flex:1}
+.s7-reference-site .hc-art svg{max-height:170px}
+.s7-reference-site .hc-card .hc-question{font:400 clamp(1.3rem,2vw,1.65rem)/1.08 var(--ref-display);margin:12px 0 0}
+.s7-reference-site .hc-foot{font:400 14px/1.5 var(--ref-ui);flex-direction:column;align-items:flex-start;margin-top:12px;gap:10px}
+.s7-reference-site .hc-go{width:44px;height:44px}
+.s7-reference-site .hc-go span{font:500 14px var(--ref-body);text-transform:none}
+.s7-reference-site .s7-quiz-section{padding-bottom:56px}
+.s7-reference-site .s7-eyebrow{font:400 11px/1.5 var(--ref-mono);letter-spacing:.14em;text-transform:uppercase;color:#FDBA2F;margin:0 0 14px}
+.s7-reference-site .qh-quiz{--y:#FDBA2F;--k:#111;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:0;margin:0}
+.s7-reference-site .qh-card{min-height:0;aspect-ratio:3/4;padding:20px;border-radius:14px;transition:transform 300ms ease,box-shadow 300ms ease}
+.s7-reference-site .qh-card:is(:hover,:focus-visible,.is-on){transform:translate(-3px,-4px);box-shadow:8px 10px 0 #fff}
+.s7-reference-site .qh-tag{font:600 12px/1.2 var(--ref-ui);letter-spacing:.14em;padding:8px 11px;border-radius:0}
+.s7-reference-site .qh-q{font:400 clamp(1.3rem,2vw,1.65rem)/1.08 var(--ref-display)}
+.s7-reference-site .qh-foot{font:400 14px/1.5 var(--ref-ui);flex-direction:column;align-items:flex-start}
+.s7-reference-site .qh-go{width:44px;height:44px}
+.s7-reference-site .qh-go span{font:500 14px var(--ref-body);text-transform:none}
+.s7-reference-site .qh-card svg [fill='#FFBA2E']{fill:#FDBA2F}
+.s7-reference-site .qh-card svg [stroke='#FFBA2E']{stroke:#FDBA2F}
+/* Workshop cards keep the supplied 8:5 artwork, one full reading-column wide. */
+.s7-reference-site .wc-catalogue{--wc-yellow:#FDBA2F;--wc-black:#111;max-width:680px;padding:0 24px;color:#fff}
+.s7-reference-site .wc-lede{font:400 14px/1.5 var(--ref-ui);color:#fff;margin:0 0 24px}
+.s7-reference-site .wc-section-nav{gap:12px;margin:0 0 32px}
+.s7-reference-site .wc-section-nav a{min-height:44px;border:1px solid #fff;border-radius:0;padding:10px 16px;color:#fff;font:400 15px var(--ref-ui)}
+.s7-reference-site .wc-heading{font:400 clamp(1.7rem,3.2vw,2.4rem)/1.08 var(--ref-display);color:#fff;margin:56px 0 20px;scroll-margin-top:88px}
+.s7-reference-site .wc-grid{grid-template-columns:minmax(0,1fr);max-width:none;gap:24px}
+.s7-reference-site .wc-card{aspect-ratio:8/5;border-radius:14px;transition:transform 300ms ease,box-shadow 300ms ease}
+.s7-reference-site .wc-card:is(:hover,.is-on){transform:translate(-3px,-4px);box-shadow:8px 10px 0 #fff}
+.s7-reference-site .wc-card:is(:hover,.is-on) .wc-art{opacity:.08;transform:none}
+.s7-reference-site .wc-sub,.s7-reference-site .wc-intro{font-family:var(--ref-body)}
+.s7-reference-site .wc-aside{color:#111}
+/* Content panels and final action use the reference's two approved surfaces. */
+.s7-reference-site .ref-panel{border:1px solid #ffffff33;background:#141414;padding:24px;margin:32px 0;border-radius:0}
+.s7-reference-site .ref-next{background:#fff;color:#000;border-radius:14px;padding:clamp(24px,4.5vw,36px);margin:56px 0 64px}
+.s7-reference-site .ref-next h2{font:400 clamp(1.8rem,3.6vw,2.6rem)/1.02 var(--ref-display);margin:18px 0 10px;color:#000}
+.s7-reference-site .ref-next p{font:400 17px/1.5 var(--ref-body);margin:0 0 22px;color:#000}
+.s7-reference-site .ref-next .ref-tag{color:#fff}
+.s7-reference-site .ref-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:12px 26px;border:0;border-radius:999px;background:#FDBA2F;color:#000;text-decoration:none;font:500 16px/1.4 var(--ref-body);cursor:pointer;transition:transform 180ms,box-shadow 180ms}
+.s7-reference-site .ref-btn:hover{transform:translate(-2px,-2px);box-shadow:4px 5px 0 #000}
+.s7-reference-site .ref-btn:active{transform:scale(.98);box-shadow:none}
+.s7-reference-site .ref-next .ref-btn:focus-visible{outline-color:#000}
+.s7-reference-site .s7-footer{border-top:1px solid #ffffff33;padding:12px 0;margin-top:64px}
+.s7-reference-site .s7-footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 24px}
+.s7-reference-site .s7-footer :is(p,a){font:400 13px/1.5 var(--ref-ui);margin:0;color:#fff}
+.s7-reference-site .s7-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px}
+.s7-reference-site .s7-footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.s7-reference-site .s7-footer a:hover{color:#FDBA2F}
+.s7-reference-site .s7-footer-products{flex-basis:100%}
+.s7-reference-site .s7-footer-publisher{flex-basis:100%;text-align:center}
+@media(max-width:600px){.s7-reference-site .hc-grid,.s7-reference-site .qh-quiz{grid-template-columns:minmax(0,1fr)}.s7-reference-site .hc-card,.s7-reference-site .qh-card{aspect-ratio:3/4;min-height:0}.s7-reference-site .hc-art{height:auto;flex-basis:auto}.s7-reference-site .hc-card .hc-question,.s7-reference-site .qh-q{font-size:clamp(1.3rem,6vw,1.65rem)}}
+@media(max-width:360px){.s7-reference-site .s7-brand img{height:28px}.s7-reference-site .s7-back{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.s7-reference-site *, .s7-reference-site *::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}.s7-reference-site .hc-card,.s7-reference-site .qh-card,.s7-reference-site .wc-card{transform:none!important}}
+.s7-reference-site .s7-steps{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;margin:32px 0;gap:24px}
+.s7-reference-site .s7-step{background:#FDBA2F;color:#111;border:0;border-radius:14px;aspect-ratio:1;padding:8%;transition:transform 300ms ease,box-shadow 300ms ease}
+.s7-reference-site .s7-step:is(:hover,:focus-within,.is-on){transform:translate(-3px,-4px);box-shadow:8px 10px 0 #fff}
+.s7-reference-site .s7-step-h{font:400 clamp(1.3rem,2vw,1.65rem)/1.08 var(--ref-display)}
+.s7-reference-site .s7-step-sub,.s7-reference-site .s7-step-more{font:400 14px/1.5 var(--ref-ui)}
+.s7-reference-site .s7-step-num{font:600 12px/1 var(--ref-ui);letter-spacing:.14em;padding:8px 11px}
+.s7-reference-site #library-guide{max-width:none;margin:0;padding:24px 26px 10px;border:2px solid #FDBA2F;background:#000;color:#fff;border-radius:0}
+.s7-reference-site #library-guide h2{font:400 clamp(1.7rem,3.2vw,2.4rem)/1.08 var(--ref-display);margin:0 0 20px}
+.s7-reference-site #library-guide :is(p,li){color:#fff;font:300 18px/1.65 var(--ref-body)}
+.s7-reference-site #library-guide p:last-child{font:400 14px/1.5 var(--ref-ui)}
+.s7-reference-site #library-guide a{color:#FDBA2F}
+.s7-reference-site .ref-questions{margin-top:48px;border-top:1px solid #ffffff33}
+.s7-reference-site .ref-questions details{border-bottom:1px solid #ffffff33}
+.s7-reference-site .ref-questions summary{cursor:pointer;min-height:44px;padding:18px 0;font:400 18px/1.5 var(--ref-body)}
+.s7-reference-site .hd{border:1px solid #ffffff33;border-radius:0;background:#141414;color:#fff;padding:24px;margin:0}
+.s7-reference-site .hd :is(.hd-notice,.hd-url,.hd-label,.hd-caption,.hd-cardlink){font-family:var(--ref-ui);color:#fff}
+.s7-reference-site .hd .hd-title{font:400 clamp(1.3rem,2vw,1.65rem)/1.08 var(--ref-display);color:#fff}
+@media(max-width:600px){.s7-reference-site .s7-steps{grid-template-columns:1fr;max-width:100%}}
+.s7-reference-site .ref-account{width:100%;max-width:680px;margin:auto;padding:32px 24px;min-height:0;color:#fff;background:#000;font:300 18px/1.65 var(--ref-body)}
+.s7-reference-site .ref-account h1{font:400 clamp(2.1rem,5vw,3.5rem)/1 var(--ref-display);margin:18px 0 24px;color:#fff}
+.s7-reference-site .ref-account h2{font:400 clamp(1.7rem,3.2vw,2.4rem)/1.08 var(--ref-display);margin:32px 0 20px;color:#fff}
+.s7-reference-site .ref-account :is(p,li){font-family:var(--ref-body);color:#fff}
+.s7-reference-site .ref-account section{max-width:none;border-radius:0;border-color:#ffffff33;border-top-color:#FDBA2F}
+.s7-reference-site .ref-account :is(input,textarea,select){background:#000;color:#fff;border:1px solid #fff;border-radius:12px;font:400 16px/1.5 var(--ref-body);padding:14px 16px}
+.s7-reference-site .ref-account :is(button,a[class*='button']){min-height:56px;padding:12px 26px;border-radius:999px;font:500 16px/1.4 var(--ref-body)}
+.s7-reference-site .ref-account [role='alert']{color:#fff}
+/* Existing supplied SVG/card artwork names these faces directly. */
+@font-face{font-family:Anton;src:url('/design-system/fonts/Anton-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Jost;src:url('/design-system/fonts/Jost-Latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Roboto;src:url('/design-system/fonts/Roboto-Latin-300.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Roboto;src:url('/design-system/fonts/Roboto-Latin-400.woff2') format('woff2');font-weight:400;font-display:swap}
+.s7-reference-site .qh-card{color:#111}
+.s7-reference-site .qh-card .qh-q{font:400 clamp(1.3rem,2vw,1.65rem)/1.08 var(--ref-display);color:#111}
+.s7-reference-site .qh-card .qh-foot{color:#111}
+.s7-reference-site .hd .hd-row{min-width:0;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);gap:8px}
+.s7-reference-site .hd .hd-btn{min-width:0;width:56px;padding:0}
+.s7-reference-site .hd .hd-mark{width:56px;height:56px}
+.s7-reference-site .hd .hd-label{font:400 12px/1.5 var(--ref-ui);letter-spacing:normal;text-transform:none}
+.s7-reference-site .hd .hd-empty{font:400 14px/1.5 var(--ref-ui);color:#fff}
+.s7-reference-site .hd .hd-notice{font:400 14px/1.5 var(--ref-ui);color:#fff}
+.s7-reference-site :is(.hc-card,.qh-card,.wc-card) *{transition-duration:300ms;transition-timing-function:ease}
+.s7-reference-site :is(.hc-card,.qh-card):is(:hover,:focus-visible,.is-on) :is(.hc-art,.qh-art){opacity:.08}
+.s7-reference-site :is(.hc-art,.qh-art){transition:opacity 300ms ease}
+.s7-reference-site .wc-art svg{animation:none}
+.s7-reference-site .ref-account{padding-top:0}
+.s7-reference-site .ref-account>.ref-column{padding:0;max-width:none}
+.s7-reference-site .ref-account .ref-titlecard h1{color:#000;margin:18px 0 0}
+.s7-reference-site .ref-account .ref-titlecard p{color:#000;font:400 19px/1.45 var(--ref-body);margin:14px 0 0}
+.s7-reference-site .ref-account>.ref-column+*{margin-top:32px}
+.s7-reference-site .ref-policy{padding-top:32px}
+.s7-reference-site .ref-policy .s7-prose{font:300 18px/1.65 var(--ref-body);color:#fff;max-width:60ch}
+.s7-reference-site .ref-maker-content{margin:32px 0 64px;padding:0}
+.s7-reference-site .ref-maker-content [class*='maker']{grid-template-columns:minmax(0,1fr);gap:32px;font-family:var(--ref-body)}
+.s7-reference-site .ref-maker-content [class*='side']{position:static}
+.s7-reference-site .ref-maker-content :is(label,[class*='label'],[class*='hint']){color:#fff;font-family:var(--ref-ui)}
+.s7-reference-site .ref-maker-content [class*='field'] input:not([type='color']){background:#000;color:#fff;border-color:#fff}
+.s7-reference-site .ref-dashboard{padding-top:32px;padding-bottom:64px;overflow-wrap:anywhere}
+.s7-reference-site .ref-dashboard h1{font:400 clamp(2.1rem,5vw,3.5rem)/1 var(--ref-display)}
+.s7-reference-site .ref-dashboard h2{font:400 clamp(1.7rem,3.2vw,2.4rem)/1.08 var(--ref-display);margin:56px 0 20px}
+.s7-reference-site .s7-quiz-section{padding-bottom:0}
+.s7-reference-site .ref-maker-content button[role='radio'],.s7-reference-site .ref-maker-content button[class*='chip']{min-height:44px;padding:8px 16px;border-radius:0;font:400 14px/1.5 var(--ref-ui)}
+.s7-reference-site svg [fill='#FFBA2E']{fill:#FDBA2F}
+.s7-reference-site svg [stroke='#FFBA2E']{stroke:#FDBA2F}
+
+/* Owner update, 16 December: video first, then a white introduction card.
+   One modest colour lift across media and cards; never change artwork geometry. */
+.s7-reference-site{--ref-colour-boost:saturate(1.14) contrast(1.04)}
+.s7-reference-site .ref-titlecard-white{background:#fff;margin-top:0}
+.s7-reference-site :is(.hc-card,.qh-card,.wc-card){filter:var(--ref-colour-boost)}
+.s7-reference-site main :is(img,video):not(.hc-card img,.qh-card img,.wc-card img){filter:var(--ref-colour-boost)}
+/* Future CMS pages reuse the same rail and visual parts, with no custom page CSS. */
+.s7-reference-site .ref-cms-body p{white-space:pre-line}
+.s7-reference-site .ref-cms-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.s7-reference-site .ref-cms-card{padding:24px;border:1px solid #fff;border-radius:14px;text-decoration:none;filter:var(--ref-colour-boost);background:#141414}
+.s7-reference-site .ref-cms-card img{display:block;width:100%;height:auto;object-fit:contain;margin:20px 0;filter:none}
+.s7-reference-site .ref-cms-card h2{font-size:1.65rem;line-height:1.08;margin:20px 0}
+@media(max-width:600px){.s7-reference-site .ref-cms-cards{grid-template-columns:1fr}}
+.s7-reference-site .ref-cms-body h3{font:400 clamp(1.3rem,2vw,1.65rem)/1.15 var(--ref-display)}

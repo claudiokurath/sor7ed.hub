@@ -40,6 +40,7 @@ interface Props {
   label?: string
   /** Small trailing text inside the button, such as "on WhatsApp". */
   badge?: string
+  markSrc?: string
 }
 
 /**
@@ -63,6 +64,7 @@ export function SortedSaveButton({
   resumeActionId,
   label = 'GET SOR7ED',
   badge,
+  markSrc = '/images/tangle-white.png',
 }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const rafRef = useRef<number | null>(null)
@@ -219,7 +221,7 @@ export function SortedSaveButton({
     <span className="sb__mark">
       <Image
         className="sb__tangle"
-        src="/images/tangle-white.png"
+        src={markSrc}
         alt=""
         width={84}
         height={84}
