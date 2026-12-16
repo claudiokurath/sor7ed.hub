@@ -250,3 +250,6 @@ html:has(.s7-reference-site),body:has(.s7-reference-site){background:#000!import
 .s7-reference-site .ref-overview-block h2{color:#FFBA00}
 .s7-reference-site .ref-overview-art [fill='#FDBA2F'],.s7-reference-site .ref-overview-art [fill='#FFBA2E']{fill:#FFBA00}
 .s7-reference-site .ref-overview-art [stroke='#FDBA2F'],.s7-reference-site .ref-overview-art [stroke='#FFBA2E']{stroke:#FFBA00}
+
+/* Page and section headings share one alignment; supplied card artwork stays untouched. */
+.s7-reference-site :is(.ref-titlecard h1,.ref-heading,.s7-h2,#library-guide h2,.ref-next h2,.ref-account h1,.ref-account h2){text-align:left}
