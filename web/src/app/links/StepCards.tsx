@@ -49,7 +49,7 @@ function Art({ kind }: { kind: (typeof STEPS)[number]["art"] }) {
   );
 }
 
-/** Links page “Three small steps”: white square cards that animate on hover, or when scrolled into view on touch screens. */
+/** Links page “Three small steps”: white cards that animate on hover, or when scrolled into view on touch screens. */
 export default function StepCards() {
   const list = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -79,7 +79,6 @@ export default function StepCards() {
         </article>
       ))}
       </div>
-      <p className="note">Hover a card, or scroll on a phone, to see it move.</p>
     </section>
   );
 }

@@ -73,3 +73,22 @@
 
 .s7-reference-site .exact-steps{max-width:1296px;padding-inline:28px}
 .s7-reference-site .exact-steps .grid{max-width:1240px}
+
+/* Links steps: three equal columns where readable, compact equal-height cards on phones. */
+.s7-reference-site .exact-steps .grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}
+.s7-reference-site .exact-steps .num{font-size:max(12px,3cqw)}
+.s7-reference-site .exact-steps .sub,.s7-reference-site .exact-steps .more{font-size:clamp(16px,4.8cqw,20px)}
+@media(max-width:1000px){
+.s7-reference-site .exact-steps .card{aspect-ratio:auto;min-height:260px;padding:24px}
+.s7-reference-site .exact-steps .h{width:100%;font-size:28px;line-height:1.08}
+.s7-reference-site .exact-steps .txt{width:calc(100% - 64px)}
+.s7-reference-site .exact-steps .art{width:64px;height:64px;right:16px;bottom:20px}
+}
+@media(max-width:767px){
+.s7-reference-site .exact-steps .grid{grid-template-columns:minmax(0,1fr);max-width:none}
+.s7-reference-site .exact-steps .card{min-height:240px}
+.s7-reference-site .exact-steps .txt{width:calc(100% - 80px)}
+.s7-reference-site .exact-steps .art{width:72px;height:72px;right:20px;bottom:24px}
+}
+
+.s7-reference-site .exact-steps .txt :is(.sub,.more){margin:0}
