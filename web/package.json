@@ -6,7 +6,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --experimental-strip-types --test src/lib/design-preview.test.mjs"
+    "test": "node --experimental-strip-types --test src/lib/design-preview.test.mjs src/lib/cms/page-model.test.mjs"
   },
   "dependencies": {
     "@sor7ed/types": "*",

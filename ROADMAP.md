@@ -40,3 +40,9 @@ Prioritized next work for the SOR7ED Save-to-WhatsApp product . Lean mode is the
 - Brand yellow unification and consistent save-card fallbacks.
 
 See `LEAN_DEPLOY.md`, `docs/consumer-account-extension.md`, and `AGENTS.md` for implementation constraints.
+
+
+## 16 December 2026 — reusable website pages (preview)
+
+- Extend the existing Notion Website Pages CMS to the hub at `/pages/<slug>`, using the shared design, optional video, safe cards and CTA. Published SOR7ED rows only; no new account system or public HTML execution.
+- Preview-only demonstration: `/pages/cms-demo`. Production connection and optional Notion fields still need configuration after review. See `docs/website-pages-cms.md`.
