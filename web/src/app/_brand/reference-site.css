@@ -276,3 +276,5 @@ html:has(.s7-reference-site),body:has(.s7-reference-site){background:#000!import
 .s7-reference-site .ref-account > .ref-video + .ref-column,.s7-reference-site .ref-account > .ref-column + .ref-overview{margin-top:0}
 
 .s7-reference-site .ref-account > .ref-video{padding-block:32px}
+
+.s7-reference-site .ref-account > .ref-overview{padding-block:24px}
