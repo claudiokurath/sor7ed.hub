@@ -258,3 +258,21 @@ html:has(.s7-reference-site),body:has(.s7-reference-site){background:#000!import
 @media(hover:none),(max-width:640px){
 .s7-reference-site :is(.hc-card,.qh-card,.wc-card,.exact-tools .card,.exact-steps .card):is(:hover,:focus-visible,:focus-within,.is-on){transform:none;box-shadow:0 0 0 2px #FDBA2F}
 }
+
+/* Account uses the same media/description sequence; the film slot is explicitly temporary. */
+.s7-reference-site .ref-account-video-placeholder{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;color:#000}
+.s7-reference-site .ref-account-video-placeholder img{width:112px;max-width:30%;height:auto}
+.s7-reference-site .ref-account .ref-account-video-placeholder p{font:400 clamp(1.7rem,4vw,2.6rem)/1.08 var(--ref-display);color:#000;margin:0;text-transform:uppercase}
+.s7-reference-site .ref-account-video-placeholder span{font:400 16px/1.4 var(--ref-ui);color:#000}
+.s7-reference-site .ref-overview-block:is(:hover,:focus-visible){background:#000;opacity:1;filter:none;border-color:#fff}
+@media(max-width:600px){.s7-reference-site .ref-account-video-placeholder{aspect-ratio:9/16}}
+@media(max-width:1000px){
+.s7-reference-site .ref-account .ref-overview-block{aspect-ratio:auto;min-height:180px;padding:24px}
+.s7-reference-site .ref-account .ref-overview-block h2{font-size:28px;margin:0 0 10px}
+.s7-reference-site .ref-account .ref-overview-block p{font:400 16px/1.4 var(--ref-ui);margin:0}
+.s7-reference-site .ref-account .ref-overview-art{width:44px;height:44px;margin-bottom:12px}
+}
+
+.s7-reference-site .ref-account > .ref-video + .ref-column,.s7-reference-site .ref-account > .ref-column + .ref-overview{margin-top:0}
+
+.s7-reference-site .ref-account > .ref-video{padding-block:32px}
