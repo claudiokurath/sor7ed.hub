@@ -186,3 +186,6 @@
 .s7-reference-site .qh-art svg{shape-rendering:geometricPrecision}
 .s7-reference-site .qh-card svg [stroke='#111']{stroke:#000}
 .s7-reference-site .qh-card svg [fill='#111']{fill:#000}
+
+.s7-reference-site .qh-card:is(:hover,:focus-visible,.is-on) .qh-art{opacity:1}
+.s7-reference-site .qh-card .qh-q,.s7-reference-site .qh-card .qh-foot{color:#000}
