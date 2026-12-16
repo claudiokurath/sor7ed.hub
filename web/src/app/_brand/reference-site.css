@@ -198,3 +198,5 @@
 .s7-reference-site .wc-card .wc-tag{font:600 1.8cqw/1 var(--ref-ui)}
 .s7-reference-site .wc-card .wc-sub{font:300 2.5cqw/1.35 var(--ref-body)}
 .s7-reference-site .wc-card .wc-intro{font:300 2.3cqw/1.35 var(--ref-body)}
+
+.s7-reference-site .wc-card,.s7-reference-site .wc-card .wc-title,.s7-reference-site .wc-card .wc-sub,.s7-reference-site .wc-card .wc-intro{color:#000}
