@@ -192,3 +192,9 @@
 
 /* Stronger contrast for the owner's portrait mobile hero films. */
 @media(max-width:600px){.s7-reference-site .s7-video-hero[data-responsive-video] video{filter:saturate(1.14) contrast(1.12)}}
+
+/* Preserve the supplied card typography; general paragraph rules must not resize it. */
+.s7-reference-site .wc-card :is(h3,p){margin:0}
+.s7-reference-site .wc-card .wc-tag{font:600 1.8cqw/1 var(--ref-ui)}
+.s7-reference-site .wc-card .wc-sub{font:300 2.5cqw/1.35 var(--ref-body)}
+.s7-reference-site .wc-card .wc-intro{font:300 2.3cqw/1.35 var(--ref-body)}
