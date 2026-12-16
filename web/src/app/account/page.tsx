@@ -238,7 +238,7 @@ export default function AccountPage() {
               </p>
             )}
             <p className={s.small}>Based on your latest 100 saves.</p>
-            <a href="/links#demo">
+            <a href="/demo">
               See how to save a page with SOR7ED
             </a>
           </section>

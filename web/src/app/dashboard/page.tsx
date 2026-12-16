@@ -90,7 +90,7 @@ export default async function DashboardPage() {
     <ReferenceSite mainId="dashboard-main"><div className="ref-column ref-dashboard">
       <h1 style={{ margin: "0 0 24px" }}>{partner.brandName ?? partner.name}</h1>
       <p>Readers can keep your page in the chat they already open instead of losing it. Return signals are optional and off by default.</p>
-      <p><a href="/links#demo" style={{color:"#FFBA2E",display:"inline-flex",alignItems:"center",minHeight:44}}>Try the interactive demo →</a></p>
+      <p><a href="/demo" style={{color:"#FFBA2E",display:"inline-flex",alignItems:"center",minHeight:44}}>Try the interactive demo →</a></p>
 
       {partner.allowedDomains.length === 0 && (
         // New accounts cannot save until DNS ownership is verified.

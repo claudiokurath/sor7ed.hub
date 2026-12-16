@@ -1,7 +1,6 @@
 import { LibraryGuide } from "../_library/LibraryGuide";
 import type { Metadata } from "next";
 import { ReferenceSite, ReferenceTitle, ReferenceHeading } from "../_brand/ReferenceSite";
-import HeroDemo from "../_home/HeroDemo";
 import HeroVideo from "../_home/HeroVideo";
 import StepCards from "./StepCards";
 
@@ -44,7 +43,6 @@ export default function LinksPage() {
       <StepCards />
     </section>
     <div className="ref-column ref-section"><LibraryGuide /></div>
-    <section id="demo" className="ref-column ref-section" aria-label="Try saving a sample link"><HeroDemo /></section>
     <section className="ref-column" aria-labelledby="yours-heading">
       <h2 className="ref-heading" id="yours-heading"><ReferenceHeading>Less hunting. Less pressure.</ReferenceHeading></h2>
       <p>Keep the useful things that otherwise disappear into open tabs, screenshots and “I’ll find it later”. Revisit or remove saved links from your central SOR7ED account.</p>
