@@ -229,3 +229,7 @@
 
 .s7-reference-site .ref-install-actions{display:flex;gap:12px;flex-wrap:wrap}
 html:has(.s7-reference-site),body:has(.s7-reference-site){background:#000!important}
+/* One visible page width: 1240px of content plus the original 28px gutters. */
+.s7-reference-site .ref-column,.s7-reference-site .s7-wrap,.s7-reference-site .s7-content-frame,.s7-reference-site .s7-quiz-section{max-width:1296px;padding-inline:28px}
+.s7-reference-site .ref-account{max-width:1296px;padding-inline:28px}
+.s7-reference-site .ref-account > .ref-column{padding-inline:0}

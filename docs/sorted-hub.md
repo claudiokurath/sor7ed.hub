@@ -2,7 +2,7 @@
 
 ## Latest page layout — 16 December 2026
 
-Black page canvases throughout. Yellow media card → white page description → three compact outlined square blocks. Supporting public, account, sign-in, maker, legal and CMS page templates share the same parts; pages without a video use the original SOR7ED mark as their image. Links retains the supplied three small steps as its square group. Existing artwork proportions and original uploaded card contents/motion stay intact.
+One aligned outer system: media cards, white description cards and content grids use 1240px of content plus 28px gutters (1296px outer rail). No separate narrow hero column. Black page canvases throughout. Yellow media card → white page description → three compact outlined square blocks. Supporting public, account, sign-in, maker, legal and CMS page templates share the same parts; pages without a video use the original SOR7ED mark as their image. Links retains the supplied three small steps as its square group. Existing artwork proportions and original uploaded card contents/motion stay intact.
 
 Desktop: three landscape content cards per row, four portrait quiz cards per row. Tablet/phone grids reduce to two/one. Catalogue canvases are black while the uploaded cards retain their original surfaces. Both official Chrome and Firefox installation links are shown. Work remains preview-only.
 
