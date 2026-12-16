@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 
 export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" | "workshop" }) {
   const video = useRef<HTMLVideoElement>(null);
-  const [variant, setVariant] = useState<"desktop" | null>(null);
+  const [variant, setVariant] = useState<"desktop" | "mobile" | null>(null);
   const [paused, setPaused] = useState(true);
   const [autoplay, setAutoplay] = useState(false);
   const [muted, setMuted] = useState(true);
-  const mediaVersion = "v5";
+  const mediaVersion = variant === "mobile" ? "v6" : "v5";
   const label = kind === "hero" ? "welcome video" : kind === "links" ? "Links video" : "Workshop video";
 
   useEffect(() => {
@@ -18,26 +18,29 @@ export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" |
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = window.matchMedia("(max-width: 600px)");
     const update = () => {
-      setVariant("desktop");
+      setVariant(mobile.matches ? "mobile" : "desktop");
       setAutoplay(!motion.matches);
       if (motion.matches) video.current?.pause();
     };
     update();
     motion.addEventListener("change", update);
+    mobile.addEventListener("change", update);
     return () => {
       motion.removeEventListener("change", update);
+      mobile.removeEventListener("change", update);
     };
   }, []);
 
   return (
-    <div className="s7-video-hero">
+    <div className="s7-video-hero" data-responsive-video>
       {variant && <>
         <video
           key={variant}
           ref={video}
-          width={1920}
-          height={1080}
+          width={variant === "mobile" ? 1080 : 1920}
+          height={variant === "mobile" ? 1920 : 1080}
           src={`/media/${kind}-${variant}-music-${mediaVersion}.mp4`}
           poster={`/media/${kind}-${variant}-music-${mediaVersion}-poster.jpg`}
           autoPlay={autoplay}

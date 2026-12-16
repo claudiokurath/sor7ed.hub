@@ -176,3 +176,6 @@
 .s7-reference-site .ref-cms-card h2{font-size:1.65rem;line-height:1.08;margin:20px 0}
 @media(max-width:600px){.s7-reference-site .ref-cms-cards{grid-template-columns:1fr}}
 .s7-reference-site .ref-cms-body h3{font:400 clamp(1.3rem,2vw,1.65rem)/1.15 var(--ref-display)}
+
+/* Owner-supplied portrait films on phones; desktop keeps the landscape originals. */
+@media(max-width:600px){.s7-reference-site .s7-video-hero[data-responsive-video],.s7-reference-site .s7-video-hero[data-responsive-video] video{aspect-ratio:9/16}}
