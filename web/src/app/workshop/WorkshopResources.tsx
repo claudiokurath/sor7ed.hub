@@ -1,80 +1,44 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { usePreviewCards } from "../_home/usePreviewCards";
+import { useEffect, useRef, useState } from "react";
 import { workshopResources } from "./workshop-resources";
-import { workshopPreviews } from "./workshop-previews";
-import "./workshop-cards.css";
+import suppliedArtwork from "./exact-workshop-art.json";
+import { initialiseExactCatalogue } from "./exact-card-motion";
+import "./exact-workshop.css";
 
+const artwork: Record<string,{motion:string;art:string}> = suppliedArtwork;
+const orderedResources = [...workshopResources].sort((a,b)=>Object.keys(artwork).indexOf(a.href)-Object.keys(artwork).indexOf(b.href));
+
+/** Owner-supplied catalogue design; existing selected public resources remain authoritative. */
 export default function WorkshopResources() {
   const catalogue = useRef<HTMLDivElement>(null);
-  usePreviewCards(catalogue, ".wc-card");
-  useEffect(() => {
-    const root = catalogue.current;
-    if (!root) return;
-    let disposed = false;
-    const fit = () => {
-      if (disposed) return;
-      root.querySelectorAll<HTMLElement>(".wc-card").forEach(card => {
-        const title = card.querySelector<HTMLElement>(".wc-title");
-        if (!title) return;
-        const unit = (card.clientWidth - 6) / 100;
-        const active = card.classList.contains("is-on");
-        card.classList.remove("is-on");
-        title.style.transition = "none";
-        let size = 8.6;
-        title.style.fontSize = `${size}cqw`;
-        while (size > 4.4 && (title.scrollHeight > 27 * unit || title.scrollWidth > title.clientWidth + 1)) {
-          size -= .3;
-          title.style.fontSize = `${size}cqw`;
-        }
-        card.style.setProperty("--h", `${size}cqw`);
-        card.style.setProperty("--subTop", `${13.4 * unit + title.scrollHeight + 2.2 * unit}px`);
-        const hoverSize = Math.min(6.4, size * .78);
-        card.style.setProperty("--hh", `${hoverSize}cqw`);
-        title.style.fontSize = `${hoverSize}cqw`;
-        card.style.setProperty("--introTop", `${13.4 * unit + title.scrollHeight + 2.2 * unit}px`);
-        title.style.removeProperty("font-size");
-        // Commit measurement before restoring animated states.
-        void title.offsetHeight;
-        title.style.removeProperty("transition");
-        if (active) card.classList.add("is-on");
-      });
-    };
-    const observer = new ResizeObserver(fit);
-    observer.observe(root);
-    void document.fonts.ready.then(fit);
-    return () => { disposed = true; observer.disconnect(); };
-  }, []);
-  return (
-    <div className="wc-catalogue" ref={catalogue}>
-      <p className="wc-lede">Hover a card, or scroll on your phone, to see it move. Each one opens the live page.</p>
-      <nav className="wc-section-nav" aria-label="Tools and guides">
-        <a href="#workshop-tools">Tools <span>{workshopResources.filter(resource => resource.kind === "tool").length}</span></a>
-        <a href="#workshop-guides">Guides <span>{workshopResources.filter(resource => resource.kind === "guide").length}</span></a>
-      </nav>
-      {(["tool", "guide"] as const).map(kind => (
-        <section className="wc-group" aria-labelledby={`workshop-${kind}s`} key={kind}>
-          <h2 className="wc-heading" id={`workshop-${kind}s`}>The <span className="ref-highlight">{kind}s</span></h2>
-          <div className="wc-grid">
-            {workshopResources.filter(resource => resource.kind === kind).map(resource => (
-              <a className="wc-card" href={resource.href} key={resource.href}>
-                <p className="wc-tag">{kind} · {resource.category}</p>
-                <h3 className="wc-title">{resource.title}</h3>
-                {resource.subtitle && <p className="wc-sub">{resource.subtitle}</p>}
-                <p className="wc-intro">{resource.description}</p>
-                <div className="wc-cta">
-                  <span className="wc-pill">{resource.comingSoon ? "View tool" : kind === "tool" ? "Try it" : "Read it"} <b aria-hidden="true">→</b></span>
-                  <span className="wc-aside">{resource.comingSoon ? "Live rewrites coming soon." : kind === "tool" ? "Free to use." : "Takes a few minutes."}</span>
-                </div>
-                <div className={`wc-art ${workshopPreviews[resource.href]?.motion.replace(/\bm-/g, "wc-m-") ?? ""}`} aria-hidden="true">
-                  {workshopPreviews[resource.href]?.art}
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-      ))}
+  const [filter, setFilter] = useState("all");
+  const [query, setQuery] = useState("");
+  useEffect(() => catalogue.current ? initialiseExactCatalogue(catalogue.current) : undefined, []);
+  useEffect(() => { catalogue.current?.dispatchEvent(new Event("catalogue-filter")); }, [filter,query]);
+  const visible = (resource: typeof workshopResources[number]) => (filter === "all" || filter === "Published") && `${resource.title} ${resource.subtitle} ${resource.category}`.toLowerCase().includes(query.trim().toLowerCase());
+  const count = workshopResources.filter(visible).length;
+  return <div className="exact-tools" ref={catalogue}>
+    <header>
+      <p className="kicker">Planet SOR7ED · previews</p>
+      <h1>Tools and guides</h1>
+      <p className="lede">Hover a card, or scroll on your phone, to see it move. Live ones open their page.</p>
+    </header>
+    <div className="bar" role="toolbar" aria-label="Filter">
+      {[["all","All"],["Published","Live"],["In progress","In progress"],["Draft","Draft"]].map(([value,label])=><button key={value} data-f={value} data-preview-local aria-pressed={filter===value} onClick={()=>setFilter(value ?? "all")}>{label}</button>)}
+      <input type="search" placeholder="Search titles" aria-label="Search titles" value={query} onChange={e=>setQuery(e.target.value)} /><span className="count" aria-live="polite">{count} of {workshopResources.length}</span>
     </div>
-  );
+    {(["tool","guide"] as const).map(kind=><section key={kind}>
+      <h2 id={`workshop-${kind}s`}>The <span>{kind}s</span></h2>
+      <div className="grid">{orderedResources.filter(r=>r.kind===kind).map(resource=><a className={`card ${kind}`} href={resource.href} key={resource.href} data-status="Published" data-q={`${resource.title} ${resource.subtitle} ${resource.category}`.toLowerCase()} hidden={!visible(resource)}>
+        <div className="tag">{kind.toUpperCase()} · {resource.category}</div>
+        <h3>{resource.title}</h3>
+        {resource.subtitle ? <p className="sub">{resource.subtitle}</p> : null}
+        <p className="intro">{resource.description}</p>
+        <div className="cta"><span className="pill">{kind==="tool"?"TRY IT":"READ IT"} <b aria-hidden="true">→</b></span><span className="aside">{kind==="tool"?"Free to use.":"Takes a few minutes."}</span></div>
+        <div className={`art ${artwork[resource.href]?.motion ?? ""}`} aria-hidden="true" dangerouslySetInnerHTML={{__html:artwork[resource.href]?.art ?? ""}} />
+      </a>)}</div>
+    </section>)}
+    <footer>See it. Send it. SOR7ED.</footer>
+  </div>;
 }
