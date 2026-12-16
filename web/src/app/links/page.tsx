@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { ReferenceSite, ReferenceTitle, ReferenceHeading } from "../_brand/ReferenceSite";
 import HeroVideo from "../_home/HeroVideo";
 import StepCards from "./StepCards";
+import ExactReferenceFrame from "../_brand/ExactReferenceFrame";
+import {isDesignPreview} from "../../lib/design-preview";
 
 const storeUrl =
   "https://chromewebstore.google.com/detail/plljajhlkagokdjdmajiichjcjhmnhef";
@@ -38,7 +40,7 @@ export default function LinksPage() {
   return <ReferenceSite mainId="links-main">
     <ReferenceTitle tag="Links by SOR7ED" title="Where did that link go?">Keep the useful bit close so you can return to it when you’re ready. Less hunting, less pressure.</ReferenceTitle>
     <section className="ref-column ref-video" aria-label="Links by SOR7ED introduction"><HeroVideo kind="links" /></section>
-    <StepCards />
+    {isDesignPreview() ? <ExactReferenceFrame name="steps" /> : <StepCards />}
     <div className="ref-column ref-section"><LibraryGuide /></div>
     <section className="ref-column" aria-labelledby="yours-heading">
       <h2 className="ref-heading" id="yours-heading"><ReferenceHeading>Less hunting. Less pressure.</ReferenceHeading></h2>

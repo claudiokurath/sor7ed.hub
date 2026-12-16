@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import WorkshopResources from "./WorkshopResources";
 import { ReferenceSite, ReferenceTitle, ReferenceHeading } from "../_brand/ReferenceSite";
 import HeroVideo from "../_home/HeroVideo";
+import ExactReferenceFrame from "../_brand/ExactReferenceFrame";
+import {isDesignPreview} from "../../lib/design-preview";
 
 export const metadata: Metadata = {
   title: "SOR7ED Workshop — practical tools and guides",
@@ -32,6 +34,6 @@ export default function WorkshopPage() {
       <p className="ref-note">Nothing is sent for you. Your draft is shared with OpenAI only when you ask for suggestions.</p>
       <a className="ref-btn" href="https://www.planetsorted.com/tone-check">Try The Tone Check <span aria-hidden="true">→</span></a>
     </section>
-    <section className="ref-section" aria-label="Guides and tools"><WorkshopResources /></section>
+    <section className="ref-section" aria-label="Guides and tools">{isDesignPreview() ? <ExactReferenceFrame name="catalogue" /> : <WorkshopResources />}</section>
   </ReferenceSite>;
 }

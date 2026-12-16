@@ -10,7 +10,7 @@ Home, Links, Workshop, About, privacy, the consumer account/sign-in shell and pu
 
 The dedicated review branch is read-only, has noindex headers and blocks writes, auth handoffs and external actions. No changes are promoted to production until the owner reviews the actual preview.
 
-Owner update, 16 December 2026: steps and the Workshop catalogue use their newly uploaded HTML designs exactly, scoped as `.exact-steps` and `.exact-tools`. Those card sections retain the supplied 660px / 1240px grids, white surfaces, original aspect ratios, SVGs and responsive behaviour rather than inheriting the reading-column overrides. The existing 20 selected published resources remain the catalogue content; draft previews in the source file are excluded.
+Owner update, 16 December 2026: steps and the Workshop catalogue use their newly uploaded HTML designs exactly, scoped as `.exact-steps` and `.exact-tools`. Those card sections retain the supplied 660px / 1240px grids, white surfaces, original aspect ratios, SVGs and responsive behaviour rather than inheriting the reading-column overrides. Production retains the 20 selected published resources. The isolated owner-only design review additionally embeds the complete original files through guarded `/design-reference/steps` and `/design-reference/catalogue` routes, including all 212 source previews and their original status filters. Those routes are unavailable in production and do not change CMS publication. Only local font loading, host resizing and read-only navigation safeguards are added to the originals.
 
 Future content pages can use the existing Notion Website Pages CMS at `/pages/<slug>`; see [website-pages-cms.md](website-pages-cms.md). This does not replace existing homepage or account routes.
 
