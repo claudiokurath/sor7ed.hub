@@ -38,10 +38,7 @@ export default function LinksPage() {
   return <ReferenceSite mainId="links-main">
     <ReferenceTitle tag="Links by SOR7ED" title="Where did that link go?">Keep the useful bit close so you can return to it when you’re ready. Less hunting, less pressure.</ReferenceTitle>
     <section className="ref-column ref-video" aria-label="Links by SOR7ED introduction"><HeroVideo kind="links" /></section>
-    <section className="ref-column" aria-labelledby="how-heading">
-      <h2 className="ref-heading" id="how-heading"><ReferenceHeading>Three small steps.</ReferenceHeading></h2>
-      <StepCards />
-    </section>
+    <StepCards />
     <div className="ref-column ref-section"><LibraryGuide /></div>
     <section className="ref-column" aria-labelledby="yours-heading">
       <h2 className="ref-heading" id="yours-heading"><ReferenceHeading>Less hunting. Less pressure.</ReferenceHeading></h2>
