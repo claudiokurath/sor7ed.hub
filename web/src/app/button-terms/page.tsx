@@ -1,4 +1,5 @@
 import Shell from "../_consumer/Shell";
+import {ReferenceTitle} from "../_brand/ReferenceSite";
 export const metadata = {
   title: "Button terms | SOR7ED",
   alternates: { canonical: "https://www.sor7ed.com/button-terms" },
@@ -8,8 +9,8 @@ export const metadata = {
 export default function Terms() {
   return (
     <Shell>
+      <ReferenceTitle tag="SOR7ED Button" title="SOR7ED Button terms">Terms for saving links with SOR7ED and using its website widget.</ReferenceTitle>
       <article style={{ maxWidth: 740, margin: "40px auto", lineHeight: 1.7 }}>
-        <h1>SOR7ED Button terms</h1>
         <p>Effective 2 November 2026.</p>
         <p>
           The Button at sor7ed.com is provided by SORTED LIMITED. These terms

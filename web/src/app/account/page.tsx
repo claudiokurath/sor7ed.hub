@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Shell from "../_consumer/Shell";
+import AccountHero from "../_consumer/AccountHero";
 import { ReferenceTitle } from "../_brand/ReferenceSite";
 import s from "../_consumer/consumer.module.css";
 import { request, ApiError, outcomeText } from "../_consumer/api";
@@ -198,7 +199,8 @@ export default function AccountPage() {
     : [];
   return (
     <Shell>
-      <ReferenceTitle tag="Your SOR7ED account" title={name ? `Welcome back, ${name}.` : "All your useful things."}>
+      <AccountHero />
+      <ReferenceTitle media={false} tag="Your SOR7ED account" title={name ? `Welcome back, ${name}.` : "All your useful things."}>
         Your WhatsApp thread is the main home for your saves. This history is your backup.
       </ReferenceTitle>
       {data?.reviewMode ? <p role="status">App review account. You can test sharing, history, profile changes and deletion. No WhatsApp messages are sent. Sign in again with the supplied review credentials after testing deletion.</p> : null}
@@ -238,7 +240,7 @@ export default function AccountPage() {
               </p>
             )}
             <p className={s.small}>Based on your latest 100 saves.</p>
-            <a href="/links#demo">
+            <a href="/demo">
               See how to save a page with SOR7ED
             </a>
           </section>

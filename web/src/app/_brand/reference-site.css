@@ -37,7 +37,7 @@
 .s7-reference-site .s7-header-progress{position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#FDBA2F;transform:scaleX(0);transform-origin:left;pointer-events:none}
 /* Videos retain their approved uncropped landscape presentation. */
 .s7-reference-site .ref-video{padding-block:32px}
-.s7-reference-site .s7-video-hero{position:relative;width:100%;max-width:480px;margin:auto;aspect-ratio:16/9;background:#000}
+.s7-reference-site .s7-video-hero{position:relative;width:100%;max-width:100%;margin:auto;aspect-ratio:16/9;background:#000}
 .s7-reference-site .s7-video-hero video{display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:16/9}
 .s7-reference-site .s7-video-hero-controls{position:absolute;bottom:12px;right:12px;display:flex;gap:8px}
 .s7-reference-site .s7-video-hero-toggle{width:44px;height:44px;display:grid;place-items:center;border:1px solid #fff;border-radius:50%;background:#000;color:#fff;cursor:pointer}
@@ -176,3 +176,106 @@
 .s7-reference-site .ref-cms-card h2{font-size:1.65rem;line-height:1.08;margin:20px 0}
 @media(max-width:600px){.s7-reference-site .ref-cms-cards{grid-template-columns:1fr}}
 .s7-reference-site .ref-cms-body h3{font:400 clamp(1.3rem,2vw,1.65rem)/1.15 var(--ref-display)}
+
+/* Owner-supplied portrait films on phones; desktop keeps the landscape originals. */
+@media(max-width:600px){.s7-reference-site .s7-video-hero[data-responsive-video],.s7-reference-site .s7-video-hero[data-responsive-video] video{aspect-ratio:9/16}}
+
+/* Paint quiz text/vectors directly: whole-card filters soften their raster layer. */
+.s7-reference-site .qh-card{filter:none;--k:#000;-webkit-font-smoothing:auto;text-rendering:optimizeLegibility}
+.s7-reference-site .qh-card:is(:hover,:focus-visible,.is-on){transform:none}
+.s7-reference-site .qh-art svg{shape-rendering:geometricPrecision}
+.s7-reference-site .qh-card svg [stroke='#111']{stroke:#000}
+.s7-reference-site .qh-card svg [fill='#111']{fill:#000}
+
+.s7-reference-site .qh-card:is(:hover,:focus-visible,.is-on) .qh-art{opacity:1}
+.s7-reference-site .qh-card .qh-q,.s7-reference-site .qh-card .qh-foot{color:#000}
+
+/* Stronger contrast for the owner's portrait mobile hero films. */
+@media(max-width:600px){.s7-reference-site .s7-video-hero[data-responsive-video] video{filter:saturate(1.14) contrast(1.12)}}
+
+/* Preserve the supplied card typography; general paragraph rules must not resize it. */
+.s7-reference-site .wc-card :is(h3,p){margin:0}
+.s7-reference-site .wc-card .wc-tag{font:600 1.8cqw/1 var(--ref-ui)}
+.s7-reference-site .wc-card .wc-sub{font:300 2.5cqw/1.35 var(--ref-body)}
+.s7-reference-site .wc-card .wc-intro{font:300 2.3cqw/1.35 var(--ref-body)}
+
+.s7-reference-site .wc-card,.s7-reference-site .wc-card .wc-title,.s7-reference-site .wc-card .wc-sub,.s7-reference-site .wc-card .wc-intro{color:#000}
+
+/* Owner's final page structure: black canvas, yellow media, white description, square outlines. */
+.s7-reference-site .s7-video-hero{background:#FDBA2F;border-radius:14px;overflow:hidden}
+.s7-reference-site .ref-image-card{display:grid;place-items:center;aspect-ratio:16/9;border-radius:14px;background:#FDBA2F;overflow:hidden}
+.s7-reference-site .ref-image-card img{width:30%;height:auto;max-height:80%;object-fit:contain;filter:none}
+.s7-reference-site .ref-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:24px;padding-bottom:24px}
+.s7-reference-site .ref-overview-block{display:flex;flex-direction:column;justify-content:center;aspect-ratio:1;border:2px solid #fff;border-radius:14px;background:#000;color:#fff;padding:16px;text-align:left;text-decoration:none;transition:border-color 180ms ease}
+.s7-reference-site .ref-overview-block:hover{border-color:#FDBA2F}
+.s7-reference-site .ref-overview-block h2{font:400 clamp(1rem,2vw,1.5rem)/1.08 var(--ref-display);color:#FDBA2F;margin:0 0 10px}
+.s7-reference-site .ref-overview-block p{font:400 clamp(.7rem,1.4vw,.875rem)/1.35 var(--ref-ui);color:#fff;margin:0}
+.s7-reference-site .ref-account .ref-image-card{border-radius:14px}
+.s7-reference-site .ref-account .ref-titlecard{border-radius:14px}
+.s7-reference-site .ref-account .ref-overview{padding-inline:0}
+@media(max-width:600px){.s7-reference-site .ref-overview{gap:10px}.s7-reference-site .ref-overview-block{padding:10px}.s7-reference-site .ref-overview-block h2{margin-bottom:6px}}
+
+.s7-reference-site .ref-overview-art{width:44px;height:44px;display:block;margin-bottom:10px}
+.s7-reference-site .ref-overview-art svg{display:block;width:100%;height:100%}
+@media(max-width:600px){.s7-reference-site .ref-overview-art{width:24px;height:24px;margin-bottom:6px}}
+
+/* Owner grid rule: landscape = three columns, portrait = four, squares = three. */
+.s7-reference-site .s7-quiz-section{max-width:1240px}
+.s7-reference-site .qh-quiz{grid-template-columns:repeat(4,minmax(0,1fr))}
+.s7-reference-site .qh-card .qh-art{min-height:0;margin:10px 0}
+.s7-reference-site .ref-account > .ref-column{padding-inline:0}
+@media(max-width:1000px){.s7-reference-site .qh-quiz{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.s7-reference-site .qh-quiz{grid-template-columns:minmax(0,1fr)}}
+
+.s7-reference-site .ref-install-actions{display:flex;gap:12px;flex-wrap:wrap}
+html:has(.s7-reference-site),body:has(.s7-reference-site){background:#000!important}
+/* One visible page width: 1240px of content plus the original 28px gutters. */
+.s7-reference-site .ref-column,.s7-reference-site .s7-wrap,.s7-reference-site .s7-content-frame,.s7-reference-site .s7-quiz-section{max-width:1296px;padding-inline:28px}
+.s7-reference-site .ref-account{max-width:1296px;padding-inline:28px}
+.s7-reference-site .ref-account > .ref-column{padding-inline:0}
+
+/* Shared page rail and responsive square blocks, including Links. */
+.s7-reference-site .exact-steps{max-width:1296px;padding-inline:28px}
+.s7-reference-site .exact-steps .grid{max-width:1240px}
+.s7-reference-site .ref-overview{gap:14px}
+@media(max-width:1000px){.s7-reference-site .ref-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.s7-reference-site .ref-overview{grid-template-columns:minmax(0,1fr)}}
+.s7-reference-site .ref-end-card{position:relative;padding-right:130px;margin-top:32px;margin-bottom:40px}
+.s7-reference-site .ref-end-card .ref-tag{color:#FDBA2F}
+.s7-reference-site .ref-end-mark{position:absolute;right:36px;top:36px;display:grid;place-items:center;width:72px;height:72px;background:#FDBA2F;border-radius:50%}
+.s7-reference-site .ref-end-mark img{display:block;width:64px;height:64px;object-fit:contain;filter:none}
+@media(max-width:600px){.s7-reference-site .ref-end-card{padding-right:24px;padding-top:112px}.s7-reference-site .ref-end-mark{left:24px;right:auto;top:24px;width:64px;height:64px}}
+
+/* Colour-only lift for the navigation cards; keep text and vector rendering unfiltered. */
+.s7-reference-site .ref-overview-block h2{color:#FFBA00}
+.s7-reference-site .ref-overview-art [fill='#FDBA2F'],.s7-reference-site .ref-overview-art [fill='#FFBA2E']{fill:#FFBA00}
+.s7-reference-site .ref-overview-art [stroke='#FDBA2F'],.s7-reference-site .ref-overview-art [stroke='#FFBA2E']{stroke:#FFBA00}
+
+/* Page and section headings share one alignment; supplied card artwork stays untouched. */
+.s7-reference-site :is(.ref-titlecard h1,.ref-heading,.s7-h2,#library-guide h2,.ref-next h2,.ref-account h1,.ref-account h2){text-align:left}
+
+/* Keep mobile card edges on the shared rail while their internal artwork animates. */
+@media(hover:none),(max-width:640px){
+.s7-reference-site :is(.hc-card,.qh-card,.wc-card,.exact-tools .card,.exact-steps .card):is(:hover,:focus-visible,:focus-within,.is-on){transform:none;box-shadow:0 0 0 2px #FDBA2F}
+}
+
+/* Account media and readable shortcuts share the other pages’ layout. */
+.s7-reference-site .ref-overview-block:is(:hover,:focus-visible){background:#000;opacity:1;filter:none;border-color:#fff}
+@media(max-width:1000px){
+.s7-reference-site .ref-account .ref-overview-block{aspect-ratio:auto;min-height:180px;padding:24px}
+.s7-reference-site .ref-account .ref-overview-block h2{font-size:28px;margin:0 0 10px}
+.s7-reference-site .ref-account .ref-overview-block p{font:400 16px/1.4 var(--ref-ui);margin:0}
+.s7-reference-site .ref-account .ref-overview-art{width:44px;height:44px;margin-bottom:12px}
+}
+
+.s7-reference-site .ref-account > .ref-video + .ref-column,.s7-reference-site .ref-account > .ref-column + .ref-overview{margin-top:0}
+
+.s7-reference-site .ref-account > .ref-video{padding-block:32px}
+
+.s7-reference-site .ref-account > .ref-overview{padding-block:24px}
+
+/* The supplied Account film is landscape; preserve its complete frame on phones too. */
+.s7-reference-site .s7-video-hero[data-video-format="landscape"],.s7-reference-site .s7-video-hero[data-video-format="landscape"] video{aspect-ratio:16/9}
+
+/* Account form button styles must not hide or enlarge the shared media controls. */
+.s7-reference-site .ref-account .s7-video-hero .s7-video-hero-toggle{color:#fff!important;background:#000;border:1px solid #fff;padding:0;min-height:44px;width:44px;height:44px;border-radius:50%}

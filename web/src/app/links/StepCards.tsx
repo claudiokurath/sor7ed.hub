@@ -49,9 +49,9 @@ function Art({ kind }: { kind: (typeof STEPS)[number]["art"] }) {
   );
 }
 
-/** Links page “Three small steps”: white square cards that animate on hover, or when scrolled into view on touch screens. */
+/** Links page “Three small steps”: white cards that animate on hover, or when scrolled into view on touch screens. */
 export default function StepCards() {
-  const list = useRef<HTMLOListElement>(null);
+  const list = useRef<HTMLElement>(null);
   useEffect(() => {
     const touch = matchMedia("(hover: none)").matches;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -60,22 +60,25 @@ export default function StepCards() {
       (entries) => entries.forEach((e) => e.target.classList.toggle("is-on", e.intersectionRatio > 0.6)),
       { threshold: [0, 0.6, 1] },
     );
-    list.current.querySelectorAll(".s7-step").forEach((c) => io.observe(c));
+    list.current.querySelectorAll(".card").forEach((c) => io.observe(c));
     return () => io.disconnect();
   }, []);
   return (
-    <ol className="s7-steps" ref={list}>
+    <section className="exact-steps" ref={list} aria-labelledby="steps-h">
+      <h2 id="steps-h">Three small <span>steps.</span></h2>
+      <div className="grid">
       {STEPS.map((s) => (
-        <li key={s.n} className="s7-step" tabIndex={0}>
-          <span className="s7-step-num" aria-hidden="true">{s.n}</span>
-          <h3 className="s7-step-h">{s.h}</h3>
-          <div className="s7-step-txt">
-            <p className="s7-step-sub">{s.sub}</p>
-            <p className="s7-step-more">{s.more}</p>
+        <article key={s.n} className="card" tabIndex={0}>
+          <span className="num">{s.n}</span>
+          <h3 className="h">{s.h}</h3>
+          <div className="txt">
+            <p className="sub">{s.sub}</p>
+            <p className="more">{s.more}</p>
           </div>
-          <div className="s7-step-art" aria-hidden="true"><Art kind={s.art} /></div>
-        </li>
+          <div className="art" aria-hidden="true"><Art kind={s.art} /></div>
+        </article>
       ))}
-    </ol>
+      </div>
+    </section>
   );
 }

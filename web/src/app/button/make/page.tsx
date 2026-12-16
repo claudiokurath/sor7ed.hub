@@ -16,7 +16,7 @@ export default function MakeButtonPage() {
       </ReferenceTitle>
       <section className="ref-maker-content">
         <p>Readers can keep your page in the chat they already open instead of losing it. Return signals are optional and off by default.</p>
-        <p><a href="/links#demo" style={{ color: "#FFBA2E", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Try the interactive demo →</a></p>
+        <p><a href="/demo" style={{ color: "#FFBA2E", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Try the interactive demo →</a></p>
         <ButtonMaker />
       </section>
     </Shell>

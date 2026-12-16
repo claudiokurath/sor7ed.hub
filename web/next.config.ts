@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+// Next config is loaded before application TypeScript; keep this exact branch gate in sync.
+const isDesignPreview = () => process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "design/supplied-guide-reference";
 
 // Website links issued before the domain split must still reach their original
 // content (including signed WhatsApp links). Button routes remain on sor7ed.com.
@@ -42,7 +44,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     const api = new URL(process.env["NEXT_PUBLIC_API_BASE_URL"] ?? 'https://api.sor7ed.com').origin;
-    const csp = ["default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'", "frame-src https://www.planetsorted.com",
+    const csp = ["default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'", isDesignPreview() ? "frame-src 'self' https://www.planetsorted.com" : "frame-src https://www.planetsorted.com",
       "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV !== 'production' ? " 'unsafe-eval'" : ''),
       "style-src 'self' 'unsafe-inline'", "img-src 'self' data: https:", "font-src 'self'", `connect-src 'self' ${api}`, "form-action 'self'",
       ...(process.env.NODE_ENV === 'production' ? ['upgrade-insecure-requests'] : [])].join('; ');
@@ -52,6 +54,12 @@ const nextConfig: NextConfig = {
         { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'no-referrer' },
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
       ] },
+      // Owner-only reference documents may be framed by this preview, never production.
+      ...(isDesignPreview() ? [{source:'/design-reference/:path*',headers:[
+        {key:'X-Frame-Options',value:'SAMEORIGIN'},
+        {key:'Content-Security-Policy',value:"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"},
+        {key:'X-Robots-Tag',value:'noindex, nofollow'},
+      ]}] : []),
       { source: '/fonts/:path*', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] },
       { source: '/widget-font.css', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] },
       // The widget draws its tangle as a CSS mask, which publisher pages fetch in CORS mode.

@@ -14,7 +14,7 @@ export default async function WebsitePage({params}:{params:Promise<{slug:string}
  const page = await readPage((await params).slug);if (!page) notFound();
  return <ReferenceSite>
   {page.video ? <section className="ref-column ref-video"><CmsVideo src={page.video} poster={page.poster} title={page.title} /></section> : null}
-  <ReferenceTitle tone="white" tag={page.tag || 'SOR7ED'} title={page.title}>{page.lede}</ReferenceTitle>
+  <ReferenceTitle media={!page.video} tone="white" tag={page.tag || 'SOR7ED'} title={page.title}>{page.lede}</ReferenceTitle>
   <article className="ref-column ref-section ref-cms-body">{page.body.split(/\n\s*\n/).map((block,i)=>{
    if(block.startsWith('## '))return <h2 className="ref-heading" key={i}>{block.slice(3)}</h2>;
    if(block.startsWith('### '))return <h3 key={i}>{block.slice(4)}</h3>;

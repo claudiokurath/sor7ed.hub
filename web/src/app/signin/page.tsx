@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Shell from "../_consumer/Shell";
+import {ReferenceTitle} from "../_brand/ReferenceSite";
 import styles from "../_consumer/consumer.module.css";
 import { request } from "../_consumer/api";
 import { WhatsAppWindowLink } from "../_consumer/WhatsAppWindowLink";
@@ -148,8 +149,7 @@ export default function Signin() {
   if (askName) {
     return (
       <Shell>
-        <p className={styles.accent}>You’re in.</p>
-        <h1>What should we call you?</h1>
+        <ReferenceTitle tag="You’re in." title="What should we call you?">We use your first name when we message you. You can change it in your account.</ReferenceTitle>
         <section className={styles.panel}>
           <form onSubmit={saveName}>
             <label htmlFor="signin-name">Your first name</label>
@@ -192,12 +192,7 @@ export default function Signin() {
 
   return (
     <Shell>
-      <p className={styles.accent}>Your Button. Your thread.</p>
-      <h1>
-        Keep useful things.
-        <br />
-        Come back when you’re ready.
-      </h1>
+      <ReferenceTitle tag="Your Button. Your thread." title={<>Keep useful things.<br />Come back when you’re ready.</>}>Sign in to your SOR7ED account to return to what you saved.</ReferenceTitle>
       <section className={styles.panel}>
         <h2>Sign in or create your account</h2>
         <p>

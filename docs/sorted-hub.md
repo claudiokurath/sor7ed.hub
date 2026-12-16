@@ -1,14 +1,22 @@
 # SOR7ED hub
 
-## Current direction — 15 December 2026, supplied design system
+## Latest page layout — 16 December 2026
+
+One aligned outer system: media cards, white description cards and content grids use 1240px of content plus 28px gutters (1296px outer rail). No separate narrow hero or Links steps column. Square blocks share the three/two/one responsive layout. Page content ends in an aligned white action container; the quiz eyebrow is removed. Black page canvases throughout. Yellow media card → white page description → three compact outlined square blocks. Supporting public, account, sign-in, maker, legal and CMS page templates share the same parts; pages without a video use the original SOR7ED mark as their image. Links retains the supplied three small steps as its square group. Existing artwork proportions and original uploaded card contents/motion stay intact.
+
+Desktop: three landscape content cards per row, four portrait quiz cards per row. Tablet/phone grids reduce to two/one. Catalogue canvases are black while the uploaded cards retain their original surfaces. Both official Chrome and Firefox installation links are shown. Work remains preview-only.
+
+## Earlier direction — 15 December 2026, supplied design system
 
 The owner clarified that the uploaded single-page reference is the visual master for the whole website: use its actual sizes and spacing, not merely its colours. Public pages share `ReferenceSite`, `ReferenceTitle` and one reference stylesheet. The content rail is 680px including 24px gutters; body copy is the supplied Roboto Light at 18px/1.65; display headings use the supplied Anton and reference clamps. Labels use Jost, meta uses JetBrains Mono. The sticky header is 64px with a 34px-high centred logo. Surfaces are black / #141414 with white text, one #FDBA2F accent, square functional panels and 14px title/action cards.
 
-Homepage order (owner update, 16 December 2026): video → white introduction card → Account, Workshop and Links cards → optional quizzes. Cards, images and videos receive one modest saturation/contrast lift without changing dimensions or cropping. Navigation and quiz cards keep their original portrait proportions; Tools and Guides keep 8:5. Responsive grids fit within the shared rail without stretching art. Videos keep the owner's latest yellow 16:9 MP4s, up to 480px wide, uncropped, with subtle icon controls. Baked video captions are preserved as supplied.
+Homepage order (owner update, 16 December 2026): video → white introduction card → Account, Workshop and Links cards → optional quizzes. Cards, images and videos receive one modest saturation/contrast lift without changing dimensions or cropping. Navigation and quiz cards keep their original portrait proportions; Tools and Guides keep 8:5. Responsive grids fit within the shared rail without stretching art. Videos use the owner's latest yellow 9:16 MP4s up to 600px and existing 16:9 MP4s above 600px, aligned to the shared content width and uncropped, with subtle icon controls. Baked video captions are preserved as supplied.
 
 Home, Links, Workshop, About, privacy, the consumer account/sign-in shell and publisher entry use the same system. Planet readers and shared tool/page frames use the same reference scale. Functional auth, saving, publisher options, demo behavior, quizzes, publication rules and lean mode remain unchanged. See [product-library.md](product-library.md) for usage, commands and current versus future features.
 
 The dedicated review branch is read-only, has noindex headers and blocks writes, auth handoffs and external actions. No changes are promoted to production until the owner reviews the actual preview.
+
+Owner update, 16 December 2026: steps and the Workshop catalogue use their newly uploaded HTML designs exactly, scoped as `.exact-steps` and `.exact-tools`. Those card sections retain the supplied 660px / 1240px grids, white surfaces, original aspect ratios, SVGs and responsive behaviour rather than inheriting the reading-column overrides. Production retains the 20 selected published resources. The isolated owner-only design review additionally embeds the complete original files through guarded `/design-reference/steps` and `/design-reference/catalogue` routes, including all 212 source previews and their original status filters. Those routes are unavailable in production and do not change CMS publication. Only local font loading, host resizing and read-only navigation safeguards are added to the originals.
 
 Future content pages can use the existing Notion Website Pages CMS at `/pages/<slug>`; see [website-pages-cms.md](website-pages-cms.md). This does not replace existing homepage or account routes.
 

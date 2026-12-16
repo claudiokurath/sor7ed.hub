@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function PrivacyPolicy() {
   return (
     <ReferenceSite>
-      <ReferenceTitle tag="Updated 11 December 2026" title="SOR7ED privacy policy" />
+      <ReferenceTitle tag="Updated 11 December 2026" title="SOR7ED privacy policy">How SOR7ED and Links by SOR7ED handle your information and data rights.</ReferenceTitle>
       <section className="ref-column ref-policy">
         <p className="s7-prose">SORTED LIMITED operates the SOR7ED Button at sor7ed.com. This notice covers the Button, its partner widget, the central account, and the Links by SOR7ED browser extension and mobile app. PlanetSorted is a separate content website with its own privacy notice. Account saving and WhatsApp delivery use the service described below. The public Button demonstration is a simulation that runs locally in your browser and does not send or save a message.</p>
 
