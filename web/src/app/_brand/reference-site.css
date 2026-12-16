@@ -253,3 +253,8 @@ html:has(.s7-reference-site),body:has(.s7-reference-site){background:#000!import
 
 /* Page and section headings share one alignment; supplied card artwork stays untouched. */
 .s7-reference-site :is(.ref-titlecard h1,.ref-heading,.s7-h2,#library-guide h2,.ref-next h2,.ref-account h1,.ref-account h2){text-align:left}
+
+/* Keep mobile card edges on the shared rail while their internal artwork animates. */
+@media(hover:none),(max-width:640px){
+.s7-reference-site :is(.hc-card,.qh-card,.wc-card,.exact-tools .card,.exact-steps .card):is(:hover,:focus-visible,:focus-within,.is-on){transform:none;box-shadow:0 0 0 2px #FDBA2F}
+}
