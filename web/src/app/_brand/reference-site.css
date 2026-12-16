@@ -161,3 +161,18 @@
 .s7-reference-site .ref-maker-content button[role='radio'],.s7-reference-site .ref-maker-content button[class*='chip']{min-height:44px;padding:8px 16px;border-radius:0;font:400 14px/1.5 var(--ref-ui)}
 .s7-reference-site svg [fill='#FFBA2E']{fill:#FDBA2F}
 .s7-reference-site svg [stroke='#FFBA2E']{stroke:#FDBA2F}
+
+/* Owner update, 16 December: video first, then a white introduction card.
+   One modest colour lift across media and cards; never change artwork geometry. */
+.s7-reference-site{--ref-colour-boost:saturate(1.14) contrast(1.04)}
+.s7-reference-site .ref-titlecard-white{background:#fff;margin-top:0}
+.s7-reference-site :is(.hc-card,.qh-card,.wc-card){filter:var(--ref-colour-boost)}
+.s7-reference-site main :is(img,video):not(.hc-card img,.qh-card img,.wc-card img){filter:var(--ref-colour-boost)}
+/* Future CMS pages reuse the same rail and visual parts, with no custom page CSS. */
+.s7-reference-site .ref-cms-body p{white-space:pre-line}
+.s7-reference-site .ref-cms-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.s7-reference-site .ref-cms-card{padding:24px;border:1px solid #fff;border-radius:14px;text-decoration:none;filter:var(--ref-colour-boost);background:#141414}
+.s7-reference-site .ref-cms-card img{display:block;width:100%;height:auto;object-fit:contain;margin:20px 0;filter:none}
+.s7-reference-site .ref-cms-card h2{font-size:1.65rem;line-height:1.08;margin:20px 0}
+@media(max-width:600px){.s7-reference-site .ref-cms-cards{grid-template-columns:1fr}}
+.s7-reference-site .ref-cms-body h3{font:400 clamp(1.3rem,2vw,1.65rem)/1.15 var(--ref-display)}

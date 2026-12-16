@@ -111,3 +111,7 @@ body:has(.s7g)>.sorted-menu-header{display:none}
 @media(max-width:360px){.s7g .s7g-bar-logo img{height:28px}.s7g .s7g-bar-time{font-size:10px;letter-spacing:0}}
 .s7g .s7g-article h3,.s7g.s7g-tool .sorted-tool-app h3{font:400 clamp(1.3rem,2vw,1.65rem)/1.15 var(--display)!important}
 .s7g-workshop .sorted-tool-app :is(p,li,label,small){color:#fff}
+
+/* Owner update, 16 December: match the hub's modest colour lift. */
+.s7g{--ref-colour-boost:saturate(1.14) contrast(1.04)}
+.s7g .s7p-card,.s7g img:not(.s7g-bar img,.s7p-card img),.s7g video{filter:var(--ref-colour-boost)}

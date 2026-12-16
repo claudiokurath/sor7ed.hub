@@ -12,8 +12,8 @@ export function ReferenceSite({ children, mainId = "main" }: { children: ReactNo
     <Footer />
   </div>;
 }
-export function ReferenceTitle({ tag, title, children }: { tag: string; title: ReactNode; children?: ReactNode }) {
-  return <div className="ref-column"><section className="ref-titlecard">
+export function ReferenceTitle({ tag, title, children, tone = "yellow" }: { tag: string; title: ReactNode; children?: ReactNode; tone?: "yellow" | "white" }) {
+  return <div className="ref-column"><section className={`ref-titlecard${tone === "white" ? " ref-titlecard-white" : ""}`}>
     <span className="ref-tag">{tag}</span><h1>{title}</h1>{children ? <p>{children}</p> : null}
   </section></div>;
 }
