@@ -189,3 +189,6 @@
 
 .s7-reference-site .qh-card:is(:hover,:focus-visible,.is-on) .qh-art{opacity:1}
 .s7-reference-site .qh-card .qh-q,.s7-reference-site .qh-card .qh-foot{color:#000}
+
+/* Stronger contrast for the owner's portrait mobile hero films. */
+@media(max-width:600px){.s7-reference-site .s7-video-hero[data-responsive-video] video{filter:saturate(1.14) contrast(1.12)}}
