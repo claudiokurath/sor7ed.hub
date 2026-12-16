@@ -276,3 +276,6 @@ html:has(.s7-reference-site),body:has(.s7-reference-site){background:#000!import
 
 /* The supplied Account film is landscape; preserve its complete frame on phones too. */
 .s7-reference-site .s7-video-hero[data-video-format="landscape"],.s7-reference-site .s7-video-hero[data-video-format="landscape"] video{aspect-ratio:16/9}
+
+/* Account form button styles must not hide or enlarge the shared media controls. */
+.s7-reference-site .ref-account .s7-video-hero .s7-video-hero-toggle{color:#fff!important;background:#000;border:1px solid #fff;padding:0;min-height:44px;width:44px;height:44px;border-radius:50%}
