@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export default function LinksPage() {
-  return <ReferenceSite mainId="links-main">
+  return <ReferenceSite mainId="links-main" endCard={false}>
     <section className="ref-column ref-video" aria-label="Links by SOR7ED introduction"><HeroVideo kind="links" /></section>
     <ReferenceTitle media={false} blocks={false} tone="white" tag="Links by SOR7ED" title="Where did that link go?">Keep the useful bit close so you can return to it when you’re ready. Less hunting, less pressure.</ReferenceTitle>
     {isDesignPreview() ? <ExactReferenceFrame name="steps" /> : <StepCards />}

@@ -10,7 +10,6 @@ export default function FeaturedQuizzes() {
   usePreviewCards(grid);
 
   return <section id="quizzes" className="s7-wrap s7-quiz-section" aria-labelledby="featured-quizzes-heading">
-    <p className="s7-eyebrow">Optional · A little curiosity, no pressure</p>
     <h2 className="s7-h2" id="featured-quizzes-heading"><ReferenceHeading>Quizzes. At your pace.</ReferenceHeading></h2>
     <div className="qh-quiz" ref={grid} role="region" aria-label="Quiz previews">
 

@@ -70,3 +70,6 @@
 /* Neutralize inherited page-heading colours; source colours remain on their own parts. */
 .s7-reference-site .exact-steps :is(h2,h3,p){color:inherit}
 @font-face{font-family:"JetBrains Mono";src:url('/design-system/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 800;font-display:swap}
+
+.s7-reference-site .exact-steps{max-width:1296px;padding-inline:28px}
+.s7-reference-site .exact-steps .grid{max-width:1240px}

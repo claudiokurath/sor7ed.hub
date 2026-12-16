@@ -233,3 +233,15 @@ html:has(.s7-reference-site),body:has(.s7-reference-site){background:#000!import
 .s7-reference-site .ref-column,.s7-reference-site .s7-wrap,.s7-reference-site .s7-content-frame,.s7-reference-site .s7-quiz-section{max-width:1296px;padding-inline:28px}
 .s7-reference-site .ref-account{max-width:1296px;padding-inline:28px}
 .s7-reference-site .ref-account > .ref-column{padding-inline:0}
+
+/* Shared page rail and responsive square blocks, including Links. */
+.s7-reference-site .exact-steps{max-width:1296px;padding-inline:28px}
+.s7-reference-site .exact-steps .grid{max-width:1240px}
+.s7-reference-site .ref-overview{gap:14px}
+@media(max-width:1000px){.s7-reference-site .ref-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.s7-reference-site .ref-overview{grid-template-columns:minmax(0,1fr)}}
+.s7-reference-site .ref-end-card{position:relative;padding-right:130px;margin-top:32px;margin-bottom:40px}
+.s7-reference-site .ref-end-card .ref-tag{color:#FDBA2F}
+.s7-reference-site .ref-end-mark{position:absolute;right:36px;top:36px;display:grid;place-items:center;width:72px;height:72px;background:#FDBA2F;border-radius:50%}
+.s7-reference-site .ref-end-mark img{display:block;width:64px;height:64px;object-fit:contain;filter:none}
+@media(max-width:600px){.s7-reference-site .ref-end-card{padding-right:24px;padding-top:112px}.s7-reference-site .ref-end-mark{left:24px;right:auto;top:24px;width:64px;height:64px}}
