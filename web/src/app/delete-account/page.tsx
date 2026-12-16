@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { BrandLogo } from '../_brand/BrandLogo';
-import '../_home/home.css';
+import {ReferenceSite,ReferenceTitle} from '../_brand/ReferenceSite';
 
 export const metadata: Metadata = {
   title: 'Delete your account or saved links — Links by SOR7ED',
@@ -9,12 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function DeleteAccountInstructions() {
-  return <div className="s7">
-    <a className="s7-skip" href="#main">Skip to deletion instructions</a>
-    <header className="s7-nav"><a className="s7-brand" href="/" aria-label="SOR7ED home"><BrandLogo /></a></header>
-    <main className="s7-wrap s7-policy" id="main">
-      <p className="s7-eyebrow">Links by SOR7ED</p>
-      <h1 className="s7-h1">Delete your account or saved links</h1>
+  return <ReferenceSite>
+    <ReferenceTitle tag="Links by SOR7ED" title="Delete your account or saved links">Manage your account and saved history, or remove individual links.</ReferenceTitle>
+    <section className="ref-column ref-policy">
       <p className="s7-prose">These instructions apply to the Links by SOR7ED mobile app and your central SOR7ED account, also used by the browser extension and Button. You can use a web browser without the app installed.</p>
 
       <h2 className="s7-h2">Delete your account and history</h2>
@@ -36,6 +32,6 @@ export default function DeleteAccountInstructions() {
       <p className="s7-prose">This removes that saved page from your account history. It does not recall a WhatsApp message or delete a separate device-only copy.</p>
       <p className="s7-prose">If you cannot sign in, use our <a href="https://www.planetsorted.com/contact">contact page</a> to request account or data deletion. State that your request concerns Links by SOR7ED. We will need to verify ownership before deleting account data; do not send a sign-in code.</p>
       <p className="s7-prose"><a href="/account">Open your account →</a></p>
-    </main>
-  </div>;
+    </section>
+  </ReferenceSite>;
 }

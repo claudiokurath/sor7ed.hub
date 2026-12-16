@@ -1,6 +1,12 @@
 # SOR7ED hub
 
-## Current direction — 15 December 2026, supplied design system
+## Latest page layout — 16 December 2026
+
+Black page canvases throughout. Yellow media card → white page description → three compact outlined square blocks. Supporting public, account, sign-in, maker, legal and CMS page templates share the same parts; pages without a video use the original SOR7ED mark as their image. Links retains the supplied three small steps as its square group. Existing artwork proportions and original uploaded card contents/motion stay intact.
+
+Desktop: three landscape content cards per row, four portrait quiz cards per row. Tablet/phone grids reduce to two/one. Catalogue canvases are black while the uploaded cards retain their original surfaces. Both official Chrome and Firefox installation links are shown. Work remains preview-only.
+
+## Earlier direction — 15 December 2026, supplied design system
 
 The owner clarified that the uploaded single-page reference is the visual master for the whole website: use its actual sizes and spacing, not merely its colours. Public pages share `ReferenceSite`, `ReferenceTitle` and one reference stylesheet. The content rail is 680px including 24px gutters; body copy is the supplied Roboto Light at 18px/1.65; display headings use the supplied Anton and reference clamps. Labels use Jost, meta uses JetBrains Mono. The sticky header is 64px with a 34px-high centred logo. Surfaces are black / #141414 with white text, one #FDBA2F accent, square functional panels and 14px title/action cards.
 

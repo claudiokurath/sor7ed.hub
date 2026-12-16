@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 export default function WorkshopPage() {
   return <ReferenceSite mainId="workshop-main">
     <section className="ref-column ref-video" aria-label="SOR7ED Workshop introduction"><HeroVideo kind="workshop" /></section>
-    <ReferenceTitle tone="white" tag="SOR7ED Workshop" title="Where do you even start?">Tools and plain-language guides. Use what helps, at your pace.</ReferenceTitle>
+    <ReferenceTitle media={false} blocks={[{title:"Tools",copy:"One useful next step.",href:"https://www.planetsorted.com/tools"},{title:"Guides",copy:"Plain-language practical help.",href:"https://www.planetsorted.com/guidebooks"},{title:"Account",copy:"Your saved things.",href:"/account"}]} tone="white" tag="SOR7ED Workshop" title="Where do you even start?">Tools and plain-language guides. Use what helps, at your pace.</ReferenceTitle>
     <section className="ref-column" aria-labelledby="tone-check-heading">
       <h2 className="ref-heading" id="tone-check-heading"><ReferenceHeading>The Tone Check</ReferenceHeading></h2>
       <p>Not sure how your message will land? Choose what you want to happen and get three ways to say it: direct, warm or concise.</p>

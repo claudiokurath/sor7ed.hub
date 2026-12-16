@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import FeaturedQuizzes from "./_home/FeaturedQuizzes";
 import { ReferenceSite, ReferenceTitle } from "./_brand/ReferenceSite";
 import HeroVideo from "./_home/HeroVideo";
-import HomeEntrances from "./_home/HomeEntrances";
 
 export const metadata: Metadata = {
  title: "SOR7ED — practical help, without shame",
@@ -34,10 +33,9 @@ export const metadata: Metadata = {
 export default function HomePage() {
  return <ReferenceSite>
    <section className="ref-column ref-video" aria-label="SOR7ED welcome video"><HeroVideo /></section>
-   <ReferenceTitle tone="white" tag="SOR7ED · Find your next step" title="Find help. Keep what matters.">
+   <ReferenceTitle media={false} tone="white" tag="SOR7ED · Find your next step" title="Find help. Keep what matters.">
      Explore Workshop, keep useful pages with Links, or return to your account.
    </ReferenceTitle>
-   <HomeEntrances />
    <FeaturedQuizzes />
  </ReferenceSite>;
 }

@@ -38,8 +38,8 @@ export const metadata: Metadata = {
 
 export default function LinksPage() {
   return <ReferenceSite mainId="links-main">
-    <ReferenceTitle tag="Links by SOR7ED" title="Where did that link go?">Keep the useful bit close so you can return to it when you’re ready. Less hunting, less pressure.</ReferenceTitle>
     <section className="ref-column ref-video" aria-label="Links by SOR7ED introduction"><HeroVideo kind="links" /></section>
+    <ReferenceTitle media={false} blocks={false} tone="white" tag="Links by SOR7ED" title="Where did that link go?">Keep the useful bit close so you can return to it when you’re ready. Less hunting, less pressure.</ReferenceTitle>
     {isDesignPreview() ? <ExactReferenceFrame name="steps" /> : <StepCards />}
     <div className="ref-column ref-section"><LibraryGuide /></div>
     <section className="ref-column" aria-labelledby="yours-heading">
@@ -50,13 +50,13 @@ export default function LinksPage() {
         <details><summary>Do I need an account?</summary><p>Yes. Sign in to SOR7ED and connect WhatsApp when prompted. You may occasionally need to reconnect before sending. Planet SOR7ED’s tools and guides website has no separate member sign-in.</p></details>
         <details><summary>Will every link have an image?</summary><p>Link previews depend on the original website and WhatsApp. Private pages and missing images can prevent a preview from appearing.</p></details>
         <details><summary>Does it watch everything I browse?</summary><p>No. The extension captures the page or link you choose when you click it. It does not continuously monitor your browsing history. Read the privacy policy for details about saved-link data.</p></details>
-        <details><summary>Can I install it on my phone?</summary><p>This extension is for desktop Chrome. Once a link is sent, you can open it in WhatsApp on your phone.</p></details>
+        <details><summary>Can I install it on my phone?</summary><p>The extension is available for desktop Chrome and Firefox. Once a link is sent, you can open it in WhatsApp on your phone.</p></details>
       </div>
       <section className="ref-next" aria-labelledby="install-heading">
         <span className="ref-tag">Links by SOR7ED</span>
         <h2 id="install-heading">Keep your next useful link.</h2>
-        <p>For desktop Chrome. A SOR7ED account and WhatsApp connection are required.</p>
-        <a className="ref-btn" href={storeUrl}>Add to Chrome <span aria-hidden="true">↗</span></a>
+        <p>For desktop Chrome and Firefox. A SOR7ED account and WhatsApp connection are required.</p>
+        <div className="ref-install-actions"><a className="ref-btn" href={storeUrl}>Add to Chrome <span aria-hidden="true">↗</span></a><a className="ref-btn" href="https://addons.mozilla.org/en-GB/firefox/addon/links-by-sor7ed/">Add to Firefox <span aria-hidden="true">↗</span></a></div>
       </section>
     </section>
   </ReferenceSite>;

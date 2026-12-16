@@ -1,4 +1,4 @@
-import { ReferenceSite } from "../_brand/ReferenceSite";
+import { ReferenceSite, ReferenceTitle } from "../_brand/ReferenceSite";
 import { FuturePlans } from "../_library/FuturePlans";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -87,9 +87,9 @@ export default async function DashboardPage() {
   const usagePercent = partner.monthlySaveLimit > 0 ? Math.min(100, Math.round((partner.savesThisMonth / partner.monthlySaveLimit) * 100)) : 0;
 
   return (
-    <ReferenceSite mainId="dashboard-main"><div className="ref-column ref-dashboard">
-      <h1 style={{ margin: "0 0 24px" }}>{partner.brandName ?? partner.name}</h1>
-      <p>Readers can keep your page in the chat they already open instead of losing it. Return signals are optional and off by default.</p>
+    <ReferenceSite mainId="dashboard-main">
+      <ReferenceTitle tag="For websites" title={partner.brandName ?? partner.name}>Readers can keep your page in the chat they already open instead of losing it. Return signals are optional and off by default.</ReferenceTitle>
+      <div className="ref-column ref-dashboard">
       <p><a href="/demo" style={{color:"#FFBA2E",display:"inline-flex",alignItems:"center",minHeight:44}}>Try the interactive demo →</a></p>
 
       {partner.allowedDomains.length === 0 && (

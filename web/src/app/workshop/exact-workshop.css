@@ -82,3 +82,13 @@
 
 .s7-reference-site .exact-tools :is(h1,h2,h3,p){color:inherit}
 .s7-reference-site .exact-tools h3{text-wrap:wrap}
+/* Latest owner direction changes the page canvas only; supplied cards stay untouched. */
+.s7-reference-site .exact-tools{background:#000;color:#fff}
+.s7-reference-site .exact-tools header p.kicker,.s7-reference-site .exact-tools header p.lede,.s7-reference-site .exact-tools h1,.s7-reference-site .exact-tools h2,.s7-reference-site .exact-tools footer,.s7-reference-site .exact-tools .count{color:#fff}
+.s7-reference-site .exact-tools .bar button{color:#fff;border-color:#fff}
+.s7-reference-site .exact-tools .bar button[aria-pressed=true]{background:#FDBA2F;color:#111;border-color:#FDBA2F}
+.s7-reference-site .exact-tools .bar input{background:#000;color:#fff;border-color:#fff}
+
+.s7-reference-site .exact-tools .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.s7-reference-site .exact-tools .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.s7-reference-site .exact-tools .grid{grid-template-columns:1fr}}
