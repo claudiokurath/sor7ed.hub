@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" | "workshop" }) {
+export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" | "workshop" | "account" }) {
   const video = useRef<HTMLVideoElement>(null);
   const [variant, setVariant] = useState<"desktop" | "mobile" | null>(null);
   const [paused, setPaused] = useState(true);
@@ -10,7 +10,10 @@ export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" |
   const [muted, setMuted] = useState(true);
   const mediaVersion = variant === "mobile" ? "v6" : "v5";
   const posterVersion = variant === "mobile" ? "v7" : "v5";
-  const label = kind === "hero" ? "welcome video" : kind === "links" ? "Links video" : "Workshop video";
+  const portrait = variant === "mobile" && kind !== "account";
+  const mediaName = kind === "account" ? "account-desktop-music-v1" : `${kind}-${variant}-music-${mediaVersion}`;
+  const posterName = kind === "account" ? "account-desktop-music-v1" : `${kind}-${variant}-music-${posterVersion}`;
+  const label = kind === "hero" ? "welcome video" : kind === "links" ? "Links video" : kind === "account" ? "Account video" : "Workshop video";
 
   useEffect(() => {
     setPaused(true);
@@ -35,15 +38,15 @@ export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" |
   }, []);
 
   return (
-    <div className="s7-video-hero" data-responsive-video>
+    <div className="s7-video-hero" data-responsive-video data-video-format={kind === "account" ? "landscape" : "responsive"}>
       {variant && <>
         <video
           key={variant}
           ref={video}
-          width={variant === "mobile" ? 1080 : 1920}
-          height={variant === "mobile" ? 1920 : 1080}
-          src={`/media/${kind}-${variant}-music-${mediaVersion}.mp4`}
-          poster={`/media/${kind}-${variant}-music-${posterVersion}-poster.jpg`}
+          width={portrait ? 1080 : 1920}
+          height={portrait ? 1920 : 1080}
+          src={`/media/${mediaName}.mp4`}
+          poster={`/media/${posterName}-poster.jpg`}
           autoPlay={autoplay}
           loop
           muted

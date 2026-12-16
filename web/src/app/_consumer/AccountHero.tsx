@@ -1,10 +1,8 @@
-/** Temporary media surface until the owner's Account film is available. */
+import HeroVideo from "../_home/HeroVideo";
+
+/** Owner-supplied landscape Account film, uncropped on every screen. */
 export default function AccountHero() {
-  return <section className="ref-column ref-video" aria-label="Account video placeholder">
-    <div className="ref-image-card ref-account-video-placeholder">
-      <img src="/design-system/assets/tangle.png" alt="" width="1024" height="1024" />
-      <p>Account video</p>
-      <span>Video placeholder</span>
-    </div>
+  return <section className="ref-column ref-video" aria-label="SOR7ED account introduction">
+    <HeroVideo kind="account" />
   </section>;
 }
