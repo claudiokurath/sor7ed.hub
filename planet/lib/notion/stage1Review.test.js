@@ -1,3 +1,4 @@
+import * as contentDatabaseQuery from './contentDatabaseQuery.ts'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
@@ -17,7 +18,7 @@ test('Stage 1 guide browsing reads fresh Notion status without constructing a da
   const name=fileURLToPath(new URL('./contentSync.ts',import.meta.url))
   const compiled=ts.transpileModule(readFileSync(name,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText
   const mod=new Module(name);mod.filename=name;mod.paths=Module._nodeModulePaths(fileURLToPath(new URL('../../',import.meta.url)))
-  const stubs={'server-only':{},'@/lib/preview/stage1Review':stage1Review,'@/lib/preview/stage1PublicContent':stage1PublicContent,'@notionhq/client':{Client:Notion},'@supabase/supabase-js':{createClient:()=>{throw Error('Database writer must never be created')}},'@/lib/content/coverStorage':{},'@/lib/content/audioStorage':{},'@/lib/content/notionProperties':{}}
+  const stubs={'@/lib/notion/contentDatabaseQuery':contentDatabaseQuery,'server-only':{},'@/lib/preview/stage1Review':stage1Review,'@/lib/preview/stage1PublicContent':stage1PublicContent,'@notionhq/client':{Client:Notion},'@supabase/supabase-js':{createClient:()=>{throw Error('Database writer must never be created')}},'@/lib/content/coverStorage':{},'@/lib/content/audioStorage':{},'@/lib/content/notionProperties':{}}
   mod.require=id=>stubs[id]??require(id);mod._compile(compiled,name)
   assert.deepEqual(await mod.exports.syncPublishedContent('Article'),{tools:[],articles:['public-guide']})
   assert.equal(reads,1)

@@ -1,3 +1,4 @@
+import * as contentDatabaseQuery from './contentDatabaseQuery.ts'
 import { test } from 'node:test'
 import * as stage1Review from '../preview/stage1Review.ts'
 import * as stage1PublicContent from '../preview/stage1PublicContent.ts'
@@ -11,7 +12,7 @@ function load(file,stubs){
  const name=fileURLToPath(new URL(file,import.meta.url))
  const compiled=ts.transpileModule(readFileSync(name,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText
  const mod=new Module(name);mod.filename=name;mod.paths=Module._nodeModulePaths(fileURLToPath(new URL('../../',import.meta.url)))
- mod.require=id=>id==='server-only'?{}:id==='@/lib/preview/stage1Review'?stage1Review:id==='@/lib/preview/stage1PublicContent'?stage1PublicContent:stubs[id]??require(id)
+ mod.require=id=>id==='@/lib/notion/contentDatabaseQuery'?contentDatabaseQuery:id==='server-only'?{}:id==='@/lib/preview/stage1Review'?stage1Review:id==='@/lib/preview/stage1PublicContent'?stage1PublicContent:stubs[id]??require(id)
  mod._compile(compiled,name);return mod.exports
 }
 
