@@ -282,3 +282,8 @@ html:has(.s7-reference-site),body:has(.s7-reference-site){background:#000!import
 /* Owner's re-uploaded card designs share the existing rail, with readable full-size labels. */
 .s7-reference-site .ref-supplied-navigation{padding-block:24px}
 .s7-reference-site :is(.owner-entrances-card,.owner-navigation-card):is(:hover,:focus-visible,.is-on){background:#141414;color:#fff;opacity:1}
+/* Owner update: black navigation cards use yellow outlines, without offset shadows. */
+.s7-reference-site :is(.owner-entrances-card,.owner-navigation-card),
+.s7-reference-site :is(.owner-entrances-card,.owner-navigation-card):is(:hover,:focus-visible,.is-on){
+  outline:2px solid #FDBA2F;outline-offset:0;box-shadow:none;transform:none;
+}
