@@ -148,3 +148,17 @@ extension captures too. Drafts stay in tab session storage through central sign-
 notes freeze on the first attempt. A matching extension approval can still close
 its own progress tab after provider acceptance. Tool snapshots use the same path
 and require central authentication and explicit confirmation. No homepage changes.
+
+## Returning to a protocol from sign-in
+
+The sign-in page first checks the central `/api/auth/me` session. A signed-in
+ordinary member returns to the existing allowlisted `next` path without creating
+a new WhatsApp challenge. Review accounts still use the isolated review rules.
+A failed account check is shown as an account-check error, not treated as proof
+that the user is signed out.
+
+Stored challenges are resumed only when their ID, token, browser proof, expiry
+and prepared WhatsApp link are complete and consistent. Extra old metadata is
+not sent to the strict verification endpoint; only `id`, `token`, `proof` and
+`code` are submitted. Storage failure does not prevent a fresh in-memory flow.
+Opening or resuming sign-in does not approve a save or send a WhatsApp message.
