@@ -23,7 +23,14 @@ export function requestButtonResource(slug: string, context: 'article' | 'tool',
     const cleanup = () => { finished = true; window.removeEventListener('message', receive); clearInterval(closed); clearTimeout(timeout) }
     const receive = (event: MessageEvent) => {
       const value = event.data
-      if (event.origin !== BUTTON_ORIGIN || event.source !== popup || !value || value.source !== 'sor7ed-widget' || value.flowId !== actionId || !['saved', 'save-status'].includes(value.type)) return
+      if (event.origin !== BUTTON_ORIGIN || event.source !== popup || !value || value.flowId !== actionId) return
+      // The click that opened this exact window approves only this selected item.
+      // No session, phone number or browser proof is sent to the public website.
+      if (value.source === 'sor7ed-save' && value.type === 'resource-ready' && value.slug === slug && value.context === context) {
+        popup.postMessage({ source: 'sor7ed-planet-resource', type: 'approve-resource', flowId: actionId, slug, context }, BUTTON_ORIGIN)
+        return
+      }
+      if (value.source !== 'sor7ed-widget' || !['saved', 'save-status'].includes(value.type)) return
       if (!['accepted', 'failed', 'skipped', 'unknown'].includes(value.deliveryStatus)) return
       cleanup()
       resolve({ success: value.deliveryStatus === 'accepted', actionId, saveStatus: 'saved', deliveryStatus: value.deliveryStatus, deliveryReason: null })

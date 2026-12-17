@@ -3,17 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import Shell from "../_consumer/Shell";
 import {ReferenceTitle} from "../_brand/ReferenceSite";
 import styles from "../_consumer/consumer.module.css";
-import { request } from "../_consumer/api";
+import { request, ApiError } from "../_consumer/api";
+import { signinChallenge, signinVerification, type SigninChallenge } from "../../lib/signin-challenge";
 import { WhatsAppWindowLink } from "../_consumer/WhatsAppWindowLink";
 import { WhatsAppQr } from "../_consumer/WhatsAppQr";
 import { parseWhatsAppUrl } from "../../lib/whatsapp-window";
-type Challenge = {
-  id: string;
-  token: string;
-  proof: string;
-  expiresAt: string;
-  whatsappUrl: string;
-};
+type Challenge = SigninChallenge;
 const STORE = "sor7ed:signin";
 
 /** Phones and tablets get a tap-to-open button; everything else gets a QR. */
@@ -60,25 +55,42 @@ export default function Signin() {
     setReviewHref('/review' + location.search);
     if (started.current) return;
     started.current = true;
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(STORE) ?? "null");
-      if (saved && Date.parse(saved.expiresAt) > Date.now()) {
-        setChallenge(saved);
-        return;
-      }
-    } catch {}
-    void begin();
+    void restoreOrBegin();
   }, []);
 
+  async function restoreOrBegin() {
+    setBusy(true);
+    setError("");
+    // This is the central first-party session, never a Planet/Supabase login.
+    // A valid returning member should not be asked to verify WhatsApp again.
+    try {
+      const session = await request<{ id: string; reviewMode?: boolean }>("/api/auth/me");
+      if (typeof session.id === "string" && session.id && !session.reviewMode) { goNext(); return; }
+    } catch (failure) {
+      if (!(failure instanceof ApiError && failure.status === 401)) {
+        setError("We couldn’t check your existing sign-in. Please try again.");
+        setBusy(false);
+        return;
+      }
+    }
+    try {
+      const saved = signinChallenge(JSON.parse(sessionStorage.getItem(STORE) ?? "null"));
+      if (saved) { setChallenge(saved); setBusy(false); return; }
+      sessionStorage.removeItem(STORE);
+    } catch { /* Storage is optional, including in private Safari windows. */ }
+    await begin();
+  }
   async function begin() {
     setBusy(true);
     setError("");
     try {
-      const c = await request<Challenge>("/api/signin/challenge", {
+      const raw = await request<unknown>("/api/signin/challenge", {
         method: "POST",
         body: "{}",
       });
-      sessionStorage.setItem(STORE, JSON.stringify(c));
+      const c = signinChallenge(raw);
+      if (!c) throw new Error("We couldn’t prepare your sign-in. Please try again.");
+      try { sessionStorage.setItem(STORE, JSON.stringify(c)); } catch { /* The in-memory challenge still works. */ }
       setChallenge(c);
       setCode("");
     } catch (e) {
@@ -95,14 +107,9 @@ export default function Signin() {
     try {
       await request("/api/signin/verify", {
         method: "POST",
-        body: JSON.stringify({
-          ...challenge,
-          whatsappUrl: undefined,
-          expiresAt: undefined,
-          code,
-        }),
+        body: JSON.stringify(signinVerification(challenge, code)),
       });
-      sessionStorage.removeItem(STORE);
+      try { sessionStorage.removeItem(STORE); } catch {}
       const account = await request<{ profile: { displayName: string | null } }>(
         "/api/account",
       ).catch(() => null);
@@ -207,7 +214,7 @@ export default function Signin() {
               Getting your sign-in ready…
             </p>
           ) : (
-            <button onClick={begin}>Try again</button>
+            <button onClick={() => void restoreOrBegin()}>Try again</button>
           )
         ) : expired ? (
           <>

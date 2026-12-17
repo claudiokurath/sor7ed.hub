@@ -7,6 +7,7 @@ import { widgetReturnUrl } from "../../lib/widget-return";
 import { SaveCardPreview } from "../_library/SaveCardPreview";
 import { PersonalNoteField } from "../_library/PersonalNoteField";
 import styles from "./save.module.css";
+import { planetResourceKey, isPlanetResourceApproval } from "../../lib/planet-resource-approval";
 
 type Stage = "LOADING" | "READY" | "PREVIEW_SIGNED_OUT" | "REVIEW_ACCOUNT" | "PREVIEW_NEEDS_WHATSAPP" | "SAVING" | "SAVED" | "ERROR";
 type ErrorAction = "session" | "save";
@@ -112,6 +113,8 @@ function SaveFlow() {
   const returnTo = widgetReturnUrl(params.get("returnTo"), openerOrigin);
   const sameTab = params.get("navigation") === "redirect";
 
+  const approvalKey = isPlanetResource ? planetResourceKey({flowId:suppliedFlowId ?? "",slug:resourceSlug,context:resourceContext},openerOrigin) : null;
+  const [approvedResource, setApprovedResource] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage>("LOADING");
   const [note, setNote] = useState("");
   const [noteLocked, setNoteLocked] = useState(false);
@@ -175,6 +178,25 @@ function SaveFlow() {
     }
   }, [openerOrigin, sameTab]);
 
+  useEffect(() => {
+    if (!approvalKey || !window.opener || !openerOrigin) return;
+    const item = {flowId:suppliedFlowId ?? "",slug:resourceSlug,context:resourceContext};
+    let approved = false;
+    const receive = (event: MessageEvent) => {
+      if (isPlanetResourceApproval(event, window.opener, item, openerOrigin)) {
+        approved = true;
+        setApprovedResource(approvalKey);
+      }
+    };
+    const ready = () => {
+      if (!approved) window.opener?.postMessage({source:"sor7ed-save",type:"resource-ready",...item},openerOrigin);
+    };
+    window.addEventListener("message",receive);
+    ready();
+    const interval = setInterval(ready,750);
+    return () => { window.removeEventListener("message",receive); clearInterval(interval); };
+  }, [approvalKey,openerOrigin,suppliedFlowId,resourceSlug,resourceContext]);
+
   const performSave = useCallback((): Promise<void> => {
     if (resultRef.current) return Promise.resolve();
     if (saveFlight.current) return saveFlight.current;
@@ -188,7 +210,9 @@ function SaveFlow() {
       try {
         const res = await fetch(`${API_BASE}${isPlanetResource ? "/api/planet-sorted/saves" : "/api/saves"}`, {
           method: "POST", credentials: "include", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(isPlanetResource ? { slug: resourceSlug, context: resourceContext, idempotencyKey: actionIdRef.current, note: submittedNote.current } : { partnerApiKey: apiKey, url, title, description, ...(image ? { imageUrl: image } : {}), idempotencyKey: actionIdRef.current, note: submittedNote.current }),
+          // Empty optional fields must stay absent: older deployed resource APIs
+          // reject unknown note fields even when their value is an empty string.
+          body: JSON.stringify(isPlanetResource ? { slug: resourceSlug, context: resourceContext, idempotencyKey: actionIdRef.current, ...(submittedNote.current ? { note: submittedNote.current } : {}) } : { partnerApiKey: apiKey, url, title, description, ...(image ? { imageUrl: image } : {}), idempotencyKey: actionIdRef.current, ...(submittedNote.current ? { note: submittedNote.current } : {}) }),
         });
         if (res.status === 401) {
           setErrorMsg("Your session expired. Sign in again to continue this save.");
@@ -217,6 +241,12 @@ function SaveFlow() {
     void operation.finally(() => { saveFlight.current = null; });
     return operation;
   }, [apiKey, url, suppliedFlowId, title, description, image, contentScope, recordResult, isPlanetResource, resourceSlug, resourceContext, note]);
+
+  // A genuine guide-button click can continue after sign-in/CONNECT. Arbitrary
+  // URLs, blocked openers and other widgets retain the explicit Keep action.
+  useEffect(() => {
+    if (approvalKey && approvedResource === approvalKey && stage === "READY" && noteReady) void performSave();
+  }, [approvalKey,approvedResource,stage,noteReady,performSave]);
 
   const prepareConnection = useCallback((refresh = false): Promise<void> => {
     if (connectFlight.current) return connectFlight.current;
@@ -350,7 +380,7 @@ function SaveFlow() {
       <p>{stage === "REVIEW_ACCOUNT" ? "Sign in with your WhatsApp account to receive this item." : "Return when you’re ready. Less hunting, less pressure."}</p>
       <SaveCardPreview title={title} description={description} url={url} image={image ?? null} note={note} />
       {noteReady && !result && <PersonalNoteField note={note} onChange={editNote} locked={noteLocked} />}
-      {stage === "READY" && <button disabled={!noteReady} onClick={() => void performSave()} style={btnStyle("#FFBA2E", "#000")}>Keep in my library</button>}
+      {stage === "READY" && !(approvalKey && approvedResource === approvalKey) && <button disabled={!noteReady} onClick={() => void performSave()} style={btnStyle("#FFBA2E", "#000")}>Keep in my library</button>}
 
       <div role="status" aria-live="polite" aria-atomic="true">
         {stage === "LOADING" && <p style={{ textAlign: "center", color: "#d4d4d4" }}>Checking your account…</p>}
