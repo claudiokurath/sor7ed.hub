@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { animalKeys, animals, questions, scoreAnimals, type AnimalKey } from '@/lib/reflections/procrastination'
 import styles from './ProcrastinationAnimal.module.css'
+import { QuizIntro } from './shared/QuizIntro'
 
 type Stage = 'intro' | 'question' | 'result'
 const emptyAnswers = (): (AnimalKey | null)[] => questions.map(() => null)
@@ -42,16 +43,15 @@ export default function ProcrastinationAnimalApp() {
     setStage('intro')
   }
 
-  return <div className={styles.page}>
+  return <div className={`${styles.page} procrastination-animal-app`}>
     <div className={styles.brand}><span>SOR7ED · THE PROCRASTINATION ZOO</span><a href="https://www.sor7ed.com/#quizzes">Back to SOR7ED hub</a></div>
     <section className={`${styles.card}${stage === 'intro' ? ` ${styles.introCard}` : ''}`} aria-label="Procrastination animal quiz">
       {stage === 'intro' ? <>
-        <p className={styles.eyebrow}>A tiny quiz for your big to-do list</p>
-        <h1 ref={heading} tabIndex={-1}>WHAT’S YOUR <em>PROCRASTINATION ANIMAL?</em></h1>
+        <QuizIntro tag="A tiny quiz for your big to-do list" title="What's your procrastination animal?" art="animal" headingRef={heading}>
         <p className={styles.intro}>Are you avoiding the task, or is the task avoiding you? Find out which creature is behind your delays.</p>
         <button className={styles.primary} onClick={start}>Find my animal</button>
         <p className={styles.note}>6 quick questions · Just for fun · No sign-in</p>
-        <p className={styles.note}>A playful reflection, not a diagnosis. Answers stay on this page and clear when you reload.</p>
+        <p className={styles.note}>A playful reflection, not a diagnosis. Answers stay on this page and clear when you reload.</p></QuizIntro>
       </> : stage === 'question' ? <>
         <div className={styles.progressLabel}><span>Question {current + 1} of {questions.length}</span><span role="status">{completed} answered</span></div>
         <div className={styles.progress} role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={completed}><span style={{ width: `${completed / questions.length * 100}%` }} /></div>

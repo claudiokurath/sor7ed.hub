@@ -1,6 +1,7 @@
 'use client'
 import * as React from 'react'
 import './SelfPerception.css'
+import { QuizIntro } from './shared/QuizIntro'
 import { TASKS,byId,signedOf,gapOf,normGapOf,isExact,isClose,pct,signedLabel,adjustmentOf,revealSentence } from '@/lib/reflections/perception'
 /* ---------------------------------------------------------------
    lib.jsx — metrics, task definitions, glyphs, shared components
@@ -514,17 +515,11 @@ const { useState: useStateS } = React;
 function IntroScreen({ onBegin, hasProgress, onResume, onReset }) {
   return (
     <Screen label="01 Intro">
-      <div className="masthead">
-        <div className="row">
-          <div className="micro">A short experiment in self-prediction</div>
-          <div className="micro nowrap">3 tasks {'\u00b7'} 2 rounds</div>
-        </div>
-        <h1>You are about to guess how you will&nbsp;do. <em>That guess is the experiment.</em></h1>
+      <QuizIntro tag="Self-Perception · 3 tasks, 2 rounds" title={<>You are about to guess how you will do. That guess is the experiment.</>} art="perception">
         <p className="lede">
           Most games ask how well you did. This one asks how well you knew how you would do.
           The tasks are only the evidence.
         </p>
-      </div>
 
       <div className="tasklist">
         {TASKS.map(t => (
@@ -565,6 +560,7 @@ function IntroScreen({ onBegin, hasProgress, onResume, onReset }) {
           how a few short tasks compared with your own expectations of them.
         </p>
       </div>
+      </QuizIntro>
     </Screen>
   );
 }

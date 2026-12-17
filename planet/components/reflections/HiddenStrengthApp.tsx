@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { TASKS, PRED, BAND, ENJ, DRAIN, bandOf, cutoffs, gapSentence, buildSnapshot, taskById, shareText } from '@/lib/reflections/strength'
 import './HiddenStrength.css'
+import { QuizIntro } from './shared/QuizIntro'
 
 type Task = typeof TASKS[number]
 type Result = { id: string; score: number; max: number; band: number; pred: number; enjoy: number | null; drain: number | null; skipped?: boolean }
@@ -83,11 +84,11 @@ export default function HiddenStrengthApp() {
     <section className="hs-stage" ref={screen} tabIndex={-1} aria-label={stage === 'intro' ? 'Hidden strength introduction' : stage === 'snapshot' ? 'Your strength snapshot' : `${task.name}: ${stage}`}>
       <div className="hs-topline"><span>SOR7ED · Predict · Play · Notice</span><span>{stage === 'intro' ? 'Five challenges · No timer' : stage === 'snapshot' ? 'Your snapshot' : `Challenge ${cur+1} / ${TASKS.length}`}</span></div>
       {stage === 'intro' ? <>
-        <div className="hs-titlecard"><p className="hs-eyebrow">A short reflection</p><h1>Which challenge brings out your <em>best?</em></h1>
-        <p className="hs-lede">Predict how you’ll do, try five short challenges, then see what you got right, what you enjoyed, and what felt like hard work. The interesting part is where those three disagree.</p></div>
+        <QuizIntro tag="Hidden Strength · A short reflection" title={<>Which challenge brings out your best?</>} art="strength">
+        <p className="hs-lede">Predict how you’ll do, try five short challenges, then see what you got right, what you enjoyed, and what felt like hard work. The interesting part is where those three disagree.</p>
         <ol className="hs-index">{TASKS.map((t,i) => <li key={t.id}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div><h2>{t.name}</h2><p>{t.asks}</p></div></li>)}</ol>
         <p className="hs-eyebrow">About 6 minutes · Untimed · Nothing saved</p><p className="hs-note"><strong>No brain types. No leaderboard.</strong> Every line in your snapshot points back to an answer you gave. Any challenge can be skipped.</p>
-        <button className="hs-primary" onClick={() => setStage('predict')}>Start the first challenge →</button>
+        <button className="hs-primary" onClick={() => setStage('predict')}>Start the first challenge →</button></QuizIntro>
       </> : stage === 'predict' ? <>
         <p className="hs-eyebrow">Read · Predict</p><h1>{task.name}</h1><p className="hs-lede">{task.intro}</p><h2>How do you expect this to go?</h2>
         <div className="hs-options">{PRED.map(p => <button key={p.v} aria-pressed={pred === p.v} onClick={() => setPred(p.v)}>{p.label}</button>)}</div>
