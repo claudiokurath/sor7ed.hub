@@ -28,6 +28,5 @@ export default function FeaturedQuizzes() {
   </a>
 
     </div>
-    <p className="s7-quiz-detail">Optional reflections, not diagnostic tests. Choose what interests you and go at your own pace.</p>
   </section>;
 }

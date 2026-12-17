@@ -285,5 +285,12 @@ html:has(.s7-reference-site),body:has(.s7-reference-site){background:#000!import
 /* Owner update: black navigation cards use yellow outlines, without offset shadows. */
 .s7-reference-site :is(.owner-entrances-card,.owner-navigation-card),
 .s7-reference-site :is(.owner-entrances-card,.owner-navigation-card):is(:hover,:focus-visible,.is-on){
-  outline:2px solid #FDBA2F;outline-offset:0;box-shadow:none;transform:none;
+  outline:2px solid #FDBA2F;outline-offset:0;box-shadow:none;transform:none;background:#000;filter:none;
+}
+/* Keep the supplied portrait cards compact on laptops; artwork proportions stay intact. */
+@media(min-width:641px){
+ .s7-reference-site :is(.owner-entrances-quiz,.owner-navigation-quiz){grid-template-columns:repeat(2,minmax(0,380px));justify-content:center}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .s7-reference-site :is(.owner-entrances-card,.owner-navigation-card):is(:hover,:focus-visible){transform:translateY(-4px)}
 }
