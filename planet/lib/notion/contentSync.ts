@@ -1,4 +1,5 @@
 import 'server-only'
+import { createContentDatabaseQuery, CONTENT_NOTION_VERSION } from '@/lib/notion/contentDatabaseQuery'
 import { reviewPublicPage, type ReviewPublicContent } from '@/lib/preview/stage1PublicContent'
 import { isStage1Review, reviewPublishedSnapshot } from '@/lib/preview/stage1Review'
 import { Client } from '@notionhq/client'
@@ -13,6 +14,17 @@ function getNotion(): Client {
   if (!_notion) _notion = new Client({ auth: process.env.NOTION_SECRET, timeoutMs: 10000, logger: () => {} })
   return _notion
 }
+
+let _modernNotion: Client | null = null
+function getModernNotion(): Client {
+  if (!_modernNotion) _modernNotion = new Client({ auth: process.env.NOTION_SECRET, notionVersion: CONTENT_NOTION_VERSION, timeoutMs: 10000, logger: () => {} })
+  return _modernNotion
+}
+const queryContentDatabase = createContentDatabaseQuery({
+  legacyQuery: query => getNotion().databases.query(query as any),
+  modernRequest: request => getModernNotion().request(request),
+  configuredSourceId: () => process.env.NOTION_BLOG_DATA_SOURCE_ID,
+})
 
 let _supabase: ReturnType<typeof createClient<Database>> | null = null
 function getSupabase() {
@@ -107,7 +119,7 @@ async function queryAllPublishedPages(databaseId: string, type: SyncSource['type
   let startCursor: string | undefined
 
   do {
-    const response = await getNotion().databases.query({
+    const response = await queryContentDatabase({
       database_id: databaseId,
       filter: publishedFilter(type) as any,
       start_cursor: startCursor,

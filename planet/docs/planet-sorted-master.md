@@ -32,6 +32,8 @@
 
 ## Executive Summary
 
+**Notion multi-source compatibility, 17 December 2026:** the Workshop database still has its original public-content source plus two empty extra sources. Older Notion database queries reject that structure. Public content reads now fall back only for that specific error to API version 2025-09-03, validate the unique content schema, and query its data source with the existing Published/type filters. No table is deleted, no credential is replaced, and no private protocol becomes public. `NOTION_BLOG_DATA_SOURCE_ID` may explicitly pin a source after validating that it belongs to the configured database. See `docs/notion-data-sources.md`.
+
 **15 December 2026 — site-wide reference clarification:** the owner confirmed that the supplied page is the visual master for the entire website, including exact scale and spacing. Hub public pages, account shell and Planet frames now share the 680px/24px rail, supplied fonts, 18px body, reference title/heading/button sizes and always-visible 64px centred-logo header. Original portrait and 8:5 card artwork stays proportional. This supersedes the older 1240px marketing rail and guide-only scope. Preview only; no live promotion.
 
 **15 December 2026 — corrected guide-reader preview:** the owner supplied `SOR7ED-Design-System.zip` and its single-file MD reference after rejecting the live Workshop result. The canonical guide article is `reference-blog-post.html`: yellow title card (no article intro video), 680px outer reading column with 24px padding, 18px/1.65 Roboto body, supplied local fonts, summary box, two-colour headings, optional single problem diagram, fixed brand sign-off and one white WhatsApp next-step card. No homepage design is included in this pack; do not infer a homepage redesign or change catalogue/card proportions. Work is preview-only until owner approval. Real public CMS fields and delivery behavior remain authoritative.
@@ -1025,6 +1027,7 @@ Wipes `saved_items`, `credits_ledger`, `entitlements`, `tool_requests` (cascadin
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Client |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server (admin operations) |
 | `NOTION_SECRET` | Notion sync cron |
+| `NOTION_BLOG_DATA_SOURCE_ID` | Optional explicit content source inside the Blog/Workshop database; validated before reads |
 | `NOTION_BLOG_DB_ID` | Notion blog DB (`3b30d6014acc80c9bee6d95709efd209`) |
 | `NOTION_CRM_SECRET` | Notion CRM sync (new signups → CRM database) |
 | `NOTION_CRM_DB_ID` | Notion CRM database (`35e0d6014acc80ff8761c320c06835ee`) — optional, defaults to this ID |

@@ -21,6 +21,8 @@ Prioritized next work for the SOR7ED Save-to-WhatsApp product . Lean mode is the
 
 ## Next
 
+- **SEO and extension discovery (owner request, 17 December 2026)** — make Links the primary searchable extension name, with SOR7ED secondary; review store titles/descriptions and ordinary spelling searches so people do not need to type the 7. Keep extension IDs, existing installs and account connections intact. Implement after the guide-content outage is restored.
+
 - Validate the paid-plan benefits and fair-use terms with users before building billing or promising unlimited saves. Two member tools now offer private text snapshots through central save review; expand formats only after validating usefulness.
 
 - **Account completeness** — WhatsApp number migration / history merge. Changing number currently orphans history; this will become a support request once real users exist.
