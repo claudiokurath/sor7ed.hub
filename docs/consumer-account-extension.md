@@ -161,4 +161,28 @@ Stored challenges are resumed only when their ID, token, browser proof, expiry
 and prepared WhatsApp link are complete and consistent. Extra old metadata is
 not sent to the strict verification endpoint; only `id`, `token`, `proof` and
 `code` are submitted. Storage failure does not prevent a fresh in-memory flow.
-Opening or resuming sign-in does not approve a save or send a WhatsApp message.
+Visiting a sign-in URL alone does not approve a save. An exactly bound Planet button action may finish after returning from sign-in only when its original trusted opener approves it again; other flows keep the explicit Keep action.
+
+
+## Protocol button handoff
+
+Planet's explicit button click opens the central first-party save window. That
+window announces its exact flow ID, slug and context back to the actual opener.
+Only the trusted Planet origin and that exact window may acknowledge the selected
+action; the popup then continues after its normal session/WhatsApp checks. The
+key binds all four values, so changing the URL identity invalidates approval.
+
+No cookies, phone numbers, proof or account identity are exchanged with Planet.
+A copied URL, forged origin, unrelated window, or missing opener cannot approve
+sending; the normal explicit Keep button remains. Authentication, review-account
+isolation, server-side session enforcement, idempotency and quota checks stay
+unchanged. Only an accepted send resolves the scribble to a tick. The waiting
+mark has a subtle pulse, disabled by reduced-motion preferences.
+
+The live API was independently pinned to older commit
+`321f0fa156d3e21e8372e34aeb8ae715a23e81ba` during investigation. Its strict
+protocol-save schema does not accept `note`, whereas the newer popup submitted
+`note: ""` by default. Blank optional notes are now omitted to retain compatibility;
+nonempty notes are never silently dropped. A later API rollout must verify/apply
+migration `0013_saved_item_context` before enabling that newer API. This change
+does not modify production API settings or apply migrations.
