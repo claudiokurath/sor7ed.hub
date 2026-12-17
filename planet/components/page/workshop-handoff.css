@@ -115,3 +115,10 @@ body:has(.s7g)>.sorted-menu-header{display:none}
 /* Owner update, 16 December: match the hub's modest colour lift. */
 .s7g{--ref-colour-boost:saturate(1.14) contrast(1.04)}
 .s7g .s7p-card,.s7g img:not(.s7g-bar img,.s7p-card img),.s7g video{filter:var(--ref-colour-boost)}
+/* Preview artwork remains visible and animated; card edges stay aligned. */
+.s7g-workshop .s7p-card:is(:hover,.is-on){transform:none;box-shadow:0 0 0 2px #fff}
+.s7g-workshop .s7p-card:is(:hover,.is-on) .s7p-art{opacity:1;transform:none}
+.s7g-workshop .s7p-art svg{animation:var(--s7p-anim) 6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.s7g-workshop .s7p-art svg{animation:none}}
+
+.s7g-workshop .s7p-m-tone svg{animation:none}

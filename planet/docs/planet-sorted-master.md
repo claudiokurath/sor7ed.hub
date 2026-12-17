@@ -32,6 +32,9 @@
 
 ## Executive Summary
 
+**17 December 2026 — owner design follow-up:** guide yellow title panels reuse the same static SVG illustration as catalogue previews; the description and optional audio player sit in a white panel below. Public Blog Post content remains separate from private WhatsApp protocol content, and the white ending retains the existing central Button flow. On phones a compact protocol action stays reachable while reading, then hides at the ending card. Preview artwork animation is restored without translating card boundaries, and reduced-motion preferences still disable animation. Guide outer panels share the 1240px / 28px rail; article text retains its readable column. No account authority, publication, webhook, session-window or delivery semantics change.
+
+
 **Notion multi-source compatibility, 17 December 2026:** the Workshop database still has its original public-content source plus two empty extra sources. Older Notion database queries reject that structure. Public content reads now fall back only for that specific error to API version 2025-09-03, validate the unique content schema, and query its data source with the existing Published/type filters. No table is deleted, no credential is replaced, and no private protocol becomes public. `NOTION_BLOG_DATA_SOURCE_ID` may explicitly pin a source after validating that it belongs to the configured database. See `docs/notion-data-sources.md`.
 
 **15 December 2026 — site-wide reference clarification:** the owner confirmed that the supplied page is the visual master for the entire website, including exact scale and spacing. Hub public pages, account shell and Planet frames now share the 680px/24px rail, supplied fonts, 18px body, reference title/heading/button sizes and always-visible 64px centred-logo header. Original portrait and 8:5 card artwork stays proportional. This supersedes the older 1240px marketing rail and guide-only scope. Preview only; no live promotion.
