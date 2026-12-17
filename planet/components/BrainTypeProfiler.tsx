@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { BRAIN_TYPES, DIMENSIONS, DIMENSION_LABELS, QUESTIONS, RECOMMENDED_TOOL_URLS, publishedRecommendations, emptyBrainScores, getBrainType } from '@/lib/brainTypeProfiler'
 import type { BrainDimension, BrainScores } from '@/lib/brainTypeProfiler'
 import './BrainTypeProfiler.css'
+import { QuizIntro } from './reflections/shared/QuizIntro'
 
 type ProfilerState = { screen: 'intro' | 'quiz' | 'result'; index: number; scores: BrainScores }
 
@@ -63,14 +64,14 @@ export function BrainTypeProfiler({ publishedToolSlugs, toolsAvailable }: { publ
       <div className="wrap">
         <section ref={screenRef} tabIndex={-1} key={state.screen} className={`screen active screen--${state.screen}`} aria-label={state.screen === 'intro' ? 'How your brain runs' : state.screen === 'quiz' ? `Question ${state.index + 1} of ${QUESTIONS.length}` : 'Your brain type result'}>
           {state.screen === 'intro' ? <>
-            <p className="kicker">A 2-minute reflection tool</p>
-            <h1 className="display">How your<br />brain runs</h1>
+            <QuizIntro tag="Brain Type · A 2-minute reflection" title={<>How your brain runs</>} art="brain">
             <p className="lede">Twelve questions about how you actually work, start and recover — then a profile of what fuels you.</p>
             <hr className="rule" />
             <p className="meta">12 questions · about 2 minutes · nothing saved</p>
             {copyError && <p role="alert">{copyError}</p>}
             <div className="row"><button className="btn" onClick={begin}>Begin</button></div>
             <p className="fineprint">A reflection tool, not a diagnosis. It describes patterns, not conditions, and it is not medical or psychological advice. If something here resonates, a qualified professional is the right next step.</p>
+            </QuizIntro>
           </> : state.screen === 'quiz' ? <>
             <div className="prog">
               <span className="count">{String(state.index + 1).padStart(2, '0')} / {QUESTIONS.length}</span>

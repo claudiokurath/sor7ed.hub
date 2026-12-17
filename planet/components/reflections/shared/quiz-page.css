@@ -1,0 +1,44 @@
+/* Shared presentation only; each reflection retains its original scoring and tasks. */
+.s7q{--quiz-yellow:#FDBA2F;--quiz-display:var(--reference-display);--quiz-body:var(--reference-body);--quiz-ui:var(--reference-ui);width:100%;max-width:1296px;padding:32px 28px 64px;margin:auto;color:#fff;background:#000;font:300 18px/1.65 var(--quiz-body)}
+.s7q *{box-sizing:border-box}
+.s7q :is(.brain-type-profiler,.hidden-strength-app,.self-perception-app,.procrastination-animal-app){width:100%;max-width:none;margin:0;padding:0;background:#000;color:#fff;font-family:var(--quiz-body)}
+.s7q :is(.brain-type-profiler .wrap,.hs-stage,.self-perception-app .frame,.self-perception-app .pt){max-width:none;margin:0;padding:0;min-height:0}
+.s7q .hidden-strength-app{display:block}.s7q .hs-rail{display:none}
+.s7q :is(.hs-topline,.procrastination-animal-app>div:first-child,.self-perception-app .topbar){margin:0 0 24px;padding:12px 0;position:static;background:#000;color:#fff}
+.s7q .self-perception-app::before{display:none}
+.s7q .self-perception-app{--paper:#000;--paper-2:#141414;--ink:#fff;--ink-2:#fff;--oxide:#FDBA2F;--serif:var(--quiz-display);--sans:var(--quiz-body)}
+.s7q .procrastination-animal-app section:has(>.quiz-intro){border:0;padding:0;background:#000}
+.s7q :is(.brain-type-profiler,.hidden-strength-app,.self-perception-app,.procrastination-animal-app) :is(h1,h2,h3){font-family:var(--quiz-display);font-weight:400;text-transform:uppercase;text-align:left;letter-spacing:normal}
+.s7q .quiz-intro-cover{position:relative;isolation:isolate;overflow:hidden;background:var(--quiz-yellow);color:#000;border-radius:14px;padding:clamp(24px,4vw,48px);min-height:320px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.s7q .quiz-intro-tag{position:relative;z-index:1;align-self:flex-start;max-width:100%;background:#000;color:var(--quiz-yellow);font:600 12px/1.35 var(--quiz-ui);text-transform:uppercase;letter-spacing:.12em;padding:8px 11px}
+.s7q .quiz-intro-cover h1{position:relative;z-index:1;color:#000;font:400 clamp(34px,5vw,64px)/1.05 var(--quiz-display);margin:0;width:65%;text-wrap:balance;overflow-wrap:normal}
+.s7q .quiz-intro-art{position:absolute;right:2%;top:12%;width:30%;height:76%;display:flex;align-items:center;justify-content:center}
+.s7q .quiz-intro-art svg{display:block;width:100%;max-height:100%;overflow:visible}
+.s7q .quiz-intro-art :is([class$='-tick'],[class$='-spark'],[class$='-mark']){display:none}
+.s7q .quiz-intro-body{margin-top:24px;background:#fff;color:#000;border-radius:14px;padding:clamp(24px,4vw,36px)}
+.s7q .quiz-intro-body :is(p,li,h2,h3,strong,em,small,.micro,.tiny,.n,.nm,.mt){color:#000}
+.s7q .quiz-intro-body p{font:400 18px/1.65 var(--quiz-body);max-width:65ch;margin:0 0 20px}
+.s7q .quiz-intro-body :is(.fineprint,.hs-note,.hs-eyebrow,.tiny){font-size:14px;line-height:1.6}
+.s7q .quiz-intro-body :is(.rule,.hs-index li,.taskrow,.marginnote){border-color:#0003}
+.s7q .quiz-intro-body .rule{background:#0003}
+.s7q .quiz-intro-body :is(.hs-index,.tasklist){margin-top:24px}
+.s7q .quiz-intro-body :is(.marginnote,.hs-note){background:#fff}
+.s7q :is(.btn,.hs-primary,.procrastination-animal-app button[class*='primary']){min-height:52px;border:0;border-radius:999px;background:var(--quiz-yellow);color:#000;font:500 16px/1.4 var(--quiz-body);letter-spacing:normal;text-transform:none;padding:12px 24px;box-shadow:none}
+.s7q :is(.btn,.hs-primary):hover:not(:disabled){background:var(--quiz-yellow);color:#000;box-shadow:none}
+.s7q .quiz-intro-body :is(.btn,.hs-primary,.procrastination-animal-app button){color:#000}
+.s7q :is(.hs-options button,.brain-type-profiler .opt){min-height:52px;border-radius:14px;font:400 18px/1.5 var(--quiz-body)}
+.s7q .self-perception-app :is(.topbar,.footnote){border-color:#fff4}
+.s7q .self-perception-app .topbar .frame{padding:0}
+.s7q .brain-type-profiler .brain-next{background:#fff;color:#000;border-radius:14px;padding:24px;margin-top:32px}
+.s7q .brain-type-profiler .brain-next :is(h2,p){color:#000}
+.s7q :focus-visible{outline:2px solid var(--quiz-yellow);outline-offset:4px}.s7q .quiz-intro-body :focus-visible{outline-color:#000}
+@media(max-width:640px){.s7q .quiz-intro-cover{min-height:290px;padding:24px;gap:18px}.s7q .quiz-intro-cover h1{font-size:clamp(29px,6.5vw,40px);width:70%}.s7q .quiz-intro-art{width:28%;right:0;top:20%;height:65%}.s7q .quiz-intro-tag{font-size:10px}.s7q .quiz-intro-body p{font-size:17px}.s7q .procrastination-animal-app section:has(>.quiz-intro){padding:0}}
+@media(prefers-reduced-motion:reduce){.s7q *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Programmatic screen focus should not draw a border around the entire experience. */
+.s7q :is(.hs-stage,.brain-type-profiler .screen,.quiz-intro-cover h1):focus{outline:none}
+.s7q .quiz-intro-body .hs-index>li>span{color:#000}
+/* The shared header already provides navigation; intros begin with their yellow cover. */
+.s7q .hidden-strength-app:has(.quiz-intro) .hs-topline,
+.s7q .self-perception-app:has(.quiz-intro) .topbar,
+.s7q .procrastination-animal-app:has(.quiz-intro)>div:first-child{display:none}
+.s7q .quiz-intro-body .taskrow :is(.n,.nm,.mt){color:#000;opacity:1}

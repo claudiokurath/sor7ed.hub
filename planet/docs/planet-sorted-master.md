@@ -32,6 +32,9 @@
 
 ## Executive Summary
 
+**Quiz presentation follow-up:** Brain Type, Hidden Strength, Self-Perception Gap and Procrastination Animal share the public site's outer rail, fonts, yellow illustrated title panel, white introduction and consistent controls. Their original question data, tasks, scoring, storage, publication checks and result calculations remain unchanged. The homepage summary disclaimer is removed at the owner's request; the reflection guidance remains inside each experience.
+
+
 **17 December 2026 — owner design follow-up:** guide yellow title panels reuse the same static SVG illustration as catalogue previews; the description and optional audio player sit in a white panel below. Public Blog Post content remains separate from private WhatsApp protocol content, and the white ending retains the existing central Button flow. On phones a compact protocol action stays reachable while reading, then hides at the ending card. Preview artwork animation is restored without translating card boundaries, and reduced-motion preferences still disable animation. Guide outer panels share the 1240px / 28px rail; article text retains its readable column. No account authority, publication, webhook, session-window or delivery semantics change.
 
 
