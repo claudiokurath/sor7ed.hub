@@ -37,3 +37,8 @@
 /* Programmatic screen focus should not draw a border around the entire experience. */
 .s7q :is(.hs-stage,.brain-type-profiler .screen,.quiz-intro-cover h1):focus{outline:none}
 .s7q .quiz-intro-body .hs-index>li>span{color:#000}
+/* The shared header already provides navigation; intros begin with their yellow cover. */
+.s7q .hidden-strength-app:has(.quiz-intro) .hs-topline,
+.s7q .self-perception-app:has(.quiz-intro) .topbar,
+.s7q .procrastination-animal-app:has(.quiz-intro)>div:first-child{display:none}
+.s7q .quiz-intro-body .taskrow :is(.n,.nm,.mt){color:#000;opacity:1}
