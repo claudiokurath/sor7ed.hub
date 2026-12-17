@@ -1,0 +1,68 @@
+
+/* ===== SOR7ED Workshop and Links cards: copy from here ===== */
+.owner-entrances-quiz{--y:#FDBA2F;--k:#111;--g:#363636;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:780px;margin:0 auto;padding:24px}
+.owner-entrances-card{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;background:var(--y);color:var(--k);border-radius:22px;padding:26px;text-decoration:none;overflow:hidden;
+  box-shadow:0 0 0 0 var(--k);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.owner-entrances-card:hover,.owner-entrances-card:focus-visible,.owner-entrances-card.is-on{transform:translateY(-8px) rotate(-1deg);box-shadow:8px 10px 0 0 var(--k);outline:none}
+.owner-entrances-tag{align-self:flex-start;background:var(--k);color:var(--y);font:600 14px/1 'Jost',sans-serif;letter-spacing:2.5px;padding:10px 14px;border-radius:4px}
+.owner-entrances-art{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.owner-entrances-art svg{width:100%;height:100%;max-height:260px;overflow:visible}
+.owner-entrances-q{font:400 clamp(40px,4.6vw,54px)/.98 'Anton',sans-serif;text-transform:uppercase;margin:0}
+.owner-entrances-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font:500 18px/1.3 'Jost',sans-serif}
+.owner-entrances-go{flex:none;width:52px;height:52px;border-radius:50%;background:var(--k);display:grid;place-items:center;transition:width .35s,border-radius .35s}
+.owner-entrances-go span{font:400 21px 'Anton',sans-serif;text-transform:uppercase;color:#fff;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s}
+.owner-entrances-go svg{flex:none}
+.owner-entrances-card:hover .owner-entrances-go,.owner-entrances-card:focus-visible .owner-entrances-go,.owner-entrances-card.is-on .owner-entrances-go{width:150px;border-radius:30px;display:flex;gap:10px;justify-content:center}
+.owner-entrances-card:hover .owner-entrances-go span,.owner-entrances-card:focus-visible .owner-entrances-go span,.owner-entrances-card.is-on .owner-entrances-go span{max-width:100px}
+/* Brain Type: scribble untangles into a tick */
+.owner-entrances-scrib{stroke-dasharray:2600;stroke-dashoffset:0;transition:stroke-dashoffset .8s ease-in,opacity .2s .7s}
+.owner-entrances-tick{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset .45s ease-out .75s}
+.owner-entrances-card:hover .owner-entrances-scrib,.owner-entrances-card:focus-visible .owner-entrances-scrib,.owner-entrances-card.is-on .owner-entrances-scrib{stroke-dashoffset:2600;opacity:0}
+.owner-entrances-card:hover .owner-entrances-tick,.owner-entrances-card:focus-visible .owner-entrances-tick,.owner-entrances-card.is-on .owner-entrances-tick{stroke-dashoffset:0}
+/* Hidden Strength: lock opens, sparks pop */
+.owner-entrances-shackle{transition:transform .45s cubic-bezier(.3,1.6,.5,1);transform-origin:186px 100px}
+.owner-entrances-card:hover .owner-entrances-shackle,.owner-entrances-card:focus-visible .owner-entrances-shackle,.owner-entrances-card.is-on .owner-entrances-shackle{transform:translateY(-22px) rotate(28deg)}
+.owner-entrances-spark{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .4s cubic-bezier(.3,1.8,.5,1)}
+.owner-entrances-card:hover .owner-entrances-spark,.owner-entrances-card:focus-visible .owner-entrances-spark,.owner-entrances-card.is-on .owner-entrances-spark{opacity:1;transform:scale(1)}
+.owner-entrances-spark:nth-child(2){transition-delay:.08s}.owner-entrances-spark:nth-child(3){transition-delay:.16s}.owner-entrances-spark:nth-child(4){transition-delay:.24s}
+/* Self-Perception Gap: circles pull apart, the ? appears */
+.owner-entrances-you,.owner-entrances-them{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.owner-entrances-card:hover .owner-entrances-you,.owner-entrances-card:focus-visible .owner-entrances-you,.owner-entrances-card.is-on .owner-entrances-you{transform:translateX(-50px)}
+.owner-entrances-card:hover .owner-entrances-them,.owner-entrances-card:focus-visible .owner-entrances-them,.owner-entrances-card.is-on .owner-entrances-them{transform:translateX(50px)}
+.owner-entrances-mark{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity .3s .15s,transform .45s .15s cubic-bezier(.3,1.8,.5,1)}
+.owner-entrances-card:hover .owner-entrances-mark,.owner-entrances-card:focus-visible .owner-entrances-mark,.owner-entrances-card.is-on .owner-entrances-mark{opacity:1;transform:scale(1)}
+/* Workshop: gear turns, spanner tightens */
+.owner-entrances-gear{transform-box:view-box;transform-origin:130px 140px;transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+.owner-entrances-card:hover .owner-entrances-gear,.owner-entrances-card:focus-visible .owner-entrances-gear,.owner-entrances-card.is-on .owner-entrances-gear{transform:rotate(90deg)}
+.owner-entrances-gear2{transform-box:view-box;transform-origin:205px 92px;transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+.owner-entrances-card:hover .owner-entrances-gear2,.owner-entrances-card:focus-visible .owner-entrances-gear2,.owner-entrances-card.is-on .owner-entrances-gear2{transform:rotate(-120deg)}
+.owner-entrances-spanner{transform-box:view-box;transform-origin:130px 140px;transition:transform .5s cubic-bezier(.3,1.6,.5,1) .35s}
+.owner-entrances-card:hover .owner-entrances-spanner,.owner-entrances-card:focus-visible .owner-entrances-spanner,.owner-entrances-card.is-on .owner-entrances-spanner{transform:rotate(-30deg)}
+/* Links: page sends itself to a chat bubble, tick lands */
+.owner-entrances-fly{transition:transform .55s cubic-bezier(.5,0,.2,1),opacity .3s .35s}
+.owner-entrances-card:hover .owner-entrances-fly,.owner-entrances-card:focus-visible .owner-entrances-fly,.owner-entrances-card.is-on .owner-entrances-fly{transform:translate(118px,-34px) scale(.4);opacity:0}
+.owner-entrances-bub{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:20% 100%;transition:opacity .25s .45s,transform .45s .45s cubic-bezier(.3,1.7,.5,1)}
+.owner-entrances-card:hover .owner-entrances-bub,.owner-entrances-card:focus-visible .owner-entrances-bub,.owner-entrances-card.is-on .owner-entrances-bub{opacity:1;transform:scale(1)}
+.owner-entrances-btick{stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset .35s ease-out .85s}
+.owner-entrances-card:hover .owner-entrances-btick,.owner-entrances-card:focus-visible .owner-entrances-btick,.owner-entrances-card.is-on .owner-entrances-btick{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.owner-entrances-quiz *{transition:none!important}}
+/* ===== copy to here ===== */
+
+/* Black version */
+.owner-entrances-card{background:#141414;color:#fff}
+.owner-entrances-card:hover,.owner-entrances-card:focus-visible,.owner-entrances-card.is-on{box-shadow:8px 10px 0 0 #fff}
+.owner-entrances-tag{background:var(--y);color:#111}
+.owner-entrances-q{color:#fff}
+.owner-entrances-foot>span:first-child{color:var(--y)}
+.owner-entrances-go{background:var(--y)}
+.owner-entrances-go span{color:#111}
+.owner-entrances-go svg{stroke:#111}
+
+/* Shared page rail; preserve the uploaded card artwork and proportions. */
+.owner-entrances-quiz{max-width:none;width:100%;padding:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.owner-entrances-card{filter:saturate(1.14) contrast(1.04);box-sizing:border-box}
+.owner-entrances-foot{flex-wrap:wrap;gap:12px}
+.owner-entrances-foot>span:first-child{flex:1;min-width:140px}
+@media(max-width:640px){.owner-entrances-quiz{grid-template-columns:minmax(0,1fr)}.owner-entrances-card{padding:26px;transform:none!important;box-shadow:none!important}}
+@media(prefers-reduced-motion:reduce){.owner-entrances-quiz *{animation:none!important;transition:none!important}.owner-entrances-card{transform:none!important}}
+.owner-entrances-go{display:flex;align-items:center;justify-content:center}

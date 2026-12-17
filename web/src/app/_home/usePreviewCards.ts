@@ -14,8 +14,8 @@ export function usePreviewCards(root: RefObject<HTMLDivElement>, selector = ".qh
       cards?.forEach(card => card.classList.remove("is-on"));
       if (!touch.matches || reduced.matches || !("IntersectionObserver" in window)) return;
       observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => entry.target.classList.toggle("is-on", entry.intersectionRatio > .6));
-      }, { threshold: [0, .6, 1] });
+        entries.forEach(entry => entry.target.classList.toggle("is-on", entry.isIntersecting));
+      }, { rootMargin: "-25% 0px -25% 0px", threshold: 0 });
       cards?.forEach(card => observer?.observe(card));
     };
     update();

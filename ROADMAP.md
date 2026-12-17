@@ -21,7 +21,7 @@ Prioritized next work for the SOR7ED Save-to-WhatsApp product . Lean mode is the
 
 ## Next
 
-- **Owner design review queue — do later, no rush:** homepage entrance cards should be a balanced pair (Workshop and Links), with larger readable text; keep Account in the burger navigation. Reuse matching preview artwork as guide/protocol title artwork, use a white audio/introduction section beneath the yellow artwork and a white ending card, restore internal preview illustration animation without moving card edges, and check the sticky protocol button on mobile. Workshop/catalogue pages should have Tools and Guides navigation only (no Account box); the video and white introduction must come before Tone Check. These are recorded requests, not live changes. Diagnose the Safari sign-in / protocol-send error first; obtain the offered screenshot to verify the exact failure.
+- **Owner design follow-up — implemented, 17 December 2026:** supplied Workshop/Links and Tools/Guides pairs, Account in burger navigation, matching guide title artwork, white introduction/audio and ending, restored internal preview motion and a mobile protocol action that yields to the ending card. Shared width and mobile/desktop visual checks retained. The earlier protocol/sign-in fix is live via PR #134; physical Safari verification still requires the owner's device check. SEO/discoverability remains next.
 
 - **SEO and extension discovery (owner request, 17 December 2026)** — make Links the primary searchable extension name, with SOR7ED secondary; review store titles/descriptions and ordinary spelling searches so people do not need to type the 7. Keep extension IDs, existing installs and account connections intact. Implement after the guide-content outage is restored.
 
