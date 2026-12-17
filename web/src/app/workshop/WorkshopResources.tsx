@@ -21,7 +21,7 @@ export default function WorkshopResources() {
   return <div className="exact-tools" ref={catalogue}>
     <header>
       <p className="kicker">Planet SOR7ED · previews</p>
-      <h1>Tools and guides</h1>
+      <h2>Tools and guides</h2>
       <p className="lede">Hover a card, or scroll on your phone, to see it move. Live ones open their page.</p>
     </header>
     <div className="bar" role="toolbar" aria-label="Filter">
@@ -39,6 +39,6 @@ export default function WorkshopResources() {
         <div className={`art ${artwork[resource.href]?.motion ?? ""}`} aria-hidden="true" dangerouslySetInnerHTML={{__html:artwork[resource.href]?.art ?? ""}} />
       </a>)}</div>
     </section>)}
-    <footer>See it. Send it. SOR7ED.</footer>
+
   </div>;
 }

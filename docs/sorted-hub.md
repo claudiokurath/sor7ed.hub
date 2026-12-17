@@ -1,6 +1,12 @@
 # SOR7ED hub
 
-## Latest page layout — 16 December 2026
+## Latest page layout — 17 December 2026
+
+Owner follow-up: homepage video → white introduction → supplied Workshop/Links pair → quizzes. Account remains in the burger menu. Workshop video → white introduction → Tone Check → supplied Tools/Guides pair → separate catalogues. These two navigation groups use the owner's latest HTML illustrations, labels and proportions; original SVGs and internal motion are preserved, with shared rails, readable type and modest colour/contrast enhancement. The latest `tool and guide previews.html` supplies the catalogue artwork and black-background presentation. Existing selected resource routes and the fourth published quiz remain available.
+
+Guide pages reuse their matching catalogue illustration in the yellow title card, then a white description/audio section, the public Blog Post body and the white protocol ending. The mobile protocol action remains visible while reading and yields to the ending card. No private protocol text is published, and rendering changes do not bypass authentication or delivery confirmation.
+
+## Earlier page layout — 16 December 2026
 
 One aligned outer system: media cards, white description cards and content grids use 1240px of content plus 28px gutters (1296px outer rail). No separate narrow hero or Links steps column. Square blocks share the three/two/one responsive layout. Page content ends in an aligned white action container; the quiz eyebrow is removed. Black page canvases throughout. Yellow media card → white page description → three compact outlined square blocks. Supporting public, account, sign-in, maker, legal and CMS page templates share the same parts; pages without a video use the original SOR7ED mark as their image. Links retains the supplied three small steps as its square group. Existing artwork proportions and original uploaded card contents/motion stay intact.
 
@@ -38,7 +44,7 @@ Future content pages can use the existing Notion Website Pages CMS at `/pages/<s
   and their saved library. Public guide reading and tool explanations stay open.
 - Earlier interactive-result proposals remain historical. The current private text-snapshot scope is documented in `product-library.md`; these do not restore interactive inputs.
 
-The interactive Button demo is available on the Links page, alongside the extension information.
+The interactive Button demo remains on its dedicated `/demo` page; it is not embedded on Links.
 The extension source and upload-ready v0.2.7 package are in `extension/`; its
 store title/summary and separately editable full listing copy are documented
 there. Publishing the website does not approve or publish a Chrome Store update.

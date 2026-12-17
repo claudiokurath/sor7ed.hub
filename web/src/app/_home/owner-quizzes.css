@@ -1,0 +1,50 @@
+
+/* ===== SOR7ED quiz cards: copy from here ===== */
+.owner-quizzes-quiz{--y:#FDBA2F;--k:#111;--g:#363636;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:1100px;margin:0 auto;padding:24px}
+.owner-quizzes-card{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4;background:var(--y);color:var(--k);border-radius:22px;padding:26px;text-decoration:none;overflow:hidden;
+  box-shadow:0 0 0 0 var(--k);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.owner-quizzes-card:hover,.owner-quizzes-card:focus-visible,.owner-quizzes-card.is-on{transform:translateY(-8px) rotate(-1deg);box-shadow:8px 10px 0 0 var(--k);outline:none}
+.owner-quizzes-tag{align-self:flex-start;background:var(--k);color:var(--y);font:600 12px/1 'Jost',sans-serif;letter-spacing:2.5px;padding:8px 12px;border-radius:4px}
+.owner-quizzes-art{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.owner-quizzes-art svg{width:100%;height:100%;max-height:260px;overflow:visible}
+.owner-quizzes-q{font:400 clamp(30px,3.2vw,40px)/1 'Anton',sans-serif;text-transform:uppercase;margin:0}
+.owner-quizzes-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font:300 15px/1.3 'Roboto',sans-serif}
+.owner-quizzes-go{flex:none;width:52px;height:52px;border-radius:50%;background:var(--k);display:grid;place-items:center;transition:width .35s,border-radius .35s}
+.owner-quizzes-go span{font:400 18px 'Anton',sans-serif;text-transform:uppercase;color:#fff;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s}
+.owner-quizzes-go svg{flex:none}
+.owner-quizzes-card:hover .owner-quizzes-go,.owner-quizzes-card:focus-visible .owner-quizzes-go,.owner-quizzes-card.is-on .owner-quizzes-go{width:150px;border-radius:30px;display:flex;gap:10px;justify-content:center}
+.owner-quizzes-card:hover .owner-quizzes-go span,.owner-quizzes-card:focus-visible .owner-quizzes-go span,.owner-quizzes-card.is-on .owner-quizzes-go span{max-width:100px}
+/* Brain Type: scribble untangles into a tick */
+.owner-quizzes-scrib{stroke-dasharray:2600;stroke-dashoffset:0;transition:stroke-dashoffset .8s ease-in,opacity .2s .7s}
+.owner-quizzes-tick{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset .45s ease-out .75s}
+.owner-quizzes-card:hover .owner-quizzes-scrib,.owner-quizzes-card:focus-visible .owner-quizzes-scrib,.owner-quizzes-card.is-on .owner-quizzes-scrib{stroke-dashoffset:2600;opacity:0}
+.owner-quizzes-card:hover .owner-quizzes-tick,.owner-quizzes-card:focus-visible .owner-quizzes-tick,.owner-quizzes-card.is-on .owner-quizzes-tick{stroke-dashoffset:0}
+/* Hidden Strength: lock opens, sparks pop */
+.owner-quizzes-shackle{transition:transform .45s cubic-bezier(.3,1.6,.5,1);transform-origin:186px 100px}
+.owner-quizzes-card:hover .owner-quizzes-shackle,.owner-quizzes-card:focus-visible .owner-quizzes-shackle,.owner-quizzes-card.is-on .owner-quizzes-shackle{transform:translateY(-22px) rotate(28deg)}
+.owner-quizzes-spark{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .4s cubic-bezier(.3,1.8,.5,1)}
+.owner-quizzes-card:hover .owner-quizzes-spark,.owner-quizzes-card:focus-visible .owner-quizzes-spark,.owner-quizzes-card.is-on .owner-quizzes-spark{opacity:1;transform:scale(1)}
+.owner-quizzes-spark:nth-child(2){transition-delay:.08s}.owner-quizzes-spark:nth-child(3){transition-delay:.16s}.owner-quizzes-spark:nth-child(4){transition-delay:.24s}
+/* Self-Perception Gap: circles pull apart, the ? appears */
+.owner-quizzes-you,.owner-quizzes-them{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.owner-quizzes-card:hover .owner-quizzes-you,.owner-quizzes-card:focus-visible .owner-quizzes-you,.owner-quizzes-card.is-on .owner-quizzes-you{transform:translateX(-50px)}
+.owner-quizzes-card:hover .owner-quizzes-them,.owner-quizzes-card:focus-visible .owner-quizzes-them,.owner-quizzes-card.is-on .owner-quizzes-them{transform:translateX(50px)}
+.owner-quizzes-mark{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity .3s .15s,transform .45s .15s cubic-bezier(.3,1.8,.5,1)}
+.owner-quizzes-card:hover .owner-quizzes-mark,.owner-quizzes-card:focus-visible .owner-quizzes-mark,.owner-quizzes-card.is-on .owner-quizzes-mark{opacity:1;transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.owner-quizzes-quiz *{transition:none!important}}
+/* ===== copy to here ===== */
+
+/* Shared page rail; preserve the uploaded card artwork and proportions. */
+.owner-quizzes-quiz{max-width:none;width:100%;padding:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.owner-quizzes-card{filter:saturate(1.14) contrast(1.04);box-sizing:border-box}
+.owner-quizzes-foot{flex-wrap:wrap;gap:12px}
+.owner-quizzes-foot>span:first-child{flex:1;min-width:140px}
+@media(max-width:640px){.owner-quizzes-quiz{grid-template-columns:minmax(0,1fr)}.owner-quizzes-card{padding:26px;transform:none!important;box-shadow:none!important}}
+@media(prefers-reduced-motion:reduce){.owner-quizzes-quiz *{animation:none!important;transition:none!important}.owner-quizzes-card{transform:none!important}}
+.owner-quizzes-quiz{grid-template-columns:repeat(4,minmax(0,1fr))}.owner-quizzes-q{font-size:clamp(30px,3.2vw,40px)}@media(max-width:1000px){.owner-quizzes-quiz{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.owner-quizzes-quiz{grid-template-columns:minmax(0,1fr)}}
+.owner-quiz-item{display:contents}
+.owner-quizzes-card .owner-quizzes-q{margin:0}
+.owner-quizzes-clock-hand{transform-origin:150px 130px;transition:transform 1s ease}
+.owner-quizzes-card:is(:hover,:focus-visible,.is-on) .owner-quizzes-clock-hand{transform:rotate(90deg)}
+.s7-reference-site .owner-quizzes-card,.s7-reference-site .owner-quizzes-q,.s7-reference-site .owner-quizzes-foot{color:#111}
+.owner-quizzes-go{display:flex;align-items:center;justify-content:center}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import WorkshopResources from "./WorkshopResources";
-import { ReferenceSite, ReferenceTitle, ReferenceHeading, OverviewBlocks } from "../_brand/ReferenceSite";
+import { ReferenceSite, ReferenceTitle, ReferenceHeading } from "../_brand/ReferenceSite";
+import SuppliedNavigationCards from "../_home/SuppliedNavigationCards";
 import HeroVideo from "../_home/HeroVideo";
 import ExactReferenceFrame from "../_brand/ExactReferenceFrame";
 import {isDesignPreview} from "../../lib/design-preview";
@@ -34,7 +35,7 @@ export default function WorkshopPage() {
       <p className="ref-note">Nothing is sent for you. Your draft is shared with OpenAI only when you ask for suggestions.</p>
       <a className="ref-btn" href="https://www.planetsorted.com/tone-check">Try The Tone Check <span aria-hidden="true">→</span></a>
     </section>
-    <OverviewBlocks items={[{title:"Tools",copy:"One useful next step.",href:"https://www.planetsorted.com/tools"},{title:"Guides",copy:"Plain-language practical help.",href:"https://www.planetsorted.com/guidebooks"},{title:"Account",copy:"Your saved things.",href:"/account"}]} />
+    <SuppliedNavigationCards kind="navigation" />
     <section className="ref-section" aria-label="Guides and tools">{isDesignPreview() ? <ExactReferenceFrame name="catalogue" /> : <WorkshopResources />}</section>
   </ReferenceSite>;
 }
