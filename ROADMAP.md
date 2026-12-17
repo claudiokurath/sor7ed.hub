@@ -21,6 +21,8 @@ Prioritized next work for the SOR7ED Save-to-WhatsApp product . Lean mode is the
 
 ## Next
 
+- **Owner design review queue — do later, no rush:** homepage entrance cards should be a balanced pair (Workshop and Links), with larger readable text; keep Account in the burger navigation. Reuse matching preview artwork as guide/protocol title artwork, use a white audio/introduction section beneath the yellow artwork and a white ending card, restore internal preview illustration animation without moving card edges, and check the sticky protocol button on mobile. These are recorded requests, not live changes. Diagnose the Safari sign-in / protocol-send error first; obtain the offered screenshot to verify the exact failure.
+
 - **SEO and extension discovery (owner request, 17 December 2026)** — make Links the primary searchable extension name, with SOR7ED secondary; review store titles/descriptions and ordinary spelling searches so people do not need to type the 7. Keep extension IDs, existing installs and account connections intact. Implement after the guide-content outage is restored.
 
 - Validate the paid-plan benefits and fair-use terms with users before building billing or promising unlimited saves. Two member tools now offer private text snapshots through central save review; expand formats only after validating usefulness.
