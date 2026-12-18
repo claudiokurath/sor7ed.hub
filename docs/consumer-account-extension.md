@@ -186,3 +186,10 @@ protocol-save schema does not accept `note`, whereas the newer popup submitted
 nonempty notes are never silently dropped. A later API rollout must verify/apply
 migration `0013_saved_item_context` before enabling that newer API. This change
 does not modify production API settings or apply migrations.
+
+
+## Completed protocol actions
+
+Protocol button identity is retained across interrupted, failed or unconfirmed handoffs. After the central API confirms provider acceptance, that action is complete: its cached browser identity is removed and a later deliberate press starts a new action. Sticky and ending controls share the completion marker within the page so neither can replay an old accepted receipt as a new send. This does not retry uncertain sends or bypass the API's idempotency/session rules.
+
+A trusted, exact-resource popup handoff shows a brief sending status rather than another card/note/Keep form, then closes shortly after acceptance. Sign-in, reopening WhatsApp, direct-URL confirmation and error/status-check flows remain explicit when needed. Provider acceptance is distinct from delivery on the recipient's device.

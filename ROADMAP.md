@@ -21,6 +21,8 @@ Prioritized next work for the SOR7ED Save-to-WhatsApp product . Lean mode is the
 
 ## Next
 
+- **Member-requested protocols and fresh content (owner idea):** explore requests for two or three personalised protocols and manually curated weekly or fortnightly releases. Define scope and capacity before promising an allowance or schedule. No new automated WhatsApp messages or lean-mode templates are enabled by this note.
+
 - **Owner design follow-up — implemented, 17 December 2026:** supplied Workshop/Links and Tools/Guides pairs, Account in burger navigation, matching guide title artwork, white introduction/audio and ending, restored internal preview motion and a mobile protocol action that yields to the ending card. Shared width and mobile/desktop visual checks retained. The earlier protocol/sign-in fix is live via PR #134; physical Safari verification still requires the owner's device check. SEO/discoverability remains next.
 
 - **SEO and extension discovery (owner request, 17 December 2026)** — make Links the primary searchable extension name, with SOR7ED secondary; review store titles/descriptions and ordinary spelling searches so people do not need to type the 7. Keep extension IDs, existing installs and account connections intact. Implement after the guide-content outage is restored.
