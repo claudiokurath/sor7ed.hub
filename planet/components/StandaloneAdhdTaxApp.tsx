@@ -6,7 +6,7 @@ import { StandaloneToolShell } from '@/components/StandaloneToolShell'
 import { useMemo, useState } from 'react'
 import { calculateAdhdTax } from '@/lib/adhdTaxCalculator'
 
-export function StandaloneAdhdTaxApp() {
+export function StandaloneAdhdTaxApp({ allowLibrarySave = true }: { allowLibrarySave?: boolean } = {}) {
   const [lateFees, setLateFees] = useState('15')
   const [weeklyImpulsePurchases, setWeeklyImpulsePurchases] = useState('60')
   const [forgottenSubscriptions, setForgottenSubscriptions] = useState('20')
@@ -91,11 +91,11 @@ export function StandaloneAdhdTaxApp() {
                 ))}
               </ul>
             </div>
-            <KeepToolResult slug="adhd-tax-calculator" text={`ADHD Tax Calculator estimate
+            {allowLibrarySave ? <KeepToolResult slug="adhd-tax-calculator" text={`ADHD Tax Calculator estimate
 Cash costs: £${result.cashMonthlyTotal.toFixed(2)} per month (£${(result.cashMonthlyTotal * 12).toFixed(2)} per year).
 Estimated time and missed opportunities: £${result.opportunityMonthlyTotal.toFixed(2)} per month, separate from cash spent.
 Next steps:
-${result.actionPlan.join("\n")}`} />
+${result.actionPlan.join("\n")}`} /> : null}
           </section>
         </div>
       </div>

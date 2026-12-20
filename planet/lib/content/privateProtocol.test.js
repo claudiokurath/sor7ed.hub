@@ -95,14 +95,15 @@ test('AES authentication rejects tampered ciphertext and the wrong key', () => {
   payload[28] ^= 1
   assert.throws(() => decryptPrivateAsset(payload, key.toString('base64')))
 })
-test('committed private assets are encrypted and public pages never select protocol text', () => {
+test('private PDF assets stay encrypted and blog bodies stay separate from public protocols', () => {
   const root = new URL('../../', import.meta.url)
   for (const name of readdirSync(new URL('private/protocols/', root))) {
     assert.ok(name.endsWith('.enc'))
     assert.notEqual(readFileSync(new URL('private/protocols/' + name, root)).subarray(0, 4).toString(), '%PDF')
   }
   const article = readFileSync(new URL('app/guidebooks/[slug]/page.tsx', root), 'utf8')
-  assert.doesNotMatch(article, /item\.protocol|actionProtocolText/)
+  assert.match(article, /body=\{item\.problem/ )
+  assert.doesNotMatch(article, /body=\{item\.protocol/)
   const copy = JSON.parse(readFileSync(new URL('lib/content/nativeGammaCopy.json', root), 'utf8'))
   assert.equal(Object.keys(copy).length, 13)
   assert.doesNotMatch(JSON.stringify(copy[PRIVATE_PDF_SLUG]), /THE FINANCIAL AVOIDANCE PROTOCOL|WRITE A SHORT SCRIPT|GATHER SUPPORTING INFORMATION/)

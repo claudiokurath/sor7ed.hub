@@ -1157,3 +1157,6 @@ TED" and updated all outbound URLs, SEO schema, and Company Details to planetsor
 - `lib/cms/pages.ts` reads Published rows straight from Notion (5-minute cache, no database table). Bold, italic and links in Notion come back as markup. Any failure returns null and the page shows its built-in copy, so visitors never see an error.
 - Wired: about, faq, start, membership, contact, sounds, install. Rows published: about, start, membership, contact, sounds. FAQ is a Draft row waiting for its answers; Install stays in code (it has the install button).
 - Legal pages, quizzes and WhatsApp tools stay in code.
+
+
+Owner update: Planet public content works independently of the Button. Blog Post supplies guides; Protocol supplies /protocols/[slug] with the same native guide layout, shared cover artwork, optional existing audio and white closing card. Published interactive tools have public /tools/[slug]/use routes. Public pages do not inject account/save controls; partner integration is a later stage. The central Button service and authenticated embed endpoints remain unchanged.

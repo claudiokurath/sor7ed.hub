@@ -10,7 +10,7 @@ export function GammaCollectionPage({ collection }: { collection: 'guidebook' | 
     <WorkshopIntro />
     <S7TitleCard tag={`Workshop · ${guides ? 'Guides' : 'Tools'}`}
       title={guides ? 'Guides for brains that work differently' : 'Where do you even start?'}
-      lede={guides ? 'Read it online. Keep the protocol on WhatsApp.' : 'Tools that land in your WhatsApp. Use them at your pace.'} />
+      lede={guides ? 'Read the guide. Try the protocol. Go at your pace.' : 'Practical tools you can use here, at your own pace.'} />
     <div className="s7g-catalog"><CollectionCatalog type={guides ? 'Article' : 'Tool'} hideHeading /></div>
     <S7ActionCard tag={guides ? 'Start here' : 'Prefer to read?'} heading={guides ? 'Not sure where to start?' : 'Read the guides'}
       text={guides ? 'Empty your head first. The Brain Sorter turns a messy list into tasks, ideas and feelings.' : 'Plain explanations of the everyday stuff that gets in the way.'}>

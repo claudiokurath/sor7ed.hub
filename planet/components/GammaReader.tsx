@@ -3,12 +3,12 @@ import { gammaEmbedUrl } from '@/lib/content/gammaEmbed'
 import './GammaReader.css'
 
 /** Render the live presentation from the current Notion property, never a copy. */
-export function GammaReader({ source, title, collection, launch }: {
-  source: string | null | undefined; title: string; collection: 'tool' | 'article'; launch?: string;
+export function GammaReader({ source, title, collection, launch, sourceLabel }: {
+  source: string | null | undefined; title: string; collection: 'tool' | 'article'; launch?: string; sourceLabel?: string;
 }) {
   const src = gammaEmbedUrl(source)
   const back = collection === 'tool' ? '/tools' : '/guidebooks'
-  return <section className="sorted-gamma-reader" data-source-field={collection === 'article' ? 'Blog Post Gamma' : 'Gamma'} aria-label={title}>
+  return <section className="sorted-gamma-reader" data-source-field={sourceLabel ?? (collection === 'article' ? 'Blog Post Gamma' : 'Gamma')} aria-label={title}>
     <header className="sorted-gamma-reader-toolbar">
       <Link href={back}>← {collection === 'tool' ? 'Toolbox' : 'Guides'}</Link>
       <h1>{title}</h1>

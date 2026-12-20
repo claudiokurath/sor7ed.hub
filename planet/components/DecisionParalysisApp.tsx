@@ -138,7 +138,7 @@ function generateAdvice(
 
 // Legacy history stays available to dedicated migration/compatibility callers only.
 // Button-opened tools never attach to a second website account.
-export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?: boolean } = {}) {
+export function DecisionParalysisApp({ legacyHistory = false, allowLibrarySave = true }: { legacyHistory?: boolean; allowLibrarySave?: boolean } = {}) {
   const supabase = useMemo(() => createBrowserClient(), [])
   const [userId, setUserId] = useState<string | null>(null)
   const [authChecked, setAuthChecked] = useState(!legacyHistory)
@@ -550,10 +550,10 @@ export function DecisionParalysisApp({ legacyHistory = false }: { legacyHistory?
                       ))}
                     </div>
 
-                    <KeepToolResult slug="decision-paralysis-solver" text={`Decision helper snapshot
+                    {allowLibrarySave ? <KeepToolResult slug="decision-paralysis-solver" text={`Decision helper snapshot
 ${assessmentResult.verdict.tier} — confidence ${assessmentResult.confidence}
 ${assessmentResult.verdict.desc}
-${assessmentResult.advice.map(a => a.text).join("\n")}`} />
+${assessmentResult.advice.map(a => a.text).join("\n")}`} /> : null}
                     {authChecked && userId && (
                       <button
                         onClick={handleSaveToJournal}
