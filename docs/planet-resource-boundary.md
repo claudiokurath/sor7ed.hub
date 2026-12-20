@@ -59,3 +59,5 @@ separate service; this visual alignment does not change account/save delivery.
 
 
 Owner update: Planet public content works independently of the Button. Blog Post supplies guides; Protocol supplies /protocols/[slug] with the same native guide layout, shared cover artwork, optional existing audio and white closing card. Published interactive tools have public /tools/[slug]/use routes. Public pages do not inject account/save controls; partner integration is a later stage. The central Button service and authenticated embed endpoints remain unchanged.
+
+Protocol pages use Notion Protocol Audio independently of guide Deep Dive Audio. Missing or removed protocol audio hides the player; there is no guide-audio fallback. The existing publication refresh loads the file mapping even when the content row needs no database update. No schema migration is required.

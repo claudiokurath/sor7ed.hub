@@ -23,6 +23,7 @@ function fixture(path = '../../app/protocols/[slug]/page.tsx') {
     if (name === '@/lib/guidePost') return { parseGuidePost }
     if (name === '@/components/PublicTool') return { PublicTool: 'public-tool' }
     if (name === '@/lib/standaloneRoutes') return { INTERACTIVE_TOOL_ROUTES: { 'adhd-tax-calculator': '/embed/adhd-tax-calculator' } }
+    if (name === '@/lib/notion/contentSync') return { getPublishedProtocolAudio: () => 'https://audio.example/protocol.mp3' }
     if (name === '@/lib/notion/liveContent') return { isContentPublished: async () => state.published }
     if (name === '@/lib/preview/stage1Review') return { isStage1Review: () => state.review }
     if (name === '@/lib/supabase/server') return { createServerClient: () => ({ from: () => chain }) }
@@ -43,6 +44,7 @@ test('published protocols open the exact CMS protocol without sign-in or a send'
   assert.equal(result.type, 'guide-article')
   assert.deepEqual(result.props.children.props.blocks, parseGuidePost(state.data.protocol).blocks)
   assert.equal(result.props.protocolPage, true)
+  assert.equal(result.props.audio, 'https://audio.example/protocol.mp3')
   assert.deepEqual(state.filters, [['slug', 'useful-guide'], ['type', 'Article'], ['status', 'Published']])
 })
 test('invalid, unpublished and isolated-review protocols cannot expose CMS links', async () => {
