@@ -2,7 +2,6 @@ import { INTERACTIVE_TOOL_ROUTES } from '@/lib/standaloneRoutes'
 import { ArrowIcon } from '@/components/ArrowIcon'
 import Link from 'next/link'
 import { getCategoryStyle } from '@/lib/categoryStyles'
-import { ToolWhatsAppCta } from '@/components/ToolWhatsAppCta'
 import { ContentCover } from '@/components/ContentCover'
 import './ContentCard.css'
 import { contentPreviewImage } from '@/lib/content/previewImages'
@@ -48,7 +47,6 @@ export function ContentCard({ href, title, summary, category, coverImage, layout
         <div>{categoryStyle ? <span className="sorted-guide-category" style={{ color: categoryStyle.accent }}>{categoryStyle.label}</span> : null}<h3>{title}</h3>{description ? <p>{description}</p> : null}</div>
         <span className="sorted-guide-arrow"><ArrowIcon /></span>
       </Link>
-      <div className="sorted-preview-action print:hidden"><ToolWhatsAppCta slug={item[2]} context="article" returnPath={href} compact /></div>
     </article>
   )
 
@@ -64,10 +62,9 @@ export function ContentCard({ href, title, summary, category, coverImage, layout
           </div>
         ) : null}
       </Link>
-      {item ? (
+      {item?.[1] === 'tools' && Object.hasOwn(INTERACTIVE_TOOL_ROUTES, item[2]) ? (
         <div className="sorted-preview-action print:hidden">
-          {item[1] === 'tools' && INTERACTIVE_TOOL_ROUTES[item[2]] ? <Link href={INTERACTIVE_TOOL_ROUTES[item[2]]} className="mb-3 inline-flex min-h-12 w-full items-center justify-center gap-3 bg-[#FFBA2E] px-5 py-3 font-bebas text-xl uppercase text-black">Use tool <span aria-hidden="true">→</span></Link> : null}
-          <ToolWhatsAppCta slug={item[2]} context={item[1] === 'guidebooks' ? 'article' : 'tool'} returnPath={href} compact />
+          <Link href={`/tools/${item[2]}/use`} className="mb-3 inline-flex min-h-12 w-full items-center justify-center gap-3 bg-[#FFBA2E] px-5 py-3 font-bebas text-xl uppercase text-black">Use tool <span aria-hidden="true">→</span></Link>
         </div>
       ) : null}
     </article>

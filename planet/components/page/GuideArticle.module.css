@@ -92,6 +92,8 @@
 .reader .listen :global(.s7g-pod-wave) :global(.s7g-on){background:#000}
 .reader :global(.s7g-article){max-width:680px;margin:32px auto 0}
 .signoff{max-width:680px;margin-inline:auto}
+.directAction { display:inline-flex; align-items:center; gap:12px; min-height:48px; padding:12px 24px; background:#FFBA2E; color:#000; border-radius:999px; font:500 17px var(--body); text-decoration:none; }
+.directAction:focus-visible { outline:3px solid #000; outline-offset:4px; }
 .sticky{display:none}
 @media(max-width:640px){
  .reader{padding-bottom:100px}

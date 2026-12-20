@@ -56,7 +56,7 @@ export default async function ArticlePage({ params }: Props) {
 
   const { data: rawProtocol } = await supabase
     .from('protocols')
-    .select('title, summary, category, cover_image, excerpt, meta_description, slug, problem')
+    .select('title, summary, category, cover_image, excerpt, meta_description, slug, problem, protocol')
     .eq('slug', slug)
     .eq('type', 'Article')
     .eq('status', 'Published')
@@ -77,12 +77,11 @@ export default async function ArticlePage({ params }: Props) {
     .maybeSingle()
   const audioUrl = (audioRow as Pick<Protocol, 'deep_dive_audio_url'> | null)?.deep_dive_audio_url ?? null
 
-  // 14 Dec 2026 (owner decision): the public guide is the Notion "Blog Post"
-  // text rendered natively. The private Protocol Gamma is never queried here;
-  // it is only sent through the WhatsApp button.
+  // Blog Post stays the guide body. The owner's public-first decision makes
+  // the separate Protocol text available through /protocols/[slug].
   return <>
     <LiveContentRefresh />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson(contentStructuredData(item.title, description || '', `/guidebooks/${slug}`, 'Article', item.cover_image)) }} />
-    <ContentPage kind="guide" slug={slug} title={item.title} category={item.category} description={item.excerpt||item.summary} body={item.problem ?? null} coverImage={item.cover_image} audioUrl={audioUrl} />
+    <ContentPage kind="guide" slug={slug} title={item.title} category={item.category} description={item.excerpt||item.summary} body={item.problem ?? null} coverImage={item.cover_image} audioUrl={audioUrl} hasProtocol={Boolean(item.protocol?.trim())} />
   </>
 }

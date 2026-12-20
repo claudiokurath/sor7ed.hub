@@ -4,7 +4,6 @@ import { Suspense } from 'react'
 import { Anton, Jost, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { SmartNav } from '@/components/SmartNav'
-import { SitewideSortedButton } from '@/components/SitewideSortedButton'
 import { SiteFooter } from '@/components/SiteFooter'
 import { isStage1Review } from '@/lib/preview/stage1Review'
 import { Stage1ReviewNotice } from '@/components/Stage1ReviewNotice'
@@ -75,7 +74,6 @@ export default function RootLayout({
         {isStage1Review() ? <Stage1ReviewNotice {...(process.env.VERCEL_GIT_COMMIT_REF === 'design/supplied-guide-reference' ? { title: 'DESIGN PREVIEW — NOT LIVE.', overview: '/design-preview' } : {})} /> : null}
         <SmartNav />
         <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
-        <SitewideSortedButton />
         <SiteFooter />
         <Suspense fallback={null}><GoogleAnalytics /></Suspense>
       </body>
