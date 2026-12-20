@@ -174,9 +174,10 @@ function SaveFlow() {
     if (!sameTab && actionIdRef.current) notifyOpener(saved, actionIdRef.current, openerOrigin);
     // Pending, failed and unconfirmed outcomes stay visible.
     if (!sameTab && saved.deliveryStatus === "accepted" && window.opener && !closeTimer.current) {
-      closeTimer.current = setTimeout(() => window.close(), AUTO_CLOSE_MS);
+      const quick = approvalKey && approvedResource === approvalKey;
+      closeTimer.current = setTimeout(() => window.close(), quick ? 250 : AUTO_CLOSE_MS);
     }
-  }, [openerOrigin, sameTab]);
+  }, [openerOrigin, sameTab, approvalKey, approvedResource]);
 
   useEffect(() => {
     if (!approvalKey || !window.opener || !openerOrigin) return;
@@ -373,6 +374,16 @@ function SaveFlow() {
   }
 
   const copy = result ? deliveryCopy(result) : null;
+
+  // The actual guide-button press already approved this exact item. Keep its
+  // handoff brief instead of presenting another preview/note/confirmation form.
+  const quickResource = approvalKey && approvedResource === approvalKey;
+  if (quickResource && (["LOADING", "READY", "SAVING"].includes(stage) || (stage === "SAVED" && result?.deliveryStatus === "accepted"))) {
+    return <div className={styles.page}><main role="status" aria-live="polite">
+      <h1 style={{fontSize:28,margin:"0 0 12px"}}>{stage === "SAVED" ? "WhatsApp accepted your request." : "Sending to WhatsApp…"}</h1>
+      <p>{stage === "SAVED" ? "Returning to your guide…" : "Keeping the selected resource in your library and checking the send result."}</p>
+    </main></div>;
+  }
 
   return (
     <div className={styles.page}><main>
