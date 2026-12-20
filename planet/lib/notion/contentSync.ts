@@ -32,6 +32,13 @@ function getSupabase() {
   return _supabase
 }
 
+const protocolAudio = new Map<string, string | null>()
+
+/** Read only after a successful current Article publication check. */
+export function getPublishedProtocolAudio(slug: string): string | null {
+  return protocolAudio.get(slug) ?? null
+}
+
 const LEGACY_CATEGORIES: Record<string, string> = {
   'Keep Going': 'Mind',
   'Spend Smart': 'Wealth',
@@ -173,6 +180,12 @@ async function reconcilePublishedContent(source: SyncSource) {
 
     publishedSlugs.push(slug)
 
+    if (source.type === 'Article') {
+      const audio = await getDeepDiveAudio(`protocols/${slug}`, getNotionProperty(props, 'Protocol Audio'))
+      // Never substitute the guide audio or retain a removed protocol recording.
+      protocolAudio.set(slug, audio ?? null)
+    }
+
     // Check if this page is already in DB and recently synced
     const { data: existing } = await getSupabase()
       .from('protocols')
@@ -209,6 +222,10 @@ async function reconcilePublishedContent(source: SyncSource) {
     }
   }
 
+  if (source.type === 'Article') {
+    const current = new Set(publishedSlugs)
+    for (const slug of protocolAudio.keys()) if (!current.has(slug)) protocolAudio.delete(slug)
+  }
   await unpublishStaleRows(source.type, publishedSlugs)
   if (failures) throw new Error('Some Notion content could not be synced')
   return { type: source.type, slugs: publishedSlugs, reconciled }

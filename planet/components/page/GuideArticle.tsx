@@ -23,7 +23,7 @@ export function GuideArticle({ slug, title, category, description, minutes, audi
       <section className={styles.introduction} aria-label={protocolPage ? 'About this protocol' : 'About this guide'}>
         {description ? <p>{description}</p> : null}
         <p className={styles.meta}>{minutes} min read · SOR7ED</p>
-        {audio ? <details className={styles.listen}><summary>Listen to this guide</summary><AudioPlayer src={audio} title={title} /></details> : null}
+        {audio ? <details className={styles.listen}><summary>{protocolPage ? 'Listen to this protocol' : 'Listen to this guide'}</summary><AudioPlayer src={audio} title={title} /></details> : null}
       </section>
       {children}
       <p className={styles.signoff}>One small step. <span>Your pace.</span></p>

@@ -37,9 +37,10 @@ test('Notion publication reconciliation reads tools and guidebooks from the one 
   ['removed',{slug:'removed',type:'Tool',status:'Published',last_synced_at:time}],
   ['other',{slug:'other',type:'Article',status:'Published',last_synced_at:'2026-01-01T00:00:00.000Z',sync_status:'synced'}],
  ])
+ let protocolAudioUrl='https://media.example/protocol.mp3'
  const page=(slug,title,contentType)=>({last_edited_time:time,properties:{Slug:{type:'rich_text',rich_text:[{plain_text:slug}]},Title:{type:'title',title:[{plain_text:title}]},'Content Type':{type:'select',select:contentType?{name:contentType}:null},
   // Tools use the unified "Gamma"; this guidebook still has only the retired field, proving the fallback.
-  ...(contentType==='Tool'?{Gamma:{type:'url',url:'https://gamma.app/docs/tool'}}:{'Blog Post Gamma':{type:'url',url:'https://gamma.app/docs/guide'}})}})
+  ...(contentType==='Tool'?{Gamma:{type:'url',url:'https://gamma.app/docs/tool'}}:{'Blog Post Gamma':{type:'url',url:'https://gamma.app/docs/guide'},'Protocol Audio':{type:'files',files:protocolAudioUrl?[{type:'external',external:{url:protocolAudioUrl}}]:[]},'Deep Dive Audio':{type:'files',files:[{type:'external',external:{url:'https://media.example/guide.mp3'}}]}})}})
  let tools=[page('one','Republished','Tool'),page('new','New tool','Tool')],failInsert=false,failArticles=false
  const articles=()=>[page('other','Article','Guidebook')]
  const quizzes=[page('quiz','A quiz','Quiz')]
@@ -69,6 +70,16 @@ test('Notion publication reconciliation reads tools and guidebooks from the one 
  assert.equal(rows.get('one').status,'Published');assert.equal(rows.get('one').title,'Republished');assert.equal(rows.get('new').type,'Tool')
  assert.equal(rows.get('removed').status,'Draft');assert.equal(rows.get('other').status,'Published');assert.equal(rows.has('quiz'),false)
  assert.equal(rows.get('other').blog_gamma_url,'https://gamma.app/docs/guide');assert.equal(rows.get('one').gamma_url,'https://gamma.app/docs/tool')
+ assert.equal(sync.getPublishedProtocolAudio('other'),'https://media.example/protocol.mp3')
+ const previousSync=rows.get('other').last_synced_at
+ protocolAudioUrl='https://media.example/new-protocol.mp3'
+ await sync.syncPublishedContent('Article')
+ assert.equal(rows.get('other').last_synced_at,previousSync)
+ assert.equal(sync.getPublishedProtocolAudio('other'),protocolAudioUrl)
+ protocolAudioUrl=null
+ await sync.syncPublishedContent('Article')
+ assert.equal(sync.getPublishedProtocolAudio('other'),null)
+ assert.equal(rows.get('other').deep_dive_audio_url,'https://media.example/guide.mp3')
  tools=[page('new','New tool','Tool')];await sync.syncPublishedContent();assert.equal(rows.get('one').status,'Draft')
  failArticles=true;queried.length=0
  const isolated=await sync.syncPublishedContent('Tool');assert.deepEqual(isolated,{tools:['new'],articles:[]});assert.deepEqual(queried,['Tool'])

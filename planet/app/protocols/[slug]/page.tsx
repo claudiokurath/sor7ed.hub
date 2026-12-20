@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { GuideArticle } from '@/components/page/GuideArticle'
 import { S7Body } from '@/components/page/ContentPage'
 import { parseGuidePost } from '@/lib/guidePost'
+import { getPublishedProtocolAudio } from '@/lib/notion/contentSync'
 import { isContentPublished } from '@/lib/notion/liveContent'
 import { createServerClient } from '@/lib/supabase/server'
 import { isStage1Review } from '@/lib/preview/stage1Review'
@@ -13,12 +14,12 @@ export default async function ProtocolPage({ params }: { params: Promise<{ slug:
   if (!/^[a-z0-9-]{1,100}$/.test(slug)) notFound()
   if (isStage1Review() || !await isContentPublished(slug, 'Article')) notFound()
   const { data, error } = await createServerClient().from('protocols')
-    .select('title,protocol,category,excerpt,summary,deep_dive_audio_url').eq('slug', slug).eq('type', 'Article').eq('status', 'Published').single()
+    .select('title,protocol,category,excerpt,summary').eq('slug', slug).eq('type', 'Article').eq('status', 'Published').single()
   if (error || !data || !data.protocol?.trim()) notFound()
   const { blocks, minutes } = parseGuidePost(data.protocol)
   let audio: string | null = null
   try {
-    const url = new URL(data.deep_dive_audio_url || '')
+    const url = new URL(getPublishedProtocolAudio(slug) || '')
     if (url.protocol === 'https:' && !url.username && !url.password) audio = url.href
   } catch { /* Optional audio. */ }
   return <GuideArticle slug={slug} title={data.title} category={data.category} description={data.excerpt || data.summary} minutes={minutes} audio={audio} protocolPage>
