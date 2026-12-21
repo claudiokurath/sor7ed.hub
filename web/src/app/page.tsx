@@ -32,7 +32,7 @@ export const metadata: Metadata = {
  * never imply that signing in or requesting confirms arrival in WhatsApp.
  */
 export default function HomePage() {
- return <ReferenceSite endCardTag="Links by SOR7ED" endCardDescription="Links by SOR7ED helps you keep useful articles, videos and web pages in your WhatsApp chat, with saved history in your SOR7ED account.">
+ return <ReferenceSite endCardTag="Keep It by SOR7ED" endCardDescription="Keep It by SOR7ED helps you keep useful articles, videos and web pages in your WhatsApp chat, with saved history in your SOR7ED account.">
    <section className="ref-column ref-video" aria-label="SOR7ED welcome video"><HeroVideo /></section>
    <ReferenceTitle media={false} blocks={false} tone="white" tag="SOR7ED · Find your next step" title="Find help. Keep what matters.">
      Read a guide, try a practical tool, or explore a quiz. Go at your own pace.

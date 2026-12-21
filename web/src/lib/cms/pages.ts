@@ -9,7 +9,7 @@ export async function getWebsitePage(slug: string): Promise<WebsitePage | null> 
   slug,title:'Your next useful page.',tag:'SOR7ED · CMS preview',lede:'One shared design. Content you can edit in Notion.',
   body:'This is a preview sample, not a published Notion page. Future pages use the same typography, widths and spacing.\n\n## Keep the useful bit close.\n\nEdit the title, introduction, body and cards in Website Pages. Set a page to Published when it is ready; drafts stay hidden. Existing account and delivery flows stay separate.',
   metaDescription:'Private demonstration of the reusable SOR7ED page template.',video:'/media/hero-desktop-music-v5.mp4',poster:'/media/hero-desktop-music-v5-poster.jpg',
-  cards:[{label:'SOR7ED Workshop',title:'Find a useful next step.',text:'Tools and guides. Your pace.',href:'/workshop',image:''},{label:'Links by SOR7ED',title:'Keep what matters.',text:'Less hunting. Less pressure.',href:'/links',image:''}],buttonText:'Explore Workshop',buttonLink:'/workshop'
+  cards:[{label:'SOR7ED Workshop',title:'Find a useful next step.',text:'Tools and guides. Your pace.',href:'/workshop',image:''},{label:'Links by SOR7ED',title:'Keep what matters.',text:'Less hunting. Less pressure.',href:'/keepit',image:''}],buttonText:'Explore Workshop',buttonLink:'/workshop'
  };
  const secret = process.env.NOTION_SECRET;
  if (!secret || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;

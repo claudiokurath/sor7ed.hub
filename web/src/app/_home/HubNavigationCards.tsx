@@ -33,7 +33,7 @@ export default function HubNavigationCards() {
     <h4 className="qh-q hc-q" id="workshop-question">Where do you even start?</h4>
     <div className="qh-foot hc-foot"><span>Tools and guides. Your pace.</span><span className="hc-go" aria-hidden="true"><img src="/static/sor7ed-icon.png" alt="" width="52" height="52" /></span></div>
   </a>
-  <a className="qh-card hc-card" id="links" href="/links" aria-labelledby="links-label links-question">
+  <a className="qh-card hc-card" id="links" href="/keepit" aria-labelledby="links-label links-question">
     <h3 className="qh-tag hc-tag" id="links-label">Links</h3>
     <div className="qh-art hc-art"><svg viewBox="0 0 300 260" aria-hidden="true">
       <g className="hc-bub"><path d="M150 46 h104 a18 18 0 0 1 18 18 v52 a18 18 0 0 1 -18 18 h-74 l-26 20 v-20 a18 18 0 0 1 -18 -18 v-52 a18 18 0 0 1 18 -18 z" fill="#FFBA2E"/>

@@ -12,10 +12,10 @@ export function ReferenceSite({ children, mainId = "main", endCard = true, endCa
     <main id={mainId}>{children}
       {endCard ? <div className="ref-column"><section className="ref-next ref-end-card" aria-labelledby="end-card-title">
         <span className="ref-tag">{endCardTag}</span>
-        <a className="ref-end-mark" href="/links" aria-label="Explore Links by SOR7ED"><img src="/design-system/assets/tangle.png" alt="" width="1024" height="1024" /></a>
+        <a className="ref-end-mark" href="/keepit" aria-label="Explore Keep It by SOR7ED"><img src="/design-system/assets/tangle.png" alt="" width="1024" height="1024" /></a>
         <h2 id="end-card-title">See it. Send it. SOR7ED.</h2>
         <p>{endCardDescription}</p>
-        <a className="ref-btn" href="/links">Explore Links by SOR7ED</a>
+        <a className="ref-btn" href="/keepit">Explore Keep It by SOR7ED</a>
       </section></div> : null}
     </main>
     <Footer />
@@ -25,7 +25,7 @@ export type OverviewBlock = {title:string;copy:string;href:string;art?:ReactNode
 const defaultBlocks: OverviewBlock[] = [
   {title:"Account",copy:"Your saved things.",href:"/account",art:entranceArtwork.account},
   {title:"Workshop",copy:"Tools and guides.",href:"/workshop",art:entranceArtwork.workshop},
-  {title:"Links",copy:"Keep useful links.",href:"/links",art:entranceArtwork.links},
+  {title:"Links",copy:"Keep useful links.",href:"/keepit",art:entranceArtwork.links},
 ];
 export function OverviewBlocks({items=defaultBlocks}:{items?:OverviewBlock[]}) {
   return <nav className="ref-column ref-overview" aria-label="Choose your next step">{items.map(item=><a className="ref-overview-block" href={item.href} key={item.href}>{item.art ? <span className="ref-overview-art" aria-hidden="true">{item.art}</span> : null}<h2>{item.title}</h2><p>{item.copy}</p></a>)}</nav>;

@@ -223,7 +223,7 @@ export default function AccountPage() {
               <p className={s.small}>This is a rolling window, not a midnight reset. Space becomes available as older saves leave the window. Website Button saves use that website’s allowance.</p>
               {data.usage.remaining === 0 ? <p role="status">Your personal allowance is used for now. Your saved pages are still available; try a new save later.</p> : null}
             </> : <p>Usage is temporarily unavailable. Your existing save limit still applies.</p>}
-            <a className={s.button} href="/links">Save your next useful page →</a>
+            <a className={s.button} href="/keepit">Save your next useful page →</a>
           </section>
           <section className={s.panel}>
             <h2>Your websites</h2>
