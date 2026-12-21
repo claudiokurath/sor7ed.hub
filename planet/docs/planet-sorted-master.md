@@ -1160,3 +1160,5 @@ TED" and updated all outbound URLs, SEO schema, and Company Details to planetsor
 
 
 Owner update: Planet public content works independently of the Button. Blog Post supplies guides; Protocol supplies /protocols/[slug] with the same native guide layout, shared cover artwork, optional existing audio and white closing card. Published interactive tools have public /tools/[slug]/use routes. Public pages do not inject account/save controls; partner integration is a later stage. The central Button service and authenticated embed endpoints remain unchanged.
+
+Owner reader layout update: guide and protocol description/reading-time copy belongs in the yellow title card. The separate white audio card contains only immediately visible playback controls, without a disclosure toggle or promotional listening headings. No audio means no empty audio card.

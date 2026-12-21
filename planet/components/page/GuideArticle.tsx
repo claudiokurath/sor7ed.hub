@@ -18,13 +18,13 @@ export function GuideArticle({ slug, title, category, description, minutes, audi
       <section className={styles.titlecard}>
         <span className={styles.tag}>{protocolPage ? 'Protocol' : 'Guide'}{category ? ` · ${category}` : ''}</span>
         <h1>{title}</h1>
+        {description ? <p className={styles.description}>{description}</p> : null}
+        <p className={styles.meta}>{minutes} min read · SOR7ED</p>
         <span className={styles.artwork} aria-hidden="true"><svg viewBox="0 0 500 500" dangerouslySetInnerHTML={{__html:artwork.svg}} /></span>
       </section>
-      <section className={styles.introduction} aria-label={protocolPage ? 'About this protocol' : 'About this guide'}>
-        {description ? <p>{description}</p> : null}
-        <p className={styles.meta}>{minutes} min read · SOR7ED</p>
-        {audio ? <details className={styles.listen}><summary>{protocolPage ? 'Listen to this protocol' : 'Listen to this guide'}</summary><AudioPlayer src={audio} title={title} /></details> : null}
-      </section>
+      {audio ? <section className={styles.introduction} aria-label={protocolPage ? 'Protocol audio' : 'Guide audio'}>
+        <AudioPlayer src={audio} title={title} controlsOnly />
+      </section> : null}
       {children}
       <p className={styles.signoff}>One small step. <span>Your pace.</span></p>
       <section className={styles.next} data-guide-ending aria-labelledby="guide-next-heading">
