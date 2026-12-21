@@ -8,7 +8,7 @@ import "./home-entrances.css";
 const entrances = [
   { key: "account", href: "/account", label: "SOR7ED account", question: "What have you saved so far?", note: "Your links, all in one place.", action: "Open it" },
   { key: "workshop", href: "/workshop", label: "SOR7ED Workshop", question: "Where do you even start?", note: "Tools and guides. Your pace.", action: "Open it" },
-  { key: "links", href: "/links", label: "Links by SOR7ED", question: "Where did that link go?", note: "One tap. Straight to WhatsApp.", action: "Get it" },
+  { key: "links", href: "/keepit", label: "Links by SOR7ED", question: "Where did that link go?", note: "One tap. Straight to WhatsApp.", action: "Get it" },
 ] as const;
 
 export default function HomeEntrances() {

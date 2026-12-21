@@ -67,7 +67,7 @@ export async function GET() {
             marginTop: 30,
           }}
         >
-          Save to WhatsApp · sor7ed.com/links
+          Save to WhatsApp · sor7ed.com/keepit
         </div>
       </div>
     </div>,

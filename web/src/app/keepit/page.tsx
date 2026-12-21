@@ -10,14 +10,14 @@ const storeUrl =
   "https://chromewebstore.google.com/detail/plljajhlkagokdjdmajiichjcjhmnhef";
 
 export const metadata: Metadata = {
-  title: "Links by SOR7ED",
+  title: "Keep It by SOR7ED",
   description:
-    "That article you meant to read. That video worth another look. Keep useful links in WhatsApp with Links by SOR7ED.",
-  alternates: { canonical: "https://www.sor7ed.com/links" },
+    "That article you meant to read. That video worth another look. Keep useful links in WhatsApp with Keep It by SOR7ED.",
+  alternates: { canonical: "https://www.sor7ed.com/keepit" },
   openGraph: {
     type: "website",
-    url: "https://www.sor7ed.com/links",
-    title: "Links by SOR7ED — See it. Send it. SOR7ED.",
+    url: "https://www.sor7ed.com/keepit",
+    title: "Keep It by SOR7ED — See it. Send it. SOR7ED.",
     description:
       "Give useful links a place you'll remember to check: your WhatsApp thread.",
     images: [
@@ -31,15 +31,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Links by SOR7ED",
+    title: "Keep It by SOR7ED",
     images: ["/links-preview.png"],
   },
 };
 
 export default function LinksPage() {
   return <ReferenceSite mainId="links-main" endCard={false}>
-    <section className="ref-column ref-video" aria-label="Links by SOR7ED introduction"><HeroVideo kind="links" /></section>
-    <ReferenceTitle media={false} blocks={false} tone="white" tag="Links by SOR7ED" title="Where did that link go?">Keep the useful bit close so you can return to it when you’re ready. Less hunting, less pressure.</ReferenceTitle>
+    <section className="ref-column ref-video" aria-label="Keep It by SOR7ED introduction"><HeroVideo kind="links" /></section>
+    <ReferenceTitle media={false} blocks={false} tone="white" tag="Keep It by SOR7ED" title="Where did that link go?">Keep the useful bit close so you can return to it when you’re ready. Less hunting, less pressure.</ReferenceTitle>
     {isDesignPreview() ? <ExactReferenceFrame name="steps" /> : <StepCards />}
     <div className="ref-column ref-section"><LibraryGuide /></div>
     <section className="ref-column" aria-labelledby="yours-heading">
@@ -53,7 +53,7 @@ export default function LinksPage() {
         <details><summary>Can I install it on my phone?</summary><p>The extension is available for desktop Chrome and Firefox. Once a link is sent, you can open it in WhatsApp on your phone.</p></details>
       </div>
       <section className="ref-next" aria-labelledby="install-heading">
-        <span className="ref-tag">Links by SOR7ED</span>
+        <span className="ref-tag">Keep It by SOR7ED</span>
         <h2 id="install-heading">Keep your next useful link.</h2>
         <p>For desktop Chrome and Firefox. A SOR7ED account and WhatsApp connection are required.</p>
         <div className="ref-install-actions"><a className="ref-btn" href={storeUrl}>Add to Chrome <span aria-hidden="true">↗</span></a><a className="ref-btn" href="https://addons.mozilla.org/en-GB/firefox/addon/links-by-sor7ed/">Add to Firefox <span aria-hidden="true">↗</span></a></div>

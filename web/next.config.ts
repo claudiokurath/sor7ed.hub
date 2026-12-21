@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/links", destination: "/keepit", permanent: true },
       // A store listing included a trailing full stop; keep that issued URL usable.
       { source: "/privacy-policy.", destination: "/privacy-policy", permanent: true },
       ...["sor7ed.com", "www.sor7ed.com"].flatMap((host) =>
