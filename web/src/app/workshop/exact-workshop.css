@@ -58,7 +58,7 @@
 /* The artwork moves, while the card remains aligned with the page rail. */
 .s7-reference-site .exact-tools .card:is(:hover,:focus-visible,.is-on){transform:none;box-shadow:0 0 0 2px #fff}
 .s7-reference-site .exact-tools .card{filter:saturate(1.14) contrast(1.04)}
-.s7-reference-site .exact-tools .bar{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.s7-reference-site .exact-tools .bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;width:calc(100% - 56px);max-width:1240px;margin:24px auto}
 .s7-reference-site .exact-tools .bar button{min-height:44px;background:#000;color:#fff;border:1px solid #fff;padding:8px 16px;cursor:pointer}
 .s7-reference-site .exact-tools .bar button[aria-pressed=true]{background:#FDBA2F;color:#000}
 .s7-reference-site .exact-tools .bar input{min-height:44px;max-width:100%;background:#141414;color:#fff;border:1px solid #fff;padding:8px 12px}
