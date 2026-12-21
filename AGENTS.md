@@ -1,5 +1,8 @@
 # Agent notes — SOR7ED
 
+Latest homepage decision: replace the Workshop/Links entrance pair with the existing supplied Tools/Guides navigation cards, linking directly to Planet public collections. Keep the video and white introduction first, then the cards and quizzes. Mention Links by SOR7ED in the final white card instead of the opening introduction. Preserve supplied card artwork, dimensions, motion and shared alignment.
+
+
 ## Product boundary
 Owner decision, 28 November 2026: keep the button's existing member database as the account authority. Move legacy website member records into it; Planet Sorted remains a separate public project with no signup. One SOR7ED account includes the button, extension and app. The existing Notion CRM projection remains in place until the HubSpot handoff is verified. Do not migrate the button database to Supabase. See `docs/member-database-consolidation.md` for transfer and verification.
 SOR7ED's main hub is sor7ed.com: central member account, Button and SOR7ED Links extension. PlanetSorted remains a separate public tools/guidebooks website, with no separate member sign-in.

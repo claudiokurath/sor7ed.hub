@@ -1,5 +1,8 @@
 # SOR7ED hub
 
+Latest homepage decision: replace the Workshop/Links entrance pair with the existing supplied Tools/Guides navigation cards, linking directly to Planet public collections. Keep the video and white introduction first, then the cards and quizzes. Mention Links by SOR7ED in the final white card instead of the opening introduction. Preserve supplied card artwork, dimensions, motion and shared alignment.
+
+
 ## Latest page layout — 17 December 2026
 
 Owner follow-up: homepage video → white introduction → supplied Workshop/Links pair → quizzes. Account remains in the burger menu. Workshop video → white introduction → Tone Check → supplied Tools/Guides pair → separate catalogues. These two navigation groups use the owner's latest HTML illustrations, labels and proportions; original SVGs and internal motion are preserved, with shared rails, readable type and modest colour/contrast enhancement. The latest `tool and guide previews.html` supplies the catalogue artwork and black-background presentation. Existing selected resource routes and the fourth published quiz remain available.

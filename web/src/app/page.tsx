@@ -26,18 +26,18 @@ export const metadata: Metadata = {
 
 /*
  * Hub order (owner update, 14 December 2026):
- * Video → white introduction card → Workshop/Links cards → quizzes → footer.
+ * Video → white introduction card → Tools/Guides cards → quizzes → Links end card → footer.
  * Workshop and Links stay in the shared navigation menu.
  * Copy describes only what is live. Availability is not end-to-end delivery:
  * never imply that signing in or requesting confirms arrival in WhatsApp.
  */
 export default function HomePage() {
- return <ReferenceSite>
+ return <ReferenceSite endCardTag="Links by SOR7ED" endCardDescription="Links by SOR7ED helps you keep useful articles, videos and web pages in your WhatsApp chat, with saved history in your SOR7ED account.">
    <section className="ref-column ref-video" aria-label="SOR7ED welcome video"><HeroVideo /></section>
    <ReferenceTitle media={false} blocks={false} tone="white" tag="SOR7ED · Find your next step" title="Find help. Keep what matters.">
-     Explore Workshop, keep useful pages with Links, or return to your account.
+     Read a guide, try a practical tool, or explore a quiz. Go at your own pace.
    </ReferenceTitle>
-   <SuppliedNavigationCards />
+   <SuppliedNavigationCards kind="navigation" />
    <FeaturedQuizzes />
  </ReferenceSite>;
 }

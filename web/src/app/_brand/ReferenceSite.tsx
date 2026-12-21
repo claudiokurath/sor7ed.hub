@@ -5,16 +5,16 @@ import { Footer } from "../_home/Sections";
 import "./reference-site.css";
 
 /** All public pages share the supplied reference's measurements and page parts. */
-export function ReferenceSite({ children, mainId = "main", endCard = true }: { children: ReactNode; mainId?: string; endCard?:boolean }) {
+export function ReferenceSite({ children, mainId = "main", endCard = true, endCardTag = "The SOR7ED Button", endCardDescription = "Keep the useful bit close, ready for when you need it." }: { children: ReactNode; mainId?: string; endCard?:boolean; endCardTag?:string; endCardDescription?:string }) {
   return <div className="s7 s7-reference-site" id="top">
     <a className="s7-skip" href={`#${mainId}`}>Skip to content</a>
     <HomeNav innerPage />
     <main id={mainId}>{children}
       {endCard ? <div className="ref-column"><section className="ref-next ref-end-card" aria-labelledby="end-card-title">
-        <span className="ref-tag">The SOR7ED Button</span>
+        <span className="ref-tag">{endCardTag}</span>
         <a className="ref-end-mark" href="/links" aria-label="Explore Links by SOR7ED"><img src="/design-system/assets/tangle.png" alt="" width="1024" height="1024" /></a>
         <h2 id="end-card-title">See it. Send it. SOR7ED.</h2>
-        <p>Keep the useful bit close, ready for when you need it.</p>
+        <p>{endCardDescription}</p>
         <a className="ref-btn" href="/links">Explore Links by SOR7ED</a>
       </section></div> : null}
     </main>
