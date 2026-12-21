@@ -106,3 +106,15 @@
  .reader .sticky :global(.sb__text){font:500 16px var(--body)}
  .reader .sticky :global(.sb__error),.reader .sticky :global(.sb__retry){color:#000}
 }
+
+/* Title copy belongs with the title; the white card contains audio controls only. */
+.titlecard .description{position:relative;z-index:1;width:55%;font:400 clamp(16px,1.8vw,19px)/1.45 var(--body);color:#000;margin:18px 0 0}
+.titlecard .meta{position:relative;z-index:1;width:55%;font:400 11px/1.5 var(--mono);color:#000;margin:18px 0 0;padding:0;border:0}
+.reader .introduction :global(.s7g-pod){background:#fff;color:#000;margin:0;padding:0}
+.reader .introduction :global(.s7g-pod-play){background:#000;color:#FDBA2F}
+.reader .introduction :global(.s7g-pod-wave) i{background:#555}
+.reader .introduction :global(.s7g-pod-wave) :global(.s7g-on){background:#000}
+@media(max-width:640px){.titlecard .description,.titlecard .meta{width:60%}}
+
+@media(min-width:641px){.titlecard{min-height:min-content}}
+.titlecard>h1,.titlecard>.tag,.titlecard>.description,.titlecard>.meta{flex-shrink:0}

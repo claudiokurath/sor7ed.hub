@@ -21,7 +21,7 @@ function waveform(seedText: string) {
 }
 
 /** The spoken version of a page (Notion "Deep Dive Audio"), played inline. */
-export function AudioPlayer({ src, title }: { src: string; title: string }) {
+export function AudioPlayer({ src, title, controlsOnly = false }: { src: string; title: string; controlsOnly?: boolean }) {
   const audio = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
   const [current, setCurrent] = useState(0)
@@ -91,8 +91,8 @@ export function AudioPlayer({ src, title }: { src: string; title: string }) {
           : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>}
       </button>
       <div className="s7g-pod-main">
-        <p className="s7g-pod-lab">Listen{duration ? <span> · {Math.max(1, Math.round(duration / 60))} min</span> : null}</p>
-        <p className="s7g-pod-title">Rather listen? Press play.</p>
+        {!controlsOnly ? <><p className="s7g-pod-lab">Listen{duration ? <span> · {Math.max(1, Math.round(duration / 60))} min</span> : null}</p>
+        <p className="s7g-pod-title">Rather listen? Press play.</p></> : null}
         <div
           className="s7g-pod-wave"
           role="slider"
