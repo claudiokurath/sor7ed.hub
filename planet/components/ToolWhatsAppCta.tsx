@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { SortedSaveButton } from '@/components/SortedSaveButton'
 import { BUTTON_ORIGIN, requestButtonResource } from '@/lib/button/popup'
 
@@ -12,14 +12,17 @@ interface Props {
   label?: string
   badge?: string
   markSrc?: string
+  openOnAccepted?: boolean
 }
 
 // Shared by the sticky and ending controls, including when browser storage fails.
 const completedActions = new Set<string>()
 
 /** Planet Sorted has no member session. The separate Button window handles it. */
-export function ToolWhatsAppCta({ slug, context = 'tool', compact = false, label, badge, markSrc }: Props) {
+export function ToolWhatsAppCta({ slug, context = 'tool', compact = false, label, badge, markSrc, openOnAccepted = false }: Props) {
   const action = useRef<string | null>(null)
+  const navigation = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => { if (navigation.current) clearTimeout(navigation.current) }, [])
   async function send() {
     const key = `sorted-button-request:${context}:${slug}`
     if (action.current && completedActions.has(action.current)) action.current = null
@@ -34,6 +37,11 @@ export function ToolWhatsAppCta({ slug, context = 'tool', compact = false, label
     const id = action.current
     const result = await requestButtonResource(slug, context, id)
     if (result.deliveryStatus === 'accepted') {
+      if(openOnAccepted) {
+        const resource=new URL('/resource',BUTTON_ORIGIN)
+        resource.search=new URLSearchParams({slug,context}).toString()
+        navigation.current = setTimeout(()=>location.assign(resource.href),900)
+      }
       completedActions.add(id)
       if (action.current === id) action.current = null
       try {

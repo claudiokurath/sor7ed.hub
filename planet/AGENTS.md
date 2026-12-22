@@ -1,3 +1,7 @@
+# Latest owner authorization
+
+Deploy native Notion content on sor7ed.com: guides/quizzes public, protocols/tool runtimes unlocked through the central Button. No Gamma dependency. Retain old Planet page URLs with matching permanent redirects after hub routing works. API/gateway and central account authority stay in place. This overrides older public-tool and Planet canonical-host decisions below.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

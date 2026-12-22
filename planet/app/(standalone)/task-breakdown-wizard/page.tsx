@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { TaskBreakdownWizardClient } from '@/components/TaskBreakdownWizardClient'
+import {redirect} from 'next/navigation'
 
 export const metadata: Metadata = {
   title: 'Task Breakdown Wizard — PLANET SOR7ED',
@@ -7,6 +7,4 @@ export const metadata: Metadata = {
     'Turn a task you\'re avoiding into smaller steps. Your first action arrives in your WhatsApp.',
 }
 
-export default function TaskBreakdownWizardPage() {
-  return <TaskBreakdownWizardClient />
-}
+export default function TaskBreakdownWizardPage(){redirect('/tools/task-breakdown-wizard')}

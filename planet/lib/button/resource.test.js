@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { createRequire, Module } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { relaySignature, verifyRelay } from '../whatsapp/buttonRelayAuth.ts'
-import { protocolGammaUrl } from '../content/protocolGamma.ts'
+import { websiteSiteUrl } from '../siteUrl.js'
 const require = createRequire(import.meta.url)
 const ts = require('typescript')
 const secret = 'fixture-resource-key'
@@ -28,16 +28,16 @@ test('native tool access is signed, slug-bound, short-lived and purpose-separate
   assert.equal(grants.verifyToolGrant(secret, slug, grant + '.extra', now), false)
   assert.equal(grants.verifyToolGrant(secret, slug, `${now}.${relaySignature(secret, 'resource', String(now), 'native-tool-access', slug)}`, now), false)
 })
-test('resolver requires service authentication, current publication and exact Notion Gamma', async () => {
+test('resolver requires service authentication and publication, returning native resources without Gamma', async () => {
   const previous = process.env.BUTTON_RELAY_SECRET
   process.env.BUTTON_RELAY_SECRET = secret
-  const state = { published: true, reads: 0, failure: false, gamma: '<iframe src="https://gamma.app/embed/exact-protocol"></iframe>' }
-  const chain = { select() { state.reads++; return this }, eq() { return this }, async single() { return { data: { title: 'Protocol', gamma_url: state.gamma, slug: 'useful-protocol' } } } }
+  const state = { published: true, reads: 0, failure: false, protocol:'The exact native protocol'  }
+  const chain = { select() { state.reads++; return this }, eq() { return this }, async single() { return { data: { title: 'Protocol', protocol: state.protocol, slug: 'useful-protocol' } } } }
   const { POST } = load('../../app/api/button/resource/route.ts', {
     '@/lib/whatsapp/buttonRelayAuth': { verifyRelay }, '@/lib/button/toolGrant': grants,
     '@/lib/notion/liveContent': { isContentPublished: async () => { if (state.failure) throw Error('offline'); return state.published } },
     '@/lib/supabase/server': { createServiceClient: () => ({ from: () => chain }) },
-    '@/lib/content/protocolGamma': { protocolGammaUrl },
+    '@/lib/siteUrl': {websiteSiteUrl},
     '@/lib/standaloneRoutes': { INTERACTIVE_TOOL_ROUTES: { 'brain-dump-sorter': '/embed/brain-dump-sorter' } },
   })
   function request(body = { slug: 'useful-protocol', context: 'article' }, valid = true) {
@@ -52,10 +52,12 @@ test('resolver requires service authentication, current publication and exact No
     assert.equal(state.reads, 0)
     state.published = true
     const response = await POST(request()), value = await response.json()
-    assert.equal(value.url, 'https://gamma.app/embed/exact-protocol')
-    assert.equal(value.openUrl, value.url)
+    assert.equal(new URL(value.url).origin,'https://www.sor7ed.com')
+    assert.equal(new URL(value.openUrl).pathname,'/protocols/useful-protocol')
+    assert.equal(grants.verifyProtocolGrant(secret,'useful-protocol',new URL(value.openUrl).searchParams.get('access')),true)
+    assert.equal(grants.verifyToolGrant(secret,'useful-protocol',new URL(value.openUrl).searchParams.get('access')),false)
     assert.equal(response.headers.get('cache-control'), 'private, no-store')
-    state.gamma = 'https://untrusted.example/protocol'
+    state.protocol = ''
     assert.equal((await POST(request())).status, 409)
     const native = await (await POST(request({ slug: 'brain-dump-sorter', context: 'tool' }))).json()
     assert.equal(new URL(native.url).origin, 'https://www.sor7ed.com')

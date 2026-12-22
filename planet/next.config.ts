@@ -15,7 +15,7 @@ const EMBED_FRAME_ANCESTORS = [
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Referrer-Policy", value: "no-referrer" },
   {
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
@@ -29,12 +29,15 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Required by Dockerfile multi-stage standalone runner
   output: "standalone",
+  // A separate asset namespace lets the content app share sor7ed.com safely.
+  assetPrefix: "/planet-static",
   outputFileTracingIncludes: {
     "/api/og/scribble-v2": ["./public/images/sor7ed-logo-white.png"],
     "/api/protocols/[slug]": ["./private/protocols/*.enc"],
     "/protocols/[slug]": ["./private/protocols/*.enc"],
   },
   images: {
+    path: "/planet-static/_next/image",
     remotePatterns: [
       {
         protocol: "https",
@@ -69,6 +72,13 @@ const nextConfig: NextConfig = {
       ...['/signup', '/login', '/connect', '/dashboard/:path*', '/admin/:path*', '/auth/:path*', '/embed/:path*', '/protocols/:path*', '/r/:path*', '/go/:path*', '/start', '/style-preview/:path*'].map(source => ({
         source,
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      })),
+      ...['/protocols/:path*', '/tools/:slug/use', '/embed/:path*'].map(source => ({
+        source, headers: [
+          { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
       })),
       {
         source: "/((?!embed/).*)",

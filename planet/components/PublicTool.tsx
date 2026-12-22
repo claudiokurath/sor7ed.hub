@@ -1,3 +1,4 @@
+import {ToneCheck} from './ToneCheck'
 import { StandaloneAdhdTaxApp } from './StandaloneAdhdTaxApp'
 import { BiometricStateApp } from './BiometricStateApp'
 import { BrainDumpSorterApp } from './BrainDumpSorterApp'
@@ -8,6 +9,7 @@ import { WeeklyWinsApp } from './WeeklyWinsApp'
 /** Public tools use the existing local interactions, without a Button save action. */
 export function PublicTool({ slug }: { slug: string }) {
   switch (slug) {
+    case 'tone-check': return <ToneCheck />
     case 'adhd-tax-calculator': return <StandaloneAdhdTaxApp allowLibrarySave={false} />
     case 'biometric-state-tracker': return <BiometricStateApp />
     case 'brain-dump-sorter': return <BrainDumpSorterApp />

@@ -9,7 +9,7 @@ import { gammaEmbedUrl } from './gammaEmbed.ts'
 
 const require = createRequire(import.meta.url)
 function fixture(path = '../../app/protocols/[slug]/page.tsx') {
-  const state = { published: true, review: false, reads: 0, filters: [], error: null,
+  const state = { published: true, review: false, granted:true, reads: 0, filters: [], error: null,
     data: { title: 'Useful guide', protocol: '## First step\nChoose one small action.' } }
   const chain = { select() { state.reads++; return this }, eq(...args) { state.filters.push(args); return this },
     async single() { return { data: state.data, error: state.error } } }
@@ -18,6 +18,8 @@ function fixture(path = '../../app/protocols/[slug]/page.tsx') {
   mod.require = name => {
     if (name === 'next/navigation') return { notFound() { throw Error('NOT_FOUND') } }
     if (name === 'next/link') return { __esModule: true, default: 'a' }
+    if (name === '@/components/ResourceGate') return {ResourceGate:'resource-gate'}
+    if (name === '@/lib/button/toolGrant') return {verifyToolGrant:(_s,_slug,access)=>state.granted && access==='fixture-access',verifyProtocolGrant:(_s,_slug,access)=>state.granted && access==='fixture-access'}
     if (name === '@/components/page/GuideArticle') return { GuideArticle: 'guide-article' }
     if (name === '@/components/page/ContentPage') return { S7Body: 'protocol-body' }
     if (name === '@/lib/guidePost') return { parseGuidePost }
@@ -37,17 +39,17 @@ function fixture(path = '../../app/protocols/[slug]/page.tsx') {
   mod._compile(ts.transpileModule(readFileSync(filename, 'utf8'), { compilerOptions: {
     module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX,
   } }).outputText, filename)
-  return { state, page: slug => mod.exports.default({ params: Promise.resolve({ slug }) }) }
+  return { state, page: slug => mod.exports.default({ params: Promise.resolve({ slug }),searchParams:Promise.resolve({access:'fixture-access'}) }) }
 }
 
-test('published protocols open the exact CMS protocol without sign-in or a send', async () => {
+test('an authorised Button grant opens the exact CMS protocol without sending again', async () => {
   const { state, page } = fixture()
   const result = await page('useful-guide')
   assert.equal(result.type, 'guide-article')
   assert.deepEqual(result.props.children.props.blocks, parseGuidePost(state.data.protocol).blocks)
   assert.equal(result.props.protocolPage, true)
   assert.equal(result.props.audio, 'https://audio.example/protocol.mp3')
-  assert.deepEqual(state.filters, [['slug', 'useful-guide'], ['type', 'Article'], ['status', 'Published']])
+  assert.deepEqual(state.filters, [...[['slug','useful-guide'],['type','Article'],['status','Published']],...[['slug','useful-guide'],['type','Article'],['status','Published']]])
 })
 test('invalid, unpublished and isolated-review protocols cannot expose CMS links', async () => {
   for (const mode of ['invalid', 'unpublished', 'review']) {
@@ -74,4 +76,16 @@ test('public interactive routes require a supported, currently published tool', 
   await assert.rejects(page('adhd-tax-calculator'), /NOT_FOUND/)
   state.published = true
   for (const slug of ['unknown', '__proto__', '../private']) await assert.rejects(page(slug), /NOT_FOUND/)
+})
+
+test('protocol guests see only the gate and no protected body query is made',async()=>{
+ const {state,page}=fixture();state.granted=false
+ const value=await page('useful-guide')
+ assert.equal(value.type,'resource-gate');assert.equal(state.reads,1)
+ assert.equal(JSON.stringify(value).includes('Choose one small action.'),false)
+})
+test('working tools are never rendered without a Button grant',async()=>{
+ const {state,page}=fixture('../../app/tools/[slug]/use/page.tsx');state.granted=false
+ const value=await page('adhd-tax-calculator');assert.equal(value.type,'resource-gate')
+ assert.equal(JSON.stringify(value).includes('public-tool'),false)
 })

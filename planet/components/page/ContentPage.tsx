@@ -1,5 +1,6 @@
 import {Inline} from './RichText'
 export {Inline} from './RichText'
+import {ToolWhatsAppCta} from '@/components/ToolWhatsAppCta'
 import Image from 'next/image'
 import { GuideArticle } from './GuideArticle'
 import Link from 'next/link'
@@ -166,7 +167,7 @@ const KINDS = {
 }
 
 /** A Guide or Tool page built from its Notion row. */
-export function ContentPage({ kind, slug, title, body, coverImage, audioUrl, category, description, hasProtocol, toolUrl }: { kind: keyof typeof KINDS; slug: string; title: string; body: string | null; coverImage: string | null; audioUrl: string | null; category?: string | null; description?: string | null; hasProtocol?: boolean; toolUrl?: string | null }) {
+export function ContentPage({ kind, slug, title, body, coverImage, audioUrl, category, description, hasProtocol }: { kind: keyof typeof KINDS; slug: string; title: string; body: string | null; coverImage: string | null; audioUrl: string | null; category?: string | null; description?: string | null; hasProtocol?: boolean; toolUrl?: string | null }) {
   const k = KINDS[kind]
   const { blocks, minutes } = parseGuidePost(body)
   const audio = audioSource(audioUrl)
@@ -178,15 +179,15 @@ export function ContentPage({ kind, slug, title, body, coverImage, audioUrl, cat
       <S7Body blocks={publicBlocks} />
     </GuideArticle>
   }
-  const launch = Object.hasOwn(INTERACTIVE_TOOL_ROUTES, slug) ? `/tools/${slug}/use` : slug === 'tone-check' ? '/tone-check' : toolUrl
+  const launch = Object.hasOwn(INTERACTIVE_TOOL_ROUTES, slug)
   return (
     <S7Page workshop backHref={k.base} backLabel={k.back} minutes={minutes}>
       <S7Cover src={coverImage} title={title} eyebrow="Tool" />
       {description ? <section className="s7g-description" aria-label="About this tool"><p>{description}</p></section> : null}
       {audio ? <AudioPlayer src={audio} title={title} /> : null}
       <S7Body blocks={blocks} />
-      <S7ActionCard id="use-tool" tag="The tool" heading={launch ? 'Try it at your own pace' : 'More practical support'} text={launch ? 'Open the tool directly. No Button account or WhatsApp connection needed.' : 'This tool does not have a working version linked yet. Explore the other tools.'}>
-        <Link className="s7g-btn" href={launch || '/tools'} {...(launch?.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{launch ? 'Use the tool' : 'Explore the tools'} <span aria-hidden="true">→</span></Link>
+      <S7ActionCard id="use-tool" tag="The tool" heading={launch ? 'Unlock this tool' : 'More practical support'} text={launch ? 'Use the Button to sign in, keep this tool in your account and request it on WhatsApp.' : 'A working native version is not available yet. Explore the other tools.'}>
+        {launch ? <ToolWhatsAppCta slug={slug} context="tool" label="Unlock this tool" openOnAccepted /> : <Link className="s7g-btn" href="/tools">Explore the tools →</Link>}
       </S7ActionCard>
       <p className="s7g-back"><Link href={k.base}>{k.all}</Link></p>
     </S7Page>

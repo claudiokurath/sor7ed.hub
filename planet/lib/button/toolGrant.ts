@@ -11,3 +11,14 @@ export function verifyToolGrant(secret: string | undefined, slug: string, grant:
   if (extra !== undefined || !/^[a-z0-9-]{1,100}$/.test(slug) || Number(timestamp) > now) return false
   return verifyRelay(secret, PURPOSE, timestamp ?? null, ID, slug, signature ?? null, now)
 }
+
+/** Protocol access is a distinct capability; a native-tool grant cannot open it. */
+export function createProtocolGrant(secret:string,slug:string,now=Date.now()):string {
+  const timestamp=String(now)
+  return `${timestamp}.${relaySignature(secret,'protocol-access',timestamp,'native-protocol-access',slug)}`
+}
+export function verifyProtocolGrant(secret:string|undefined,slug:string,grant:string|undefined,now=Date.now()):boolean {
+  const [timestamp,signature,extra]=(grant ?? '').split('.')
+  if(extra!==undefined || !/^[a-z0-9-]{1,100}$/.test(slug) || Number(timestamp)>now)return false
+  return verifyRelay(secret,'protocol-access',timestamp ?? null,'native-protocol-access',slug,signature ?? null,now)
+}

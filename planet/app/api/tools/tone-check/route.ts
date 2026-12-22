@@ -1,3 +1,4 @@
+import {verifyToolGrant} from '@/lib/button/toolGrant'
 import {
   DRAFT_LIMIT,
   parseToneInput,
@@ -73,6 +74,7 @@ export async function POST(request: Request) {
       403,
     )
   }
+  if(!verifyToolGrant(process.env.BUTTON_RELAY_SECRET,'tone-check',request.headers.get('x-sor7ed-tool-access') || undefined))return respond({error:'Open The Tone Check through your Button account to continue. Your draft has not been sent.'},401)
   if (
     !/^application\/json(?:;|$)/i.test(
       request.headers.get('content-type') || '',

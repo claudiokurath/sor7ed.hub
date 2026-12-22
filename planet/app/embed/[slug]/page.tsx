@@ -1,3 +1,5 @@
+import {PublicPageCopyProvider} from '@/components/page/PublicPageCopy'
+import {ToneCheck} from '@/components/ToneCheck'
 import { isContentPublished } from '@/lib/notion/liveContent'
 import { LiveContentRefresh } from '@/components/LiveContentRefresh'
 import type { Metadata } from 'next'
@@ -13,6 +15,7 @@ import { WeeklyWinsApp } from '@/components/WeeklyWinsApp'
 
 // Native tools are opened by the separate authenticated Button library.
 const EMBEDDABLE = {
+  'tone-check': {title:'The Tone Check',Component:ToneCheck},
   'adhd-tax-calculator': {
     title: 'ADHD Tax Calculator',
     Component: StandaloneAdhdTaxApp,
@@ -71,5 +74,5 @@ export default async function EmbedPage({ params, searchParams }: Props) {
   }
 
   const { Component } = entry
-  return <><LiveContentRefresh /><Component /></>
+  return <><LiveContentRefresh /><PublicPageCopyProvider value={{resourceGrant:access}}><Component /></PublicPageCopyProvider></>
 }

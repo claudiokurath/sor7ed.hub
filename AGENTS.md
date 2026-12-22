@@ -1,3 +1,7 @@
+# Latest owner decision — native Button content
+
+Guides and quizzes stay public. Protocol text and tool runtimes require the central Button resource grant. All public content moves to sor7ed.com, with matching permanent Planet redirects. Notion supplies native content and audio; do not depend on Gamma. Central account/WhatsApp/library authority remains unchanged. This supersedes older separate-host/public-tool instructions. Roll out prepared content assets first, hub routing second, Planet redirects last.
+
 # Agent notes — SOR7ED
 
 Latest Workshop decision: remove the Tools/Guides navigation-card pair from Workshop too. After its video and white introduction, show the tool/guide preview catalogue directly. Keep Tools and Guides in the burger navigation.

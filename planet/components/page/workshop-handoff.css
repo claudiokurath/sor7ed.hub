@@ -153,3 +153,7 @@ body:has(.s7g)>.sorted-menu-header{display:none}
 /* Collection navigation stays centred inside the same rail as its cards. */
 .s7g.s7g-wide .sorted-catalog-filters{justify-content:center}
 .s7g.s7g-wide .sorted-catalog-count{text-align:center}
+
+.resource-unlock{padding:clamp(24px,4vw,36px);border:1px solid #FDBA2F;border-radius:14px;color:#fff;background:#000}
+.resource-unlock h2{color:#FDBA2F;font-family:var(--display);text-transform:uppercase}
+.resource-unlock p{max-width:65ch}

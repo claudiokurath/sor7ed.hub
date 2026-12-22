@@ -1,8 +1,8 @@
 import { verifyRelay } from '@/lib/whatsapp/buttonRelayAuth'
-import { createToolGrant } from '@/lib/button/toolGrant'
+import { websiteSiteUrl } from '@/lib/siteUrl'
+import { createToolGrant, createProtocolGrant } from '@/lib/button/toolGrant'
 import { isContentPublished } from '@/lib/notion/liveContent'
 import { createServiceClient } from '@/lib/supabase/server'
-import { protocolGammaUrl } from '@/lib/content/protocolGamma'
 import { INTERACTIVE_TOOL_ROUTES } from '@/lib/standaloneRoutes'
 
 export const runtime = 'nodejs'
@@ -22,17 +22,16 @@ export async function POST(req: Request) {
   try {
     const type = body.context === 'tool' ? 'Tool' : 'Article'
     if (!await isContentPublished(body.slug, type)) return Response.json({ error: 'This resource is not published.' }, { status: 404, headers })
-    const { data: item, error } = await createServiceClient().from('protocols').select('title,gamma_url,slug').eq('slug', body.slug).eq('type', type).eq('status', 'Published').single()
+    const { data: item, error } = await createServiceClient().from('protocols').select('title,protocol,slug').eq('slug', body.slug).eq('type', type).eq('status', 'Published').single()
     if (error || !item) return Response.json({ error: 'This resource is unavailable.' }, { status: 404, headers })
     const nativePath = body.context === 'tool' ? INTERACTIVE_TOOL_ROUTES[body.slug] : undefined
-    const gamma = protocolGammaUrl(item.gamma_url)
-    if (!nativePath && !gamma) return Response.json({ error: 'This resource does not have a delivery link yet.' }, { status: 409, headers })
+    if (!nativePath && (body.context==='tool' || !item.protocol?.trim())) return Response.json({error:'This resource does not have a working native version yet.'},{status:409,headers})
     // Permanent library URLs never contain an expiring access grant.
     const resource = new URL('https://www.sor7ed.com/resource')
     resource.searchParams.set('slug', body.slug)
     resource.searchParams.set('context', body.context)
-    const openUrl = nativePath ? new URL(nativePath, 'https://www.planetsorted.com') : null
-    if (openUrl) openUrl.searchParams.set('access', createToolGrant(secret!, body.slug))
-    return Response.json({ title: item.title, url: nativePath ? resource.href : gamma, openUrl: openUrl?.href ?? gamma, embedded: Boolean(nativePath) }, { headers })
+    const openUrl=new URL(nativePath || `/protocols/${body.slug}`,websiteSiteUrl())
+    openUrl.searchParams.set('access',body.context==='tool' ? createToolGrant(secret!,body.slug) : createProtocolGrant(secret!,body.slug))
+    return Response.json({title:item.title,url:resource.href,openUrl:openUrl.href,embedded:Boolean(nativePath)},{headers})
   } catch { return Response.json({ error: 'Could not check the current Notion publication. Please try later.' }, { status: 503, headers }) }
 }

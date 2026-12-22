@@ -45,7 +45,7 @@ function request(
 ) {
   return new Request('https://www.planetsorted.com/api/tools/tone-check', {
     method: 'POST',
-    headers: { origin, 'content-type': type },
+    headers: { origin, 'content-type': type, 'x-sor7ed-tool-access':'fixture-access' },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   })
 }
@@ -67,6 +67,7 @@ async function fixture(run) {
   const route = compile(
     new URL('../../app/api/tools/tone-check/route.ts', import.meta.url),
     {
+      '@/lib/button/toolGrant': {verifyToolGrant:(_secret,_slug,access)=>access==='fixture-access'},
       '@/lib/tools/toneCheck': helpers,
       '@/lib/tools/toneCheckQuota': {
         reserveToneCheck: async (headers) => {
@@ -291,4 +292,12 @@ test('quota buckets use independent keyed digests, shared limits and no raw draf
       if (value === undefined) delete process.env[key]
       else process.env[key] = value
   }
+})
+
+test('missing Button access stops Tone Check before quota or provider requests',async()=>{
+ await fixture(async ({POST,calls,quotaCalls})=>{
+  const req=request();req.headers.delete('x-sor7ed-tool-access')
+  assert.equal((await POST(req)).status,401)
+  assert.equal(calls.length,0);assert.equal(quotaCalls.length,0)
+ })
 })
