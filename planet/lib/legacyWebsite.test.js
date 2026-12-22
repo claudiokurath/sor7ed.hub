@@ -12,3 +12,9 @@ test('redirects never loop through the backend or hijack APIs, auth callbacks an
  for(const host of ['www.sor7ed.com','sor7ed.com','planet-mauve-sigma.vercel.app','preview.vercel.app','www.planetsorted.com.evil.example']) assert.equal(legacyWebsiteDestination(`https://${host}/guidebooks/example`),null)
  for(const path of ['/api/button/resource','/api/whatsapp/webhook','/api/cron/sync-notion','/auth/callback?code=fixture','/s/legacy-item','/planet-static/_next/static/app.js','/images/logo.png','/admin']) assert.equal(legacyWebsiteDestination(`https://www.planetsorted.com${path}`),null)
 })
+
+test('historical intelligence routes reach the canonical guide in one redirect',async()=>{
+ const {default:config}=await import('../next.config.ts')
+ const rule=(await config.redirects()).find(item=>item.source==='/intelligence/:path*')
+ assert.equal(rule.destination,'https://www.sor7ed.com/guidebooks/:path*');assert.equal(rule.permanent,true)
+})
