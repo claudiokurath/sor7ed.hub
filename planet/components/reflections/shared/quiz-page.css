@@ -80,3 +80,4 @@
 .s7q .money-reset-app .money-step{padding:clamp(24px,4vw,36px)!important;margin:24px 0!important;border:1px solid #FDBA2F;border-radius:14px;min-height:0!important}
 .s7q .money-reset-app .money-step h1{color:#FDBA2F}
 .s7q .money-reset-app .quiz-intro-cover h1{font:400 clamp(34px,5vw,64px)/1.05 var(--quiz-display)!important;color:#000}
+@media(max-width:640px){.s7q .money-reset-app div[style*="align-items: baseline"]{flex-wrap:wrap;min-width:0}}
