@@ -152,7 +152,7 @@ for (const [SITE_URL, user, owner] of [
       const response = await fixture.get(`Bearer ${cronSecret}`)
       assert.equal(response.status, 200)
       assert.deepEqual(await response.json(), { sent: 1, skipped: 0, total: 1 })
-      const link = 'https://www.planetsorted.com/r/weekly-resource'
+      const link = 'https://www.sor7ed.com/r/weekly-resource'
       assert.deepEqual(fixture.calls.filter(call => call.type === 'send'), [{
         type: 'send', args: [user.whatsapp_number, `*${protocol.title}*\n\n${protocol.summary}\n\nGet it sorted here 👇\n${link}`, link],
       }])

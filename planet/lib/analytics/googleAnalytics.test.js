@@ -14,8 +14,9 @@ test('Google Analytics starts only with an unexpired explicit choice', () => {
 })
 
 test('only production public pages have sanitized analytics locations', () => {
-  assert.equal(analyticsPage('https://planetsorted.com/tools?utm_source=campaign'), 'https://www.planetsorted.com/tools')
-  assert.equal(analyticsPage('https://www.planetsorted.com/guidebooks/adhd-tax/'), 'https://www.planetsorted.com/guidebooks/adhd-tax')
+  assert.equal(analyticsPage('https://planetsorted.com/tools?utm_source=campaign'), 'https://www.sor7ed.com/tools')
+  assert.equal(analyticsPage('https://www.planetsorted.com/guidebooks/adhd-tax/'), 'https://www.sor7ed.com/guidebooks/adhd-tax')
+  assert.equal(analyticsPage('https://www.sor7ed.com/tools'), 'https://www.sor7ed.com/tools')
   for (const url of [
     'https://www.planetsorted.com/embed/adhd-tax-calculator?access=private',
     'https://www.planetsorted.com/tools?token=private',
@@ -29,7 +30,6 @@ test('only production public pages have sanitized analytics locations', () => {
     'https://www.planetsorted.com/api/analytics/event',
     'https://preview.vercel.app/tools',
     'http://localhost:3000/tools',
-    'https://www.sor7ed.com/tools',
     'https://user:password@www.planetsorted.com/tools',
   ]) assert.equal(analyticsPage(url), null, url)
 })

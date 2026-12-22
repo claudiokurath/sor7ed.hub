@@ -9,7 +9,7 @@ test('search snippets remove formatting and titles include one brand suffix',()=
 })
 test('canonical and social identities stay on the content website',()=>{
  const m=publicPageMetadata({title:'Guidebooks',path:'/guidebooks',description:'Read it here'})
- assert.equal(m.alternates.canonical,'https://www.planetsorted.com/guidebooks')
+ assert.equal(m.alternates.canonical,'https://www.sor7ed.com/guidebooks')
  assert.equal(m.openGraph.url,m.alternates.canonical)
  assert.equal(m.openGraph.title,m.title)
  for(const path of ['https://sor7ed.com','//example.com','/\\example.com'])assert.throws(()=>publicPageMetadata({title:'Bad',path}))
@@ -18,7 +18,7 @@ test('canonical and social identities stay on the content website',()=>{
 test('public content schema is safe against script termination and has real breadcrumbs',()=>{
  const schema=contentStructuredData('</script><script>unsafe</script>','Public text','/tools/example','Tool')
  assert.ok(!structuredDataJson(schema).includes('<'))
- assert.equal(schema['@graph'][1].itemListElement[1].item,'https://www.planetsorted.com/tools')
+ assert.equal(schema['@graph'][1].itemListElement[1].item,'https://www.sor7ed.com/tools')
 })
 test('search entries cannot resurrect withdrawn tools or private protocol records',()=>{
  const rows=[{slug:'one',type:'Tool'},{slug:'old',type:'Tool'},{slug:'article',type:'Article'},{slug:'private',type:'Protocol'},{slug:'../bad',type:'Tool'}]
