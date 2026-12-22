@@ -18,9 +18,9 @@ export default async function AboutPage() {
   const { story, differences, branches } = ABOUT_COPY
   return (
     <S7Page>
-      <S7Cover title={story.title} eyebrow="About · Planet SOR7ED" />
+      <S7Cover title={story.title} eyebrow="About · Planet SOR7ED" lede={story.paragraphs[0]} />
       <S7Text>
-        {story.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        {story.paragraphs.slice(1).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         <S7Summary label="Our approach">
           <p>{differences.title}</p>
           <ul>{differences.items.map(item => <li key={item.title}><strong>{item.title}.</strong> {item.body}</li>)}</ul>

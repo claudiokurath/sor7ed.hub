@@ -1,6 +1,8 @@
+import {getCmsPage} from '@/lib/cms/pages'
+import {CmsPage} from '@/components/page/CmsPage'
 import { publicPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
-import { S7Page, S7Cover, S7Text, S7Summary } from '@/components/page/ContentPage'
+import { S7Page, S7Cover, S7Text, S7Summary, S7ActionCard } from '@/components/page/ContentPage'
 
 export const metadata: Metadata = publicPageMetadata({
   "title": "Terms of service",
@@ -8,10 +10,12 @@ export const metadata: Metadata = publicPageMetadata({
   "path": "/terms"
 })
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const copy = await getCmsPage('terms')
+  if (copy) return <CmsPage page={copy} />
   return (
     <S7Page>
-      <S7Cover title="Terms of Service" eyebrow="Legal" />
+      <S7Cover title="Terms of Service" eyebrow="Legal" lede="The terms for using Planet SOR7ED’s website, tools and guides." />
       <S7Text>
       <p><em>Last updated: August 2026</em></p>
 
@@ -51,6 +55,7 @@ export default function TermsPage() {
         If you have questions about these terms, contact us at <a href="mailto:hello@planetsorted.com">hello@planetsorted.com</a>.
       </p>
       </S7Text>
+      <S7ActionCard tag="Need help?" heading="Ask us a question"><a className="s7g-btn" href="/contact">Contact us →</a></S7ActionCard>
     </S7Page>
   )
 }

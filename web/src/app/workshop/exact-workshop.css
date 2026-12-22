@@ -66,3 +66,8 @@
 .s7-reference-site .exact-tools .card[hidden]{display:none}
 .s7-reference-site .exact-tools .card h3{font-size:var(--h,8.6cqw)}
 .s7-reference-site .exact-tools .card:is(:hover,:focus-visible,.is-on) h3{font-size:var(--hh,6.4cqw)}
+
+.s7-reference-site .exact-tools :is(header,h2,.grid,footer){width:calc(100% - 56px);max-width:1240px;margin-inline:auto}
+.s7-reference-site .exact-tools .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.s7-reference-site .exact-tools .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.s7-reference-site .exact-tools .grid{grid-template-columns:minmax(0,1fr)}}

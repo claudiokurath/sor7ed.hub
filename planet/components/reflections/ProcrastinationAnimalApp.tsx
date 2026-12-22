@@ -1,4 +1,5 @@
 'use client'
+import {QuizNextSteps} from './shared/QuizNextSteps'
 
 import { useEffect, useRef, useState } from 'react'
 import { animalKeys, animals, questions, scoreAnimals, type AnimalKey } from '@/lib/reflections/procrastination'
@@ -78,6 +79,7 @@ export default function ProcrastinationAnimalApp() {
           </div>)}
           {result.tied.length > 1 ? <p className={styles.note}>It was a tie! Your first answer among the tied animals decided the result.</p> : null}
         </section>
+        <QuizNextSteps topic={result.winner === 'magpie' ? 'focus' : result.winner === 'squirrel' ? 'choices' : 'starting'} />
         <button className={styles.primary} onClick={restart}>Take the quiz again</button>
         <p className={styles.note}>A playful result, not a diagnosis. Be kind to yourself.</p>
       </> : null}

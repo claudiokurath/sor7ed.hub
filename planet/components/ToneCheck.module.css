@@ -294,3 +294,8 @@
     transform: none;
   }
 }
+
+/* The shared shell owns the cover, white explanation and ending. */
+.tone{--ground:#000;--surface:#000;background:#000;padding-bottom:0}
+.tool{max-width:none;padding:0;margin:0}
+.pad,.version{border:1px solid #fff;border-radius:14px;box-shadow:none}

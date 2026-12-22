@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { ReadingProgress } from './ReadingProgress'
 import Link from 'next/link'
+import {Inline} from './RichText'
 import { AudioPlayer } from './AudioPlayer'
 import { referenceFonts } from './referenceFonts'
 import { cardArt } from '@/lib/content/cardArt'
@@ -18,10 +19,10 @@ export function GuideArticle({ slug, title, category, description, minutes, audi
       <section className={styles.titlecard}>
         <span className={styles.tag}>{protocolPage ? 'Protocol' : 'Guide'}{category ? ` · ${category}` : ''}</span>
         <h1>{title}</h1>
-        {description ? <p className={styles.description}>{description}</p> : null}
         <p className={styles.meta}>{minutes} min read · SOR7ED</p>
         <span className={styles.artwork} aria-hidden="true"><svg viewBox="0 0 500 500" dangerouslySetInnerHTML={{__html:artwork.svg}} /></span>
       </section>
+      {description ? <section className={styles.introduction} aria-label="The short version"><p><Inline text={description} /></p></section> : null}
       {audio ? <section className={styles.introduction} aria-label={protocolPage ? 'Protocol audio' : 'Guide audio'}>
         <AudioPlayer src={audio} title={title} controlsOnly />
       </section> : null}

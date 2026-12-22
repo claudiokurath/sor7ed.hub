@@ -1,4 +1,5 @@
 'use client'
+import {QuizNextSteps} from './shared/QuizNextSteps'
 import * as React from 'react'
 import './SelfPerception.css'
 import { QuizIntro } from './shared/QuizIntro'
@@ -1131,6 +1132,7 @@ function ReportScreen({ records, onRestart, onReview }) {
           </div>
         )}
 
+        <QuizNextSteps topic={a.mismatch?.r?.task === 'rule' ? 'choices' : 'reflection'} />
         {/* share */}
         <div>
           <div className="micro" style={{ marginBottom: 12 }}>A card, if you want one</div>

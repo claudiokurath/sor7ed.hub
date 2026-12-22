@@ -51,7 +51,7 @@ export function safeLink(href: string): string {
   return ''
 }
 
-export function toCmsPage(properties: Record<string, NotionProp>): CmsPage | null {
+export function toCmsPage(properties: Record<string, NotionProp>, presentationOnly = false): CmsPage | null {
   const page: CmsPage = {
     slug: text(properties['Slug']).replace(/^\/+|\/+$/g, ''),
     title: text(properties['Title']),
@@ -65,11 +65,11 @@ export function toCmsPage(properties: Record<string, NotionProp>): CmsPage | nul
     buttonLink: safeLink(text(properties['Button Link'])),
     metaDescription: text(properties['Meta Description']),
   }
-  if (!page.slug || !page.title || !page.body) return null
+  if (!page.slug || !page.title || (!presentationOnly && !page.body)) return null
   return page
 }
 
-export async function getCmsPage(slug: string, site: 'Planet Sorted' | 'SOR7ED' = 'Planet Sorted'): Promise<CmsPage | null> {
+export async function getCmsPage(slug: string, site: 'Planet Sorted' | 'SOR7ED' = 'Planet Sorted', presentationOnly = false): Promise<CmsPage | null> {
   const secret = process.env.NOTION_SECRET
   if (!secret) return null
   try {
@@ -82,15 +82,15 @@ export async function getCmsPage(slug: string, site: 'Planet Sorted' | 'SOR7ED' 
           { property: 'Status', select: { equals: 'Published' } },
           { property: 'Site', select: { equals: site } },
         ] },
-        page_size: 1,
+        page_size: 2,
       }),
       next: { revalidate: 300, tags: ['cms-pages'] },
       signal: AbortSignal.timeout(8000),
     })
     if (!res.ok) return null
     const data = await res.json() as { results?: { properties: Record<string, NotionProp> }[] }
-    const row = data.results?.[0]
-    return row ? toCmsPage(row.properties) : null
+    const row = data.results?.length === 1 ? data.results[0] : null
+    return row ? toCmsPage(row.properties, presentationOnly) : null
   } catch {
     return null
   }

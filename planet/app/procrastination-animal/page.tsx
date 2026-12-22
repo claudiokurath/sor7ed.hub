@@ -8,4 +8,4 @@ export const metadata = publicPageMetadata({
   path: '/procrastination-animal',
 })
 
-export default function Page() { return <QuizPage><ProcrastinationAnimalApp /></QuizPage> }
+export default function Page() { return <QuizPage slug="procrastination-animal"><ProcrastinationAnimalApp /></QuizPage> }
