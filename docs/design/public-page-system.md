@@ -16,7 +16,7 @@ The public site has one presentation sequence: title/preview, separate white exp
 | Family | Implementation |
 | --- | --- |
 | Hub homepage | Video, white CMS introduction, short quiz introduction, quiz previews, white Keep It ending. Tools and Guides are in the burger menu, not entrance cards. |
-| Hub Workshop | Video, white introduction, navigation and compact preview grids. No standalone Tone Check promotion. |
+| Hub Workshop | Video, white introduction and compact preview grids directly. No Tools/Guides navigation-card pair or standalone Tone Check promotion. |
 | Planet Tools / Guides | `GammaCollectionPage`: aligned video, white CMS introduction, three/two/one preview grid, white cross-link. |
 | Categories | `S7Page`: cover, white explanation, the same published preview cards, white next-category card. |
 | Four quizzes | `QuizPage` and `QuizIntro`: cover, separate white explanation, outlined activity, white ending. Questions, scoring and task rules remain in their existing engines. |
