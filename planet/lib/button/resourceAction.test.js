@@ -10,7 +10,7 @@ function fixture(t,{unavailable=false}={}){
  t.after(()=>{if(before===undefined)delete globalThis.sessionStorage;else globalThis.sessionStorage=before})
  const file=fileURLToPath(new URL('../../components/ToolWhatsAppCta.tsx',import.meta.url)),mod=new Module(file)
  mod.filename=file;mod.require=id=>{
-  if(id==='react')return {useRef:value=>({current:value})}
+  if(id==='react')return {useEffect:()=>{},useRef:value=>({current:value})}
   if(id==='react/jsx-runtime')return {jsx:(type,props)=>({type,props}),jsxs:(type,props)=>({type,props})}
   if(id==='@/components/SortedSaveButton')return {SortedSaveButton:()=>null}
   if(id==='@/lib/button/popup')return {BUTTON_ORIGIN:'https://www.sor7ed.com',requestButtonResource:async(slug,context,actionId)=>{calls.push({slug,context,actionId});const outcome=outcomes.shift()??'accepted';if(outcome instanceof Error)throw outcome;return {actionId,deliveryStatus:outcome,success:outcome==='accepted'}}}
