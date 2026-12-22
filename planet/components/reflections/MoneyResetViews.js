@@ -310,6 +310,15 @@ function LandingPage({ onStart, onLoadSample }) {
   </QuizIntro>
 }
 
+const STEP_META = [
+  { key: 'income',  title: 'Income',       hint: 'What actually lands in your account.',           icon: '01' },
+  { key: 'bills',   title: 'Fixed bills',  hint: 'The stuff that goes out no matter what.',        icon: '02' },
+  { key: 'debts',   title: 'Debts',        hint: 'Every balance, plus your total minimums.',       icon: '03' },
+  { key: 'savings', title: 'Savings & buffer', hint: 'What sits in accounts today.',               icon: '04' },
+  { key: 'leaks',   title: 'ADHD money leaks', hint: 'The stuff that disappears without a trace.', icon: '05' },
+  { key: 'goals',   title: 'Goals & plan style', hint: 'What you actually want from this reset.',  icon: '06' },
+];
+
 function StepShell({ step, total, meta, children, onBack, onNext, nextLabel = 'Continue', canContinue = true }) {
   return (
     <div className="money-step" style={{
