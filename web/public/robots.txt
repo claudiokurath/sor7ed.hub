@@ -6,4 +6,7 @@ Disallow: /save
 Disallow: /account
 Disallow: /signin
 Disallow: /resource
+Disallow: /api/
+Disallow: /embed/
+Disallow: /protocols/
 Sitemap: https://www.sor7ed.com/sitemap.xml

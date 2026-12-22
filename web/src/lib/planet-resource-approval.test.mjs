@@ -15,3 +15,10 @@ test('changing the URL identity invalidates the prior approval and malformed or 
  for(const bad of [{...item,flowId:'short'},{...item,context:'other'},{...item,slug:'../admin'}])assert.equal(planetResourceKey(bad,origin),null);
  for(const bad of [null,'https://www.planetsorted.com.evil.example','http://www.planetsorted.com'])assert.equal(planetResourceKey(item,bad),null);
 });
+
+test('the canonical SOR7ED content opener approves only its own exact request',()=>{
+ const canonical='https://www.sor7ed.com';
+ assert.equal(isPlanetResourceApproval({...event,origin:canonical},opener,item,canonical),true);
+ assert.equal(isPlanetResourceApproval({...event,origin:canonical},opener,{...item,slug:'different'},canonical),false);
+ assert.equal(isPlanetResourceApproval({...event,origin:'https://www.sor7ed.com.evil.example'},opener,item,canonical),false);
+});

@@ -28,8 +28,8 @@ export default function HomeNav({ linksPage = false, innerPage = false }: { link
         <nav aria-label="Primary navigation" className="s7-menu-links" onClick={event => {
           if ((event.target as HTMLElement).closest("a")) closeMenu();
         }}>
-          <a href="https://www.planetsorted.com/tools">TOOLS</a>
-          <a href="https://www.planetsorted.com/guidebooks">GUIDES</a>
+          <a href="https://www.sor7ed.com/tools">TOOLS</a>
+          <a href="https://www.sor7ed.com/guidebooks">GUIDES</a>
           <a href="/workshop">SOR7ED WORKSHOP</a>
           <a href="/keepit">KEEP IT</a>
           <a href="/">SOR7ED HOME</a>

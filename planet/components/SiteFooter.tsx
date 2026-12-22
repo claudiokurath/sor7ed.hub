@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ANALYTICS_CHOICE_EVENT } from '@/lib/analytics/googleAnalytics'
 import { isStandaloneToolRoute } from '@/lib/isStandaloneToolRoute'
@@ -23,9 +22,9 @@ export function SiteFooter() {
             ['/terms', 'Terms'],
             ['/cookies', 'Cookies'],
           ].map(([href, label]) => (
-            <Link key={href} href={href} className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            <a key={href} href={href} className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
               {label}
-            </Link>
+            </a>
           ))}
           <button type="button" onClick={() => window.dispatchEvent(new Event(ANALYTICS_CHOICE_EVENT))} className="inline-flex min-h-11 items-center hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Analytics preferences</button>
         </nav>

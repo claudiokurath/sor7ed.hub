@@ -301,3 +301,11 @@ test('missing Button access stops Tone Check before quota or provider requests',
   assert.equal(calls.length,0);assert.equal(quotaCalls.length,0)
  })
 })
+
+test('the canonical website reaches the content-zone API with a valid resource grant', async () =>
+  fixture(async ({POST, calls, quotaCalls}) => {
+    const response = await POST(request(input, 'https://www.sor7ed.com'))
+    assert.equal(response.status, 200)
+    assert.equal(calls.length, 1)
+    assert.equal(quotaCalls.length, 1)
+  }))

@@ -11,7 +11,7 @@ export function ResourceGate({slug,title,category,description,context}:Props){
   <h2 id="resource-unlock-heading">Unlock this {kind}</h2>
   <p>Use the SOR7ED Button to sign in, keep this resource in your account and request it on WhatsApp.</p>
   <ToolWhatsAppCta slug={slug} context={context} label={`Unlock this ${kind}`} openOnAccepted />
-  <p>Guides remain free to read. This {kind} opens through your Button account, with no Gamma subscription.</p>
+  <p>Guides remain free to read. This {kind} opens through your Button account.</p>
  </section>
  if(context==='article')return <GuideArticle slug={slug} title={title} category={category} description={description} minutes={0} protocolPage>{gate}</GuideArticle>
  return <PublicPageCopyProvider value={{title,category,lede:description || 'A practical tool to help you take your next step.',artSlug:slug}}><StandaloneToolShell title={title} category={category || 'Mind'}>{gate}</StandaloneToolShell></PublicPageCopyProvider>
