@@ -20,6 +20,8 @@ The existing central Button handles identity, WhatsApp connection, consent, quot
 
 Permanent library URLs use `/resource?slug=…&context=…`; temporary access grants are never the saved destination. `/resource` checks the central account and opens the native destination. Protected responses are private, non-cacheable, noindex and do not send referrers.
 
+Open tool sessions do not periodically reload an expired entry link. Tone Check renews its resource grant with a read-only central account request only after a rejected access check; it never retries an ambiguous provider or network result. Drafts stay in the open tool.
+
 A Button tick means WhatsApp accepted the message. It does not mean delivery to a handset. Unknown/failed/skipped results must not become success. No existing account records are moved, and local device libraries are not uploaded.
 
 ## Verification
