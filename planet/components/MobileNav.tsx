@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import type { User } from '@supabase/supabase-js'
@@ -121,7 +120,7 @@ export function MobileNav() {
         {tabs.map((tab) => {
           const active = tab.match(pathname)
           return (
-            <Link
+            <a
               key={tab.href}
               href={tab.href}
               aria-current={active ? 'page' : undefined}
@@ -138,7 +137,7 @@ export function MobileNav() {
                   active ? 'bg-[#FFBA2E]' : 'bg-transparent'
                 }`}
               />
-            </Link>
+            </a>
           )
         })}
       </div>

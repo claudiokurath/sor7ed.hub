@@ -62,7 +62,8 @@ export async function POST(request: Request) {
   try {
     if (
       new URL(request.headers.get('origin') || '').origin !==
-      new URL(request.url).origin
+      new URL(request.url).origin &&
+      new URL(request.headers.get('origin') || '').origin !== 'https://www.sor7ed.com'
     )
       return respond(
         { error: 'Please open The Tone Check on this website and try again.' },

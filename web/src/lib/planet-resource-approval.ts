@@ -1,5 +1,5 @@
 export type PlanetResource = { flowId: string; slug: string; context: string };
-const PLANET_ORIGINS = new Set(['https://www.planetsorted.com', 'https://planetsorted.com']);
+const PLANET_ORIGINS = new Set(['https://www.sor7ed.com', 'https://www.planetsorted.com', 'https://planetsorted.com']);
 
 /** A URL is not consent: an approval also needs the actual trusted opener window. */
 export function planetResourceKey(item: PlanetResource, origin: string | null): string | null {

@@ -32,7 +32,7 @@ export function GuideArticle({ slug, title, category, description, minutes, audi
       <section className={styles.next} data-guide-ending aria-labelledby="guide-next-heading">
         <span className={styles.tag}>{protocolPage ? 'Your next step' : hasProtocol ? 'The protocol' : 'Keep exploring'}</span>
         <h2 id="guide-next-heading">{protocolPage ? 'One step is enough for now' : hasProtocol ? 'Try the step-by-step version' : 'Find your next useful step'}</h2>
-        <p>{protocolPage ? 'Choose one practical step and return whenever you need to. Revisit the guide below.' : hasProtocol ? 'Keep the practical protocol in your Button account and request it on WhatsApp. Open it here at your own pace.' : 'Explore more guides and practical tools. No account needed.'}</p>
+        <p>{protocolPage ? 'Choose one practical step and return whenever you need to. Revisit the guide below.' : hasProtocol ? 'Keep the practical protocol in your Button account and request it on WhatsApp. Open it here at your own pace.' : 'Explore more public guides and discover practical tools.'}</p>
         {!protocolPage && hasProtocol ? <ToolWhatsAppCta slug={slug} context="article" label="Unlock this protocol" openOnAccepted /> : <Link className={styles.directAction} href={protocolPage ? `/guidebooks/${slug}` : hasProtocol ? `/protocols/${slug}` : '/guidebooks'}>{protocolPage ? 'Return to the guide' : hasProtocol ? 'Read the protocol' : 'Explore the guides'} <span aria-hidden="true">→</span></Link>}
       </section>
     </div>

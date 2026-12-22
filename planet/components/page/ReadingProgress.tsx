@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useRef } from 'react'
 
@@ -26,8 +25,8 @@ export function ReadingProgress({ minutes, backHref, backLabel, workshop = false
   }, [])
   return (
     <header className="s7g-bar">
-      <Link href={backHref} className="s7g-bar-back">← {backLabel}</Link>
-      {workshop ? <Link href="https://www.sor7ed.com/" className="s7g-bar-logo" aria-label="SOR7ED home"><Image src="/workshop-design/logo.png" alt="SOR7ED" width={1832} height={430} priority /></Link> : null}
+      <a href={backHref} className="s7g-bar-back">← {backLabel}</a>
+      {workshop ? <a href="https://www.sor7ed.com/" className="s7g-bar-logo" aria-label="SOR7ED home"><Image src="/workshop-design/logo.png" alt="SOR7ED" width={1832} height={430} priority /></a> : null}
       {minutes ? <span className="s7g-bar-time">{minutes} min read</span> : null}
       <span className="s7g-bar-fill" ref={bar} aria-hidden="true" />
     </header>

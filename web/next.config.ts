@@ -2,22 +2,23 @@ import type { NextConfig } from "next";
 // Next config is loaded before application TypeScript; keep this exact branch gate in sync.
 const isDesignPreview = () => process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "design/supplied-guide-reference";
 
-// Website links issued before the domain split must still reach their original
-// content (including signed WhatsApp links). Button routes remain on sor7ed.com.
-const websitePaths = [
-  "/go/:slug", "/r/:path*", "/tools/:path*", "/intelligence/:path*",
-  "/protocols/:path*", "/category/:path*",
-  "/tone-check", "/brain-type", "/start", "/membership", "/signup", "/login",
-  "/connect", "/privacy", "/terms", "/cookies", "/contact", "/faq", "/sounds",
-  "/auth/whatsapp-confirm", "/auth/callback", "/auth/confirm",
-  "/brain-dump-sorter", "/financial-autopilot", "/decision-paralysis-solver",
-  "/biometric-state-tracker", "/adhd-tax-calculator", "/weekly-wins-generator",
-  "/task-breakdown-wizard",
-  "/embed/brain-dump-sorter", "/embed/financial-autopilot",
-  "/embed/decision-paralysis-solver", "/embed/biometric-state-tracker",
-  "/embed/adhd-tax-calculator", "/embed/weekly-wins-generator",
-  "/embed/task-breakdown-wizard",
+// The content app owns these routes and has a separate Next.js asset namespace.
+const CONTENT_ORIGIN = 'https://planet-mauve-sigma.vercel.app';
+const contentPaths = [
+  '/guidebooks/:path*', '/tools/:path*', '/protocols/:path*', '/category/:path*',
+  '/intelligence/:path*', '/r/:path*', '/go/:path*', '/embed/:path*',
+  '/brain-type', '/hidden-strength', '/hidden-strength-test', '/self-perception-gap',
+  '/procrastination-animal', '/adhd-money-reset', '/quizzes-and-tools', '/tone-check',
+  '/start', '/membership', '/signup', '/login', '/connect',
+  '/privacy', '/terms', '/cookies', '/contact', '/faq', '/sounds', '/install',
+  '/auth/whatsapp-confirm', '/auth/callback', '/auth/confirm',
+  '/brain-dump-sorter', '/financial-autopilot', '/decision-paralysis-solver',
+  '/biometric-state-tracker', '/adhd-tax-calculator', '/weekly-wins-generator',
+  '/task-breakdown-wizard',
 ];
+// Let the content app's own headers govern its responses (including /embed).
+const contentRoots = [...new Set(contentPaths.map(path => path.split('/')[1])), 'planet-static'];
+const hubHeaderPath = `/((?!(?:${contentRoots.join('|')})(?:/|$)).*)`;
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -33,15 +34,18 @@ const nextConfig: NextConfig = {
       { source: "/links", destination: "/keepit", permanent: true },
       // A store listing included a trailing full stop; keep that issued URL usable.
       { source: "/privacy-policy.", destination: "/privacy-policy", permanent: true },
-      ...["sor7ed.com", "www.sor7ed.com"].flatMap((host) =>
-        websitePaths.map((source) => ({
-          source,
-          has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
-          destination: `https://www.planetsorted.com${source}`,
-          permanent: false,
-        })),
-      ),
     ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        ...contentPaths.map(source => ({ source, destination: `${CONTENT_ORIGIN}${source}` })),
+        ...['/planet-static/:path*', '/api/tools/:path*', '/api/og/:path*', '/api/image-proxy', '/api/content/:path*', '/api/protocols/:path*'].map(source => ({ source, destination: `${CONTENT_ORIGIN}${source}` })),
+      ],
+      afterFiles: [],
+      // Hub assets win where paths overlap; older content assets remain usable.
+      fallback: ['/images/:path*', '/workshop-design/:path*', '/app-icons/:path*', '/fonts/:path*', '/design-system/:path*', '/downloads/:path*'].map(source => ({ source, destination: `${CONTENT_ORIGIN}${source}` })),
+    };
   },
   async headers() {
     const api = new URL(process.env["NEXT_PUBLIC_API_BASE_URL"] ?? 'https://api.sor7ed.com').origin;
@@ -50,7 +54,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline'", "img-src 'self' data: https:", "font-src 'self'", `connect-src 'self' ${api}`, "form-action 'self'",
       ...(process.env.NODE_ENV === 'production' ? ['upgrade-insecure-requests'] : [])].join('; ');
     return [
-      { source: '/:path*', headers: [
+      { source: hubHeaderPath, headers: [
         { key: 'Content-Security-Policy', value: csp }, { key: 'X-Frame-Options', value: 'DENY' },
         { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'no-referrer' },
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },

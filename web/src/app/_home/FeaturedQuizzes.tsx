@@ -16,7 +16,7 @@ export default function FeaturedQuizzes() {
     <div className="owner-quizzes-quiz" ref={grid} role="region" aria-label="Quiz previews">
 
       {suppliedQuizzes.map((html,index)=><div className="owner-quiz-item" key={index} dangerouslySetInnerHTML={{__html:html}} />)}
-  <a className="owner-quizzes-card" href="https://www.planetsorted.com/procrastination-animal">
+  <a className="owner-quizzes-card" href="https://www.sor7ed.com/procrastination-animal">
     <span className="owner-quizzes-tag">PROCRASTINATION ANIMAL</span>
     <div className="owner-quizzes-art"><svg viewBox="0 0 300 260" aria-hidden="true">
       <circle cx="150" cy="130" r="86" fill="none" stroke="#111" strokeWidth="7" />
