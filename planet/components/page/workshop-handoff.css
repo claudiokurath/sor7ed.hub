@@ -150,3 +150,6 @@ body:has(.s7g)>.sorted-menu-header{display:none}
 
 .s7g .s7g-titlecard-lede{max-width:70ch;white-space:pre-line}
 .s7g .s7g-catalog>section{margin-top:32px}
+/* Collection navigation stays centred inside the same rail as its cards. */
+.s7g.s7g-wide .sorted-catalog-filters{justify-content:center}
+.s7g.s7g-wide .sorted-catalog-count{text-align:center}
