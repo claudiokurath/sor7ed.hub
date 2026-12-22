@@ -1,6 +1,7 @@
 'use client'
 
 import {StandaloneToolShell} from './StandaloneToolShell'
+import {usePublicPageCopy} from '@/components/page/PublicPageCopy'
 import { useRef, useState } from 'react'
 import {
   DRAFT_LIMIT,
@@ -14,6 +15,7 @@ import type { ToneInput, ToneResult } from '@/lib/tools/toneCheck'
 import styles from './ToneCheck.module.css'
 
 export function ToneCheck() {
+  const {resourceGrant}=usePublicPageCopy()
   const [draft, setDraft] = useState(SAMPLE_DRAFT)
   const [goal, setGoal] = useState<ToneInput['goal']>(
     'Clear up a misunderstanding',
@@ -59,7 +61,7 @@ export function ToneCheck() {
       const response = await fetch('/api/tools/tone-check', {
         method: 'POST',
         cache: 'no-store',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json',...(resourceGrant ? {'x-sor7ed-tool-access':resourceGrant}: {}) },
         body: JSON.stringify(input),
         signal: AbortSignal.timeout(25000),
       })

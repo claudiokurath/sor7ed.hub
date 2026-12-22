@@ -124,3 +124,7 @@
 .reader :global(.s7g-article) :is(h2,h3,h4) *{color:inherit}
 
 .introduction>p{white-space:pre-line}
+
+.reader :global(.resource-unlock){margin-top:32px;padding:clamp(24px,4vw,36px);border:1px solid #FDBA2F;border-radius:14px;color:#fff}
+.reader :global(.resource-unlock) h2{color:#FDBA2F;text-transform:uppercase;font-family:var(--display)}
+.reader :global(.resource-unlock) p{max-width:65ch}

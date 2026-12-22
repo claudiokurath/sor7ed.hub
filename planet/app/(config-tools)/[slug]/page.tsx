@@ -1,4 +1,7 @@
 import { websiteSiteUrl } from '@/lib/siteUrl'
+import {isContentPublished} from '@/lib/notion/liveContent'
+import {verifyToolGrant} from '@/lib/button/toolGrant'
+import {ResourceGate} from '@/components/ResourceGate'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { createServerClient } from '@/lib/supabase/server'
@@ -10,6 +13,7 @@ const SITE = websiteSiteUrl()
 
 interface ConfigToolPageProps {
   params: Promise<{ slug: string }>
+  searchParams:Promise<{access?:string}>
 }
 
 /**
@@ -70,7 +74,7 @@ export async function generateMetadata({ params }: ConfigToolPageProps): Promise
 /**
  * Render config-driven tool page
  */
-export default async function ConfigToolPage({ params }: ConfigToolPageProps) {
+export default async function ConfigToolPage({ params,searchParams }: ConfigToolPageProps) {
   const { slug } = await params
   const config = getToolConfig(slug)
 
@@ -78,6 +82,9 @@ export default async function ConfigToolPage({ params }: ConfigToolPageProps) {
     notFound()
   }
 
+  if(!await isContentPublished(slug,'Tool'))notFound()
+  const {access}=await searchParams
+  if(!verifyToolGrant(process.env.BUTTON_RELAY_SECRET,slug,access))return <ResourceGate slug={slug} title={config.metadata.title} category={config.metadata.category} description={config.metadata.fallback_description} context="tool" />
   // Check authentication
   const supabase = createServerClient()
   const {

@@ -15,7 +15,11 @@ function Resource() {
     setResource(null); setError('');
     if (!/^[a-z0-9-]{1,100}$/.test(slug) || !['tool', 'article'].includes(context)) { setError('This resource link is incomplete.'); return; }
     const query = new URLSearchParams({ slug, context });
-    void request<{ title: string; openUrl: string; embedded: boolean }>(`/api/planet-sorted/resource?${query}`).then(value => { if (!cancelled) setResource(value); }).catch((failure: unknown) => {
+    void request<{ title: string; openUrl: string; embedded: boolean }>(`/api/planet-sorted/resource?${query}`).then(value => { if (!cancelled) {
+      const target=new URL(value.openUrl);
+      if(!['https://www.sor7ed.com','https://www.planetsorted.com'].includes(target.origin) || !/^\/(embed|protocols|tools)\//.test(target.pathname))throw new Error('Unsupported resource destination');
+      setResource(value);location.replace(target.href);
+    } }).catch((failure: unknown) => {
       if (cancelled) return;
       if (failure instanceof ApiError && failure.status === 401) {
         location.replace(`/signin?next=${encodeURIComponent(`/resource?${query}`)}`); return;
@@ -24,6 +28,6 @@ function Resource() {
     });
     return () => { cancelled = true; };
   }, [slug, context]);
-  return <Shell><h1>{resource?.title ?? 'Your requested resource'}</h1>{error ? <p role="alert">{error}</p> : !resource ? <p>Checking your Button account…</p> : resource.embedded ? <iframe src={resource.openUrl} title={resource.title} allow="fullscreen" referrerPolicy="no-referrer" style={{ width: '100%', minHeight: '80vh', border: 0 }} /> : <a href={resource.openUrl}>Open your resource</a>}</Shell>;
+  return <Shell><h1>{resource?.title ?? 'Your requested resource'}</h1>{error ? <p role="alert">{error}</p> : !resource ? <p>Checking your Button account…</p> : <><p>Opening your resource…</p><a href={resource.openUrl}>Open your resource</a></>}</Shell>;
 }
 export default function ResourcePage() { return <Suspense fallback={<p>Loading your resource…</p>}><Resource /></Suspense>; }

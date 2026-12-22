@@ -1,3 +1,5 @@
+import {verifyToolGrant} from '@/lib/button/toolGrant'
+import {ResourceGate} from '@/components/ResourceGate'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import {createServerClient} from '@/lib/supabase/server'
@@ -10,8 +12,8 @@ import { INTERACTIVE_TOOL_ROUTES } from '@/lib/standaloneRoutes'
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Use a tool — SOR7ED', robots: { index: false, follow: true } }
 
-/** Publication is checked server-side; no account, grant or messaging is needed. */
-export default async function PublicToolPage({ params }: { params: Promise<{ slug: string }> }) {
+/** A central Button access grant is required before rendering the working tool. */
+export default async function PublicToolPage({ params,searchParams }: { params: Promise<{ slug: string }>;searchParams:Promise<{access?:string}> }) {
   const { slug } = await params
   if (!Object.hasOwn(INTERACTIVE_TOOL_ROUTES, slug) || !await isContentPublished(slug, 'Tool')) notFound()
   const [{data},copy] = await Promise.all([
@@ -19,5 +21,7 @@ export default async function PublicToolPage({ params }: { params: Promise<{ slu
     getCmsPage(`tools/${slug}`, 'Planet Sorted', true),
   ])
   if (!data) notFound()
-  return <PublicPageCopyProvider value={{title:data.title,category:data.category,lede:data.summary || data.excerpt || '',...copy,artSlug:slug}}><PublicTool slug={slug} /></PublicPageCopyProvider>
+  const {access}=await searchParams
+  if(!verifyToolGrant(process.env.BUTTON_RELAY_SECRET,slug,access))return <ResourceGate slug={slug} title={data.title} category={data.category} description={data.summary || data.excerpt} context="tool" />
+  return <PublicPageCopyProvider value={{title:data.title,category:data.category,lede:data.summary || data.excerpt || '',...copy,artSlug:slug,resourceGrant:access}}><PublicTool slug={slug} /></PublicPageCopyProvider>
 }

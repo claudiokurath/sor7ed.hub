@@ -16,6 +16,7 @@ export const STANDALONE_ROUTES: Record<string, string> = {
 // These gated app routes render the inputs and results, while /tools/[slug]
 // remains the discovery presentation. Task Breakdown has its own member flow.
 export const INTERACTIVE_TOOL_ROUTES: Record<string, string> = {
+  'tone-check': '/embed/tone-check',
   'adhd-tax-calculator': '/embed/adhd-tax-calculator',
   'weekly-wins-generator': '/embed/weekly-wins-generator',
   'biometric-state-tracker': '/embed/biometric-state-tracker',
