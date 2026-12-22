@@ -59,7 +59,7 @@ body:has(.s7g-workshop) > .sorted-menu-header { display:none; }
 @media(max-width:1000px) { .s7g-wide .s7p-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:670px) { .s7g-workshop .s7g-titlecard,.s7g-intro,.s7g-workshop .s7g-proto { margin-left:20px; margin-right:20px; } .s7g-workshop .s7g-bar { gap:8px; } .s7g-bar-logo img { height:auto; width:clamp(90px,24vw,145px); } .s7g-workshop .s7g-bar-back { font-size:13px; } .s7g-workshop .s7g-bar-time { font-size:10px; letter-spacing:0; } }
 @media(max-width:640px) { .s7g-wide .s7p-grid { grid-template-columns:1fr; } }
-@media(prefers-reduced-motion:reduce) { .s7g-intro { display:none; } .s7g-workshop *, .s7g-workshop *::before { animation:none!important; transition:none!important; } }
+@media(prefers-reduced-motion:reduce) { .s7g-workshop *, .s7g-workshop *::before { animation:none!important; transition:none!important; } }
 .s7g-workshop .s7g-proto { text-align:left; align-items:flex-start; }
 .s7g-workshop .s7g-tldr { border-width:2px; }
 .s7g-tool .sorted-tool-app [data-tool-primary] { border-radius:999px; font:500 16px var(--body)!important; min-height:56px; box-shadow:none; }
@@ -122,3 +122,34 @@ body:has(.s7g)>.sorted-menu-header{display:none}
 @media(prefers-reduced-motion:reduce){.s7g-workshop .s7p-art svg{animation:none}}
 
 .s7g-workshop .s7p-m-tone svg{animation:none}
+
+/* One outer rail for public collections. Prose keeps a readable inner measure. */
+.s7g.s7g-workshop :is(.s7g-titlecard,.s7g-intro,.s7g-proto,.s7g-cover){width:calc(100% - 56px);max-width:1240px;margin-inline:auto}
+.s7g.s7g-wide .s7g-catalog{width:100%;max-width:1296px;padding-inline:28px;margin:32px auto 0}
+.s7g.s7g-wide .s7p-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.s7g .s7g-article :is(h2,h3,h4){color:#FDBA2F;text-transform:uppercase}
+@media(max-width:1000px){.s7g.s7g-wide .s7p-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.s7g.s7g-wide .s7p-grid{grid-template-columns:minmax(0,1fr)}}
+
+.public-tool-rail{width:100%;max-width:1296px;margin:auto;padding:32px 28px 64px}
+.public-tool-cover{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:8/5;min-height:280px;background:#FDBA2F;color:#000;border-radius:14px;padding:6.6%;display:flex;flex-direction:column;justify-content:center;gap:24px;container-type:inline-size}
+.public-tool-cover>span{align-self:flex-start;background:#000;color:#FDBA2F;padding:8px 11px;text-transform:uppercase;font:600 12px/1.4 var(--ui);letter-spacing:.12em}
+.public-tool-cover h1{width:55%;margin:0;font:400 clamp(30px,5.8cqw,64px)/1.05 var(--display);text-transform:uppercase}
+.public-tool-cover svg{position:absolute;right:1%;top:17%;width:44%;height:66%;z-index:-1}
+.public-tool-summary,.public-tool-ending{background:#fff;color:#000;border-radius:14px;padding:clamp(24px,4vw,36px);margin-top:24px}
+.public-tool-summary p,.public-tool-ending p{font:400 18px/1.65 var(--body);max-width:70ch;margin:0}
+.public-tool-ending h2{font:400 clamp(28px,4vw,42px)/1.1 var(--display);text-transform:uppercase;margin:0 0 18px}
+.public-tool-ending a{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;margin:24px 12px 0 0;background:#FDBA2F;color:#000;border-radius:999px}
+.s7g.s7g-tool .public-tool-rail .sorted-tool-app{width:100%;max-width:none;padding:24px 0 0;margin:0}
+.public-tool-rail [data-tool-legacy-intro]{display:none!important}
+.s7g-tool .public-tool-rail .sorted-tool-app :is(section,header){box-shadow:none!important}
+@media(max-width:640px){.public-tool-cover{aspect-ratio:auto;padding:24px;min-height:280px}.public-tool-cover h1{font-size:clamp(28px,7vw,42px);width:60%}.public-tool-cover svg{width:38%;right:0}}
+
+.s7g .s7g-description{width:calc(100% - 56px);max-width:1240px;margin:24px auto 0;background:#fff;color:#000;border-radius:14px;padding:clamp(24px,4vw,36px)}
+.s7g .s7g-description p{font:400 18px/1.65 var(--body);color:#000;max-width:70ch;margin:0}
+
+.s7g .s7g-titlecard-lede{max-width:70ch;white-space:pre-line}
+.s7g .s7g-catalog>section{margin-top:32px}
+/* Collection navigation stays centred inside the same rail as its cards. */
+.s7g.s7g-wide .sorted-catalog-filters{justify-content:center}
+.s7g.s7g-wide .sorted-catalog-count{text-align:center}

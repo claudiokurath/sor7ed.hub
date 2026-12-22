@@ -1,8 +1,10 @@
+import {Inline} from './RichText'
+export {Inline} from './RichText'
 import Image from 'next/image'
 import { GuideArticle } from './GuideArticle'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { parseGuidePost, parseInline, type GuideBlock } from '@/lib/guidePost'
+import { parseGuidePost, type GuideBlock } from '@/lib/guidePost'
 import { INTERACTIVE_TOOL_ROUTES } from '@/lib/standaloneRoutes'
 import { AudioPlayer } from './AudioPlayer'
 import { ReadingProgress } from './ReadingProgress'
@@ -27,18 +29,6 @@ function audioSource(src: string | null): string | null {
   if (!src) return null
   if (src.startsWith('/') && !src.startsWith('//')) return src
   try { return new URL(src).protocol === 'https:' ? src : null } catch { return null }
-}
-
-function Inline({ text }: { text: string }) {
-  return <>{parseInline(text).map((part, i) => {
-    if (part.type === 'strong') return <strong key={i}>{part.value}</strong>
-    if (part.type === 'em') return <em key={i}>{part.value}</em>
-    if (part.type === 'link') {
-      const external = /^https?:\/\//i.test(part.href)
-      return <a key={i} href={part.href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{part.value}</a>
-    }
-    return <span key={i}>{part.value}</span>
-  })}</>
 }
 
 function Highlighted({ text, highlight }: { text: string; highlight: string }) {
@@ -112,11 +102,13 @@ export function S7Cover({ src, title, eyebrow, lede }: { src?: string | null; ti
     </>
   )
   return (
+    <>
     <div className="s7g-titlecard">
       {eyebrow ? <p className="s7g-titlecard-tag">{eyebrow}</p> : null}
       <h1>{title}</h1>
-      {lede ? <p className="s7g-titlecard-lede">{lede}</p> : null}
     </div>
+    {lede ? <section className="s7g-description" aria-label="The short version"><p>{lede}</p></section> : null}
+    </>
   )
 }
 
@@ -190,6 +182,7 @@ export function ContentPage({ kind, slug, title, body, coverImage, audioUrl, cat
   return (
     <S7Page workshop backHref={k.base} backLabel={k.back} minutes={minutes}>
       <S7Cover src={coverImage} title={title} eyebrow="Tool" />
+      {description ? <section className="s7g-description" aria-label="About this tool"><p>{description}</p></section> : null}
       {audio ? <AudioPlayer src={audio} title={title} /> : null}
       <S7Body blocks={blocks} />
       <S7ActionCard id="use-tool" tag="The tool" heading={launch ? 'Try it at your own pace' : 'More practical support'} text={launch ? 'Open the tool directly. No Button account or WhatsApp connection needed.' : 'This tool does not have a working version linked yet. Explore the other tools.'}>

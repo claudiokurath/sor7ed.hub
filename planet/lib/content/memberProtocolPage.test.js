@@ -21,6 +21,8 @@ function fixture(path = '../../app/protocols/[slug]/page.tsx') {
     if (name === '@/components/page/GuideArticle') return { GuideArticle: 'guide-article' }
     if (name === '@/components/page/ContentPage') return { S7Body: 'protocol-body' }
     if (name === '@/lib/guidePost') return { parseGuidePost }
+    if (name === '@/lib/cms/pages') return {getCmsPage: async () => null}
+    if (name === '@/components/page/PublicPageCopy') return {PublicPageCopyProvider: 'page-copy'}
     if (name === '@/components/PublicTool') return { PublicTool: 'public-tool' }
     if (name === '@/lib/standaloneRoutes') return { INTERACTIVE_TOOL_ROUTES: { 'adhd-tax-calculator': '/embed/adhd-tax-calculator' } }
     if (name === '@/lib/notion/contentSync') return { getPublishedProtocolAudio: () => 'https://audio.example/protocol.mp3' }
@@ -64,7 +66,10 @@ test('CMS failures do not publish a stale protocol', async () => {
 })
 test('public interactive routes require a supported, currently published tool', async () => {
   const { state, page } = fixture('../../app/tools/[slug]/use/page.tsx')
-  assert.equal((await page('adhd-tax-calculator')).type, 'public-tool')
+  const tool = await page('adhd-tax-calculator')
+  assert.equal(tool.props.children.type, 'public-tool')
+  assert.equal(tool.props.value.title, state.data.title)
+  assert.deepEqual(state.filters, [['slug','adhd-tax-calculator'],['type','Tool'],['status','Published']])
   state.published = false
   await assert.rejects(page('adhd-tax-calculator'), /NOT_FOUND/)
   state.published = true

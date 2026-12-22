@@ -1,3 +1,6 @@
+import {getCmsPage} from '@/lib/cms/pages'
+import {CmsPage} from '@/components/page/CmsPage'
+import {S7Page,S7Cover,S7Text,S7ActionCard} from '@/components/page/ContentPage'
 import { publicPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 
@@ -7,10 +10,12 @@ export const metadata: Metadata = publicPageMetadata({
   "path": "/cookies"
 })
 
-export default function CookiesPage() {
+export default async function CookiesPage() {
+  const copy = await getCmsPage('cookies')
+  if (copy) return <CmsPage page={copy} />
   return (
-    <article className="mx-auto max-w-2xl px-6 py-12 text-neutral-300">
-      <h1 className="mb-6 font-bebas text-4xl uppercase leading-[1.15] tracking-normal text-white sm:text-5xl lg:text-6xl">Cookie Policy</h1>
+    <S7Page><S7Cover title="Cookie Policy" eyebrow="Legal" lede="What this website stores in your browser and how to manage your choices." /><S7Text>
+
       <p className="mb-8 text-sm text-neutral-500">Last updated: 14 December 2026</p>
 
       <p className="mb-6 text-lg leading-relaxed text-neutral-300">
@@ -37,6 +42,6 @@ export default function CookiesPage() {
       <p className="mt-10 text-sm text-neutral-500">
         If you have any questions, feel free to email us at <a href="mailto:hello@planetsorted.com" className="text-[#FFBA2E] underline">hello@planetsorted.com</a>.
       </p>
-    </article>
+    </S7Text><S7ActionCard tag="Need help?" heading="Ask us a question" text="Contact us about this policy or explore the website."><a className="s7g-btn" href="/contact">Contact us →</a></S7ActionCard></S7Page>
   )
 }

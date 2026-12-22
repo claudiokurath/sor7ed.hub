@@ -1,5 +1,7 @@
 # Agent notes — SOR7ED
 
+Latest owner consistency decision: homepage = aligned video, white introduction, short quiz introduction, quizzes, white Keep It ending. Remove the Tools/Guides entrance pair from the homepage and keep both links in the burger menu. Quiz results bridge to relevant published tools/guides. All public content families use cover/title → separate white explanation → black/outlined content → white next-step ending. No standalone Tone Check promotion. Landscape preview grids are three/two/one at desktop/tablet/phone widths, preserving artwork. The 1240px content rail with 28px gutters remains authoritative. See docs/design/public-page-system.md for templates and existing Notion CMS fields. This supersedes older homepage entrance-pair and Tone Check promotion instructions.
+
 Latest homepage decision: replace the Workshop/Links entrance pair with the existing supplied Tools/Guides navigation cards, linking directly to Planet public collections. Keep the video and white introduction first, then the cards and quizzes. Mention Links by SOR7ED in the final white card instead of the opening introduction. Preserve supplied card artwork, dimensions, motion and shared alignment.
 
 

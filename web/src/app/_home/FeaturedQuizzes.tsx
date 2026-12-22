@@ -11,7 +11,8 @@ export default function FeaturedQuizzes() {
   usePreviewCards(grid, ".owner-quizzes-card");
 
   return <section id="quizzes" className="s7-wrap s7-quiz-section" aria-labelledby="featured-quizzes-heading">
-    <h2 className="s7-h2" id="featured-quizzes-heading"><ReferenceHeading>Quizzes. At your pace.</ReferenceHeading></h2>
+    <h2 className="s7-h2" id="featured-quizzes-heading"><ReferenceHeading>Find your starting point.</ReferenceHeading></h2>
+    <p className="ref-quiz-introduction">Not sure what would help? Try a short quiz to notice how you work, what gets in the way and where you could start. Explore a relevant tool or guide afterwards, at your own pace. These are reflections, not diagnoses.</p>
     <div className="owner-quizzes-quiz" ref={grid} role="region" aria-label="Quiz previews">
 
       {suppliedQuizzes.map((html,index)=><div className="owner-quiz-item" key={index} dangerouslySetInnerHTML={{__html:html}} />)}

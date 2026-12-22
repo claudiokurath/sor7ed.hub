@@ -270,7 +270,6 @@
 
 .s7g-tool .sorted-tool-app :is(.max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl, .max-w-2xl) { max-width: none; padding-left: 0; padding-right: 0; }
 .s7g-tool .sorted-tool-app > * > :is(div, .min-h-screen) { min-height: 0; }
-.s7g-tool .sorted-tool-app :is([class*="md:grid-cols"], [class*="lg:grid-cols"]) { grid-template-columns: minmax(0, 1fr) !important; }
 .s7g-tool .sorted-tool-app section:has(> [data-s7-hero]) { padding-block: 8px 20px !important; gap: 24px; }
 .s7g-tool .sorted-tool-app > div > :is(.py-10, .py-12, .py-16) , .s7g-tool .sorted-tool-app .py-10 { padding-top: 8px; }
 .s7g-tool .sorted-tool-app [data-s7-hero][data-s7-hero] { background: var(--y) !important; color: #000 !important; border: 0 !important; border-radius: 14px !important; padding: 36px 28px 32px !important; box-shadow: none !important; margin: 8px 0 0 !important; }

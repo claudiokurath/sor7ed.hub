@@ -279,7 +279,7 @@ export function FinancialAutopilotApp({ legacyHistory = false }: { legacyHistory
 
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           {/* Hero */}
-          <section className="py-16 md:py-24 grid gap-12 md:grid-cols-2 items-center">
+          <section data-tool-legacy-intro className="py-16 md:py-24 grid gap-12 md:grid-cols-2 items-center">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium uppercase tracking-wider"
                 style={{ borderColor: 'rgba(255,186,46,0.3)', background: 'rgba(255,186,46,0.05)', color: '#FFBA2E' }}>

@@ -1,4 +1,5 @@
 'use client'
+import {QuizNextSteps} from './shared/QuizNextSteps'
 
 import { useEffect, useRef, useState } from 'react'
 import { TASKS, PRED, BAND, ENJ, DRAIN, bandOf, cutoffs, gapSentence, buildSnapshot, taskById, shareText } from '@/lib/reflections/strength'
@@ -111,6 +112,7 @@ export default function HiddenStrengthApp() {
           <div className="hs-finding"><h2>A result that may have surprised you</h2><p>{snapshot.hasSurprise ? `In ${taskById(snapshot.surprise!.id)!.name.toLowerCase()}: ${gapSentence(snapshot.surprise!)}` : 'Your expectations matched your results in every completed round. That’s a finding too.'}</p></div>
           {snapshot.contrast.length ? <div className="hs-finding"><h2>Skill and preference can differ</h2><p>You did strongly at {snapshot.contrast.map((r: Result) => taskById(r.id)!.name.toLowerCase()).join(' and ')}, but rated the experience as demanding or less enjoyable. Being good at something and liking it are separate things.</p></div> : null}
           {snapshot.focus ? <div className="hs-finding"><h2>One way to explore further</h2><p>{taskById(snapshot.focus.id)!.next}</p></div> : null}
+          <QuizNextSteps topic={snapshot.focus?.id === 'adapt' || snapshot.focus?.id === 'plan' ? 'choices' : 'starting'} />
           <h2>Your rounds</h2><ul className="hs-summary">{TASKS.map(t => { const r = results.find(x => x.id === t.id); return <li key={t.id}><strong>{t.name}</strong><span>{!r || r.skipped ? 'Not completed' : `${r.score}/${r.max} · predicted ${BAND[r.pred]} · result ${BAND[r.band]}`}</span></li> })}</ul>
           <button className="hs-primary" onClick={share}>Share my snapshot</button><p role="status" className="hs-share-status">{status}</p>
         </>}

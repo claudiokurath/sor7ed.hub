@@ -294,3 +294,5 @@ html:has(.s7-reference-site),body:has(.s7-reference-site){background:#000!import
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .s7-reference-site :is(.owner-entrances-card,.owner-navigation-card):is(:hover,:focus-visible){transform:translateY(-4px)}
 }
+
+.s7-reference-site .ref-quiz-introduction{max-width:70ch;margin:20px 0 32px;font:400 18px/1.65 var(--reference-body);color:#fff}

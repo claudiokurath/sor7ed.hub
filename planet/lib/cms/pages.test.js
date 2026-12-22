@@ -20,3 +20,10 @@ test('Notion bold, italic and links come back as markup', () => {
     { plain_text: 'Mind', href: '/category/mind', annotations: { bold: true } }, { plain_text: ' — routines' } ] } })
   assert.equal(page.body, '## What makes SOR7ED *different*\n- [**Mind**](/category/mind) — routines')
 })
+
+test('presentation copy can omit Body without publishing an empty normal page', () => {
+ const properties={Title:{type:'title',title:[{plain_text:'Quiz title'}]},Slug:rt('brain-type'),Lede:rt('A short explanation')}
+ assert.equal(toCmsPage(properties),null)
+ assert.equal(toCmsPage(properties,true).lede,'A short explanation')
+ assert.equal(toCmsPage({Slug:rt('brain-type')},true),null)
+})

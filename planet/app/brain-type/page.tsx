@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic'
 export default async function BrainTypePage() {
   const snapshot = await getLiveContent('Tool').catch(() => null)
   return (
-    <QuizPage>
+    <QuizPage slug="brain-type">
       <LiveContentRefresh />
       <BrainTypeProfiler publishedToolSlugs={snapshot?.tools ?? []} toolsAvailable={snapshot !== null} />
       <p className="s7g-back print:hidden"><Link href="/tools">Explore the toolbox →</Link></p>

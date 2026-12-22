@@ -3,7 +3,9 @@ import { LiveContentRefresh } from '@/components/LiveContentRefresh'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ContentCard } from '@/components/ContentCard'
+import {CatalogBrowser} from '@/components/CatalogBrowser'
+import {S7Page,S7Cover,S7ActionCard} from '@/components/page/ContentPage'
+import {getCmsPage} from '@/lib/cms/pages'
 import { createServerClient } from '@/lib/supabase/server'
 import { CATEGORY_LIST, getCategoryBySlug } from '@/lib/categoryStyles'
 import { publicPageMetadata } from '@/lib/seo'
@@ -16,7 +18,7 @@ interface Props {
 const loadCategory = cache(async (label: string) => {
   const snapshot = await getLiveContent()
   const { data, error } = await createServerClient().from('protocols')
-    .select('slug, title, summary, cover_image, read_time, category, type')
+    .select('slug, title, summary, excerpt, cover_image, read_time, category, type, status')
     .eq('category', label).eq('status', 'Published').order('updated_at', { ascending: false })
   if (error) throw new Error('Published category content is unavailable')
   return {
@@ -45,10 +47,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export const dynamic = 'force-dynamic'
 
-const SectionLabel = ({ children }: { children: string }) => (
-  <h2 className="mb-6 font-bebas text-3xl uppercase leading-tight text-white">{children}</h2>
-)
-
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params
   const category = getCategoryBySlug(slug)
@@ -62,79 +60,17 @@ export default async function CategoryPage({ params }: Props) {
   const currentIndex = CATEGORY_LIST.findIndex((c) => c.slug === category.slug)
   const nextCategory = CATEGORY_LIST[(currentIndex + 1) % CATEGORY_LIST.length]
 
-  return (
-    <main className="sorted-category-page min-h-screen bg-black text-white">
-      <LiveContentRefresh />
-      {/* Pillar header */}
-      <header className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-5 py-12 text-center sm:py-16">
-        <span className="sor7ed-pill">Pillar</span>
-        <h1 className="font-bebas text-4xl uppercase leading-[1.15] tracking-normal text-white sm:text-5xl lg:text-6xl">
-          {category.label}
-        </h1>
-        {category.tagline ? (
-          <p className="max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg">{category.tagline}</p>
-        ) : null}
-        <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
-          <Link href="/tools" className="transition-colors hover:text-white">All tools</Link>
-          <span className="text-neutral-700">·</span>
-          <Link href="/guidebooks" className="transition-colors hover:text-white">Guides</Link>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-6xl px-5 pb-24">
-        {tools.length === 0 && articles.length === 0 ? (
-          <p className="py-12 text-center text-neutral-500">Nothing published in {category.label} yet.</p>
-        ) : (
-          <div className="flex flex-col gap-10">
-            {tools.length > 0 && (
-              <section>
-                <SectionLabel>Tools</SectionLabel>
-                <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {tools.map((tool) => (
-                    <ContentCard
-                      key={tool.slug}
-                      href={`/tools/${tool.slug}`}
-                      title={tool.title}
-                      summary={tool.summary}
-                      category={tool.category}
-                      coverImage={tool.cover_image}
-                    />
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {articles.length > 0 && (
-              <section>
-                <SectionLabel>Guides</SectionLabel>
-                <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {articles.map((article) => (
-                    <ContentCard
-                      key={article.slug}
-                      href={`/guidebooks/${article.slug}`}
-                      title={article.title}
-                      summary={article.summary}
-                      category={article.category}
-                      coverImage={article.cover_image}
-                    />
-                  ))}
-                </div>
-              </section>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Next pillar */}
-      <footer className="border-t border-white/12 px-5 py-16 text-center">
-        <p className="mb-4 text-xs font-medium uppercase tracking-[0.24em] text-neutral-500">Next pillar</p>
-        <Link
-          href={`/category/${nextCategory.slug}`}
-          className="font-bebas text-3xl uppercase tracking-normal text-white transition-colors hover:text-[#FFBA2E] sm:text-4xl"
-        >
-          {nextCategory.label} &rarr;
-        </Link>
-      </footer>
-    </main>
-  )
+  const copy=await getCmsPage(`category/${slug}`, 'Planet Sorted', true)
+  return <S7Page wide>
+    <LiveContentRefresh />
+    <S7Cover title={copy?.title || category.label} eyebrow={copy?.tag || 'Explore SOR7ED'} lede={copy?.lede || category.tagline} />
+    <div className="s7g-catalog">
+      {tools.length ? <section><h2 className="s7g-h">Tools</h2><CatalogBrowser items={tools} type="Tool" /></section> : null}
+      {articles.length ? <section><h2 className="s7g-h">Guides</h2><CatalogBrowser items={articles} type="Article" /></section> : null}
+      {!tools.length && !articles.length ? <p>Nothing published in {category.label} yet. Explore the other tools and guides.</p> : null}
+    </div>
+    <S7ActionCard tag="Keep exploring" heading={copy?.cardHeading || `Explore ${nextCategory.label}`} text={copy?.cardText || 'Find another practical starting point.'}>
+      <Link className="s7g-btn" href={copy?.buttonLink || `/category/${nextCategory.slug}`}>{copy?.buttonText || `Explore ${nextCategory.label}`} →</Link>
+    </S7ActionCard>
+  </S7Page>
 }

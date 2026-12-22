@@ -1,4 +1,5 @@
 'use client'
+import {QuizNextSteps} from './reflections/shared/QuizNextSteps'
 
 import { useEffect, useRef, useState } from 'react'
 import { BRAIN_TYPES, DIMENSIONS, DIMENSION_LABELS, QUESTIONS, RECOMMENDED_TOOL_URLS, publishedRecommendations, emptyBrainScores, getBrainType } from '@/lib/brainTypeProfiler'
@@ -96,14 +97,11 @@ export function BrainTypeProfiler({ publishedToolSlugs, toolsAvailable }: { publ
             {!recommendations.length ? <p className="fineprint">{toolsAvailable ? 'There isn’t a published tool for this profile yet. You can explore the current Toolbox below.' : 'Tool recommendations are unavailable right now. Please try the Toolbox again shortly.'}</p> : null}
             <div className="tools">{recommendations.map(([name, description]) => <a className="tool" key={name} href={RECOMMENDED_TOOL_URLS[name]}><div className="n">{name}</div><div className="d">{description}</div></a>)}</div>
             <hr className="rule" />
+            <QuizNextSteps includeTool={false} topic="starting" />
             <div className="share"><p className="brand">sor7ed · brain type</p><p className="big">{type.name}</p><p className="tag">{type.tag}</p></div>
             {copyError && <p role="alert">{copyError}</p>}
             <div className="row"><button className="btn" onClick={begin}>Take it again</button><button className="btn ghost" onClick={copyResult}>{copied ? 'Copied' : 'Copy my result'}</button></div>
-            <div className="brain-next">
-              <h2>Keep going with Sorted</h2>
-              <p>Explore the website freely. Your separate Button account keeps requested protocols, tools and saved links together.</p>
-              <div className="row"><a className="btn" href="https://www.sor7ed.com/account">Open your Button account</a><a className="btn ghost" href="/tools">Explore tools</a></div>
-            </div>
+
           </>}
         </section>
       </div>

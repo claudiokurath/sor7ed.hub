@@ -11,13 +11,11 @@ export function CmsPage({ page }: { page: CmsPageData }) {
     <S7Page workshop minutes={blocks.length > 8 ? minutes : undefined}>
       <S7Cover title={page.title} eyebrow={page.tag || undefined} lede={page.lede || undefined} />
       <S7Body blocks={blocks} />
-      {page.cardHeading && page.buttonText && page.buttonLink ? (
-        <S7ActionCard tag={page.cardTag || 'Next step'} heading={page.cardHeading} text={page.cardText || undefined}>
+      <S7ActionCard tag={page.cardTag || 'Next step'} heading={page.cardHeading || 'Find your next useful step'} text={page.cardText || 'Explore more tools and guides at your own pace.'}>
           {external || page.buttonLink.startsWith('mailto:')
-            ? <a className="s7g-btn" href={page.buttonLink}>{page.buttonText}</a>
-            : <Link className="s7g-btn" href={page.buttonLink}>{page.buttonText}</Link>}
-        </S7ActionCard>
-      ) : null}
+            ? <a className="s7g-btn" href={page.buttonLink}>{page.buttonText || 'Explore the tools'}</a>
+            : <Link className="s7g-btn" href={page.buttonLink || '/tools'}>{page.buttonText || 'Explore the tools'}</Link>}
+      </S7ActionCard>
     </S7Page>
   )
 }

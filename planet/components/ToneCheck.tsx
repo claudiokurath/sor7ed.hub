@@ -1,5 +1,6 @@
 'use client'
 
+import {StandaloneToolShell} from './StandaloneToolShell'
 import { useRef, useState } from 'react'
 import {
   DRAFT_LIMIT,
@@ -122,8 +123,9 @@ export function ToneCheck() {
     }
   }
   return (
+    <StandaloneToolShell title="The Tone Check" category="Connection">
     <div className={styles.tone}>
-      <header className={styles.hero}>
+      <header data-tool-legacy-intro className={styles.hero}>
         <p className={styles.eyebrow}>
           <a href="https://www.sor7ed.com/workshop">SOR7ED Workshop</a> ·
           Connection
@@ -270,5 +272,6 @@ export function ToneCheck() {
         </section>
       </div>
     </div>
+    </StandaloneToolShell>
   )
 }

@@ -29,7 +29,7 @@ export function StandaloneAdhdTaxApp({ allowLibrarySave = true }: { allowLibrary
     <StandaloneToolShell title="ADHD Tax Calculator" category="Wealth">
     <div className="min-h-screen bg-black text-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
-        <header data-s7-hero className="rounded-none border border-white bg-black p-8 shadow-2xl backdrop-blur">
+        <header data-tool-legacy-intro data-s7-hero className="rounded-none border border-white bg-black p-8 shadow-2xl backdrop-blur">
           <p className="text-sm font-medium uppercase tracking-[0.35em] text-[#FFBA2E]">Wealth · Tool</p>
           <h1 className="mt-3 text-5xl sm:text-6xl md:text-6xl font-normal tracking-normal leading-[1.1]">ADHD Tax Calculator</h1>
           <p className="mt-4 max-w-2xl text-lg text-white">
