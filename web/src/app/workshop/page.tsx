@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import WorkshopResources from "./WorkshopResources";
-import { ReferenceSite, ReferenceTitle, ReferenceHeading } from "../_brand/ReferenceSite";
-import SuppliedNavigationCards from "../_home/SuppliedNavigationCards";
+import { ReferenceSite, ReferenceTitle } from "../_brand/ReferenceSite";
 import HeroVideo from "../_home/HeroVideo";
 import ExactReferenceFrame from "../_brand/ExactReferenceFrame";
 import {isDesignPreview} from "../../lib/design-preview";
@@ -29,7 +28,6 @@ export default function WorkshopPage() {
   return <ReferenceSite mainId="workshop-main">
     <section className="ref-column ref-video" aria-label="SOR7ED Workshop introduction"><HeroVideo kind="workshop" /></section>
     <ReferenceTitle media={false} blocks={false} tone="white" tag="SOR7ED Workshop" title="Where do you even start?">Tools and plain-language guides. Use what helps, at your pace.</ReferenceTitle>
-    <SuppliedNavigationCards kind="navigation" />
     <section className="ref-section" aria-label="Guides and tools">{isDesignPreview() ? <ExactReferenceFrame name="catalogue" /> : <WorkshopResources />}</section>
   </ReferenceSite>;
 }
