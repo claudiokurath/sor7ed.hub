@@ -12,10 +12,12 @@ import {
   TONE_RECIPIENTS,
 } from '@/lib/tools/toneCheck'
 import type { ToneInput, ToneResult } from '@/lib/tools/toneCheck'
+import {checkToneWithButtonAccess} from '@/lib/button/nativeAccess'
 import styles from './ToneCheck.module.css'
 
 export function ToneCheck() {
   const {resourceGrant}=usePublicPageCopy()
+  const access = useRef(resourceGrant)
   const [draft, setDraft] = useState(SAMPLE_DRAFT)
   const [goal, setGoal] = useState<ToneInput['goal']>(
     'Clear up a misunderstanding',
@@ -58,13 +60,9 @@ export function ToneCheck() {
     setError('')
     setCopyStatus('')
     try {
-      const response = await fetch('/api/tools/tone-check', {
-        method: 'POST',
-        cache: 'no-store',
-        headers: { 'Content-Type': 'application/json',...(resourceGrant ? {'x-sor7ed-tool-access':resourceGrant}: {}) },
-        body: JSON.stringify(input),
-        signal: AbortSignal.timeout(25000),
-      })
+      const checked = await checkToneWithButtonAccess(input, access.current)
+      access.current = checked.access
+      const response = checked.response
       const body = await response.json().catch(() => null)
       if (!response.ok)
         throw new Error(

@@ -8,12 +8,12 @@ const PUBLIC_PAGES = new Set(['/tools', '/guidebooks', '/about', '/contact', '/f
 export function analyticsPage(raw: string): string | null {
   try {
     const url = new URL(raw)
-    if (url.protocol !== 'https:' || !['planetsorted.com', 'www.planetsorted.com'].includes(url.hostname) || url.username || url.password) return null
+    if (url.protocol !== 'https:' || !['sor7ed.com', 'www.sor7ed.com', 'planetsorted.com', 'www.planetsorted.com'].includes(url.hostname) || url.username || url.password) return null
     // App/access/search parameters and fragments do not belong in analytics.
     if (url.hash || [...url.searchParams.keys()].some(key => !['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].includes(key))) return null
     const path = url.pathname.replace(/\/$/, '') || '/'
     if (!PUBLIC_PAGES.has(path) && !/^\/(tools|guidebooks)\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path)) return null
-    return `https://www.planetsorted.com${path}`
+    return `https://www.sor7ed.com${path}`
   } catch { return null }
 }
 
@@ -30,7 +30,7 @@ export function clearAnalyticsCookies(doc: Pick<Document, 'cookie'>, hostname: s
   for (const cookie of doc.cookie.split(';')) {
     const name = cookie.trim().split('=')[0]
     if (name !== '_ga' && !name.startsWith('_ga_')) continue
-    for (const domain of ['', hostname, '.planetsorted.com']) {
+    for (const domain of ['', hostname, hostname.endsWith('sor7ed.com') ? '.sor7ed.com' : '.planetsorted.com']) {
       doc.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${domain ? `; Domain=${domain}` : ''}`
     }
   }

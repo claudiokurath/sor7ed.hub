@@ -1,7 +1,6 @@
 import {PublicPageCopyProvider} from '@/components/page/PublicPageCopy'
 import {ToneCheck} from '@/components/ToneCheck'
 import { isContentPublished } from '@/lib/notion/liveContent'
-import { LiveContentRefresh } from '@/components/LiveContentRefresh'
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 import { verifyToolGrant } from '@/lib/button/toolGrant'
@@ -74,5 +73,5 @@ export default async function EmbedPage({ params, searchParams }: Props) {
   }
 
   const { Component } = entry
-  return <><LiveContentRefresh /><PublicPageCopyProvider value={{resourceGrant:access}}><Component /></PublicPageCopyProvider></>
+  return <><PublicPageCopyProvider value={{resourceGrant:access}}><Component /></PublicPageCopyProvider></>
 }

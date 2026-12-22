@@ -20,7 +20,7 @@ describe('proxiedCoverImage', () => {
 
   it('keeps first-party public images direct', () => {
     const url = 'https://planetsorted.com/images/sor7ed-logo-white.png'
-    assert.equal(proxiedCoverImage(url), 'https://www.planetsorted.com/images/sor7ed-logo-white.png')
+    assert.equal(proxiedCoverImage(url), 'https://www.sor7ed.com/images/sor7ed-logo-white.png')
   })
 })
 

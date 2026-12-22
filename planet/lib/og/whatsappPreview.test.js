@@ -15,7 +15,7 @@ test('WhatsApp preview has the original artwork and title, with no description',
   const cover = 'https://planetsorted.com/images/cover.webp'
   const metadata = whatsappPreviewMetadata('Financial avoidance', 'financial-avoidance', cover)
   assert.equal(metadata.openGraph.title, 'Financial avoidance')
-  assert.equal(metadata.openGraph.images[0].url, 'https://www.planetsorted.com/images/cover.webp')
+  assert.equal(metadata.openGraph.images[0].url, 'https://www.sor7ed.com/images/cover.webp')
   assert.equal(metadata.description, null)
   assert.equal(metadata.openGraph.description, undefined)
   assert.equal(metadata.twitter.description, undefined)

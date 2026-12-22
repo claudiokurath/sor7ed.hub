@@ -1,7 +1,7 @@
-/** The website and partner Button have separate hosts and authentication. */
-export const CANONICAL_WEBSITE_URL = 'https://www.planetsorted.com'
-const WEBSITE_HOSTS = new Set(['planetsorted.com', 'www.planetsorted.com'])
-const RETIRED_WEBSITE_HOSTS = new Set(['sor7ed.com', 'www.sor7ed.com'])
+/** One public website; central Button accounts remain the authentication authority. */
+export const CANONICAL_WEBSITE_URL = 'https://www.sor7ed.com'
+const WEBSITE_HOSTS = new Set(['sor7ed.com', 'www.sor7ed.com'])
+const RETIRED_WEBSITE_HOSTS = new Set(['planetsorted.com', 'www.planetsorted.com'])
 
 /** @param {string | undefined} [configured] @returns {string} */
 export function websiteSiteUrl(configured = process.env.SITE_URL) {
@@ -25,8 +25,8 @@ export function normaliseWebsiteResourceUrl(raw) {
   try {
     const url = new URL(raw)
     if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return raw
-    const websitePath = /^\/(r|go|tools|intelligence|protocols|category|embed|images|api\/og|api\/image-proxy)(\/|$)/.test(url.pathname)
-    if (WEBSITE_HOSTS.has(url.hostname) || (RETIRED_WEBSITE_HOSTS.has(url.hostname) && websitePath)) {
+    const websitePath = /^\/(r|go|tools|guidebooks|intelligence|protocols|category|embed|images|api\/og|api\/image-proxy)(\/|$)/.test(url.pathname)
+    if ((WEBSITE_HOSTS.has(url.hostname) || RETIRED_WEBSITE_HOSTS.has(url.hostname)) && websitePath) {
       return `${CANONICAL_WEBSITE_URL}${url.pathname}${url.search}${url.hash}`
     }
   } catch { /* Leave unrelated external resources unchanged. */ }
