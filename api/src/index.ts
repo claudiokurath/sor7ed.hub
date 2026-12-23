@@ -31,6 +31,10 @@ declare module "fastify" {
 }
 
 const app = Fastify({
+  // On Vercel every request reaches this process from the platform's own proxy, so
+  // without this all visitors share one IP-keyed rate limit (10 sign-ins per 10
+  // minutes for everyone). Vercel overwrites X-Forwarded-For; callers cannot forge it.
+  trustProxy: process.env["VERCEL"] === "1",
   logger: {
     level: process.env["NODE_ENV"] === "production" ? "info" : "debug",
     // Fastify's automatic request/response logging includes the full

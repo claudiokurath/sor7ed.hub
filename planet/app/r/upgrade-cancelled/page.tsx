@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { S7Page, S7Cover, S7Text, S7ActionCard } from '@/components/page/ContentPage'
 
 export const metadata = {
@@ -14,7 +13,7 @@ export default function UpgradeCancelledPage() {
       <S7Cover title="No problem." eyebrow="Membership" lede="You're still on the free tier. You can upgrade any time from your dashboard — no pressure." />
       <S7Text><p className="s7g-fine">{disclaimer}</p></S7Text>
       <S7ActionCard tag="Your account" heading="Nothing has changed">
-        <Link href="/dashboard" className="s7g-btn">Return to My Dashboard</Link>
+        <a href="https://www.sor7ed.com/account" className="s7g-btn">Return to your account</a>
       </S7ActionCard>
     </S7Page>
   )

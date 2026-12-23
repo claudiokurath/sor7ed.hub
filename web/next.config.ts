@@ -15,6 +15,8 @@ const contentPaths = [
   '/brain-dump-sorter', '/financial-autopilot', '/decision-paralysis-solver',
   '/biometric-state-tracker', '/adhd-tax-calculator', '/weekly-wins-generator',
   '/task-breakdown-wizard',
+  // Linked from every content page; without it browsers log a 404 and cannot install the app.
+  '/manifest.webmanifest',
 ];
 // The content app's scripts, styles and fonts. `content-assets` replaced `planet-static`, whose
 // URLs were cached as missing by some CDN regions; keep both until no page uses the old one.

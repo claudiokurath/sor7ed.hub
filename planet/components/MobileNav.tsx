@@ -97,7 +97,7 @@ export function MobileNav() {
     },
     user
       ? {
-          href: '/dashboard',
+          href: 'https://www.sor7ed.com/account',
           label: 'Account',
           match: (p: string) => p === '/dashboard' || p.startsWith('/dashboard'),
           icon: ICONS.account,

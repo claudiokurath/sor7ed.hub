@@ -40,6 +40,12 @@ describe("assertSafeToFetch", () => {
     await expect(assertSafeToFetch("http://[fe80::1]/x")).rejects.toThrow(/Blocked IP literal/);
   });
 
+  it("blocks private IPv4 addresses written as IPv6, and the unspecified address", async () => {
+    await expect(assertSafeToFetch("http://[::ffff:127.0.0.1]/x")).rejects.toThrow(/Blocked IP literal/);
+    await expect(assertSafeToFetch("http://[::ffff:169.254.169.254]/x")).rejects.toThrow(/Blocked IP literal/);
+    await expect(assertSafeToFetch("http://[::]/x")).rejects.toThrow(/Blocked IP literal/);
+  });
+
   it("allows a public IP literal", async () => {
     await expect(assertSafeToFetch("http://8.8.8.8/x")).resolves.toBeUndefined();
   });

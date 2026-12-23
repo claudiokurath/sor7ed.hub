@@ -25,7 +25,7 @@ export default async function FAQPage() {
     },
     {
       q: 'How does WhatsApp work with SOR7ED?',
-      a: 'Sign in and verify your number in account settings, then use the SOR7ED button on an item to send it to your own WhatsApp. Everything starts on planetsorted.com; texting the business number does not run tools. Reply STOP at any time to opt out.'
+      a: 'Sign in and verify your number in account settings, then use the SOR7ED button on an item to send it to your own WhatsApp. Everything starts on sor7ed.com; texting the business number does not run tools. Reply STOP at any time to opt out.'
     },
     {
       q: 'Is PLANET SOR7ED free?',
