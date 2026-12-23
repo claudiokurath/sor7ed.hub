@@ -20,7 +20,7 @@ else
 fi
 xcrun "$PACKAGER_TOOL" "$TASK_DIR/Extension" \
   --project-location "$TASK_DIR/Xcode" \
-  --app-name 'Links by SOR7ED' \
+  --app-name 'Keep It' \
   --bundle-identifier 'com.sor7ed.links.safari' \
   --swift --macos-only --copy-resources --no-open
 printf '\nProject prepared in %s/Xcode. Open it in Xcode, select your signing team and run on your Mac.\n' "$TASK_DIR"

@@ -9,7 +9,7 @@ version = json.loads((root / 'extension/manifest.json').read_text())['version']
 source_zip = Path(subprocess.check_output(
     ['python3', 'scripts/package-extension.py', '--browser', 'safari'], cwd=root, text=True,
 ).strip())
-out = root / 'dist' / f'Links-by-SOR7ED-Safari-Mac-Conversion-Kit-v{version}.zip'
+out = root / 'dist' / f'Keep-It-Safari-Mac-Conversion-Kit-v{version}.zip'
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as kit:
     with zipfile.ZipFile(source_zip) as source:
         for name in source.namelist():

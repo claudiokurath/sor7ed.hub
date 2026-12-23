@@ -38,7 +38,7 @@ with open(os.environ['PACKAGER_ARGUMENTS'],'w') as f:json.dump(sys.argv[1:],f)
             args = json.loads(arguments.read_text())
             assert args[0] == tool
             assert args[1] == str(target / 'Extension')
-            assert args[args.index('--app-name') + 1] == 'Links by SOR7ED'
+            assert args[args.index('--app-name') + 1] == 'Keep It'
             assert args[args.index('--bundle-identifier') + 1] == 'com.sor7ed.links.safari'
             assert {'--swift', '--macos-only', '--copy-resources', '--no-open'} <= set(args)
             assert '--force' not in args

@@ -21,6 +21,8 @@ for browser in ('chrome', 'firefox', 'edge', 'safari'):
         assert manifest['host_permissions'] == base['host_permissions']
         assert manifest['permissions'] == base['permissions']
         assert manifest['version'] == base['version']
+        assert manifest['name'] == manifest['short_name'] == 'Keep It'
+        assert manifest['description'] == manifest['action']['default_title'] == 'Save to WhatsApp'
         assert archive.read('background.js') == (root / 'extension/background.js').read_bytes()
         if browser == 'firefox':
             assert manifest['background'] == {'scripts': ['background.js'], 'type': 'module'}

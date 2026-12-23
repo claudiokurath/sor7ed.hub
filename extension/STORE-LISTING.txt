@@ -1,29 +1,23 @@
 TITLE
-Links by SOR7ED
+Keep It
 
 SHORT DESCRIPTION
-Save useful articles, videos and web pages to WhatsApp with Links by SOR7ED.
+Save to WhatsApp
 
 FULL DESCRIPTION
-That article you meant to read. That video worth another look. That useful page you know you'll need later.
+That article you meant to read. That video worth another look. That useful page you'll need later.
 
-Give it a place you'll remember to check: your WhatsApp thread.
+Keep It helps you save useful web links to your WhatsApp thread, with a saved history in your SOR7ED account.
 
-Links by SOR7ED keeps useful things close while you browse. Keep the link now. Come back when you're ready.
+SAVE TO WHATSAPP
+• Find an article, video or web page you want to keep.
+• Click the scribble, or right-click a page or link and choose “Save to WhatsApp”.
+• Follow the save steps. Sign in and connect WhatsApp when prompted.
+• Return to saved links from your SOR7ED account.
 
-SEE IT. SEND IT. SOR7ED.
+Keep It captures only the page or link you select when you use the extension. It does not continuously monitor your browsing history.
 
-• Find an article, video or useful web page.
-• Click the scribble, or right-click a page or link and choose “Keep with Links by SOR7ED”.
-• Sign in and connect WhatsApp when prompted.
-• Receive the link in your WhatsApp conversation.
+A SOR7ED account, WhatsApp connection and internet access are required. Sometimes you need to reopen your WhatsApp conversation before sending. The save flow shows the send status; acceptance does not guarantee arrival on your phone. Link previews depend on the original page and WhatsApp.
 
-Your SOR7ED account also keeps a backup history, so you can revisit or remove saved links later.
-
-Made for the useful things that otherwise disappear into open tabs, screenshots and “I'll find it later”.
-
-A SOR7ED account and WhatsApp connection are required. You may occasionally need to reconnect WhatsApp before sending. Link previews and images depend on the original website and WhatsApp, so they are not always available.
-
-The extension captures the page or link you choose when you click it. It does not continuously monitor your browsing history.
-
-Learn more: https://www.sor7ed.com
+By SOR7ED.
+https://www.sor7ed.com/keepit
