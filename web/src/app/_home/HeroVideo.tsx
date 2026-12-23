@@ -11,8 +11,9 @@ export default function HeroVideo({ kind = "hero" }: { kind?: "hero" | "links" |
   const mediaVersion = variant === "mobile" ? "v6" : "v5";
   const posterVersion = variant === "mobile" ? "v7" : "v5";
   const portrait = variant === "mobile" && kind !== "account";
-  const mediaName = kind === "account" ? "account-desktop-music-v1" : `${kind}-${variant}-music-${mediaVersion}`;
-  const posterName = kind === "account" ? "account-desktop-music-v1" : `${kind}-${variant}-music-${posterVersion}`;
+  const tourName = `sor7ed-tour-${variant === "mobile" ? "9x16" : "16x9"}-v1`;
+  const mediaName = kind === "hero" ? tourName : kind === "account" ? "account-desktop-music-v1" : `${kind}-${variant}-music-${mediaVersion}`;
+  const posterName = kind === "hero" ? tourName : kind === "account" ? "account-desktop-music-v1" : `${kind}-${variant}-music-${posterVersion}`;
   const label = kind === "hero" ? "welcome video" : kind === "links" ? "Links video" : kind === "account" ? "Account video" : "Workshop video";
 
   useEffect(() => {
