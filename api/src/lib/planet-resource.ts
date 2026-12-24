@@ -9,8 +9,8 @@ const resource = z.object({
   embedded: z.boolean(),
 });
 export async function resolvePlanetResource(slug: string, context: 'article' | 'tool') {
-  const secret = process.env['WHATSAPP_RELAY_SECRET'];
-  if (!secret) throw new Error('Resource connection unavailable');
+  const secret = process.env['NATIVE_RESOURCE_SECRET'] || process.env['WHATSAPP_RELAY_SECRET'];
+  if (!secret) { console.warn('Native resource connection is not configured'); throw new Error('Resource connection unavailable'); }
   const body = JSON.stringify({ slug, context });
   const timestamp = String(Date.now());
   const id = randomUUID();
@@ -22,7 +22,7 @@ export async function resolvePlanetResource(slug: string, context: 'article' | '
       'x-sor7ed-signature': relaySignature(secret, 'resource', timestamp, id, body),
     }, signal: AbortSignal.timeout(20_000),
   });
-  if (!response.ok) throw new Error('Resource unavailable');
+  if (!response.ok) { console.warn('Native resource lookup rejected', { status: response.status }); throw new Error('Resource unavailable'); }
   const result = resource.parse(await response.json());
   // Defence in depth: never turn this endpoint into a visitor-controlled URL proxy.
   for (const value of [result.url, result.openUrl]) {
