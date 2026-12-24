@@ -84,7 +84,7 @@ export default async function ConfigToolPage({ params,searchParams }: ConfigTool
 
   if(!await isContentPublished(slug,'Tool'))notFound()
   const {access}=await searchParams
-  if(!verifyToolGrant(process.env.BUTTON_RELAY_SECRET,slug,access))return <ResourceGate slug={slug} title={config.metadata.title} category={config.metadata.category} description={config.metadata.fallback_description} context="tool" />
+  if(!verifyToolGrant((process.env.NATIVE_RESOURCE_SECRET || process.env.BUTTON_RELAY_SECRET),slug,access))return <ResourceGate slug={slug} title={config.metadata.title} category={config.metadata.category} description={config.metadata.fallback_description} context="tool" />
   // Check authentication
   const supabase = createServerClient()
   const {

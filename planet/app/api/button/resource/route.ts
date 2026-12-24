@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   if (Number(req.headers.get('content-length') ?? 0) > 1024) return Response.json({ error: 'Request too large' }, { status: 413, headers })
   const raw = await req.text()
   if (Buffer.byteLength(raw) > 1024) return Response.json({ error: 'Request too large' }, { status: 413, headers })
-  const secret = process.env.BUTTON_RELAY_SECRET
+  const secret = (process.env.NATIVE_RESOURCE_SECRET || process.env.BUTTON_RELAY_SECRET)
   if (!verifyRelay(secret, 'resource', req.headers.get('x-sor7ed-ts'), req.headers.get('x-sor7ed-id'), raw, req.headers.get('x-sor7ed-signature'))) return Response.json({ error: 'Unauthorised' }, { status: 401, headers })
   let body
   try { body = JSON.parse(raw) } catch { return Response.json({ error: 'Invalid request' }, { status: 400, headers }) }
