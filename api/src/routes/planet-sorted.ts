@@ -56,6 +56,7 @@ export async function planetSortedRoutes(app: FastifyInstance) {
       return reply.code(action.created ? 201 : 200).send({ shortId: action.item.shortId, cardUrl: `${process.env['BASE_URL'] ?? 'https://www.sor7ed.com'}/s/${action.item.shortId}`, saveStatus: 'saved', deliveryStatus: status, deliveryReason: reason });
     } catch (error) {
       if (error instanceof SaveActionError) return reply.code(error.statusCode).send({ error: error.message });
+      app.log.warn({ errorType: error instanceof Error ? error.name : 'UnknownError' }, 'Resource request failed before confirmation');
       return reply.code(503).send({ error: 'Could not confirm this resource request. Check the same action again.' });
     }
   });
