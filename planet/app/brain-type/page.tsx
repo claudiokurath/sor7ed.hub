@@ -7,8 +7,8 @@ import { BrainTypeProfiler } from '@/components/BrainTypeProfiler'
 import { QuizPage } from '@/components/reflections/shared/QuizPage'
 
 export const metadata: Metadata = publicPageMetadata({
-  "title": "Brain Sorter reflection: find your starting point",
-  "description": "Explore how you work, start and recover with twelve reflection questions and suggestions for published tools to try. A reflection, not a diagnosis.",
+  "title": "Brain Type Test: How Does Your Brain Work?",
+  "description": "Take the free brain type test: twelve questions about how you work, start and recover, then tools to try. A 2-minute reflection, not a diagnosis.",
   "path": "/brain-type"
 })
 

@@ -65,5 +65,5 @@ export default async function ToolPage({ params }: Props) {
     notFound()
   }
 
-  return <><LiveContentRefresh /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson(contentStructuredData(tool.title, tool.meta_description || tool.excerpt || tool.summary, `/tools/${slug}`, 'Tool', tool.cover_image)) }} /><ContentPage kind="tool" slug={slug} title={tool.title} description={tool.summary || tool.excerpt} body={(tool as Protocol).problem ?? null} coverImage={tool.cover_image} audioUrl={(tool as Protocol).deep_dive_audio_url ?? null} /></>
+  return <><LiveContentRefresh /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson(contentStructuredData(tool.title, tool.meta_description || tool.excerpt || tool.summary, `/tools/${slug}`, 'Tool', tool.cover_image)) }} /><ContentPage kind="tool" slug={slug} category={tool.category} title={tool.title} description={tool.summary || tool.excerpt} body={(tool as Protocol).problem ?? null} coverImage={tool.cover_image} audioUrl={(tool as Protocol).deep_dive_audio_url ?? null} /></>
 }

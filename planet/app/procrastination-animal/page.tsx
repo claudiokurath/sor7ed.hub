@@ -3,8 +3,8 @@ import ProcrastinationAnimalApp from '@/components/reflections/ProcrastinationAn
 import { QuizPage } from '@/components/reflections/shared/QuizPage'
 
 export const metadata = publicPageMetadata({
-  title: "What's your procrastination animal?",
-  description: 'Six quick questions, four procrastination animals and one small step to try. A playful SOR7ED reflection, not a diagnosis. No sign-in needed.',
+  title: 'Procrastination Quiz: Which Animal Are You?',
+  description: "A free procrastination quiz: six quick questions, four animals and one small step to try today. A playful reflection, not a diagnosis.",
   path: '/procrastination-animal',
 })
 

@@ -3,6 +3,8 @@ import { CANONICAL_WEBSITE_URL } from './siteUrl.js'
 
 export const SEO_SITE = CANONICAL_WEBSITE_URL
 export const SEO_BRAND = 'PLANET SOR7ED'
+/** Short suffix, so search results have room for the topic. */
+export const SEO_TITLE_BRAND = 'SOR7ED'
 export const SEO_DESCRIPTION = 'Practical tools and plain-language guides for neurodivergent adults. Find support with overwhelm, decisions, money and everyday life admin.'
 
 /** Search snippets must contain plain, bounded text rather than Notion formatting. */
@@ -22,7 +24,7 @@ export function withoutTitleLabels(value: string): string {
 
 export function brandedTitle(value: string): string {
   const topic = seoText(withoutTitleLabels(value), 200).replace(/(?:\s*(?:\||—|–|-)\s*(?:planet\s*sor7ed|planet\s*sorted|sor7ed))+$/i, '').trim()
-  return `${topic} | ${SEO_BRAND}`
+  return /\bSOR7ED\b/.test(topic) ? topic : `${topic} | ${SEO_TITLE_BRAND}`
 }
 
 export function publicPageMetadata({ title, description, path, image, imageWidth = 1200, imageHeight = 630, type = 'website', noIndex = false }: {
@@ -61,7 +63,7 @@ export function contentStructuredData(title: string, description: string, path: 
 
 export function structuredDataJson(value: unknown): string { return JSON.stringify(value).replace(/</g, '\\u003c') }
 
-export const PUBLIC_SEO_PATHS = ['/tools', '/guidebooks', '/about', '/procrastination-animal', '/brain-type', '/hidden-strength', '/self-perception-gap', '/adhd-money-reset', '/tone-check', '/contact', '/faq', '/membership', '/privacy', '/terms', '/cookies']
+export const PUBLIC_SEO_PATHS = ['/tools', '/guidebooks', '/about', '/procrastination-animal', '/brain-type', '/hidden-strength', '/self-perception-gap', '/adhd-money-reset', '/contact', '/faq', '/membership', '/privacy', '/terms', '/cookies']
 
 export function publishedSeoEntries<T extends { slug: string; type?: string | null; category?: string | null }>(rows: T[], published: { tools: string[]; articles: string[] }): T[] {
   const tools = new Set(published.tools), articles = new Set(published.articles)

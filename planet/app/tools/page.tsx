@@ -5,8 +5,8 @@ import { GammaCollectionPage } from '@/components/GammaCollectionPage'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = publicPageMetadata({
-  "title": "Free tools for neurodivergent adults",
-  "description": "Explore practical tools for brain dumps, decision paralysis and the ADHD tax. Use published tools directly on the website, at your own pace.",
+  "title": "Free ADHD Tools for Adults",
+  "description": "Free ADHD tools for adults: an ADHD tax calculator, brain dump sorter, decision paralysis solver and tone check. Plain, practical and shame-free.",
   "path": "/tools"
 })
 

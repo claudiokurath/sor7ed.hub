@@ -10,9 +10,9 @@ const storeUrl =
   "https://chromewebstore.google.com/detail/plljajhlkagokdjdmajiichjcjhmnhef";
 
 export const metadata: Metadata = {
-  title: "Keep It by SOR7ED",
+  title: "Keep It by SOR7ED: Save Links to WhatsApp",
   description:
-    "That article you meant to read. That video worth another look. Keep useful links in WhatsApp with Keep It by SOR7ED.",
+    "Save articles, videos and web pages to your own WhatsApp chat in one tap. Free browser extension for Chrome and Firefox, with saved history in your account.",
   alternates: { canonical: "https://www.sor7ed.com/keepit" },
   openGraph: {
     type: "website",

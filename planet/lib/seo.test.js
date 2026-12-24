@@ -4,12 +4,13 @@ import {seoText,brandedTitle,withoutTitleLabels,publicPageMetadata,contentStruct
 
 test('search snippets remove formatting and titles include one brand suffix',()=>{
  assert.equal(seoText('<b>Hello</b> **world** &amp; [a guide](https://example.com)'), 'Hello world & a guide')
- assert.equal(brandedTitle('ADHD Tax — PLANET SOR7ED'),'ADHD Tax | PLANET SOR7ED')
+ assert.equal(brandedTitle('ADHD Tax — PLANET SOR7ED'),'ADHD Tax | SOR7ED')
+ assert.equal(brandedTitle('Contact SOR7ED'),'Contact SOR7ED')
  assert.ok(seoText('word '.repeat(100)).length<=160)
 })
 test('labels pasted into a Notion SEO title never reach search results',()=>{
- assert.equal(brandedTitle('Title: Success as a TriggerSEO Title: Success as a Trigger'),'Success as a Trigger | PLANET SOR7ED')
- assert.equal(brandedTitle('Medical Trauma: Getting Care SEO Title: Medical Trauma: Getting Care'),'Medical Trauma: Getting Care | PLANET SOR7ED')
+ assert.equal(brandedTitle('Title: Success as a TriggerSEO Title: Success as a Trigger'),'Success as a Trigger | SOR7ED')
+ assert.equal(brandedTitle('Medical Trauma: Getting Care SEO Title: Medical Trauma: Getting Care'),'Medical Trauma: Getting Care | SOR7ED')
  assert.equal(withoutTitleLabels('Job Title: why it hurts'),'Job Title: why it hurts')
  assert.equal(withoutTitleLabels('A plain title SEO Title:'),'A plain title SEO Title:')
 })
