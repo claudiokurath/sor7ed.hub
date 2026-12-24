@@ -18,7 +18,7 @@ Rebuild with `npm run test:extension` and `npm run mobile:package`. The app kit 
 
 ## Changes
 
-The display name, app Share menu, extension toolbar/context menu, store copy and package names use Keep It / Save to WhatsApp. The app also incorporates the current contrast and dependency updates made since 1.1.2 build 6. Current site changes are hosted and do not require a new app to appear.
+The original heart-centred Keep It SVG now supplies the app icon, splash artwork and all extension toolbar sizes. The display name, app Share menu, extension toolbar/context menu, store copy and package names use Keep It / Save to WhatsApp. The app also incorporates the current contrast and dependency updates made since 1.1.2 build 6. Current site changes are hosted and do not require a new app to appear.
 
 Preserved: `com.sor7ed.mobile`, `com.sor7ed.mobile.share-extension`, Expo project `e8a6eb2d-c938-4b5f-b6ed-71aa52741509`, URL scheme `sor7ed`, Firefox ID `sor7ed-links@sor7ed.com`, and existing store/signing identities. No new extension permissions or member database. Local device links remain separate.
 

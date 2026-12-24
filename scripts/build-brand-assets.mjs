@@ -52,3 +52,6 @@ await save('planet/public/images/tangle-white.png', mask);
 await save('planet/public/images/sorted-button/tangle.png', mask);
 await save('web/public/static/sor7ed-icon.png', icon);
 console.log('Exported the supplied wordmark and O icon for web, Planet, mobile, extensions and WhatsApp cards.');
+
+// Package icons follow the owner's newer Keep It master, independently of the wordmark.
+await import('./build-package-icons.mjs');
