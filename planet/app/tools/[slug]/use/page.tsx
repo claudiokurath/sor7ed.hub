@@ -22,6 +22,6 @@ export default async function PublicToolPage({ params,searchParams }: { params: 
   ])
   if (!data) notFound()
   const {access}=await searchParams
-  if(!verifyToolGrant(process.env.BUTTON_RELAY_SECRET,slug,access))return <ResourceGate slug={slug} title={data.title} category={data.category} description={data.summary || data.excerpt} context="tool" />
+  if(!verifyToolGrant((process.env.NATIVE_RESOURCE_SECRET || process.env.BUTTON_RELAY_SECRET),slug,access))return <ResourceGate slug={slug} title={data.title} category={data.category} description={data.summary || data.excerpt} context="tool" />
   return <PublicPageCopyProvider value={{title:data.title,category:data.category,lede:data.summary || data.excerpt || '',...copy,artSlug:slug,resourceGrant:access}}><PublicTool slug={slug} /></PublicPageCopyProvider>
 }

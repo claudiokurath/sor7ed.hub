@@ -30,7 +30,9 @@ test('native tool access is signed, slug-bound, short-lived and purpose-separate
 })
 test('resolver requires service authentication and publication, returning native resources without Gamma', async () => {
   const previous = process.env.BUTTON_RELAY_SECRET
-  process.env.BUTTON_RELAY_SECRET = secret
+  const previousNative = process.env.NATIVE_RESOURCE_SECRET
+  process.env.NATIVE_RESOURCE_SECRET = secret
+  process.env.BUTTON_RELAY_SECRET = 'unrelated-legacy-messaging-key'
   const state = { published: true, reads: 0, failure: false, protocol:'The exact native protocol'  }
   const chain = { select() { state.reads++; return this }, eq() { return this }, async single() { return { data: { title: 'Protocol', protocol: state.protocol, slug: 'useful-protocol' } } } }
   const { POST } = load('../../app/api/button/resource/route.ts', {
@@ -65,7 +67,7 @@ test('resolver requires service authentication and publication, returning native
     assert.equal(grants.verifyToolGrant(secret, 'brain-dump-sorter', new URL(native.openUrl).searchParams.get('access')), true)
     state.failure = true
     assert.equal((await POST(request())).status, 503)
-  } finally { if (previous === undefined) delete process.env.BUTTON_RELAY_SECRET; else process.env.BUTTON_RELAY_SECRET = previous }
+  } finally { if (previous === undefined) delete process.env.BUTTON_RELAY_SECRET; else process.env.BUTTON_RELAY_SECRET = previous; if(previousNative===undefined)delete process.env.NATIVE_RESOURCE_SECRET; else process.env.NATIVE_RESOURCE_SECRET=previousNative }
 })
 test('popup accepts only its own Button-origin, action-matched provider feedback', async () => {
   const originalWindow = globalThis.window, originalLocation = globalThis.location

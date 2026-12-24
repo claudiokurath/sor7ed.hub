@@ -26,7 +26,7 @@ export function ReadingProgress({ minutes, backHref, backLabel, workshop = false
   return (
     <header className="s7g-bar">
       <a href={backHref} className="s7g-bar-back">← {backLabel}</a>
-      {workshop ? <a href="https://www.sor7ed.com/" className="s7g-bar-logo" aria-label="SOR7ED home"><Image src="/workshop-design/logo.png" alt="SOR7ED" width={1832} height={430} priority /></a> : null}
+      {workshop ? <a href="https://www.sor7ed.com/" className="s7g-bar-logo" aria-label="SOR7ED home"><Image src="/workshop-design/logo.png" alt="SOR7ED" width={1832} height={430} sizes="150px" priority /></a> : null}
       {minutes ? <span className="s7g-bar-time">{minutes} min read</span> : null}
       <span className="s7g-bar-fill" ref={bar} aria-hidden="true" />
     </header>

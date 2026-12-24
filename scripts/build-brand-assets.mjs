@@ -26,24 +26,7 @@ await save('web/public/static/sor7ed-logo-animated.svg', animatedWordmark);
 await save('planet/public/images/sor7ed-logo-animated.svg', animatedWordmark);
 await save('brand/sor7ed-icon.png', icon);
 await save('mobile/assets/images/icon.png', await sharp(icon).flatten({ background: '#000' }).removeAlpha().png({ compressionLevel: 9 }).toBuffer());
-await save('web/src/app/icon.png', await sharp(icon).resize(512).png().toBuffer());
-await save('web/src/app/apple-icon.png', await sharp(icon).resize(180).png().toBuffer());
-await save('planet/app/icon.png', await sharp(icon).resize(512).png().toBuffer());
-await save('planet/app/apple-icon.png', await sharp(icon).resize(180).png().toBuffer());
-for (const size of [180, 192, 512]) {
-  const inset = Math.round(size * .8);
-  const badge = await sharp(icon).resize(inset).png().toBuffer();
-  await save(`planet/public/app-icons/sor7ed-${size}.png`, await sharp({ create: { width: size, height: size, channels: 3, background: '#000' } })
-    .composite([{ input: badge, gravity: 'center' }]).png().toBuffer());
-}
-// ICO container with a PNG entry, supported by modern browsers.
-const favicon = await sharp(icon).resize(32).png().toBuffer();
-const ico = Buffer.alloc(22);
-ico.writeUInt16LE(1, 2); ico.writeUInt16LE(1, 4);
-ico[6] = ico[7] = 32; ico.writeUInt16LE(1, 10); ico.writeUInt16LE(32, 12);
-ico.writeUInt32LE(favicon.length, 14); ico.writeUInt32LE(22, 18);
-await save('planet/app/favicon.ico', Buffer.concat([ico, favicon]));
-await save('web/src/app/favicon.ico', Buffer.concat([ico, favicon]));
+// Favicons and home-screen icons use the Keep It logo: see build-favicon.mjs.
 for (const size of [16, 32, 48, 128]) {
   await save(`extension/icons/scribble-${size}.png`, await sharp(icon).resize(size).png().toBuffer());
 }

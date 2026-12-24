@@ -4,7 +4,7 @@ Owner policy: guides and quizzes remain public. Protocol bodies and working tool
 
 ## Hosting
 
-The hub owns sor7ed.com, account, sign-in, save, library and partner routes. Public content routes are served by the content app through Next.js external rewrites. Its JavaScript, CSS, fonts and image optimiser use `/planet-static`, preventing collisions between the two Next.js applications. Cross-app links use document navigation.
+The hub owns sor7ed.com, account, sign-in, save, library and partner routes. Public content routes are served by the content app through Next.js external rewrites. Its JavaScript, CSS, fonts and image optimiser use `/content-assets` (renamed from `/planet-static` in December 2026 after some CDN regions cached old files as missing; the old path still resolves), preventing collisions between the two Next.js applications. Cross-app links use document navigation.
 
 Deploy in order:
 
@@ -27,3 +27,7 @@ A Button tick means WhatsApp accepted the message. It does not mean delivery to 
 ## Verification
 
 Run Planet tests/lint, web tests, and both TypeScript/build checks. Verify public CMS guide text, guest protocol/tool gates, publication checks, API access checks, exact trusted Button opener behavior, both applications' assets, native media, canonical tags, combined sitemap, redirects and query preservation. Live delivery to a physical WhatsApp/Safari device is a separate test; unit/provider fixtures cannot prove it.
+
+## Native resource connection configuration
+
+Set the same sensitive `NATIVE_RESOURCE_SECRET` in the central API and content app production environments, then redeploy both. It authenticates read-only resource resolution and native access grants. It is separate from the existing WhatsApp transport relay key; do not rotate the working sender/gateway credentials to fix content access. Legacy configurations fall back to their existing relay secret. Never expose either key in browser code, logs, commits or downloaded release packs.

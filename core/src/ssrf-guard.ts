@@ -11,43 +11,13 @@
 // resolves to a private-range IP at fetch time.
 import dns from "node:dns/promises";
 import net from "node:net";
+import { isPublicImageAddress } from "./whatsapp/public-image-fetch.js";
 
 const BLOCKED_HOSTNAMES = new Set(["localhost", "metadata.google.internal"]);
 
-// IPv4 ranges: loopback, link-local (incl. cloud metadata 169.254.169.254),
-// RFC1918 private space, and the shared address space used by some cloud
-// NAT/metadata setups (100.64.0.0/10).
-const BLOCKED_IPV4_RANGES: Array<[string, number]> = [
-  ["127.0.0.0", 8],
-  ["169.254.0.0", 16],
-  ["10.0.0.0", 8],
-  ["172.16.0.0", 12],
-  ["192.168.0.0", 16],
-  ["100.64.0.0", 10],
-  ["0.0.0.0", 8],
-];
-
-function ipv4ToInt(ip: string): number {
-  return ip.split(".").reduce((acc, octet) => (acc << 8) + Number(octet), 0) >>> 0;
-}
-
-function isBlockedIpv4(ip: string): boolean {
-  const target = ipv4ToInt(ip);
-  return BLOCKED_IPV4_RANGES.some(([base, bits]) => {
-    const mask = bits === 0 ? 0 : (0xffffffff << (32 - bits)) >>> 0;
-    return (target & mask) === (ipv4ToInt(base) & mask);
-  });
-}
-
-function isBlockedIpv6(ip: string): boolean {
-  const lower = ip.toLowerCase();
-  // ::1 (loopback), fe80::/10 (link-local), fc00::/7 (unique local / ULA).
-  return lower === "::1" || lower.startsWith("fe80:") || lower.startsWith("fc") || lower.startsWith("fd");
-}
-
-function isBlockedIp(ip: string): boolean {
-  return net.isIP(ip) === 4 ? isBlockedIpv4(ip) : isBlockedIpv6(ip);
-}
+// One definition of "public address", shared with the card-image fetcher. It
+// also rejects IPv4-mapped IPv6 (::ffff:127.0.0.1), multicast and reserved ranges.
+const isBlockedIp = (ip: string) => !isPublicImageAddress(ip);
 
 /** Throws if the URL is unsafe for the worker to fetch server-side.
  *  Callers (scrapeOg, fetchAndResizeImage) already wrap their fetches in

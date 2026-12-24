@@ -19,7 +19,7 @@ export default async function ContactPage() {
       <S7Cover title="Contact us" eyebrow="SOR7ED" lede="Questions, feedback or help with your account." />
       <S7Text>
         <p>Have a question or something to share? Use the contact details below.</p>
-        <p>For quick answers, visit our <Link href="/faq">FAQ</Link>. You can connect your WhatsApp number in <Link href="/dashboard?tab=settings">account settings</Link>.</p>
+        <p>For quick answers, visit our <Link href="/faq">FAQ</Link>. You can connect your WhatsApp number in <a href="https://www.sor7ed.com/account">account settings</a>.</p>
       </S7Text>
       <S7ActionCard tag="Get in touch" heading="Email or WhatsApp" text="Tools run on the website. Use the SOR7ED button on an item to receive it on your own WhatsApp."
         note={<>WhatsApp: <a href="https://wa.me/447591922247" target="_blank" rel="noopener noreferrer" className="s7g-btn-quiet">+44 7591 922247<span className="sr-only"> (opens in a new tab)</span></a></>}>

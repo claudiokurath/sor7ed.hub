@@ -76,7 +76,7 @@ export default function HiddenStrengthApp() {
   }
   function restart() { setStage('intro'); setCur(0); setPred(null); setEnjoy(null); setDrain(null); setPending(null); setResults([]); setStatus('') }
   async function share() {
-    const text = `${shareText(results)}\nhttps://www.planetsorted.com/hidden-strength`
+    const text = `${shareText(results)}\nhttps://www.sor7ed.com/hidden-strength`
     try { if (navigator.share) await navigator.share({ title:'My SOR7ED snapshot', text }); else { await navigator.clipboard.writeText(text); setStatus('Copied. Paste it anywhere.') } }
     catch (error) { if (!(error instanceof Error && error.name === 'AbortError')) setStatus(text) }
   }

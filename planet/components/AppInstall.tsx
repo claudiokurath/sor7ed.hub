@@ -35,8 +35,8 @@ export function AppInstall() {
   return <>
     {installed ? <p role="status"><strong>SOR7ED is ready to open as an app.</strong></p> : prompt ? <p><button type="button" onClick={() => void install()} className="s7g-btn">Add SOR7ED to your phone</button></p> : null}
     <h2>On <span className="s7g-hl">iPhone</span></h2>
-    <p>Open planetsorted.com in Safari. Tap Share, choose Add to Home Screen, then tap Add. Open SOR7ED using the new scribble icon.</p>
+    <p>Open sor7ed.com in Safari. Tap Share, choose Add to Home Screen, then tap Add. Open SOR7ED using the new scribble icon.</p>
     <h2>On <span className="s7g-hl">Android</span></h2>
-    <p>Open planetsorted.com in Chrome. Open the browser menu and choose Install app or Add to Home screen. Open SOR7ED using the new scribble icon.</p>
+    <p>Open sor7ed.com in Chrome. Open the browser menu and choose Install app or Add to Home screen. Open SOR7ED using the new scribble icon.</p>
   </>
 }

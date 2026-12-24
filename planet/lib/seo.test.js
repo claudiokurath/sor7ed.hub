@@ -1,11 +1,17 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {seoText,brandedTitle,publicPageMetadata,contentStructuredData,structuredDataJson,publishedSeoEntries} from './seo.ts'
+import {seoText,brandedTitle,withoutTitleLabels,publicPageMetadata,contentStructuredData,structuredDataJson,publishedSeoEntries} from './seo.ts'
 
 test('search snippets remove formatting and titles include one brand suffix',()=>{
  assert.equal(seoText('<b>Hello</b> **world** &amp; [a guide](https://example.com)'), 'Hello world & a guide')
  assert.equal(brandedTitle('ADHD Tax — PLANET SOR7ED'),'ADHD Tax | PLANET SOR7ED')
  assert.ok(seoText('word '.repeat(100)).length<=160)
+})
+test('labels pasted into a Notion SEO title never reach search results',()=>{
+ assert.equal(brandedTitle('Title: Success as a TriggerSEO Title: Success as a Trigger'),'Success as a Trigger | PLANET SOR7ED')
+ assert.equal(brandedTitle('Medical Trauma: Getting Care SEO Title: Medical Trauma: Getting Care'),'Medical Trauma: Getting Care | PLANET SOR7ED')
+ assert.equal(withoutTitleLabels('Job Title: why it hurts'),'Job Title: why it hurts')
+ assert.equal(withoutTitleLabels('A plain title SEO Title:'),'A plain title SEO Title:')
 })
 test('canonical and social identities stay on the content website',()=>{
  const m=publicPageMetadata({title:'Guidebooks',path:'/guidebooks',description:'Read it here'})

@@ -68,7 +68,7 @@ export default async function EmbedPage({ params, searchParams }: Props) {
   if (!entry || !await isContentPublished(slug, 'Tool')) notFound()
 
   const { access } = await searchParams
-  if (!verifyToolGrant(process.env.BUTTON_RELAY_SECRET, slug, access)) {
+  if (!verifyToolGrant((process.env.NATIVE_RESOURCE_SECRET || process.env.BUTTON_RELAY_SECRET), slug, access)) {
     redirect(`https://www.sor7ed.com/resource?context=tool&slug=${encodeURIComponent(slug)}`)
   }
 

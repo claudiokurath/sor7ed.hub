@@ -15,9 +15,19 @@ const contentPaths = [
   '/brain-dump-sorter', '/financial-autopilot', '/decision-paralysis-solver',
   '/biometric-state-tracker', '/adhd-tax-calculator', '/weekly-wins-generator',
   '/task-breakdown-wizard',
+  // Linked from every content page; without it browsers log a 404 and cannot install the app.
+  '/manifest.webmanifest',
 ];
+// The content app's scripts, styles and fonts. `content-assets` replaced `planet-static`, whose
+// URLs were cached as missing by some CDN regions; keep both until no page uses the old one.
+const assetPaths = ['/content-assets/:path*', '/planet-static/:path*'];
+// `/tools/:path*` with nothing after it is forwarded as `/tools/`, which the content app
+// redirects back to `/tools` forever. Forward a section root and its children separately.
+const toContent = (paths: string[]) => paths.flatMap(path =>
+  path.endsWith('/:path*') ? [path.slice(0, -'/:path*'.length), path.replace(/\*$/, '+')] : [path],
+).map(source => ({ source, destination: `${CONTENT_ORIGIN}${source}` }));
 // Let the content app's own headers govern its responses (including /embed).
-const contentRoots = [...new Set(contentPaths.map(path => path.split('/')[1])), 'planet-static'];
+const contentRoots = [...new Set(contentPaths.map(path => path.split('/')[1])), ...assetPaths.map(path => path.split('/')[1])];
 const hubHeaderPath = `/((?!(?:${contentRoots.join('|')})(?:/|$)).*)`;
 
 const nextConfig: NextConfig = {
@@ -39,12 +49,12 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        ...contentPaths.map(source => ({ source, destination: `${CONTENT_ORIGIN}${source}` })),
-        ...['/planet-static/:path*', '/api/tools/:path*', '/api/og/:path*', '/api/image-proxy', '/api/content/:path*', '/api/protocols/:path*'].map(source => ({ source, destination: `${CONTENT_ORIGIN}${source}` })),
+        ...toContent(contentPaths),
+        ...toContent([...assetPaths, '/api/tools/:path*', '/api/og/:path*', '/api/image-proxy', '/api/content/:path*', '/api/protocols/:path*']),
       ],
       afterFiles: [],
       // Hub assets win where paths overlap; older content assets remain usable.
-      fallback: ['/images/:path*', '/workshop-design/:path*', '/app-icons/:path*', '/fonts/:path*', '/design-system/:path*', '/downloads/:path*'].map(source => ({ source, destination: `${CONTENT_ORIGIN}${source}` })),
+      fallback: toContent(['/images/:path*', '/workshop-design/:path*', '/app-icons/:path*', '/fonts/:path*', '/design-system/:path*', '/downloads/:path*']),
     };
   },
   async headers() {
