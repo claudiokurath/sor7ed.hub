@@ -1,3 +1,7 @@
+# Current product name
+
+Owner decision: the app and extensions are **Keep It**, with **Save to WhatsApp** as subtitle/action copy. SOR7ED remains the parent/account brand. Preserve all existing app, extension, Expo, signing and deep-link identifiers. This supersedes older “Links by SOR7ED” display-name instructions below.
+
 # Latest owner decision — native Button content
 
 Guides and quizzes stay public. Protocol text and tool runtimes require the central Button resource grant. All public content moves to sor7ed.com, with matching permanent Planet redirects. Notion supplies native content and audio; do not depend on Gamma. Central account/WhatsApp/library authority remains unchanged. This supersedes older separate-host/public-tool instructions. Roll out prepared content assets first, hub routing second, Planet redirects last.

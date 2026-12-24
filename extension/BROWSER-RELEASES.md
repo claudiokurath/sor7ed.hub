@@ -1,18 +1,18 @@
-# Links by SOR7ED — desktop browser packages
+# Keep It — desktop browser packages
 
-Version **0.2.11**. All distributions share `extension/background.js`, the approved icons, the existing SOR7ED account and the production URL. There are no new permissions, all-sites grants, separate member databases, paid purchases or store submissions in this preparation.
+Version **0.2.12**. All distributions share `extension/background.js`, the approved icons, the existing SOR7ED account and the production URL. There are no new permissions, all-sites grants, separate member databases, paid purchases or store submissions in this preparation.
 
 | Browser | Build | Result | Publication |
 | --- | --- | --- | --- |
-| Firefox desktop 140+ | `npm run extension:package:firefox` | `dist/SOR7ED-Links-Firefox-v0.2.11.zip` | Mozilla AMO signs the uploaded package; the ZIP is not a signed XPI. |
-| Microsoft Edge desktop | `npm run extension:package:edge` | `dist/Links-by-SOR7ED-Edge-v0.2.11.zip` | Upload to Microsoft Partner Center / Edge Add-ons. |
-| Safari on macOS | `npm run extension:package:safari` | `dist/Links-by-SOR7ED-Safari-v0.2.11.zip` | Upload the source to Apple’s Safari Web Extension Packager, or convert with Xcode, then test and submit through App Store Connect. |
+| Firefox desktop 140+ | `npm run extension:package:firefox` | `dist/Keep-It-Firefox-v0.2.12.zip` | Mozilla AMO signs the uploaded package; the ZIP is not a signed XPI. |
+| Microsoft Edge desktop | `npm run extension:package:edge` | `dist/Keep-It-Edge-v0.2.12.zip` | Upload to Microsoft Partner Center / Edge Add-ons. |
+| Safari on macOS | `npm run extension:package:safari` | `dist/Keep-It-Safari-v0.2.12.zip` | Upload the source to Apple’s Safari Web Extension Packager, or convert with Xcode, then test and submit through App Store Connect. |
 
-Chrome’s existing default command and ZIP filename are unchanged. The Firefox ID remains `sor7ed-links@sor7ed.com`. Microsoft and Apple assign or register their own browser-specific identifiers; this does not change the existing Chrome extension ID or mobile app ID.
+Chrome uses `dist/Keep-It-Chrome-v0.2.12.zip`; a `dist/send-to-sorted-extension.zip` compatibility copy is also generated. The Firefox ID remains `sor7ed-links@sor7ed.com`. Microsoft and Apple assign or register their own browser-specific identifiers; this does not change the existing Chrome extension ID or mobile app ID.
 
 ## Firefox
 
-Upload the Firefox ZIP at https://addons.mozilla.org/developers/addon/submit/distribution. Use the exact public title **Links by SOR7ED**, the shared store listing, and https://www.sor7ed.com/privacy-policy. Keep the existing Firefox add-on ID when updating an existing listing. The manifest declares `browsingActivity` and `websiteContent` transmitted to SOR7ED only for the page/link explicitly selected by the user. Firefox’s built-in consent is retained. Do not claim that no data leaves the browser.
+Upload the Firefox ZIP at https://addons.mozilla.org/developers/addon/submit/distribution. Use the exact public title **Keep It**, the shared store listing, and https://www.sor7ed.com/privacy-policy. Keep the existing Firefox add-on ID when updating an existing listing. The manifest declares `browsingActivity` and `websiteContent` transmitted to SOR7ED only for the page/link explicitly selected by the user. Firefox’s built-in consent is retained. Do not claim that no data leaves the browser.
 
 For a temporary desktop test, extract the ZIP and load `manifest.json` through `about:debugging#/runtime/this-firefox`. Mozilla signing is needed for persistent normal installations. Firefox for Android is not prepared or claimed tested here.
 
@@ -20,13 +20,13 @@ For a temporary desktop test, extract the ZIP and load `manifest.json` through `
 
 Upload the Edge ZIP at https://partner.microsoft.com/dashboard/microsoftedge/overview. For an existing listing use its **Packages** section; otherwise create a new Edge extension. The ZIP must contain `manifest.json` at its root; do not wrap it in an extra folder or upload a Firefox/Safari kit.
 
-For a local test: extract the ZIP, open `edge://extensions`, enable Developer mode, choose **Load unpacked**, and select the extracted folder. Pin Links by SOR7ED. No CRX, signing key or generated `key` field belongs in the submission ZIP. Partner Center handles signing/review.
+For a local test: extract the ZIP, open `edge://extensions`, enable Developer mode, choose **Load unpacked**, and select the extracted folder. Pin Keep It. No CRX, signing key or generated `key` field belongs in the submission ZIP. Partner Center handles signing/review.
 
 ## Safari: browser-based packaging
 
 Apple’s current Safari Web Extension Packager supports packaging from any web browser without a Mac or Xcode. **Apple Developer Program membership is required**. No enrollment or purchase was performed here.
 
-1. In https://appstoreconnect.apple.com, create or select the macOS app record for **Links by SOR7ED**. Proposed bundle ID: `com.sor7ed.links.safari`; it is not registered by this preparation. Keep an existing Safari app’s registered ID if one already exists.
+1. In https://appstoreconnect.apple.com, create or select the macOS app record for **Keep It**. Proposed bundle ID: `com.sor7ed.links.safari`; it is not registered by this preparation. Keep an existing Safari app’s registered ID if one already exists.
 2. In **Users and Access → Xcode Cloud → Safari Web Extension Packager**, choose **Upload**. Supply the Safari ZIP’s complete extension contents (manifest, background script and icons) as requested by the uploader.
 3. Review packaging warnings. Use TestFlight to test on macOS before App Store review. Supply the approved app icon and the shared privacy policy/store copy.
 4. Submit only after real Safari tests pass. This ZIP alone is not an installable `.app`, signed package, App Store upload archive or existing Xcode project.
@@ -45,7 +45,7 @@ The script prefers current `safari-web-extension-packager`, falls back to older 
 
 ## Store answers and permissions
 
-- **Website/homepage:** https://www.sor7ed.com/links
+- **Website/homepage:** https://www.sor7ed.com/keepit
 - **Privacy policy:** https://www.sor7ed.com/privacy-policy
 - **Single purpose:** save an explicitly selected article, video, page or link to the user’s existing SOR7ED/WhatsApp account.
 - **activeTab:** capture the selected page’s URL, title, description and public preview-image URL only after a toolbar click. The context-menu link action saves the selected link URL without capturing the parent page.

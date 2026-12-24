@@ -1,25 +1,31 @@
-# Links by SOR7ED store listing
+# Keep It — mobile store copy
 
-Name: Links by SOR7ED
+**Name:** Keep It
 
-Subtitle: Keep useful links in WhatsApp
+**Subtitle:** Save to WhatsApp
 
-Short description: Save useful links to WhatsApp and return to your SOR7ED account.
+**Short description:** Save to WhatsApp
 
-## Description
+## Full description
 
-Keep useful things close. Links by SOR7ED helps you save web links into a WhatsApp conversation, with a history in your SOR7ED account.
+Keep It helps you keep useful articles, videos and web pages in your WhatsApp thread, with a saved history in your SOR7ED account.
 
-Share a web page from another app, choose Links by SOR7ED, then follow the save steps. Sign in and connect WhatsApp when prompted.
+### Save a link from another app
 
-In the app you can open your existing SOR7ED account, return to saved links and manage your profile. The separate On device area keeps local links on your phone.
+Use your phone's Share menu, choose Keep It and follow the save steps. Sign in and connect WhatsApp when prompted. Share one web link at a time.
 
-Built with clear language, practical support and room to go at your own pace.
+### Return to what helps
 
-Live your life the SOR7ED way.
+Open your SOR7ED account to revisit saved links, manage your profile and remove pages you no longer need.
 
-A SOR7ED account, WhatsApp connection and internet access are required for account features and WhatsApp saves. Incoming sharing supports one web link at a time. Delivery status is shown in the save flow.
+### Keep links on your device
 
-Privacy policy: https://www.sor7ed.com/privacy-policy
+The separate On device library stores local links on your phone. Signing in does not silently upload that library.
+
+Account features and WhatsApp saves require a SOR7ED account, a WhatsApp connection and internet access. When your WhatsApp conversation needs reopening, the app guides you through it. Delivery status is shown in the save flow; an accepted send does not guarantee arrival on your phone.
+
+By SOR7ED.
+
+Privacy: https://www.sor7ed.com/privacy-policy
 Terms: https://www.sor7ed.com/button-terms
-Support: https://www.sor7ed.com/links
+Support: https://www.sor7ed.com/keepit

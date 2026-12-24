@@ -28,7 +28,8 @@
     "extension:package:firefox": "python3 scripts/package-extension.py --browser firefox",
     "extension:package:edge": "python3 scripts/package-extension.py --browser edge",
     "extension:package:safari": "python3 scripts/package-extension.py --browser safari",
-    "extension:package:safari-kit": "python3 scripts/package-safari-kit.py"
+    "extension:package:safari-kit": "python3 scripts/package-safari-kit.py",
+    "mobile:package": "python3 scripts/package-mobile-source.py"
   },
   "engines": {
     "node": ">=22.13.0"
