@@ -14,8 +14,14 @@ export function seoText(value: string | null | undefined, max = 160): string {
   return text.slice(0, max - 1).replace(/\s+\S*$/, '').trimEnd() + '…'
 }
 
+/** Some Notion SEO titles were pasted with their labels: "Title: A SEO Title: B" means "B". */
+export function withoutTitleLabels(value: string): string {
+  const labelled = value.split(/SEO Title:/i).pop()!.trim()
+  return (labelled || value).replace(/^\s*Title:\s*/i, '').trim()
+}
+
 export function brandedTitle(value: string): string {
-  const topic = seoText(value, 200).replace(/(?:\s*(?:\||—|–|-)\s*(?:planet\s*sor7ed|planet\s*sorted|sor7ed))+$/i, '').trim()
+  const topic = seoText(withoutTitleLabels(value), 200).replace(/(?:\s*(?:\||—|–|-)\s*(?:planet\s*sor7ed|planet\s*sorted|sor7ed))+$/i, '').trim()
   return `${topic} | ${SEO_BRAND}`
 }
 

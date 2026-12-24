@@ -4,7 +4,7 @@ Owner policy: guides and quizzes remain public. Protocol bodies and working tool
 
 ## Hosting
 
-The hub owns sor7ed.com, account, sign-in, save, library and partner routes. Public content routes are served by the content app through Next.js external rewrites. Its JavaScript, CSS, fonts and image optimiser use `/planet-static`, preventing collisions between the two Next.js applications. Cross-app links use document navigation.
+The hub owns sor7ed.com, account, sign-in, save, library and partner routes. Public content routes are served by the content app through Next.js external rewrites. Its JavaScript, CSS, fonts and image optimiser use `/content-assets` (renamed from `/planet-static` in December 2026 after some CDN regions cached old files as missing; the old path still resolves), preventing collisions between the two Next.js applications. Cross-app links use document navigation.
 
 Deploy in order:
 

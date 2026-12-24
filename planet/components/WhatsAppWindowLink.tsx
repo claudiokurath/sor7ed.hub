@@ -9,7 +9,7 @@ export function WhatsAppWindowLink({ url, className }: { url: string; className?
     setError('')
     const handoff = reserveWhatsAppWindow(window)
     try {
-      if (!handoff.open(url)) setError('Your browser blocked the WhatsApp window. Allow pop-ups for planetsorted.com, then try again. Your place here is saved.')
+      if (!handoff.open(url)) setError('Your browser blocked the WhatsApp window. Allow pop-ups for sor7ed.com, then try again. Your place here is saved.')
     } catch { setError('Could not open WhatsApp. Please try again.') }
     finally { handoff.close() }
   }

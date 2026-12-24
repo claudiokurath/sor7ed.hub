@@ -4,7 +4,7 @@ import {createRequire} from 'node:module';
 import config from '../../next.config.ts';
 const require=createRequire(import.meta.url);
 const {getPathMatch}=require('next/dist/shared/lib/router/utils/path-match');
-const content=['/guidebooks','/guidebooks/phone-guide','/protocols/phone-guide','/tools','/tools/brain-dump-sorter/use','/embed/tone-check','/brain-type','/hidden-strength','/self-perception-gap','/procrastination-animal','/adhd-money-reset','/intelligence/old-guide','/go/old','/r/old'];
+const content=['/guidebooks','/guidebooks/phone-guide','/protocols/phone-guide','/tools','/tools/brain-dump-sorter/use','/embed/tone-check','/brain-type','/hidden-strength','/self-perception-gap','/procrastination-animal','/adhd-money-reset','/intelligence/old-guide','/go/old','/r/old','/manifest.webmanifest'];
 test('all public content routes reach the prepared content deployment without stealing central account flows',async()=>{
  const {beforeFiles}=await config.rewrites();
  const matches=path=>beforeFiles.filter(r=>getPathMatch(r.source)(path));

@@ -57,7 +57,7 @@ async function api(base, path, options = {}) {
   const text = await response.text();
   return { status: response.status, cookie: response.headers.get("set-cookie"), body: text ? JSON.parse(text) : null };
 }
-async function start(metaUrl, google = true, relay = false) {
+async function start(metaUrl, google = true, relay = false, vercel = false) {
   const p = await port(); const base = `http://127.0.0.1:${p}`;
   const env = { ...process.env, NODE_ENV:'production', BUTTON_MODE:'lean', PORT:String(p),
     DATABASE_URL:databaseUrl, BASE_URL:base, API_BASE_URL:'https://api.sor7ed.com', WEB_ORIGIN:base,
@@ -66,6 +66,7 @@ async function start(metaUrl, google = true, relay = false) {
     META_WHATSAPP_DISPLAY_NUMBER:'447700900123', GOOGLE_CLIENT_ID:'mock-only',
     GOOGLE_CLIENT_SECRET:'mock-only', SOR7ED_TEST_META_URL:metaUrl };
   for (const key of Object.keys(env)) if (key.startsWith('R2_') || key === 'REDIS_URL' || key === 'OPENAI_API_KEY' || key === 'VERCEL') delete env[key];
+  if (vercel) env.VERCEL = '1';
   if (!google) { delete env.GOOGLE_CLIENT_ID; delete env.GOOGLE_CLIENT_SECRET; }
   if (relay) {
     env.REVIEW_ACCESS_USER_ID = reviewUserId; env.REVIEW_ACCESS_USERNAME = 'app-review';
@@ -340,6 +341,13 @@ try {
   assert.equal((await api(relayBase, '/api/account', { headers: freshReviewHeaders })).body.items.length, 0);
   assert.equal(outbound.length, beforeReviewMessages);
   console.log('PASS: reviewer sign-in, CSRF boundary, isolation, saves/retries/profile/delete/re-login and zero outbound WhatsApp messages');
+  const vercelBase = await start(metaUrl, false, false, true);
+  const visitor = ip => api(vercelBase, '/api/signin/challenge', { method: 'POST', body: '{}',
+    headers: { 'content-type': 'application/json', origin: vercelBase, 'x-forwarded-for': ip } });
+  for (let n = 0; n < 10; n++) assert.equal((await visitor('203.0.113.7')).status, 200);
+  assert.equal((await visitor('203.0.113.7')).status, 429);
+  assert.equal((await visitor('203.0.113.8')).status, 200);
+  console.log('PASS: on Vercel each visitor has their own sign-in limit');
   console.log('PASS: relay production boot without Meta secrets; signed sign-in and personal save; duplicate rejection and silent shared STOP/START');
   }
 } catch (error) {

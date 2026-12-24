@@ -30,14 +30,15 @@ const nextConfig: NextConfig = {
   // Required by Dockerfile multi-stage standalone runner
   output: "standalone",
   // A separate asset namespace lets the content app share sor7ed.com safely.
-  assetPrefix: "/planet-static",
+  // Renamed from /planet-static, which some CDN regions had cached as missing.
+  assetPrefix: "/content-assets",
   outputFileTracingIncludes: {
     "/api/og/scribble-v2": ["./public/images/sor7ed-logo-white.png"],
     "/api/protocols/[slug]": ["./private/protocols/*.enc"],
     "/protocols/[slug]": ["./private/protocols/*.enc"],
   },
   images: {
-    path: "/planet-static/_next/image",
+    path: "/content-assets/_next/image",
     remotePatterns: [
       {
         protocol: "https",
@@ -49,13 +50,15 @@ const nextConfig: NextConfig = {
   },
   // Keep messaging and the authenticated member CRM job on the credentialed gateway.
   async rewrites() {
+    // Pages opened before the asset rename still load their remaining chunks.
+    const oldAssets = [{ source: "/planet-static/_next/:path+", destination: "/_next/:path+" }];
     return {
       beforeFiles: process.env.VERCEL_ENV === "production" && process.env.SOR7ED_WHATSAPP_GATEWAY !== "1" ? [
         { source: "/api/whatsapp/webhook", destination: "https://planetsorted.vercel.app/api/whatsapp/webhook" },
         { source: "/api/button/whatsapp", destination: "https://planetsorted.vercel.app/api/button/whatsapp" },
         { source: "/api/cron/sync-crm", destination: "https://planetsorted.vercel.app/api/cron/sync-crm" },
       ] : [],
-      afterFiles: [],
+      afterFiles: oldAssets,
       fallback: [],
     };
   },
