@@ -19,7 +19,7 @@ export default async function ProtocolPage({ params,searchParams }: { params: Pr
     .select('title,category,excerpt,summary').eq('slug', slug).eq('type', 'Article').eq('status', 'Published').single()
   if (error || !data) notFound()
   const {access}=await searchParams
-  if(!verifyProtocolGrant(process.env.BUTTON_RELAY_SECRET,slug,access))return <ResourceGate slug={slug} title={data.title} category={data.category} description={data.summary || data.excerpt} context="article" />
+  if(!verifyProtocolGrant((process.env.NATIVE_RESOURCE_SECRET || process.env.BUTTON_RELAY_SECRET),slug,access))return <ResourceGate slug={slug} title={data.title} category={data.category} description={data.summary || data.excerpt} context="article" />
   const {data:body,error:bodyError}=await createServerClient().from('protocols').select('protocol').eq('slug',slug).eq('type','Article').eq('status','Published').single()
   if(bodyError || !body?.protocol?.trim())notFound()
   const { blocks, minutes } = parseGuidePost(body.protocol)
