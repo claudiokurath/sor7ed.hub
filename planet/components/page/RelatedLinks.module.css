@@ -1,0 +1,12 @@
+.related{max-width:680px;margin:56px auto 0;padding:0}
+.related h2{margin:0 0 20px;font:400 clamp(1.7rem,3.2vw,2.4rem)/1.08 var(--reference-display),Anton,sans-serif;text-transform:uppercase;color:#fdba2f}
+.related ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.related li{margin:0;padding:0}
+.related li::before{content:none}
+.related a{display:block;height:100%;padding:20px;border:1px solid #fdba2f;border-radius:14px;background:#000;color:#fff;font:400 1.15rem/1.25 var(--reference-display),Anton,sans-serif;text-transform:uppercase;text-decoration:none}
+.related a:hover{border-color:#fff}
+.related a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.related a span{display:block;margin-bottom:10px;font:600 12px/1.4 var(--reference-ui),Jost,sans-serif;letter-spacing:.12em;color:#fdba2f}
+@media(max-width:640px){.related ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:728px){:global(.s7g) .related{margin-inline:24px}}
+@media print{.related{display:none}}

@@ -6,8 +6,8 @@ import { ReferenceSite, ReferenceTitle } from "./_brand/ReferenceSite";
 import HeroVideo from "./_home/HeroVideo";
 
 export const metadata: Metadata = {
- title: "SOR7ED — practical help, without shame",
- description: "Practical support for brains that work differently, without judgement or shame. Find help, keep something useful and return to your saved resources.",
+ title: "SOR7ED: Practical ADHD Tools and Guides, Without Shame",
+ description: "Free tools, plain-language guides and short quizzes for ADHD and neurodivergent adults. Practical help with overwhelm, decisions, money and everyday admin.",
  alternates: { canonical: "https://www.sor7ed.com" },
  openGraph: {
   type: "website",

@@ -248,6 +248,7 @@ async function syncPageFromNotion(page: any, sourceType: 'Article' | 'Tool') {
     problem: getText(props['Blog Post']),
     keyword: getText(props['WhatsApp Trigger']),
     meta_description: getText(props['Meta Description']),
+    seo_title: getText(props['SEO Title']),
     updated_at: new Date().toISOString(),
     sync_status: 'synced',
     last_synced_at: new Date().toISOString(),
@@ -277,7 +278,6 @@ async function syncPageFromNotion(page: any, sourceType: 'Article' | 'Tool') {
         blog_gamma_url: publicGamma(props),
         audio_url: getUrl(props['Deep Dive']),
         read_time: getText(props['Read Time']),
-        seo_title: getText(props['SEO Title']),
       }
     : {
         ...sharedRow,

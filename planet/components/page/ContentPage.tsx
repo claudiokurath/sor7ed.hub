@@ -4,7 +4,8 @@ import {ToolWhatsAppCta} from '@/components/ToolWhatsAppCta'
 import Image from 'next/image'
 import { GuideArticle } from './GuideArticle'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { Suspense, type ReactNode } from 'react'
+import { RelatedLinks } from './RelatedLinks'
 import { parseGuidePost, type GuideBlock } from '@/lib/guidePost'
 import { INTERACTIVE_TOOL_ROUTES } from '@/lib/standaloneRoutes'
 import { AudioPlayer } from './AudioPlayer'
@@ -171,11 +172,12 @@ export function ContentPage({ kind, slug, title, body, coverImage, audioUrl, cat
   const k = KINDS[kind]
   const { blocks, minutes } = parseGuidePost(body)
   const audio = audioSource(audioUrl)
+  const related = <Suspense fallback={null}><RelatedLinks slug={slug} category={category} /></Suspense>
   if (kind === 'guide') {
     const firstDiagram = blocks.findIndex(block => block.kind === 'diagram')
     const publicBlocks = blocks.filter((block, index) => block.kind !== 'diagram' || index === firstDiagram)
       .map(block => block.kind === 'tldr' ? { ...block, label: 'The short version' } : block)
-    return <GuideArticle slug={slug} title={title} category={category} description={description} minutes={minutes} audio={audio} hasProtocol={hasProtocol}>
+    return <GuideArticle slug={slug} title={title} category={category} description={description} minutes={minutes} audio={audio} hasProtocol={hasProtocol} related={related}>
       <S7Body blocks={publicBlocks} />
     </GuideArticle>
   }
@@ -186,6 +188,7 @@ export function ContentPage({ kind, slug, title, body, coverImage, audioUrl, cat
       {description ? <section className="s7g-description" aria-label="About this tool"><p>{description}</p></section> : null}
       {audio ? <AudioPlayer src={audio} title={title} /> : null}
       <S7Body blocks={blocks} />
+      {related}
       <S7ActionCard id="use-tool" tag="The tool" heading={launch ? 'Unlock this tool' : 'More practical support'} text={launch ? 'Use the Button to sign in, keep this tool in your account and request it on WhatsApp.' : 'A working native version is not available yet. Explore the other tools.'}>
         {launch ? <ToolWhatsAppCta slug={slug} context="tool" label="Unlock this tool" openOnAccepted /> : <Link className="s7g-btn" href="/tools">Explore the tools →</Link>}
       </S7ActionCard>

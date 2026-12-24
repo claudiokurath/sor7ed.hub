@@ -6,8 +6,8 @@ import ExactReferenceFrame from "../_brand/ExactReferenceFrame";
 import {isDesignPreview} from "../../lib/design-preview";
 
 export const metadata: Metadata = {
-  title: "SOR7ED Workshop — practical tools and guides",
-  description: "Practical tools and guides for brains that work differently. Explore at your own pace.",
+  title: "ADHD Tools and Guides: The SOR7ED Workshop",
+  description: "Browse every free SOR7ED tool and plain-language guide for ADHD and neurodivergent adults, from routines and masking to money and paperwork.",
   openGraph: {
     type: "website",
     url: "https://www.sor7ed.com/workshop",
